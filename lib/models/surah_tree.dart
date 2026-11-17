@@ -83,3 +83,45 @@ class SurahTree {
     return null;
   }
 }
+
+/// «مقصودها» — al-Biqa'i's own statement of the surah's purpose, from
+/// «مصاعد النظر للإشراف على مقاصد السور» (tool/knowledge/build_surah_maqasid.py;
+/// the author's words only, the editor's footnotes dropped).
+class SurahMaqsad {
+  const SurahMaqsad({required this.surah, required this.text, required this.page});
+  final int surah;
+  final String text;
+
+  /// The surah's page in the Turath edition (book [turathId]).
+  final int page;
+
+  static const asset = 'assets/knowledge_trees/surah_maqasid.json';
+  static const turathId = 1404;
+  static const bookTitle = 'مصاعد النظر للإشراف على مقاصد السور';
+  static Map<int, SurahMaqsad>? _all;
+
+  static Future<SurahMaqsad?> forSurah(int surah, {AssetBundle? bundle}) async {
+    var all = bundle == null ? _all : null;
+    if (all == null) {
+      final raw = await (bundle ?? rootBundle).loadString(asset);
+      all = {
+        for (final s in ((jsonDecode(raw) as Map<String, dynamic>)['surahs'] as List).cast<Map<String, dynamic>>())
+          (s['s'] as num).toInt(): SurahMaqsad(
+            surah: (s['s'] as num).toInt(),
+            text: s['text'] as String,
+            page: (s['page'] as num).toInt(),
+          ),
+      };
+      if (bundle == null) _all = all;
+    }
+    return all[surah];
+  }
+
+  /// The first sentence — the one-line form under the tree's title.
+  String get lead {
+    final t = text.replaceFirst(RegExp(r'^(?:(?:و|ف)?مقصودها|والمقصود من هذه السورة)\s*[:،]?\s*'), '');
+    final m = RegExp(r'^.{20,}?[.؛]').firstMatch(t);
+    final s = (m?.group(0) ?? t).trim();
+    return s.length > 220 ? '${s.substring(0, 220)}…' : s;
+  }
+}

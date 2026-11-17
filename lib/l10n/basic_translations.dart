@@ -5672,6 +5672,22 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'ان آیات کا تفصیلی مطالعہ', 'tr': 'Bu âyetleri ayrıntılı incele', 'id': 'Pelajari ayat-ayat ini secara rinci', 'bn': 'এই আয়াতগুলো বিস্তারিত পড়ুন', 'ha': 'Yi nazarin waɗannan ayoyi dalla-dalla',
     'so': 'Si faahfaahsan u baro aayadahan', 'fa': 'مطالعهٔ مفصل این آیات', 'ms': 'Kaji ayat ini secara terperinci',
   },
+  // 2026-11-17: مقاصد السور من مصاعد النظر (surah_tree_screen.dart).
+  'st_maqsad': {
+    'ar': 'مقصود السورة', 'en': 'The surah’s purpose', 'am': 'የሱራው ዓላማ', 'fr': 'Le but de la sourate', 'sw': 'Lengo la sura',
+    'ur': 'سورت کا مقصود', 'tr': 'Surenin maksadı', 'id': 'Tujuan surah', 'bn': 'সূরার উদ্দেশ্য', 'ha': 'Manufar surar',
+    'so': 'Ujeedada suuradda', 'fa': 'مقصود سوره', 'ms': 'Tujuan surah',
+  },
+  'st_biqai': {
+    'ar': 'لبرهان الدين البقاعي (ت 885هـ)', 'en': 'by Burhan al-Din al-Biqa‘i (d. 885 AH)', 'am': 'በቡርሃኑዲን አል-ቢቃዒ (ሞ. 885 ሂ.)', 'fr': 'de Burhân al-Dîn al-Biqâ‘î (m. 885 H)', 'sw': 'ya Burhan al-Din al-Biqa‘i (af. 885 H)',
+    'ur': 'برہان الدین البقاعی (م 885ھ)', 'tr': 'Burhâneddin el-Bikâ‘î (ö. 885)', 'id': 'karya Burhanuddin al-Biqa‘i (w. 885 H)', 'bn': 'বুরহানুদ্দিন আল-বিকায়ি (মৃ. ৮৮৫ হি.)', 'ha': 'na Burhan al-Din al-Biqa‘i (r. 885 H)',
+    'so': 'ee Burhan al-Din al-Biqa‘i (d. 885 H)', 'fa': 'از برهان‌الدین بقاعی (د. ۸۸۵ ق)', 'ms': 'oleh Burhanuddin al-Biqa‘i (w. 885 H)',
+  },
+  'st_read_in_book': {
+    'ar': 'اقرأه في الكتاب', 'en': 'Read it in the book', 'am': 'በመጽሐፉ ውስጥ ያንብቡት', 'fr': 'Le lire dans le livre', 'sw': 'Isome katika kitabu',
+    'ur': 'کتاب میں پڑھیں', 'tr': 'Kitapta oku', 'id': 'Baca di dalam kitab', 'bn': 'বইয়ে পড়ুন', 'ha': 'Karanta a cikin littafin',
+    'so': 'Ka akhri kitaabka', 'fa': 'در کتاب بخوانید', 'ms': 'Baca dalam kitab',
+  },
   // 2026-11-13: القاعدة النورانية (lib/screens/qaida/).
   'feat_qaida': {
     'ar': 'القاعدة النورانية', 'en': 'Noorani Qaida', 'am': 'ኑራኒ ቃዒዳ', 'fr': 'Qaida Nourania', 'sw': 'Qaida Nuraniyya',

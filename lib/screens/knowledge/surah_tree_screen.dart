@@ -11,6 +11,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/knowledge_tree_3d.dart';
 import '../../widgets/loading_view.dart';
 import '../ayah_study_screen.dart';
+import '../turath_reader_screen.dart';
 import '../quran_learning/topic_index_screen.dart';
 import 'fiqh_chain_sheet.dart';
 
@@ -58,6 +59,7 @@ class _SurahTreeScreenState extends State<SurahTreeScreen> {
   late int _surah = widget.surah.clamp(1, 114);
   SurahTree? _tree;
   _SurahNode? _root;
+  SurahMaqsad? _maqsad;
   Object? _error;
 
   @override
@@ -80,21 +82,28 @@ class _SurahTreeScreenState extends State<SurahTreeScreen> {
           ruku: r,
         );
         for (final g in r.groups) {
-          rn.children.add(_SurahNode(
-            id: 's$_surah:${r.a1}:${g.a1}',
-            title: [_range(g.a1, g.a2), if (g.topic != null) g.topic!.short].join(' · '),
-            depth: 2,
-            parentId: rn.id,
-            span: g,
-            ruku: r,
-          ));
+          rn.children.add(
+            _SurahNode(
+              id: 's$_surah:${r.a1}:${g.a1}',
+              title: [_range(g.a1, g.a2), if (g.topic != null) g.topic!.short].join(' · '),
+              depth: 2,
+              parentId: rn.id,
+              span: g,
+              ruku: r,
+            ),
+          );
         }
         root.children.add(rn);
       }
+      SurahMaqsad? maqsad;
+      try {
+        maqsad = await SurahMaqsad.forSurah(_surah);
+      } catch (_) {} // the tree stands without it
       if (!mounted) return;
       setState(() {
         _tree = tree;
         _root = root;
+        _maqsad = maqsad;
         _error = null;
       });
       final at = openAyah == null ? null : tree.locate(openAyah);
@@ -121,12 +130,17 @@ class _SurahTreeScreenState extends State<SurahTreeScreen> {
           itemBuilder: (context, i) => ListTile(
             leading: CircleAvatar(
               radius: 15,
-              backgroundColor: i + 1 == _surah ? KnowledgeTreePalette.ink : KnowledgeTreePalette.gold.withValues(alpha: 0.18),
-              child: Text('${i + 1}',
-                  style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w800,
-                      color: i + 1 == _surah ? Colors.white : KnowledgeTreePalette.ink)),
+              backgroundColor: i + 1 == _surah
+                  ? KnowledgeTreePalette.ink
+                  : KnowledgeTreePalette.gold.withValues(alpha: 0.18),
+              child: Text(
+                '${i + 1}',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w800,
+                  color: i + 1 == _surah ? Colors.white : KnowledgeTreePalette.ink,
+                ),
+              ),
             ),
             title: Text(quranSurahs[i].name, style: const TextStyle(fontWeight: FontWeight.w700)),
             onTap: () => Navigator.pop(context, i + 1),
@@ -157,7 +171,7 @@ class _SurahTreeScreenState extends State<SurahTreeScreen> {
     final tree = _tree;
     if (tree == null) return;
     if (node.span == null) {
-      _sheet(SurahAboutSheet(tree: tree));
+      _sheet(SurahAboutSheet(tree: tree, maqsad: _maqsad));
     } else {
       _openSpan(node.span!, node.ruku!);
     }
@@ -170,11 +184,11 @@ class _SurahTreeScreenState extends State<SurahTreeScreen> {
   }
 
   void _sheet(Widget child) => showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (_) => child,
-      );
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => child,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -193,29 +207,38 @@ class _SurahTreeScreenState extends State<SurahTreeScreen> {
         ],
       ),
       body: _error != null
-          ? Center(child: Text(_t('ft_load_error'), style: const TextStyle(color: AppColors.textMuted)))
+          ? Center(
+              child: Text(_t('ft_load_error'), style: const TextStyle(color: AppColors.textMuted)),
+            )
           : _root == null
-              ? AppLoadingView(icon: Icons.account_tree_outlined, message: basicText('loading_lesson', lang))
-              : Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-                      child: Text(_t('st_sources_line'),
-                          style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, height: 1.5)),
-                    ),
-                    Expanded(
-                      child: KnowledgeTree3D(
-                        key: ValueKey(_root!.id),
-                        root: _root!,
-                        look: _look,
-                        onTap: _open,
-                        columnWidths: const [38.0, 150.0, 178.0],
-                        walkStep: const Duration(milliseconds: 60),
-                        tilt: 0,
-                      ),
-                    ),
-                  ],
+          ? AppLoadingView(icon: Icons.account_tree_outlined, message: basicText('loading_lesson', lang))
+          : Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                  child: Text(
+                    _t('st_sources_line'),
+                    style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, height: 1.5),
+                  ),
                 ),
+                if (_maqsad != null)
+                  _MaqsadBanner(
+                    maqsad: _maqsad!,
+                    onTap: () => _sheet(SurahAboutSheet(tree: _tree!, maqsad: _maqsad)),
+                  ),
+                Expanded(
+                  child: KnowledgeTree3D(
+                    key: ValueKey(_root!.id),
+                    root: _root!,
+                    look: _look,
+                    onTap: _open,
+                    columnWidths: const [38.0, 150.0, 178.0],
+                    walkStep: const Duration(milliseconds: 60),
+                    tilt: 0,
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -228,32 +251,86 @@ String _stripHtml(String html) => html
     .trim();
 
 Widget _sheetFrame({required ScrollController scroll, required List<Widget> children}) => Container(
-      decoration: const BoxDecoration(
-        color: KnowledgeTreePalette.page,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-        border: Border(top: BorderSide(color: KnowledgeTreePalette.gold, width: 2)),
+  decoration: const BoxDecoration(
+    color: KnowledgeTreePalette.page,
+    borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+    border: Border(top: BorderSide(color: KnowledgeTreePalette.gold, width: 2)),
+  ),
+  child: ListView(
+    controller: scroll,
+    padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
+    children: [
+      Center(
+        child: Container(
+          width: 40,
+          height: 4,
+          decoration: BoxDecoration(color: AppColors.divider, borderRadius: BorderRadius.circular(2)),
+        ),
       ),
-      child: ListView(
-        controller: scroll,
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(color: AppColors.divider, borderRadius: BorderRadius.circular(2)),
-            ),
-          ),
-          const SizedBox(height: 10),
-          ...children,
-        ],
-      ),
-    );
+      const SizedBox(height: 10),
+      ...children,
+    ],
+  ),
+);
 
-/// The trunk: the surah's introduction (Quranpedia) and its shape.
+/// al-Biqa'i's «مقصودها» in one line above the tree; the whole of it on tap.
+class _MaqsadBanner extends StatelessWidget {
+  const _MaqsadBanner({required this.maqsad, required this.onTap});
+  final SurahMaqsad maqsad;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+    child: Material(
+      color: KnowledgeTreePalette.gold.withValues(alpha: 0.10),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: KnowledgeTreePalette.gold.withValues(alpha: 0.55)),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(top: 3),
+                child: Icon(Icons.flag_outlined, size: 18, color: KnowledgeTreePalette.ink),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${_t('st_maqsad')}: ',
+                        style: const TextStyle(fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink),
+                      ),
+                      TextSpan(text: maqsad.lead),
+                    ],
+                  ),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 13.5, height: 1.7, color: AppColors.textDark),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The trunk: the surah's purpose (al-Biqa'i), its introduction
+/// (Quranpedia) and its shape.
 class SurahAboutSheet extends StatefulWidget {
-  const SurahAboutSheet({super.key, required this.tree});
+  const SurahAboutSheet({super.key, required this.tree, this.maqsad});
   final SurahTree tree;
+  final SurahMaqsad? maqsad;
 
   @override
   State<SurahAboutSheet> createState() => _SurahAboutSheetState();
@@ -262,20 +339,24 @@ class SurahAboutSheet extends StatefulWidget {
 class _SurahAboutSheetState extends State<SurahAboutSheet> {
   String? _intro;
   bool _loaded = false;
+  bool _fullMaqsad = false;
 
   @override
   void initState() {
     super.initState();
-    QuranCorpusRepository().surahIntro(widget.tree.surah).then((h) {
-      if (mounted) {
-        setState(() {
-          _intro = h == null ? null : _stripHtml(h);
-          _loaded = true;
+    QuranCorpusRepository()
+        .surahIntro(widget.tree.surah)
+        .then((h) {
+          if (mounted) {
+            setState(() {
+              _intro = h == null ? null : _stripHtml(h);
+              _loaded = true;
+            });
+          }
+        })
+        .catchError((_) {
+          if (mounted) setState(() => _loaded = true);
         });
-      }
-    }).catchError((_) {
-      if (mounted) setState(() => _loaded = true);
-    });
   }
 
   @override
@@ -287,25 +368,80 @@ class _SurahAboutSheetState extends State<SurahAboutSheet> {
       initialChildSize: 0.6,
       minChildSize: 0.3,
       maxChildSize: 0.95,
-      builder: (context, scroll) => _sheetFrame(scroll: scroll, children: [
-        Text(surahName(t.surah),
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink)),
-        const SizedBox(height: 4),
-        Text(
-          _t('st_counts').replaceAll('{a}', '${t.ayat}').replaceAll('{r}', '${t.rukus.length}').replaceAll('{g}', '$groups'),
-          style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
-        ),
-        const SizedBox(height: 12),
-        KnowledgeChainCard(
-          label: _t('st_about_surah'),
-          attribution: 'Quranpedia',
-          child: !_loaded
-              ? const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator(strokeWidth: 2)))
-              : Text(_intro ?? _t('ql_no_data_element'),
-                  style: TextStyle(
-                      fontSize: 14.5, height: 1.9, color: _intro == null ? AppColors.textMuted : AppColors.textDark)),
-        ),
-      ]),
+      builder: (context, scroll) => _sheetFrame(
+        scroll: scroll,
+        children: [
+          Text(
+            surahName(t.surah),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            _t(
+              'st_counts',
+            ).replaceAll('{a}', '${t.ayat}').replaceAll('{r}', '${t.rukus.length}').replaceAll('{g}', '$groups'),
+            style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+          ),
+          const SizedBox(height: 12),
+          if (widget.maqsad != null)
+            KnowledgeChainCard(
+              label: _t('st_maqsad'),
+              attribution: '${SurahMaqsad.bookTitle} · ${_t('st_biqai')}',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.maqsad!.text,
+                    maxLines: _fullMaqsad ? null : 10,
+                    overflow: _fullMaqsad ? TextOverflow.visible : TextOverflow.fade,
+                    style: const TextStyle(fontSize: 15, height: 1.95, color: AppColors.textDark),
+                  ),
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    children: [
+                      if (!_fullMaqsad && widget.maqsad!.text.length > 600)
+                        TextButton(
+                          onPressed: () => setState(() => _fullMaqsad = true),
+                          child: Text(_t('ft_read_more')),
+                        ),
+                      TextButton.icon(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => TurathReaderScreen(
+                              bookId: SurahMaqsad.turathId,
+                              bookName: SurahMaqsad.bookTitle,
+                              pageNumber: widget.maqsad!.page,
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(Icons.menu_book_rounded, size: 18),
+                        label: Text(_t('st_read_in_book')),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          KnowledgeChainCard(
+            label: _t('st_about_surah'),
+            attribution: 'Quranpedia',
+            child: !_loaded
+                ? const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                  )
+                : Text(
+                    _intro ?? _t('ql_no_data_element'),
+                    style: TextStyle(
+                      fontSize: 14.5,
+                      height: 1.9,
+                      color: _intro == null ? AppColors.textMuted : AppColors.textDark,
+                    ),
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -330,6 +466,7 @@ class _SurahChainSheetState extends State<SurahChainSheet> {
   /// several of his groups; a group is one text).
   final List<(int, int, String)> _saadi = [];
   List<SurahTreeTopic> _topics = const [];
+  SurahMaqsad? _maqsad;
   bool _loaded = false;
   bool _allMukhtasar = false;
   final Set<int> _openSaadi = {};
@@ -379,11 +516,18 @@ class _SurahChainSheetState extends State<SurahChainSheet> {
       topics.sort((x, y) => (x.id == main ? 0 : 1).compareTo(y.id == main ? 0 : 1));
       _topics = topics;
     } catch (_) {}
+    try {
+      _maqsad = await SurahMaqsad.forSurah(_s);
+    } catch (_) {}
     if (mounted) setState(() => _loaded = true);
   }
 
   void _openTopic(SurahTreeTopic t) => Navigator.push(
-      context, MaterialPageRoute(builder: (_) => TopicIndexScreen(topicId: t.id, title: t.name)));
+    context,
+    MaterialPageRoute(
+      builder: (_) => TopicIndexScreen(topicId: t.id, title: t.name),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -398,126 +542,175 @@ class _SurahChainSheetState extends State<SurahChainSheet> {
       initialChildSize: 0.7,
       minChildSize: 0.35,
       maxChildSize: 0.95,
-      builder: (context, scroll) => _sheetFrame(scroll: scroll, children: [
-        Text('${surahName(_s)} · ${_t('st_ayat')} ${_range(span.a1, span.a2)}',
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink)),
-        if (topic != null) ...[
-          const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: ActionChip(
-              avatar: const Icon(Icons.label_outline_rounded, size: 16, color: KnowledgeTreePalette.ink),
-              label: Text('${_t('st_topic')}: ${topic.name}', style: const TextStyle(fontSize: 12.5)),
-              onPressed: () => _openTopic(topic),
-            ),
+      builder: (context, scroll) => _sheetFrame(
+        scroll: scroll,
+        children: [
+          Text(
+            '${surahName(_s)} · ${_t('st_ayat')} ${_range(span.a1, span.a2)}',
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink),
           ),
-          Text(_t('st_topic_note'), style: const TextStyle(fontSize: 11, color: AppColors.textMuted, height: 1.5)),
-        ],
-        const SizedBox(height: 12),
-        if (!_loaded)
-          const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator(strokeWidth: 2)))
-        else ...[
-          KnowledgeChainCard(
-            label: _t('st_ayat'),
-            attribution: isRuku ? _t('st_ruku_note') : _t('st_group_note'),
-            child: _ayah.isEmpty
-                ? Text(_t('ql_no_data_element'), style: muted)
-                : Text.rich(
-                    TextSpan(children: [
-                      for (final a in ayat)
-                        if (_ayah[a] != null) TextSpan(text: '${_ayah[a]} ﴿$a﴾ '),
-                    ]),
-                    textDirection: TextDirection.rtl,
-                    style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 19, height: 2.1, color: AppColors.textDark),
-                  ),
-          ),
-          KnowledgeChainCard(
-            label: _t('st_saadi'),
-            attribution: _t('st_saadi_attr'),
-            child: _saadi.isEmpty
-                ? Text(_t('ql_no_data_element'), style: muted)
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final (i, (a1, a2, text)) in _saadi.indexed) ...[
-                        if (_saadi.length > 1)
-                          Text('${_t('st_ayat')} ${_range(a1, a2)}',
-                              style: const TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink)),
-                        Text(
-                          text,
-                          maxLines: _openSaadi.contains(i) ? null : 8,
-                          overflow: _openSaadi.contains(i) ? TextOverflow.visible : TextOverflow.fade,
-                          style: const TextStyle(fontSize: 14.5, height: 1.9, color: AppColors.textDark),
-                        ),
-                        if (text.length > 480 && !_openSaadi.contains(i))
-                          Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: TextButton(
-                              onPressed: () => setState(() => _openSaadi.add(i)),
-                              child: Text(_t('ft_read_more')),
-                            ),
-                          ),
-                        const SizedBox(height: 8),
-                      ],
-                    ],
-                  ),
-          ),
-          KnowledgeChainCard(
-            label: _t('st_mukhtasar'),
-            attribution: _t('st_mukhtasar_attr'),
-            child: _mukhtasar.isEmpty
-                ? Text(_t('ql_no_data_element'), style: muted)
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final a in shownMukhtasar)
-                        if (_mukhtasar[a] != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: Text.rich(
-                              TextSpan(children: [
-                                TextSpan(
-                                    text: '﴿$a﴾ ',
-                                    style: const TextStyle(fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink)),
-                                TextSpan(text: _mukhtasar[a]),
-                              ]),
-                              style: const TextStyle(fontSize: 14.5, height: 1.9, color: AppColors.textDark),
-                            ),
-                          ),
-                      if (ayat.length > shownMukhtasar.length)
-                        TextButton(
-                          onPressed: () => setState(() => _allMukhtasar = true),
-                          child: Text(_t('ft_show_all').replaceAll('{n}', '${ayat.length}')),
-                        ),
-                    ],
-                  ),
-          ),
-          if (_topics.isNotEmpty)
-            KnowledgeChainCard(
-              label: _t('st_topics_here'),
-              attribution: 'Quranpedia',
-              child: Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (final t in _topics.take(24))
-                    ActionChip(label: Text(t.short, style: const TextStyle(fontSize: 12)), onPressed: () => _openTopic(t)),
-                ],
+          if (topic != null) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ActionChip(
+                avatar: const Icon(Icons.label_outline_rounded, size: 16, color: KnowledgeTreePalette.ink),
+                label: Text('${_t('st_topic')}: ${topic.name}', style: const TextStyle(fontSize: 12.5)),
+                onPressed: () => _openTopic(topic),
               ),
             ),
-          // ش4: the fiqh chapters whose explanation cites one of these ayat
-          for (final a in ayat) FiqhAyahLinks(surah: _s, ayah: a),
-          const SizedBox(height: 4),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(backgroundColor: KnowledgeTreePalette.ink),
-            onPressed: () => Navigator.push(
-                context, MaterialPageRoute(builder: (_) => AyahStudyScreen(surah: _s, ayah: span.a1))),
-            icon: const Icon(Icons.menu_book_rounded),
-            label: Text(_t('st_study_ayah')),
-          ),
+            Text(_t('st_topic_note'), style: const TextStyle(fontSize: 11, color: AppColors.textMuted, height: 1.5)),
+          ],
+          // the whole surah's purpose, so each section is read in its light
+          if (_maqsad != null) ...[
+            const SizedBox(height: 8),
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '${_t('st_maqsad')}: ',
+                    style: const TextStyle(fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink),
+                  ),
+                  TextSpan(text: _maqsad!.lead),
+                ],
+              ),
+              style: const TextStyle(fontSize: 12.5, height: 1.7, color: AppColors.textMuted),
+            ),
+          ],
+          const SizedBox(height: 12),
+          if (!_loaded)
+            const Padding(
+              padding: EdgeInsets.all(24),
+              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+            )
+          else ...[
+            KnowledgeChainCard(
+              label: _t('st_ayat'),
+              attribution: isRuku ? _t('st_ruku_note') : _t('st_group_note'),
+              child: _ayah.isEmpty
+                  ? Text(_t('ql_no_data_element'), style: muted)
+                  : Text.rich(
+                      TextSpan(
+                        children: [
+                          for (final a in ayat)
+                            if (_ayah[a] != null) TextSpan(text: '${_ayah[a]} ﴿$a﴾ '),
+                        ],
+                      ),
+                      textDirection: TextDirection.rtl,
+                      style: const TextStyle(
+                        fontFamily: 'AmiriQuran',
+                        fontSize: 19,
+                        height: 2.1,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+            ),
+            KnowledgeChainCard(
+              label: _t('st_saadi'),
+              attribution: _t('st_saadi_attr'),
+              child: _saadi.isEmpty
+                  ? Text(_t('ql_no_data_element'), style: muted)
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final (i, (a1, a2, text)) in _saadi.indexed) ...[
+                          if (_saadi.length > 1)
+                            Text(
+                              '${_t('st_ayat')} ${_range(a1, a2)}',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                color: KnowledgeTreePalette.ink,
+                              ),
+                            ),
+                          Text(
+                            text,
+                            maxLines: _openSaadi.contains(i) ? null : 8,
+                            overflow: _openSaadi.contains(i) ? TextOverflow.visible : TextOverflow.fade,
+                            style: const TextStyle(fontSize: 14.5, height: 1.9, color: AppColors.textDark),
+                          ),
+                          if (text.length > 480 && !_openSaadi.contains(i))
+                            Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: TextButton(
+                                onPressed: () => setState(() => _openSaadi.add(i)),
+                                child: Text(_t('ft_read_more')),
+                              ),
+                            ),
+                          const SizedBox(height: 8),
+                        ],
+                      ],
+                    ),
+            ),
+            KnowledgeChainCard(
+              label: _t('st_mukhtasar'),
+              attribution: _t('st_mukhtasar_attr'),
+              child: _mukhtasar.isEmpty
+                  ? Text(_t('ql_no_data_element'), style: muted)
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final a in shownMukhtasar)
+                          if (_mukhtasar[a] != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Text.rich(
+                                TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: '﴿$a﴾ ',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        color: KnowledgeTreePalette.ink,
+                                      ),
+                                    ),
+                                    TextSpan(text: _mukhtasar[a]),
+                                  ],
+                                ),
+                                style: const TextStyle(fontSize: 14.5, height: 1.9, color: AppColors.textDark),
+                              ),
+                            ),
+                        if (ayat.length > shownMukhtasar.length)
+                          TextButton(
+                            onPressed: () => setState(() => _allMukhtasar = true),
+                            child: Text(_t('ft_show_all').replaceAll('{n}', '${ayat.length}')),
+                          ),
+                      ],
+                    ),
+            ),
+            if (_topics.isNotEmpty)
+              KnowledgeChainCard(
+                label: _t('st_topics_here'),
+                attribution: 'Quranpedia',
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final t in _topics.take(24))
+                      ActionChip(
+                        label: Text(t.short, style: const TextStyle(fontSize: 12)),
+                        onPressed: () => _openTopic(t),
+                      ),
+                  ],
+                ),
+              ),
+            // ش4: the fiqh chapters whose explanation cites one of these ayat
+            for (final a in ayat) FiqhAyahLinks(surah: _s, ayah: a),
+            const SizedBox(height: 4),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: KnowledgeTreePalette.ink),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => AyahStudyScreen(surah: _s, ayah: span.a1),
+                ),
+              ),
+              icon: const Icon(Icons.menu_book_rounded),
+              label: Text(_t('st_study_ayah')),
+            ),
+          ],
         ],
-      ]),
+      ),
     );
   }
 }
@@ -539,10 +732,12 @@ class _SurahTreeAyahLinkState extends State<SurahTreeAyahLink> {
   @override
   void initState() {
     super.initState();
-    SurahTree.load(widget.surah).then((t) {
-      final at = t.locate(widget.ayah);
-      if (mounted && at != null) setState(() => _group = at.$2);
-    }).catchError((_) {});
+    SurahTree.load(widget.surah)
+        .then((t) {
+          final at = t.locate(widget.ayah);
+          if (mounted && at != null) setState(() => _group = at.$2);
+        })
+        .catchError((_) {});
   }
 
   @override
@@ -556,16 +751,14 @@ class _SurahTreeAyahLinkState extends State<SurahTreeAyahLink> {
         child: ActionChip(
           avatar: const Icon(Icons.account_tree_outlined, size: 16, color: KnowledgeTreePalette.ink),
           label: Text(
-            [
-              _t('feat_surah_tree'),
-              _range(g.a1, g.a2),
-              if (g.topic != null) g.topic!.short,
-            ].join(' · '),
+            [_t('feat_surah_tree'), _range(g.a1, g.a2), if (g.topic != null) g.topic!.short].join(' · '),
             style: const TextStyle(fontSize: 12),
           ),
-          onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => SurahTreeScreen(surah: widget.surah, openAyah: widget.ayah),
-          )),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => SurahTreeScreen(surah: widget.surah, openAyah: widget.ayah),
+            ),
+          ),
         ),
       ),
     );

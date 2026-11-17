@@ -45,6 +45,19 @@ void main() {
     expect(kahf.locate(111), isNull);
   });
 
+  test('مقاصد السور: al-Biqa\'i\'s «مقصودها» for all 114, the author\'s words only', () async {
+    for (var n = 1; n <= 114; n++) {
+      final m = (await SurahMaqsad.forSurah(n, bundle: rootBundle))!;
+      expect(m.text, matches(RegExp(r'^(?:و|ف)?(?:ال)?مقصود')), reason: '$n');
+      expect(m.text, isNot(contains('_____')), reason: '$n'); // no editor footnotes
+      expect(m.text, isNot(contains('(^')), reason: '$n');
+      expect(m.lead, isNot(startsWith('ومقصودها')), reason: '$n');
+      expect(m.page, greaterThan(0));
+    }
+    expect((await SurahMaqsad.forSurah(108, bundle: rootBundle))!.lead, startsWith('المنحة للمنزل عليه'));
+    expect((await SurahMaqsad.forSurah(2, bundle: rootBundle))!.lead, startsWith('إقامة الدليل'));
+  });
+
   test('a topic\'s short name drops its bracketed gloss', () {
     expect(const SurahTreeTopic(1, 'الكلب [كلب أصحاب الكهف]').short, 'الكلب');
     expect(const SurahTreeTopic(1, 'زينة الأرض').short, 'زينة الأرض');
@@ -63,6 +76,7 @@ void main() {
     }
     expect(find.text('الإخلاص'), findsOneWidget);
     expect(t.takeException(), isNull);
+    expect(find.textContaining(basicText('st_maqsad', 'ar')), findsOneWidget); // the trunk's purpose line
 
     final ruku = (await SurahTree.load(112)).rukus.single;
     final label = [ruku.a1 == ruku.a2 ? '${ruku.a1}' : '${ruku.a1}–${ruku.a2}', if (ruku.topic != null) ruku.topic!.short].join(' · ');
