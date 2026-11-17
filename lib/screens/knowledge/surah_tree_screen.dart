@@ -467,6 +467,8 @@ class _SurahChainSheetState extends State<SurahChainSheet> {
   final List<(int, int, String)> _saadi = [];
   List<SurahTreeTopic> _topics = const [];
   SurahMaqsad? _maqsad;
+  List<NazmSection> _nazm = const [];
+  final Set<int> _openNazm = {};
   bool _loaded = false;
   bool _allMukhtasar = false;
   final Set<int> _openSaadi = {};
@@ -518,6 +520,9 @@ class _SurahChainSheetState extends State<SurahChainSheet> {
     } catch (_) {}
     try {
       _maqsad = await SurahMaqsad.forSurah(_s);
+    } catch (_) {}
+    try {
+      _nazm = await NazmSection.startingIn(_s, widget.span.a1, widget.span.a2);
     } catch (_) {}
     if (mounted) setState(() => _loaded = true);
   }
@@ -605,6 +610,54 @@ class _SurahChainSheetState extends State<SurahChainSheet> {
                       ),
                     ),
             ),
+            // al-Biqa'i: how each section here follows from what precedes it
+            if (_nazm.isNotEmpty)
+              KnowledgeChainCard(
+                label: _t('st_munasaba'),
+                attribution: '${NazmSection.bookTitle} · ${_t('st_biqai')}',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (i, n) in _nazm.indexed) ...[
+                      Text(
+                        _t('st_at_ayah').replaceAll('{n}', '${n.ayah}'),
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink),
+                      ),
+                      Text(
+                        // his opening runs on into the ayah he quotes next
+                        n.text == null ? _t('st_nazm_no_opening') : '${n.text} …',
+                        maxLines: _openNazm.contains(i) ? null : 6,
+                        overflow: _openNazm.contains(i) ? TextOverflow.visible : TextOverflow.fade,
+                        style: n.text == null ? muted : const TextStyle(fontSize: 14.5, height: 1.9, color: AppColors.textDark),
+                      ),
+                      Wrap(
+                        alignment: WrapAlignment.end,
+                        children: [
+                          if ((n.text?.length ?? 0) > 360 && !_openNazm.contains(i))
+                            TextButton(
+                              onPressed: () => setState(() => _openNazm.add(i)),
+                              child: Text(_t('ft_read_more')),
+                            ),
+                          TextButton.icon(
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => TurathReaderScreen(
+                                  bookId: NazmSection.turathId,
+                                  bookName: NazmSection.bookTitle,
+                                  pageNumber: n.page,
+                                ),
+                              ),
+                            ),
+                            icon: const Icon(Icons.menu_book_rounded, size: 18),
+                            label: Text(_t('st_read_in_book')),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
             KnowledgeChainCard(
               label: _t('st_saadi'),
               attribution: _t('st_saadi_attr'),

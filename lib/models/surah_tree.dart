@@ -125,3 +125,50 @@ class SurahMaqsad {
     return s.length > 220 ? '${s.substring(0, 220)}…' : s;
   }
 }
+
+/// «تناسب الآيات» — al-Biqa'i's opening of one section of «نظم الدرر في تناسب
+/// الآيات والسور»: how it follows from what came before («ولما كان … قال»),
+/// in his words, up to the ayah he then quotes
+/// (tool/knowledge/build_nazm_munasabat.py). [text] is null where the
+/// section opens on the ayah itself — the page still opens in the book.
+class NazmSection {
+  const NazmSection({required this.surah, required this.ayah, required this.page, this.text});
+  final int surah;
+
+  /// The section's first ayah.
+  final int ayah;
+
+  /// Its page in the Turath edition (book [turathId]).
+  final int page;
+  final String? text;
+
+  static const asset = 'assets/knowledge_trees/nazm_munasabat.json';
+  static const turathId = 9098;
+  static const bookTitle = 'نظم الدرر في تناسب الآيات والسور';
+  static Map<int, List<NazmSection>>? _all;
+
+  static Future<List<NazmSection>> forSurah(int surah, {AssetBundle? bundle}) async {
+    var all = bundle == null ? _all : null;
+    if (all == null) {
+      final raw = await (bundle ?? rootBundle).loadString(asset);
+      all = <int, List<NazmSection>>{};
+      for (final j in ((jsonDecode(raw) as Map<String, dynamic>)['sections'] as List).cast<Map<String, dynamic>>()) {
+        final s = NazmSection(
+          surah: (j['s'] as num).toInt(),
+          ayah: (j['a'] as num).toInt(),
+          page: (j['page'] as num).toInt(),
+          text: j['t'] as String?,
+        );
+        (all[s.surah] ??= []).add(s);
+      }
+      if (bundle == null) _all = all;
+    }
+    return all[surah] ?? const [];
+  }
+
+  /// The sections that begin inside ayat [a1]..[a2] of [surah].
+  static Future<List<NazmSection>> startingIn(int surah, int a1, int a2, {AssetBundle? bundle}) async => [
+    for (final s in await forSurah(surah, bundle: bundle))
+      if (s.ayah >= a1 && s.ayah <= a2) s,
+  ];
+}

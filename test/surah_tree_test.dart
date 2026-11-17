@@ -58,6 +58,31 @@ void main() {
     expect((await SurahMaqsad.forSurah(2, bundle: rootBundle))!.lead, startsWith('إقامة الدليل'));
   });
 
+  test('تناسب الآيات: al-Biqa\'i\'s section openings from Nazm al-Durar, his words only', () async {
+    var sections = 0, withText = 0;
+    for (var n = 1; n <= 114; n++) {
+      final all = await NazmSection.forSurah(n, bundle: rootBundle);
+      var last = 0;
+      for (final s in all) {
+        expect(s.ayah, greaterThan(last), reason: '$n:${s.ayah}');
+        expect(s.ayah, lessThanOrEqualTo(quranSurahs[n - 1].ayahCount), reason: '$n:${s.ayah}');
+        last = s.ayah;
+        sections++;
+        final t = s.text;
+        if (t == null) continue;
+        withText++;
+        expect(t, matches(RegExp(r'^(?:و|ف)?لما\s')), reason: '$n:${s.ayah}');
+        expect(t, isNot(contains('﴿')), reason: '$n:${s.ayah}'); // stops before the quoted ayah
+        expect(t, isNot(contains('_____')), reason: '$n:${s.ayah}'); // no editor footnotes
+      }
+    }
+    expect(sections, 1351); // 1331 + al-Fatiha and 94-114, undivided in the edition
+    expect(withText, greaterThan(sections * 0.6));
+    final baqara = await NazmSection.startingIn(2, 21, 29, bundle: rootBundle);
+    expect(baqara.map((s) => s.ayah), containsAll([23, 26]));
+    expect(baqara.firstWhere((s) => s.ayah == 23).text, startsWith('ولما ثبتت هذه الأدلة'));
+  });
+
   test('a topic\'s short name drops its bracketed gloss', () {
     expect(const SurahTreeTopic(1, 'الكلب [كلب أصحاب الكهف]').short, 'الكلب');
     expect(const SurahTreeTopic(1, 'زينة الأرض').short, 'زينة الأرض');
@@ -82,11 +107,16 @@ void main() {
     final label = [ruku.a1 == ruku.a2 ? '${ruku.a1}' : '${ruku.a1}–${ruku.a2}', if (ruku.topic != null) ruku.topic!.short].join(' · ');
     expect(find.text(label), findsWidgets);
     await t.tap(find.text(label).last);
-    for (var i = 0; i < 40 && find.text(basicText('st_saadi', 'ar')).evaluate().isEmpty; i++) {
+    final munasaba = find.text(basicText('st_munasaba', 'ar'));
+    for (var i = 0; i < 40 && munasaba.evaluate().isEmpty; i++) {
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await t.pump();
     }
-    expect(find.text(basicText('st_saadi', 'ar')), findsOneWidget);
-    expect(find.text(basicText('st_mukhtasar', 'ar')), findsOneWidget);
+    expect(munasaba, findsOneWidget); // al-Biqa'i's section, from ayah 1
+    final sheet = find.byType(Scrollable).last;
+    for (final key in ['st_saadi', 'st_mukhtasar']) {
+      await t.scrollUntilVisible(find.text(basicText(key, 'ar')), 200, scrollable: sheet);
+      expect(find.text(basicText(key, 'ar')), findsOneWidget);
+    }
   });
 }

@@ -5688,6 +5688,22 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'کتاب میں پڑھیں', 'tr': 'Kitapta oku', 'id': 'Baca di dalam kitab', 'bn': 'বইয়ে পড়ুন', 'ha': 'Karanta a cikin littafin',
     'so': 'Ka akhri kitaabka', 'fa': 'در کتاب بخوانید', 'ms': 'Baca dalam kitab',
   },
+  // 2026-11-17: تناسب الآيات من نظم الدرر (surah_tree_screen.dart).
+  'st_munasaba': {
+    'ar': 'تناسب الآيات', 'en': 'How the ayat connect', 'am': 'የአንቀጾቹ ትስስር', 'fr': 'L’enchaînement des versets', 'sw': 'Muungano wa aya',
+    'ur': 'آیات کا باہمی ربط', 'tr': 'Ayetlerin birbirine bağlılığı', 'id': 'Keterkaitan ayat', 'bn': 'আয়াতসমূহের পারস্পরিক সম্পর্ক', 'ha': 'Dangantakar ayoyi',
+    'so': 'Isku-xirnaanta aayadaha', 'fa': 'تناسب آیات', 'ms': 'Keterkaitan ayat',
+  },
+  'st_at_ayah': {
+    'ar': 'عند الآية {n}', 'en': 'At ayah {n}', 'am': 'በአንቀጽ {n}', 'fr': 'Au verset {n}', 'sw': 'Kwenye aya {n}',
+    'ur': 'آیت {n} پر', 'tr': '{n}. ayette', 'id': 'Pada ayat {n}', 'bn': 'আয়াত {n}-এ', 'ha': 'A aya ta {n}',
+    'so': 'Aayadda {n}', 'fa': 'در آیه {n}', 'ms': 'Pada ayat {n}',
+  },
+  'st_nazm_no_opening': {
+    'ar': 'افتتاح البقاعي لهذا المقطع في الكتاب.', 'en': 'Al-Biqa‘i’s opening of this section is in the book.', 'am': 'የአል-ቢቃዒ የዚህ ክፍል መክፈቻ በመጽሐፉ ውስጥ ነው።', 'fr': 'L’ouverture de cette section par al-Biqâ‘î se trouve dans le livre.', 'sw': 'Ufunguzi wa al-Biqa‘i wa sehemu hii uko kitabuni.',
+    'ur': 'اس حصے کا بقاعی کا افتتاح کتاب میں ہے۔', 'tr': 'Bikâ‘î’nin bu bölüme girişi kitaptadır.', 'id': 'Pembuka al-Biqa‘i untuk bagian ini ada di kitab.', 'bn': 'এই অংশের আল-বিকায়ির সূচনা বইয়ে আছে।', 'ha': 'Buɗewar al-Biqa‘i ga wannan sashe tana cikin littafin.',
+    'so': 'Furitaanka al-Biqa‘i ee qaybtan wuxuu ku jiraa kitaabka.', 'fa': 'آغاز بقاعی برای این بخش در کتاب است.', 'ms': 'Pembukaan al-Biqa‘i bagi bahagian ini ada dalam kitab.',
+  },
   // 2026-11-13: القاعدة النورانية (lib/screens/qaida/).
   'feat_qaida': {
     'ar': 'القاعدة النورانية', 'en': 'Noorani Qaida', 'am': 'ኑራኒ ቃዒዳ', 'fr': 'Qaida Nourania', 'sw': 'Qaida Nuraniyya',
