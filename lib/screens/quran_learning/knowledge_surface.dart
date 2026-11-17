@@ -177,6 +177,11 @@ class _WordSurfaceState extends State<_WordSurface> {
   KnowledgeResult? _result;
   bool _detailsOpen = false;
 
+  /// R8 — the full word panel's tabs; the last one picked is kept for the
+  /// next word (a student studying iʿrāb keeps landing on iʿrāb).
+  static WordPanelTab _lastTab = WordPanelTab.meaning;
+  WordPanelTab _tab = _lastTab;
+
   QuranSelection get sel => widget.selection;
   int get surah => sel.surah;
   int get ayah => sel.ayah;
@@ -278,35 +283,66 @@ class _WordSurfaceState extends State<_WordSurface> {
               ),
               const SizedBox(height: 14),
 
-              if (r == null)
-                const Padding(
-                  padding: EdgeInsets.all(28),
-                  child: Center(child: CircularProgressIndicator()),
-                )
-              else ...[
-                _tier1(lang),
-                const SizedBox(height: 10),
-                _detailsToggle(lang),
-                if (_detailsOpen) ...[
-                  const SizedBox(height: 6),
-                  _tier2(r, lang),
+              // R8 — المعنى | الصرف | الإعراب | القراءات (reference §3).
+              _wordTabs(lang),
+              const SizedBox(height: 12),
+              if (_tab == WordPanelTab.iraab) ...[
+                if (r == null)
+                  const Padding(
+                    padding: EdgeInsets.all(28),
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                else if (_nahw != null) ...[
+                  _tier1(lang),
+                  const SizedBox(height: 10),
+                  _detailsToggle(lang),
+                  if (_detailsOpen) ...[
+                    const SizedBox(height: 6),
+                    _tier2(r, lang),
+                  ],
+                  const SizedBox(height: 12),
+                  _sources(r, lang),
+                  const SizedBox(height: 14),
                 ],
-                const SizedBox(height: 12),
-                _sources(r, lang),
-                const SizedBox(height: 14),
-                // QC3 — the Quran Corpus for this exact word: ṣarf (QAC),
-                // syntactic iʿrāb (Treebank), غريب الكلمة, qirāʾāt.
-                WordCorpusPanel(
-                  surah: surah,
-                  ayah: ayah,
-                  wordIndex: wordIndex,
-                  lang: lang,
-                ),
               ],
+              // QC3 — the Quran Corpus for this exact word, one science per tab:
+              // meaning (غريب + QAC + root), ṣarf (QAC), iʿrāb (Treebank), qirāʾāt.
+              WordCorpusPanel(
+                key: ValueKey(_tab),
+                surah: surah,
+                ayah: ayah,
+                wordIndex: wordIndex,
+                lang: lang,
+                only: _tab,
+              ),
             ],
           ),
         ),
         _actionBar(lang, enabled: r != null),
+      ],
+    );
+  }
+
+  Widget _wordTabs(String lang) {
+    final items = <(WordPanelTab, String)>[
+      (WordPanelTab.meaning, basicText('ql_word_meaning', lang)),
+      (WordPanelTab.sarf, basicText('ql_domain_sarf', lang)),
+      (WordPanelTab.iraab, basicText('ql_domain_nahw', lang)),
+      (WordPanelTab.qiraat, basicText('ql_qiraat', lang)),
+    ];
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (final (tab, label) in items)
+          ChoiceChip(
+            label: Text(label, style: const TextStyle(fontSize: 12)),
+            selected: _tab == tab,
+            onSelected: (_) => setState(() => _tab = _lastTab = tab),
+            selectedColor: _kGold.withValues(alpha: 0.20),
+            showCheckmark: false,
+          ),
       ],
     );
   }

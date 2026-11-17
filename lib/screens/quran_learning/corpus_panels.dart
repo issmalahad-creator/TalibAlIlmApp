@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/quran_surahs.dart';
 import '../../l10n/basic_translations.dart';
 import '../../repositories/quran_book_cache.dart';
 import '../../repositories/quran_corpus_repository.dart';
@@ -11,6 +12,7 @@ import '../../services/packs/pack_manifest.dart';
 import '../../services/packs/pack_state.dart';
 import '../../widgets/packs/pack_ui.dart';
 import '../../theme/app_theme.dart';
+import '../ayah_study_screen.dart';
 
 /// Phase 80 / QC3 — the **Quran Corpus** surfaced on the mushaf.
 ///
@@ -333,17 +335,26 @@ Widget _bookLabel(String name) => Padding(
 
 // ═══════════════════════════════ WORD ══════════════════════════════════
 
+/// The word panel's tabs (KHATM_SYSTEM_AND_STYLE_REFERENCE.md §3, R8):
+/// المعنى | الصرف | الإعراب | القراءات.
+enum WordPanelTab { meaning, sarf, iraab, qiraat }
+
 class WordCorpusPanel extends StatefulWidget {
   final int surah;
   final int ayah;
   final int wordIndex;
   final String lang;
+
+  /// One tab's content only, open, with an honest empty line when that
+  /// science has nothing for this word. Null = all sections, collapsible.
+  final WordPanelTab? only;
   const WordCorpusPanel({
     super.key,
     required this.surah,
     required this.ayah,
     required this.wordIndex,
     required this.lang,
+    this.only,
   });
 
   @override
@@ -457,6 +468,24 @@ class _WordCorpusPanelState extends State<WordCorpusPanel> {
   Widget build(BuildContext context) {
     final lang = widget.lang;
     if (_loading) return _dots();
+    final only = widget.only;
+    if (only != null) {
+      final Widget? body = switch (only) {
+        WordPanelTab.meaning => _meaningSection(lang),
+        WordPanelTab.sarf => _sarf == null ? null : _sarfSection(lang, _sarf!),
+        WordPanelTab.iraab => _tokens.isEmpty ? null : _iraabSection(lang),
+        WordPanelTab.qiraat => _qiraat.isEmpty ? null : _qiraatSection(lang),
+      };
+      return body ??
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Text(
+              basicText(only == WordPanelTab.qiraat ? 'wp_no_qiraat' : 'ql_no_data_element', lang),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 13, height: 1.7, color: AppColors.textMuted),
+            ),
+          );
+    }
     if (_sarf == null &&
         _tokens.isEmpty &&
         _gloss.isEmpty &&
@@ -531,7 +560,8 @@ class _WordCorpusPanelState extends State<WordCorpusPanel> {
     // muted transliteration footnote it used to be buried in, so every
     // tapped word has a visible meaning, not just the ones with a gharib
     // entry.
-    kv(basicText('ql_word_meaning', lang), w['translation']);
+    // in the tabbed panel the meaning has its own tab
+    if (widget.only == null) kv(basicText('ql_word_meaning', lang), w['translation']);
     if (stem != null) {
       kv(basicText('ql_word_type', lang), stem['pos']);
       kv(basicText('ql_sign', lang), stem['inflection']);
@@ -572,9 +602,57 @@ class _WordCorpusPanelState extends State<WordCorpusPanel> {
     );
   }
 
+  /// The word's root (the stem's, else the word's own).
+  String? get _root {
+    final w = _sarf;
+    if (w == null) return null;
+    for (final sg in (w['segments'] as List? ?? const [])) {
+      if (sg is Map && sg['role'] == 'stem' && '${sg['root'] ?? ''}'.trim().isNotEmpty) return '${sg['root']}'.trim();
+    }
+    final r = '${w['root'] ?? ''}'.trim();
+    return r.isEmpty ? null : r;
+  }
+
+  /// «المعنى»: the غريب books' Arabic gloss where the word has one, the
+  /// corpus meaning every word has (QAC, English), the transliteration, and
+  /// the root with how many ayat it occurs in — each with its source.
+  Widget? _meaningSection(String lang) {
+    final w = _sarf;
+    final translation = '${w?['translation'] ?? ''}'.trim();
+    final phonetic = '${w?['phonetic'] ?? ''}'.trim();
+    final root = _root;
+    if (_gloss.isEmpty && translation.isEmpty && root == null) return null;
+    const label = TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.textMuted);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final e in _gloss) ...[
+          if (e.key.isNotEmpty) _bookLabel(e.key),
+          _rtl(e.value, size: 15),
+          const SizedBox(height: 8),
+        ],
+        if (translation.isNotEmpty) ...[
+          Text(basicText('wp_corpus_meaning', lang), style: label),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Text(
+              phonetic.isEmpty ? translation : '$translation  ·  $phonetic',
+              style: const TextStyle(fontSize: 14.5, height: 1.6, color: AppColors.textDark),
+            ),
+          ),
+          Text('${basicText('ql_source', lang)}: $_srcQac',
+              style: const TextStyle(fontSize: 10.5, color: AppColors.textMuted)),
+          const SizedBox(height: 10),
+        ],
+        if (root != null) _RootLine(root: root, lang: lang),
+      ],
+    );
+  }
+
   Widget _iraabSection(String lang) {
     final orderLbl = basicText('mushaf_word_order_label', lang);
     return _CorpusSection(
+      open: widget.only != null,
       title: basicText('ql_iraab_syntax', lang),
       source:
           '${basicText('ql_source', lang)}: $_srcTreebank',
@@ -612,6 +690,7 @@ class _WordCorpusPanelState extends State<WordCorpusPanel> {
 
   Widget _qiraatSection(String lang) {
     return _CorpusSection(
+      open: widget.only != null,
       title: basicText('ql_qiraat', lang),
       source:
           '${basicText('ql_source', lang)}: $_srcQuranpedia',
@@ -631,6 +710,111 @@ class _WordCorpusPanelState extends State<WordCorpusPanel> {
                 ),
               ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// «الجذر: X · ورد في N آية» — the count is read on demand; a tap lists
+/// the ayat, each opening its study page.
+class _RootLine extends StatefulWidget {
+  const _RootLine({required this.root, required this.lang});
+  final String root;
+  final String lang;
+
+  @override
+  State<_RootLine> createState() => _RootLineState();
+}
+
+class _RootLineState extends State<_RootLine> {
+  List<(int, int)>? _ayat;
+
+  @override
+  void initState() {
+    super.initState();
+    QuranCorpusRepository().ayatWithRoot(widget.root).then((v) {
+      if (mounted) setState(() => _ayat = v);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = widget.lang;
+    final ayat = _ayat;
+    final count = ayat == null || ayat.isEmpty
+        ? ''
+        : ' · ${basicText('wp_root_count', lang).replaceAll('{n}', '${ayat.length}')}';
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: ActionChip(
+        avatar: const Icon(Icons.spa_outlined, size: 16, color: AppColors.textDark),
+        label: Text('${basicText('ql_root', lang)}: ${widget.root}$count', style: const TextStyle(fontSize: 12.5)),
+        onPressed: ayat == null || ayat.isEmpty
+            ? null
+            : () => showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  showDragHandle: true,
+                  builder: (_) => _RootAyatSheet(root: widget.root, ayat: ayat, lang: lang),
+                ),
+      ),
+    );
+  }
+}
+
+class _RootAyatSheet extends StatelessWidget {
+  const _RootAyatSheet({required this.root, required this.ayat, required this.lang});
+  final String root;
+  final List<(int, int)> ayat;
+  final String lang;
+
+  @override
+  Widget build(BuildContext context) {
+    final quran = QuranReadingRepository();
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.7,
+      maxChildSize: 0.95,
+      builder: (context, scroll) => Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 8),
+            child: Text(
+              basicText('wp_root_title', lang).replaceAll('{r}', root).replaceAll('{n}', '${ayat.length}'),
+              textDirection: TextDirection.rtl,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.textDark),
+            ),
+          ),
+          Expanded(
+            child: ListView.separated(
+              controller: scroll,
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 24),
+              itemCount: ayat.length,
+              separatorBuilder: (_, _) => const Divider(height: 1),
+              itemBuilder: (context, i) {
+                final (s, a) = ayat[i];
+                return ListTile(
+                  dense: true,
+                  title: FutureBuilder(
+                    future: quran.ayahAt(s, a),
+                    builder: (context, snap) => Text(
+                      snap.data?.text ?? '…',
+                      textDirection: TextDirection.rtl,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 17, height: 1.9),
+                    ),
+                  ),
+                  subtitle: Text('${quranSurahs[s - 1].name} $a', style: const TextStyle(fontSize: 11.5)),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => AyahStudyScreen(surah: s, ayah: a)),
+                  ),
+                );
+              },
+            ),
+          ),
         ],
       ),
     );

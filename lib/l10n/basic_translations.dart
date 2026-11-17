@@ -5709,6 +5709,27 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'اس حصے کا بقاعی کا افتتاح کتاب میں ہے۔', 'tr': 'Bikâ‘î’nin bu bölüme girişi kitaptadır.', 'id': 'Pembuka al-Biqa‘i untuk bagian ini ada di kitab.', 'bn': 'এই অংশের আল-বিকায়ির সূচনা বইয়ে আছে।', 'ha': 'Buɗewar al-Biqa‘i ga wannan sashe tana cikin littafin.',
     'so': 'Furitaanka al-Biqa‘i ee qaybtan wuxuu ku jiraa kitaabka.', 'fa': 'آغاز بقاعی برای این بخش در کتاب است.', 'ms': 'Pembukaan al-Biqa‘i bagi bahagian ini ada dalam kitab.',
   },
+  // 2026-11-17: لوحة الكلمة الكاملة R8 (corpus_panels.dart / knowledge_surface.dart).
+  'wp_no_qiraat': {
+    'ar': 'لا خلاف في القراءات مسجَّل لهذه الكلمة فيما بين أيدينا من المصادر.', 'en': 'No variant reading is recorded for this word in our sources.', 'am': 'በምንጮቻችን ውስጥ ለዚህ ቃል የተመዘገበ የንባብ ልዩነት የለም።', 'fr': 'Aucune lecture divergente n’est enregistrée pour ce mot dans nos sources.', 'sw': 'Hakuna kisomo tofauti kilichorekodiwa kwa neno hili katika vyanzo vyetu.',
+    'ur': 'ہمارے مصادر میں اس لفظ کے لیے کوئی اختلافِ قراءت درج نہیں۔', 'tr': 'Kaynaklarımızda bu kelime için kayıtlı bir kıraat farkı yok.', 'id': 'Tidak ada perbedaan qiraat yang tercatat untuk kata ini dalam sumber kami.', 'bn': 'আমাদের উৎসে এই শব্দের কোনো কিরাআত-ভেদ লিপিবদ্ধ নেই।', 'ha': 'Babu bambancin karatu da aka rubuta don wannan kalma a cikin majiyoyinmu.',
+    'so': 'Ilaha kuma jirto akhris kala duwan oo loo diiwaangeliyey eraygan.', 'fa': 'در منابع ما برای این کلمه اختلاف قرائتی ثبت نشده است.', 'ms': 'Tiada perbezaan qiraat yang direkodkan bagi kata ini dalam sumber kami.',
+  },
+  'wp_corpus_meaning': {
+    'ar': 'معنى الكلمة في المدوّنة القرآنية (بالإنجليزية)', 'en': 'Word meaning in the Quranic Arabic Corpus', 'am': 'የቃሉ ትርጉም በቁርኣን ኮርፐስ (በእንግሊዝኛ)', 'fr': 'Sens du mot dans le Quranic Arabic Corpus (en anglais)', 'sw': 'Maana ya neno katika Quranic Arabic Corpus (kwa Kiingereza)',
+    'ur': 'قرآنی کارپس میں لفظ کا معنی (انگریزی میں)', 'tr': 'Quranic Arabic Corpus’taki anlamı (İngilizce)', 'id': 'Makna kata dalam Quranic Arabic Corpus (bahasa Inggris)', 'bn': 'কুরআনিক অ্যারাবিক কর্পাসে শব্দের অর্থ (ইংরেজিতে)', 'ha': 'Ma’anar kalmar a Quranic Arabic Corpus (da Turanci)',
+    'so': 'Macnaha erayga ee Quranic Arabic Corpus (Ingiriis)', 'fa': 'معنای کلمه در پیکره قرآنی (به انگلیسی)', 'ms': 'Makna kata dalam Quranic Arabic Corpus (bahasa Inggeris)',
+  },
+  'wp_root_count': {
+    'ar': 'ورد في {n} آية', 'en': 'in {n} ayat', 'am': 'በ{n} አንቀጾች', 'fr': 'dans {n} versets', 'sw': 'katika aya {n}',
+    'ur': '{n} آیات میں', 'tr': '{n} ayette', 'id': 'dalam {n} ayat', 'bn': '{n}টি আয়াতে', 'ha': 'a cikin ayoyi {n}',
+    'so': '{n} aayadood', 'fa': 'در {n} آیه', 'ms': 'dalam {n} ayat',
+  },
+  'wp_root_title': {
+    'ar': 'الجذر «{r}» في القرآن — {n} آية', 'en': 'The root «{r}» in the Quran — {n} ayat', 'am': 'ሥሩ «{r}» በቁርኣን — {n} አንቀጾች', 'fr': 'La racine «{r}» dans le Coran — {n} versets', 'sw': 'Mzizi «{r}» katika Qur’ani — aya {n}',
+    'ur': 'قرآن میں مادہ «{r}» — {n} آیات', 'tr': 'Kur’an’da «{r}» kökü — {n} ayet', 'id': 'Akar «{r}» dalam Al-Qur’an — {n} ayat', 'bn': 'কুরআনে «{r}» মূলধাতু — {n}টি আয়াত', 'ha': 'Tushen «{r}» a cikin Alƙur’ani — ayoyi {n}',
+    'so': 'Xididka «{r}» ee Quraanka — {n} aayadood', 'fa': 'ریشه «{r}» در قرآن — {n} آیه', 'ms': 'Akar «{r}» dalam al-Quran — {n} ayat',
+  },
   // 2026-11-13: القاعدة النورانية (lib/screens/qaida/).
   'feat_qaida': {
     'ar': 'القاعدة النورانية', 'en': 'Noorani Qaida', 'am': 'ኑራኒ ቃዒዳ', 'fr': 'Qaida Nourania', 'sw': 'Qaida Nuraniyya',
