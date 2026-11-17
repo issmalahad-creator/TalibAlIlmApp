@@ -16,6 +16,7 @@ import '../models/quran_selection.dart';
 import '../models/tajweed_span.dart';
 import '../repositories/completion_goal_repository.dart';
 import '../repositories/mushaf_layout_repository.dart';
+import '../repositories/mushaf_layout_sync.dart';
 import '../repositories/quran_corpus_repository.dart';
 import '../services/screen_awake.dart';
 import '../services/boot/boot_scheduler.dart';
@@ -224,12 +225,7 @@ class _MushafSemanticReaderScreenState
     _controller = PageController(initialPage: _current - 1);
     // The layout may still be seeding on a first launch — jump it to the
     // front of the boot queue instead of reporting "not ready".
-    BootScheduler.instance
-        .ensure(BootTasks.mushafLayout)
-        .then((_) => _repo.isReady())
-        .then((r) {
-      if (mounted) setState(() => _ready = r);
-    });
+    _checkReady();
     // The tajwīd renderer asks this for a page's path→hue map; we memoise.
     MushafPageCache.instance.tajweedPaintResolver = _tajweedPaintFor;
     _loadKhatm();
@@ -573,6 +569,30 @@ class _MushafSemanticReaderScreenState
       }
       setState(() => _sessionRemaining--);
     });
+  }
+
+  /// First launch on a slow phone: the layout may still be seeding when the
+  /// reader opens (Ismail's phone 2026-11-17 showed «لم تُجهَّز» for good).
+  /// Wait for the boot task, run the sync once more ourselves if still empty,
+  /// then keep re-checking a while — never leave a dead message on screen.
+  Future<void> _checkReady({bool forceSync = false}) async {
+    if (mounted && _ready == false) setState(() => _ready = null);
+    try {
+      await BootScheduler.instance.ensure(BootTasks.mushafLayout);
+      var r = await _repo.isReady();
+      if (!r || forceSync) {
+        await MushafLayoutSync().sync();
+        r = await _repo.isReady();
+      }
+      for (var i = 0; !r && i < 20 && mounted; i++) {
+        await Future<void>.delayed(const Duration(seconds: 3));
+        r = await _repo.isReady();
+      }
+      if (r) _cache.removeWhere((_, l) => l == null); // pages drawn before the seed landed
+      if (mounted) setState(() => _ready = r);
+    } catch (_) {
+      if (mounted) setState(() => _ready = false);
+    }
   }
 
   Future<MushafPageLayout?> _layout(int page) async {
@@ -2057,9 +2077,20 @@ class _MushafSemanticReaderScreenState
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(32),
-                        child: Text(basicText('mushaf_not_ready', lang),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: AppColors.textMuted)),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(basicText('mushaf_not_ready', lang),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(color: AppColors.textMuted)),
+                            const SizedBox(height: 12),
+                            OutlinedButton.icon(
+                              onPressed: () => _checkReady(forceSync: true),
+                              icon: const Icon(Icons.refresh_rounded),
+                              label: Text(basicText('mushaf_retry', lang)),
+                            ),
+                          ],
+                        ),
                       ),
                     )
                   : PinchZoomListener(

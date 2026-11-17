@@ -42,6 +42,7 @@ class _SideMenuTabState extends State<SideMenuTab> {
     final shown = prefs.getInt(_hintCountKey) ?? 0;
     if (shown >= _hintTimes || !mounted) return;
     await prefs.setInt(_hintCountKey, shown + 1);
+    if (!mounted) return;
     setState(() => _expanded = true);
     _fold = Timer(const Duration(seconds: 4), () {
       if (mounted) setState(() => _expanded = false);

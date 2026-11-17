@@ -2502,6 +2502,11 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'صفحہ پر جائیں', 'tr': 'Sayfaya git', 'id': 'Ke halaman', 'bn': 'পৃষ্ঠায় যান', 'ha': 'Je shafi',
     'so': 'Aad bogga', 'fa': 'رفتن به صفحه', 'ms': 'Pergi ke halaman',
   },
+  'mushaf_retry': {
+    'ar': 'إعادة المحاولة', 'en': 'Try again', 'am': 'እንደገና ይሞክሩ', 'fr': 'Réessayer', 'sw': 'Jaribu tena',
+    'ur': 'دوبارہ کوشش کریں', 'tr': 'Tekrar dene', 'id': 'Coba lagi', 'bn': 'আবার চেষ্টা করুন', 'ha': 'Sake gwadawa',
+    'so': 'Isku day mar kale', 'fa': 'تلاش دوباره', 'ms': 'Cuba lagi',
+  },
   'mushaf_not_ready': {
     'ar': 'لم تُجهَّز طبقة المصحف بعد — حاول بعد قليل', 'en': 'The Mushaf layer isn’t ready yet — try again shortly',
     'am': 'የሙስሐፍ ንብርብር ገና አልተዘጋጀም — ከጥቂት ጊዜ በኋላ ይሞክሩ', 'fr': 'La couche Mushaf n’est pas encore prête — réessayez bientôt',
