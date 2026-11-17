@@ -17,6 +17,8 @@ import '../models/tajweed_span.dart';
 import '../repositories/completion_goal_repository.dart';
 import '../repositories/mushaf_layout_repository.dart';
 import '../repositories/mushaf_layout_sync.dart';
+import '../repositories/reading_days_repository.dart';
+import 'reading_days_screen.dart';
 import '../repositories/quran_corpus_repository.dart';
 import '../services/screen_awake.dart';
 import '../services/boot/boot_scheduler.dart';
@@ -199,6 +201,18 @@ class _MushafSemanticReaderScreenState
 
   // ── timed reading session ──────────────────────────────────────────
   final _sessionRepo = QuranReadingSessionRepository();
+
+  /// «أيام القراءة»: a page counts once the reader stays on it
+  /// [kReadingDwell] — flipping through to find a surah doesn't.
+  final _readingDays = ReadingDaysRepository();
+  Timer? _dwell;
+  void _armDwell() {
+    _dwell?.cancel();
+    final page = _current;
+    _dwell = Timer(kReadingDwell, () {
+      if (mounted && _current == page) _readingDays.markPage(page).catchError((_) {});
+    });
+  }
   Timer? _sessionTimer;
   int _sessionRemaining = 0;
 
@@ -223,6 +237,7 @@ class _MushafSemanticReaderScreenState
     }
     _current = (widget.initialPage ?? 1).clamp(1, _pageCount);
     _controller = PageController(initialPage: _current - 1);
+    _armDwell();
     // The layout may still be seeding on a first launch — jump it to the
     // front of the boot queue instead of reporting "not ready".
     _checkReady();
@@ -317,6 +332,7 @@ class _MushafSemanticReaderScreenState
 
   @override
   void dispose() {
+    _dwell?.cancel();
     ScreenAwake.release();
     _sessionTimer?.cancel();
     _audio.stop();
@@ -746,6 +762,7 @@ class _MushafSemanticReaderScreenState
       _selMark = null;
     });
     MushafPageCache.instance.preloadAround(_current);
+    _armDwell();
     SharedPreferences.getInstance().then((p) => p.setInt(_lastPagePrefKey, page));
   }
 
@@ -1369,6 +1386,12 @@ class _MushafSemanticReaderScreenState
                     Icons.route_outlined,
                     basicText('my_journey', lang),
                     () => go(const JourneyScreen()),
+                  ),
+                  div,
+                  tile(
+                    Icons.calendar_month_outlined,
+                    basicText('rd_title', lang),
+                    () => go(const ReadingDaysScreen()),
                   ),
                   div,
                   tile(

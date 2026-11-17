@@ -5730,6 +5730,57 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'قرآن میں مادہ «{r}» — {n} آیات', 'tr': 'Kur’an’da «{r}» kökü — {n} ayet', 'id': 'Akar «{r}» dalam Al-Qur’an — {n} ayat', 'bn': 'কুরআনে «{r}» মূলধাতু — {n}টি আয়াত', 'ha': 'Tushen «{r}» a cikin Alƙur’ani — ayoyi {n}',
     'so': 'Xididka «{r}» ee Quraanka — {n} aayadood', 'fa': 'ریشه «{r}» در قرآن — {n} آیه', 'ms': 'Akar «{r}» dalam al-Quran — {n} ayat',
   },
+  // 2026-11-17: أيام القراءة R7c (reading_days_screen.dart).
+  'rd_title': {
+    'ar': 'أيام القراءة', 'en': 'Reading days', 'am': 'የንባብ ቀናት', 'fr': 'Jours de lecture', 'sw': 'Siku za kusoma',
+    'ur': 'تلاوت کے دن', 'tr': 'Okuma günleri', 'id': 'Hari membaca', 'bn': 'পড়ার দিনগুলো', 'ha': 'Ranakun karatu',
+    'so': 'Maalmaha akhriska', 'fa': 'روزهای قرائت', 'ms': 'Hari membaca',
+  },
+  'feat_reading_days': {
+    'ar': 'أيام القراءة', 'en': 'Reading days', 'am': 'የንባብ ቀናት', 'fr': 'Jours de lecture', 'sw': 'Siku za kusoma',
+    'ur': 'تلاوت کے دن', 'tr': 'Okuma günleri', 'id': 'Hari membaca', 'bn': 'পড়ার দিনগুলো', 'ha': 'Ranakun karatu',
+    'so': 'Maalmaha akhriska', 'fa': 'روزهای قرائت', 'ms': 'Hari membaca',
+  },
+  'rd_days_read': {
+    'ar': 'يومًا قرأتَ فيه', 'en': 'days you read', 'am': 'ያነበቡባቸው ቀናት', 'fr': 'jours de lecture', 'sw': 'siku ulizosoma',
+    'ur': 'دن جن میں پڑھا', 'tr': 'okuduğun gün', 'id': 'hari kamu membaca', 'bn': 'যত দিন পড়েছ', 'ha': 'kwanakin da ka karanta',
+    'so': 'maalmood aad akhriday', 'fa': 'روزی که خواندی', 'ms': 'hari anda membaca',
+  },
+  'rd_pages': {
+    'ar': 'صفحة قرأتَها', 'en': 'pages read', 'am': 'የተነበቡ ገጾች', 'fr': 'pages lues', 'sw': 'kurasa ulizosoma',
+    'ur': 'صفحات پڑھے', 'tr': 'okunan sayfa', 'id': 'halaman dibaca', 'bn': 'পৃষ্ঠা পড়েছ', 'ha': 'shafukan da ka karanta',
+    'so': 'bog aad akhriday', 'fa': 'صفحه خوانده‌شده', 'ms': 'halaman dibaca',
+  },
+  'rd_current': {
+    'ar': 'أيامٌ متتالية الآن', 'en': 'days in a row now', 'am': 'አሁን ተከታታይ ቀናት', 'fr': 'jours d’affilée', 'sw': 'siku mfululizo sasa',
+    'ur': 'مسلسل دن ابھی', 'tr': 'gün üst üste', 'id': 'hari berturut-turut', 'bn': 'টানা দিন এখন', 'ha': 'kwanaki a jere yanzu',
+    'so': 'maalmood isku xiga hadda', 'fa': 'روز پیاپی اکنون', 'ms': 'hari berturut-turut',
+  },
+  'rd_longest': {
+    'ar': 'أطول سلسلة', 'en': 'longest run', 'am': 'ረጅሙ ተከታታይ', 'fr': 'plus longue série', 'sw': 'mfululizo mrefu zaidi',
+    'ur': 'سب سے لمبا سلسلہ', 'tr': 'en uzun seri', 'id': 'rangkaian terpanjang', 'bn': 'দীর্ঘতম ধারা', 'ha': 'mafi tsawon jeri',
+    'so': 'taxanaha ugu dheer', 'fa': 'طولانی‌ترین زنجیره', 'ms': 'rangkaian terpanjang',
+  },
+  'rd_empty': {
+    'ar': 'لم تُسجَّل قراءة بعد. اقرأ في المصحف، وسيظهر هنا كل يوم قرأت فيه.', 'en': 'No reading recorded yet. Read in the mushaf and every day you read will show here.', 'am': 'እስካሁን የተመዘገበ ንባብ የለም። በሙስሐፉ ያንብቡ፣ ያነበቡበት እያንዳንዱ ቀን እዚህ ይታያል።', 'fr': 'Aucune lecture enregistrée pour l’instant. Lisez dans le mushaf : chaque jour de lecture apparaîtra ici.', 'sw': 'Bado hakuna usomaji uliorekodiwa. Soma katika Msahafu na kila siku utakayosoma itaonekana hapa.',
+    'ur': 'ابھی کوئی تلاوت درج نہیں۔ مصحف میں پڑھیں، ہر دن جس میں پڑھیں گے یہاں نظر آئے گا۔', 'tr': 'Henüz kayıtlı okuma yok. Mushafta oku; okuduğun her gün burada görünecek.', 'id': 'Belum ada bacaan yang tercatat. Bacalah di mushaf, setiap hari kamu membaca akan tampil di sini.', 'bn': 'এখনো কোনো পড়া লিপিবদ্ধ হয়নি। মুসহাফে পড়ো, যে দিন পড়বে তা এখানে দেখা যাবে।', 'ha': 'Babu karatun da aka rubuta tukuna. Karanta a cikin Mushaf, kowace rana da ka karanta za ta bayyana a nan.',
+    'so': 'Weli akhris lama diiwaangelin. Ka akhri Mushafka, maalin kasta oo aad akhrido halkan ayay ka muuqan doontaa.', 'fa': 'هنوز قرائتی ثبت نشده. در مصحف بخوان؛ هر روزی که بخوانی اینجا نمایش داده می‌شود.', 'ms': 'Belum ada bacaan direkodkan. Bacalah dalam mushaf, setiap hari anda membaca akan dipaparkan di sini.',
+  },
+  'rd_fresh': {
+    'ar': 'كل يوم بداية جديدة — صفحة واحدة اليوم تكفي لتبدأ سلسلة.', 'en': 'Every day is a fresh start — one page today is enough to begin a run.', 'am': 'እያንዳንዱ ቀን አዲስ ጅምር ነው — ዛሬ አንድ ገጽ ተከታታይን ለመጀመር በቂ ነው።', 'fr': 'Chaque jour est un nouveau départ : une seule page aujourd’hui suffit pour lancer une série.', 'sw': 'Kila siku ni mwanzo mpya — ukurasa mmoja leo unatosha kuanza mfululizo.',
+    'ur': 'ہر دن نیا آغاز ہے — آج ایک صفحہ سلسلہ شروع کرنے کے لیے کافی ہے۔', 'tr': 'Her gün yeni bir başlangıç — bugün tek bir sayfa yeni bir seriye başlamaya yeter.', 'id': 'Setiap hari adalah awal baru — satu halaman hari ini cukup untuk memulai rangkaian.', 'bn': 'প্রতিটি দিন নতুন শুরু — আজ একটি পৃষ্ঠাই নতুন ধারা শুরু করতে যথেষ্ট।', 'ha': 'Kowace rana sabuwar farawa ce — shafi ɗaya a yau ya isa ka fara jeri.',
+    'so': 'Maalin kasta waa bilow cusub — hal bog maanta ayaa ku filan inaad bilowdo taxane.', 'fa': 'هر روز آغازی تازه است — امروز یک صفحه برای آغاز زنجیره کافی است.', 'ms': 'Setiap hari permulaan baharu — satu halaman hari ini cukup untuk memulakan rangkaian.',
+  },
+  'rd_how': {
+    'ar': 'تُحسب الصفحة مقروءة إذا بقيتَ عليها في المصحف 20 ثانية، وتُحسب مرة واحدة في اليوم. كل خانة يوم، ويشتدّ لونها بعدد الصفحات؛ المس الخانة لترى عددها.', 'en': 'A page counts as read when you stay on it in the mushaf for 20 seconds, once per day. Each cell is a day, darker with more pages; tap a cell to see its count.', 'am': 'በሙስሐፉ አንድ ገጽ ላይ 20 ሰከንድ ሲቆዩ ገጹ እንደተነበበ ይቆጠራል፤ በቀን አንድ ጊዜ። እያንዳንዱ ሕዋስ አንድ ቀን ነው፤ ብዙ ገጾች ሲሆኑ ይጠቁራል። ቁጥሩን ለማየት ሕዋሱን ይንኩ።', 'fr': 'Une page compte comme lue quand vous y restez 20 secondes dans le mushaf, une fois par jour. Chaque case est un jour, plus foncée avec plus de pages ; touchez-la pour voir le nombre.', 'sw': 'Ukurasa huhesabiwa umesomwa ukikaa juu yake sekunde 20 katika Msahafu, mara moja kwa siku. Kila kisanduku ni siku, hukolea zaidi kurasa zikiongezeka; kiguse kuona idadi.',
+    'ur': 'مصحف میں کسی صفحے پر 20 سیکنڈ رہنے سے وہ پڑھا ہوا شمار ہوتا ہے، دن میں ایک بار۔ ہر خانہ ایک دن ہے، صفحات زیادہ ہوں تو رنگ گہرا؛ تعداد دیکھنے کے لیے خانہ چھوئیں۔', 'tr': 'Mushafta bir sayfada 20 saniye kalınca sayfa okunmuş sayılır, günde bir kez. Her kutu bir gündür, sayfa arttıkça koyulaşır; sayıyı görmek için kutuya dokun.', 'id': 'Halaman dihitung terbaca bila kamu berada di sana 20 detik di mushaf, sekali per hari. Tiap kotak satu hari, makin gelap makin banyak halaman; ketuk untuk melihat jumlahnya.', 'bn': 'মুসহাফে কোনো পৃষ্ঠায় ২০ সেকেন্ড থাকলে তা পড়া হিসেবে গণ্য হয়, দিনে একবার। প্রতিটি ঘর একটি দিন, বেশি পৃষ্ঠায় গাঢ়; সংখ্যা দেখতে ঘরে চাপো।', 'ha': 'Ana ƙidaya shafi a matsayin wanda aka karanta idan ka zauna a kansa daƙiƙa 20 a cikin Mushaf, sau ɗaya a rana. Kowane akwati rana ce, yana duhu da yawan shafuka; taɓa shi don ganin adadi.',
+    'so': 'Bog waxaa loo tiriyaa la akhriyay marka aad 20 ilbiriqsi ku joogto Mushafka, hal mar maalintii. Sanduuq kastaa waa maalin, wuu madoobaadaa marka boggagu bataan; taabo si aad u aragto tirada.', 'fa': 'صفحه‌ای که ۲۰ ثانیه در مصحف روی آن بمانی خوانده‌شده حساب می‌شود، روزی یک بار. هر خانه یک روز است و با صفحات بیشتر پررنگ‌تر؛ برای دیدن تعداد آن را لمس کن.', 'ms': 'Halaman dikira dibaca apabila anda berada padanya 20 saat dalam mushaf, sekali sehari. Setiap petak satu hari, lebih gelap dengan lebih banyak halaman; sentuh untuk melihat bilangannya.',
+  },
+  'rd_cell': {
+    'ar': '{d}: {n} صفحة', 'en': '{d}: {n} pages', 'am': '{d}: {n} ገጾች', 'fr': '{d} : {n} pages', 'sw': '{d}: kurasa {n}',
+    'ur': '{d}: {n} صفحات', 'tr': '{d}: {n} sayfa', 'id': '{d}: {n} halaman', 'bn': '{d}: {n} পৃষ্ঠা', 'ha': '{d}: shafuka {n}',
+    'so': '{d}: {n} bog', 'fa': '{d}: {n} صفحه', 'ms': '{d}: {n} halaman',
+  },
   // 2026-11-13: القاعدة النورانية (lib/screens/qaida/).
   'feat_qaida': {
     'ar': 'القاعدة النورانية', 'en': 'Noorani Qaida', 'am': 'ኑራኒ ቃዒዳ', 'fr': 'Qaida Nourania', 'sw': 'Qaida Nuraniyya',

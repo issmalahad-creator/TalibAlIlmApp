@@ -54,6 +54,7 @@ import '../screens/wird_screen.dart';
 import '../screens/worship_coach_screen.dart';
 import '../screens/knowledge/fiqh_tree_screen.dart';
 import '../screens/knowledge/surah_tree_screen.dart';
+import '../screens/reading_days_screen.dart';
 import '../screens/qaida/qaida_home_screen.dart';
 import '../screens/zad_almaad_screen.dart';
 
@@ -115,6 +116,7 @@ final appFeatures = <AppFeature>[
   AppFeature('curriculum_map', AppFeatureGroup.knowledge, Icons.map_rounded, const ['خريطة المنهج', 'المنهج', 'curriculum', 'curriculum map'], (_) => const CurriculumMapScreen()),
   AppFeature('arabic', AppFeatureGroup.knowledge, Icons.translate_rounded, const ['العربية', 'تعلم العربية', 'النحو', 'arabic', 'learn arabic'], (_) => const ArabicCurriculumScreen()),
   AppFeature('qaida', AppFeatureGroup.knowledge, Icons.abc_rounded, const ['القاعدة النورانية', 'النورانية', 'القاعدة', 'تعلم القراءة', 'qaida', 'noorani', 'learn to read'], (_) => const QaidaHomeScreen()),
+  AppFeature('reading_days', AppFeatureGroup.quran, Icons.calendar_month_outlined, const ['أيام القراءة', 'تقويم القراءة', 'سلسلة القراءة', 'كم قرأت', 'reading days', 'reading streak'], (_) => const ReadingDaysScreen()),
   AppFeature('surah_tree', AppFeatureGroup.quran, Icons.account_tree_outlined, const ['تشجير السور', 'تشجير التفسير', 'شجرة السورة', 'مقاطع السورة', 'surah tree', 'tafsir tree'], (_) => const SurahTreeScreen()),
   AppFeature('fiqh_tree', AppFeatureGroup.knowledge, Icons.account_tree_rounded, const ['شجرة الفقه', 'زاد المستقنع', 'بلوغ المرام', 'الروض المربع', 'التشجير', 'fiqh tree', 'zad'], (_) => const FiqhTreeScreen()),
   AppFeature('wasitiyyah', AppFeatureGroup.knowledge, Icons.shield_moon_outlined, const ['العقيدة الواسطية', 'الواسطية', 'العقيدة', 'aqeedah', 'wasitiyyah'], (_) => const WasitiyyahScreen()),
