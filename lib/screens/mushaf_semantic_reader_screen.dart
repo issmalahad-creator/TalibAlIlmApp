@@ -47,6 +47,7 @@ import 'recitation_mistakes_screen.dart';
 import 'tahfeez_session_setup_screen.dart';
 import 'quran_learning/knowledge_surface.dart';
 import 'quran_learning/sources_screen.dart';
+import 'knowledge/surah_tree_screen.dart';
 import 'quran_learning/topic_index_screen.dart';
 
 /// This screen's strings — `basicText` in the current app language.
@@ -1461,6 +1462,17 @@ class _MushafSemanticReaderScreenState
                     Icons.travel_explore_rounded,
                     basicText('ql_topic_index_title', lang),
                     () => go(const TopicIndexScreen()),
+                  ),
+                  div,
+                  tile(
+                    Icons.account_tree_outlined,
+                    basicText('feat_surah_tree', lang),
+                    () => then(() async {
+                      final b = await _repo.ayahBoundsForPage(_current);
+                      if (!mounted) return;
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => SurahTreeScreen(surah: b?.firstSurah ?? 1)));
+                    }),
                   ),
                   div,
                   tile(

@@ -88,7 +88,7 @@ class _FiqhChainSheetState extends State<FiqhChainSheet> {
                 style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: KnowledgeTreePalette.ink)),
             const SizedBox(height: 12),
             if (m != null)
-              _Card(
+              KnowledgeChainCard(
                 label: _t('ft_matn'),
                 attribution: widget.tree.sources['zad']?['title'] as String? ?? '',
                 child: Column(
@@ -103,7 +103,7 @@ class _FiqhChainSheetState extends State<FiqhChainSheet> {
                 ),
               ),
             // al-Rawd: this ruling's own explanation, else the chapter's opening
-            _Card(
+            KnowledgeChainCard(
               label: _t('ft_sharh'),
               attribution: '$rawdTitle · ${c.sharhChapter}',
               child: Column(
@@ -131,7 +131,7 @@ class _FiqhChainSheetState extends State<FiqhChainSheet> {
               ),
             ),
             if (_ayat.isNotEmpty)
-              _Card(
+              KnowledgeChainCard(
                 label: _t('ft_from_quran'),
                 attribution: _t('ft_cited_by_rawd'),
                 child: Column(
@@ -160,14 +160,14 @@ class _FiqhChainSheetState extends State<FiqhChainSheet> {
                 ),
               ),
             if (m != null && m.hadith.isNotEmpty)
-              _Card(
+              KnowledgeChainCard(
                 label: _t('ft_from_sunnah'),
                 attribution: bulughTitle,
                 note: _t('ft_sunnah_note'),
                 child: Column(children: [for (final h in m.hadith) _HadithTile(h)]),
               ),
             if (chapterHadith.isNotEmpty)
-              _Card(
+              KnowledgeChainCard(
                 label: _t('ft_evidence'),
                 attribution: '$bulughTitle · ${c.evidenceChapter}',
                 note: m == null ? null : _t('ft_evidence_chapter_note'),
@@ -184,7 +184,7 @@ class _FiqhChainSheetState extends State<FiqhChainSheet> {
                 ),
               ),
             if (c.more.isNotEmpty)
-              _Card(
+              KnowledgeChainCard(
                 label: _t('ft_more_shuruh'),
                 attribution: _t('ft_open_at_chapter'),
                 child: Column(
@@ -215,8 +215,8 @@ class _FiqhChainSheetState extends State<FiqhChainSheet> {
 
 String surahName(int s) => s >= 1 && s <= quranSurahs.length ? quranSurahs[s - 1].name : '$s';
 
-class _Card extends StatelessWidget {
-  const _Card({required this.label, required this.attribution, required this.child, this.note});
+class KnowledgeChainCard extends StatelessWidget {
+  const KnowledgeChainCard({super.key, required this.label, required this.attribution, required this.child, this.note});
   final String label;
   final String attribution;
   final String? note;

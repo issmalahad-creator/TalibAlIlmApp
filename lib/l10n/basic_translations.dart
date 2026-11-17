@@ -5591,6 +5591,87 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'فقہ میں: اس سے استدلال کیا گیا', 'tr': 'Fıkıhta: delil olarak getirildiği yer', 'id': 'Dalam fikih: dijadikan dalil dalam', 'bn': 'ফিকহে: দলিল হিসেবে এসেছে', 'ha': 'A fiƙihu: an kafa hujja da ita a',
     'so': 'Fiqhiga: caddayn ahaan loogu soo qaatay', 'fa': 'در فقه: بدان استدلال شده در', 'ms': 'Dalam fiqh: dijadikan dalil dalam',
   },
+  // 2026-11-17: تشجير السور (lib/screens/knowledge/surah_tree_screen.dart).
+  'feat_surah_tree': {
+    'ar': 'تشجير السور', 'en': 'Surah trees', 'am': 'የሱራዎች ዛፍ', 'fr': 'Arbres des sourates', 'sw': 'Miti ya sura',
+    'ur': 'سورتوں کا شجرہ', 'tr': 'Sure ağaçları', 'id': 'Pohon surah', 'bn': 'সূরার বৃক্ষ', 'ha': 'Bishiyoyin surori',
+    'so': 'Geedaha suuradaha', 'fa': 'درخت سوره‌ها', 'ms': 'Pohon surah',
+  },
+  'st_sources_line': {
+    'ar': 'الفروع: ركوعات المصحف (Tanzil) · الأوراق: الآيات كما فسّرها السعدي معًا · الموضوع: الأكثر تغطيةً من فهرس Quranpedia', 'en': 'Branches: the mushaf’s ruku‘ sections (Tanzil) · Leaves: the ayat as al-Sa‘di explains them together · Topic: the best-covering one in the Quranpedia index', 'am': 'ቅርንጫፎች፦ የሙስሐፉ የሩኩዕ ክፍሎች (Tanzil) · ቅጠሎች፦ አስ-ሰዕዲ በአንድ ያብራራቸው አንቀጾች · ርዕስ፦ ከQuranpedia ማውጫ በብዛት የሚሸፍነው', 'fr': 'Branches : les sections (ruku‘) du mushaf (Tanzil) · Feuilles : les versets qu’al-Sa‘dî explique ensemble · Thème : celui de l’index Quranpedia qui les couvre le plus', 'sw': 'Matawi: sehemu za ruku‘ za msahafu (Tanzil) · Majani: aya kama al-Sa‘di alivyozieleza pamoja · Mada: inayozienea zaidi katika faharasa ya Quranpedia',
+    'ur': 'شاخیں: مصحف کے رکوع (Tanzil) · پتے: آیات جیسے السعدی نے انہیں اکٹھے تفسیر کیا · موضوع: Quranpedia فہرست میں سب سے زیادہ احاطہ کرنے والا', 'tr': 'Dallar: mushafın rükû bölümleri (Tanzil) · Yapraklar: es-Sa‘dî’nin birlikte tefsir ettiği âyetler · Konu: Quranpedia dizininde en çok kapsayan', 'id': 'Cabang: bagian ruku‘ mushaf (Tanzil) · Daun: ayat-ayat yang ditafsirkan as-Sa‘di bersama · Topik: yang paling mencakup dari indeks Quranpedia', 'bn': 'শাখা: মুসহাফের রুকু (Tanzil) · পাতা: আস-সাদি যে আয়াতগুলো একসাথে তাফসির করেছেন · বিষয়: Quranpedia সূচিতে সবচেয়ে বেশি আচ্ছাদনকারী', 'ha': 'Rassa: sassan ruku‘ na mushafi (Tanzil) · Ganye: ayoyin da al-Sa‘di ya fassara tare · Jigo: wanda ya fi rufe su a fihirisar Quranpedia',
+    'so': 'Laamaha: qaybaha ruku‘ ee mushafka (Tanzil) · Caleemaha: aayadaha al-Sa‘di wada fasiray · Mawduuca: kan ugu badan ee tusmada Quranpedia', 'fa': 'شاخه‌ها: رکوع‌های مصحف (Tanzil) · برگ‌ها: آیاتی که سعدی با هم تفسیر کرده · موضوع: پرپوشش‌ترین موضوع فهرست Quranpedia', 'ms': 'Cabang: bahagian ruku‘ mushaf (Tanzil) · Daun: ayat yang ditafsir as-Sa‘di bersama · Topik: yang paling meliputi daripada indeks Quranpedia',
+  },
+  'st_pick_surah': {
+    'ar': 'اختر سورة', 'en': 'Choose a surah', 'am': 'ሱራ ይምረጡ', 'fr': 'Choisir une sourate', 'sw': 'Chagua sura',
+    'ur': 'سورت منتخب کریں', 'tr': 'Sure seç', 'id': 'Pilih surah', 'bn': 'সূরা বাছাই করুন', 'ha': 'Zaɓi sura',
+    'so': 'Dooro suurad', 'fa': 'انتخاب سوره', 'ms': 'Pilih surah',
+  },
+  'st_ayat': {
+    'ar': 'الآيات', 'en': 'Ayat', 'am': 'አንቀጾች', 'fr': 'Versets', 'sw': 'Aya',
+    'ur': 'آیات', 'tr': 'Âyetler', 'id': 'Ayat', 'bn': 'আয়াত', 'ha': 'Ayoyi',
+    'so': 'Aayadaha', 'fa': 'آیات', 'ms': 'Ayat',
+  },
+  'st_ruku_note': {
+    'ar': 'ركوع من ركوعات المصحف', 'en': 'One ruku‘ section of the mushaf', 'am': 'የሙስሐፉ አንድ ሩኩዕ', 'fr': 'Une section (ruku‘) du mushaf', 'sw': 'Sehemu moja ya ruku‘ ya msahafu',
+    'ur': 'مصحف کا ایک رکوع', 'tr': 'Mushafın bir rükû bölümü', 'id': 'Satu ruku‘ mushaf', 'bn': 'মুসহাফের একটি রুকু', 'ha': 'Sashe ɗaya na ruku‘ na mushafi',
+    'so': 'Hal ruku‘ oo mushafka ah', 'fa': 'یک رکوع از رکوع‌های مصحف', 'ms': 'Satu ruku‘ mushaf',
+  },
+  'st_group_note': {
+    'ar': 'آيات فسّرها السعدي معًا', 'en': 'Ayat al-Sa‘di explains together', 'am': 'አስ-ሰዕዲ በአንድ ያብራራቸው አንቀጾች', 'fr': 'Versets qu’al-Sa‘dî explique ensemble', 'sw': 'Aya alizozieleza al-Sa‘di pamoja',
+    'ur': 'وہ آیات جن کی السعدی نے اکٹھے تفسیر کی', 'tr': 'es-Sa‘dî’nin birlikte tefsir ettiği âyetler', 'id': 'Ayat yang ditafsirkan as-Sa‘di bersama', 'bn': 'আস-সাদি যে আয়াতগুলো একসাথে তাফসির করেছেন', 'ha': 'Ayoyin da al-Sa‘di ya fassara tare',
+    'so': 'Aayado al-Sa‘di wada fasiray', 'fa': 'آیاتی که سعدی با هم تفسیر کرده', 'ms': 'Ayat yang ditafsir as-Sa‘di bersama',
+  },
+  'st_saadi': {
+    'ar': 'السعدي', 'en': 'al-Sa‘di', 'am': 'አስ-ሰዕዲ', 'fr': 'al-Sa‘dî', 'sw': 'al-Sa‘di',
+    'ur': 'السعدی', 'tr': 'es-Sa‘dî', 'id': 'as-Sa‘di', 'bn': 'আস-সাদি', 'ha': 'al-Sa‘di',
+    'so': 'al-Sa‘di', 'fa': 'سعدی', 'ms': 'as-Sa‘di',
+  },
+  'st_saadi_attr': {
+    'ar': 'تيسير الكريم الرحمن، لعبد الرحمن السعدي', 'en': 'Taysir al-Karim al-Rahman, by ‘Abd al-Rahman al-Sa‘di', 'am': 'ተይሲር አል-ከሪም አር-ረሕማን፣ በዐብዱራሕማን አስ-ሰዕዲ', 'fr': 'Taysîr al-Karîm al-Rahmân, de ‘Abd al-Rahmân al-Sa‘dî', 'sw': 'Taysir al-Karim al-Rahman, ya ‘Abd al-Rahman al-Sa‘di',
+    'ur': 'تیسیر الکریم الرحمن، عبد الرحمن السعدی', 'tr': 'Teysîru’l-Kerîmi’r-Rahmân, Abdurrahman es-Sa‘dî', 'id': 'Taisir al-Karim ar-Rahman, karya Abdurrahman as-Sa‘di', 'bn': 'তাইসিরুল কারিমির রহমান, আবদুর রহমান আস-সাদি', 'ha': 'Taysir al-Karim al-Rahman, na ‘Abd al-Rahman al-Sa‘di',
+    'so': 'Taysir al-Karim al-Rahman, ee ‘Abd al-Rahman al-Sa‘di', 'fa': 'تیسیر الکریم الرحمن، عبدالرحمن سعدی', 'ms': 'Taisir al-Karim ar-Rahman, oleh Abdurrahman as-Sa‘di',
+  },
+  'st_mukhtasar': {
+    'ar': 'المختصر', 'en': 'al-Mukhtasar', 'am': 'አል-ሙኽተሰር', 'fr': 'al-Mukhtasar', 'sw': 'al-Mukhtasar',
+    'ur': 'المختصر', 'tr': 'el-Muhtasar', 'id': 'al-Mukhtashar', 'bn': 'আল-মুখতাসার', 'ha': 'al-Mukhtasar',
+    'so': 'al-Mukhtasar', 'fa': 'المختصر', 'ms': 'al-Mukhtasar',
+  },
+  'st_mukhtasar_attr': {
+    'ar': 'المختصر في تفسير القرآن الكريم: لكل آية', 'en': 'al-Mukhtasar fi Tafsir al-Qur’an: ayah by ayah', 'am': 'አል-ሙኽተሰር ፊ ተፍሲር፦ ለእያንዳንዱ አንቀጽ', 'fr': 'al-Mukhtasar fî Tafsîr al-Qur’ân : verset par verset', 'sw': 'al-Mukhtasar fi Tafsir: aya kwa aya',
+    'ur': 'المختصر فی تفسیر القرآن: ہر آیت کی', 'tr': 'el-Muhtasar fî Tefsîri’l-Kur’ân: âyet âyet', 'id': 'al-Mukhtashar fi Tafsir: per ayat', 'bn': 'আল-মুখতাসার ফি তাফসির: প্রতি আয়াত', 'ha': 'al-Mukhtasar fi Tafsir: aya bayan aya',
+    'so': 'al-Mukhtasar fi Tafsir: aayad aayad', 'fa': 'المختصر فی تفسیر القرآن: آیه به آیه', 'ms': 'al-Mukhtasar fi Tafsir: ayat demi ayat',
+  },
+  'st_topic': {
+    'ar': 'موضوع', 'en': 'Topic', 'am': 'ርዕስ', 'fr': 'Thème', 'sw': 'Mada',
+    'ur': 'موضوع', 'tr': 'Konu', 'id': 'Topik', 'bn': 'বিষয়', 'ha': 'Jigo',
+    'so': 'Mawduuc', 'fa': 'موضوع', 'ms': 'Topik',
+  },
+  'st_topic_note': {
+    'ar': 'أكثر موضوعات فهرس Quranpedia تغطيةً لهذه الآيات، وليس عنوانًا من عندنا.', 'en': 'The Quranpedia index topic that covers most of these ayat, not a heading of ours.', 'am': 'እነዚህን አንቀጾች በብዛት የሚሸፍነው የQuranpedia ማውጫ ርዕስ፤ የእኛ ርዕስ አይደለም።', 'fr': 'Le thème de l’index Quranpedia qui couvre le plus ces versets, non un titre de notre part.', 'sw': 'Mada ya faharasa ya Quranpedia inayoenea aya hizi zaidi, si kichwa chetu.',
+    'ur': 'Quranpedia فہرست کا وہ موضوع جو ان آیات کا سب سے زیادہ احاطہ کرتا ہے، ہمارا عنوان نہیں۔', 'tr': 'Bu âyetleri en çok kapsayan Quranpedia dizini konusu; bizim başlığımız değil.', 'id': 'Topik indeks Quranpedia yang paling mencakup ayat-ayat ini, bukan judul buatan kami.', 'bn': 'Quranpedia সূচির যে বিষয় এই আয়াতগুলো সবচেয়ে বেশি আচ্ছাদন করে; আমাদের শিরোনাম নয়।', 'ha': 'Jigon fihirisar Quranpedia da ya fi rufe waɗannan ayoyi, ba taken mu ba.',
+    'so': 'Mawduuca tusmada Quranpedia ee ugu badan aayadahan, ma aha cinwaan aan samaynay.', 'fa': 'پرپوشش‌ترین موضوع فهرست Quranpedia برای این آیات، نه عنوانی از ما.', 'ms': 'Topik indeks Quranpedia yang paling meliputi ayat ini, bukan tajuk kami.',
+  },
+  'st_topics_here': {
+    'ar': 'موضوعات هذه الآيات', 'en': 'Topics of these ayat', 'am': 'የእነዚህ አንቀጾች ርዕሶች', 'fr': 'Thèmes de ces versets', 'sw': 'Mada za aya hizi',
+    'ur': 'ان آیات کے موضوعات', 'tr': 'Bu âyetlerin konuları', 'id': 'Topik ayat-ayat ini', 'bn': 'এই আয়াতগুলোর বিষয়', 'ha': 'Jigogin waɗannan ayoyi',
+    'so': 'Mawduucyada aayadahan', 'fa': 'موضوعات این آیات', 'ms': 'Topik ayat-ayat ini',
+  },
+  'st_about_surah': {
+    'ar': 'عن السورة', 'en': 'About the surah', 'am': 'ስለ ሱራው', 'fr': 'À propos de la sourate', 'sw': 'Kuhusu sura',
+    'ur': 'سورت کے بارے میں', 'tr': 'Sure hakkında', 'id': 'Tentang surah', 'bn': 'সূরা সম্পর্কে', 'ha': 'Game da surar',
+    'so': 'Ku saabsan suuradda', 'fa': 'دربارهٔ سوره', 'ms': 'Tentang surah',
+  },
+  'st_counts': {
+    'ar': '{a} آية · {r} ركوعًا · {g} مقطعًا عند السعدي', 'en': '{a} ayat · {r} ruku‘ · {g} sections in al-Sa‘di', 'am': '{a} አንቀጾች · {r} ሩኩዕ · {g} የአስ-ሰዕዲ ክፍሎች', 'fr': '{a} versets · {r} ruku‘ · {g} sections chez al-Sa‘dî', 'sw': 'Aya {a} · ruku‘ {r} · sehemu {g} kwa al-Sa‘di',
+    'ur': '{a} آیات · {r} رکوع · السعدی کے {g} حصے', 'tr': '{a} âyet · {r} rükû · es-Sa‘dî’de {g} bölüm', 'id': '{a} ayat · {r} ruku‘ · {g} bagian menurut as-Sa‘di', 'bn': '{a} আয়াত · {r} রুকু · আস-সাদিতে {g} অংশ', 'ha': 'Ayoyi {a} · ruku‘ {r} · sassa {g} a al-Sa‘di',
+    'so': '{a} aayadood · {r} ruku‘ · {g} qaybood al-Sa‘di', 'fa': '{a} آیه · {r} رکوع · {g} بخش نزد سعدی', 'ms': '{a} ayat · {r} ruku‘ · {g} bahagian menurut as-Sa‘di',
+  },
+  'st_study_ayah': {
+    'ar': 'ادرس هذه الآيات مفصّلةً', 'en': 'Study these ayat in depth', 'am': 'እነዚህን አንቀጾች በጥልቀት ያጥኑ', 'fr': 'Étudier ces versets en détail', 'sw': 'Soma aya hizi kwa kina',
+    'ur': 'ان آیات کا تفصیلی مطالعہ', 'tr': 'Bu âyetleri ayrıntılı incele', 'id': 'Pelajari ayat-ayat ini secara rinci', 'bn': 'এই আয়াতগুলো বিস্তারিত পড়ুন', 'ha': 'Yi nazarin waɗannan ayoyi dalla-dalla',
+    'so': 'Si faahfaahsan u baro aayadahan', 'fa': 'مطالعهٔ مفصل این آیات', 'ms': 'Kaji ayat ini secara terperinci',
+  },
   // 2026-11-13: القاعدة النورانية (lib/screens/qaida/).
   'feat_qaida': {
     'ar': 'القاعدة النورانية', 'en': 'Noorani Qaida', 'am': 'ኑራኒ ቃዒዳ', 'fr': 'Qaida Nourania', 'sw': 'Qaida Nuraniyya',

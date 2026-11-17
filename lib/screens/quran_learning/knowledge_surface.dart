@@ -14,6 +14,7 @@ import '../../theme/tajweed_palette.dart';
 import '../ayah_notebook_screen.dart';
 import '../ayah_study_screen.dart';
 import '../knowledge/fiqh_chain_sheet.dart';
+import '../knowledge/surah_tree_screen.dart';
 import '../tajweed_tier_screen.dart';
 import 'corpus_panels.dart';
 import 'irab_view_screen.dart';
@@ -737,6 +738,8 @@ class _AyahSurfaceState extends State<_AyahSurface> {
                 ],
                 // ش4: the fiqh chapters whose explanation cites this ayah
                 FiqhAyahLinks(surah: surah, ayah: ayah),
+                // تشجير السورة: the section this ayah sits in
+                SurahTreeAyahLink(surah: surah, ayah: ayah),
                 _learnQ(r, lang),
                 const SizedBox(height: 12),
                 _segbar(lang),

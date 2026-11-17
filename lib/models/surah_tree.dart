@@ -1,0 +1,85 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+/// «تشجير السورة» — the skeleton built by tool/knowledge/build_surah_trees.py
+/// (assets/knowledge_trees/surahs.json): every surah split into Tanzil's
+/// ruku' divisions, each ruku' into the ayat al-Sa'di explains together,
+/// each labelled with the Quranpedia topic covering most of its ayat. No
+/// heading is ours: the range is always shown, the topic as «موضوع».
+class SurahTreeTopic {
+  const SurahTreeTopic(this.id, this.name);
+  final int id;
+  final String name;
+
+  static SurahTreeTopic? fromJson(Object? j) {
+    if (j is! Map) return null;
+    return SurahTreeTopic((j['id'] as num).toInt(), j['name'] as String);
+  }
+
+  /// The topic name before its bracketed gloss: «الكلب» from «الكلب [..]».
+  String get short {
+    final i = name.indexOf('[');
+    return (i > 0 ? name.substring(0, i) : name).trim();
+  }
+}
+
+/// An ayah range of one surah: a ruku' or one of al-Sa'di's groups.
+class SurahTreeSpan {
+  const SurahTreeSpan({required this.a1, required this.a2, this.topic, this.groups = const []});
+  final int a1;
+  final int a2;
+  final SurahTreeTopic? topic;
+
+  /// al-Sa'di's groups inside a ruku' (empty for a group itself).
+  final List<SurahTreeSpan> groups;
+
+  bool contains(int ayah) => ayah >= a1 && ayah <= a2;
+
+  factory SurahTreeSpan.fromJson(Map<String, dynamic> j) => SurahTreeSpan(
+        a1: (j['a1'] as num).toInt(),
+        a2: (j['a2'] as num).toInt(),
+        topic: SurahTreeTopic.fromJson(j['topic']),
+        groups: [for (final g in (j['groups'] as List? ?? const [])) SurahTreeSpan.fromJson(g as Map<String, dynamic>)],
+      );
+}
+
+class SurahTree {
+  const SurahTree({required this.surah, required this.ayat, required this.rukus});
+  final int surah;
+  final int ayat;
+  final List<SurahTreeSpan> rukus;
+
+  static const asset = 'assets/knowledge_trees/surahs.json';
+  static List<SurahTree>? _all;
+
+  /// All 114 trees (≈190 KB, parsed once).
+  static Future<List<SurahTree>> all({AssetBundle? bundle}) async {
+    if (_all != null && bundle == null) return _all!;
+    final raw = await (bundle ?? rootBundle).loadString(asset);
+    final list = [
+      for (final s in ((jsonDecode(raw) as Map<String, dynamic>)['surahs'] as List).cast<Map<String, dynamic>>())
+        SurahTree(
+          surah: (s['s'] as num).toInt(),
+          ayat: (s['ayat'] as num).toInt(),
+          rukus: [for (final r in s['rukus'] as List) SurahTreeSpan.fromJson(r as Map<String, dynamic>)],
+        ),
+    ];
+    if (bundle == null) _all = list;
+    return list;
+  }
+
+  static Future<SurahTree> load(int surah, {AssetBundle? bundle}) async =>
+      (await all(bundle: bundle))[surah - 1];
+
+  /// The ruku' and al-Sa'di group an ayah sits in.
+  (SurahTreeSpan, SurahTreeSpan)? locate(int ayah) {
+    for (final r in rukus) {
+      if (!r.contains(ayah)) continue;
+      for (final g in r.groups) {
+        if (g.contains(ayah)) return (r, g);
+      }
+    }
+    return null;
+  }
+}
