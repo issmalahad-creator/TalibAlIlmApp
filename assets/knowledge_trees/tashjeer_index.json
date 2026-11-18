@@ -175,6 +175,56 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 13
+  },
+  {
+   "id": "hadith_dam",
+   "title": "لا يحل دم امرئ مسلم إلا بإحدى ثلاث",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_dam.json",
+   "nodes": 10,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 14
+  },
+  {
+   "id": "hadith_khayr",
+   "title": "من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_khayr.json",
+   "nodes": 10,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 15
+  },
+  {
+   "id": "hadith_ghadab",
+   "title": "لا تغضب",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ghadab.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 16
+  },
+  {
+   "id": "hadith_ihsan",
+   "title": "إن الله كتب الإحسان على كل شيء",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ihsan.json",
+   "nodes": 6,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 17
+  },
+  {
+   "id": "hadith_taqwa",
+   "title": "اتق الله حيثما كنت",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_taqwa.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 18
   }
  ]
 }
