@@ -17,6 +17,7 @@ import '../services/tts/audio_reader_controller.dart';
 import '../services/tts/text_sources/readable_text_source.dart';
 import '../theme/app_theme.dart';
 import '../services/packs/content_pack_engine.dart';
+import 'feedback/talib_play_button.dart';
 import 'packs/pack_ui.dart';
 import '../services/tts/tts_voice_registry.dart';
 
@@ -128,9 +129,13 @@ class _AudioReaderViewState extends State<AudioReaderView> {
       );
     }
     if (_controller.state == AudioReaderPlaybackState.loading && _controller.currentParagraphText.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 24),
-        child: Center(child: CircularProgressIndicator()),
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24),
+        child: Column(children: [
+          const CircularProgressIndicator(),
+          const SizedBox(height: 12),
+          Text(_t('loading_audio'), style: const TextStyle(color: AppColors.textMuted)),
+        ]),
       );
     }
     if (_controller.state == AudioReaderPlaybackState.finished) {
@@ -274,17 +279,26 @@ class _AudioReaderViewState extends State<AudioReaderView> {
         // بعد فشل: زر "إعادة المحاولة" الفعلي (يُولِّد من جديد) لا
         // "استئناف" (لا يوجد مصدر صالح ليستأنفه — كان يُظهِر حالة تشغيل
         // مزيَّفة بلا صوت فعلي، خلل حقيقي وُجِد اليوم على جهاز حقيقي).
-        IconButton(
-          iconSize: 48,
-          color: AppColors.primary,
-          icon: Icon(
-            hasError
-                ? Icons.refresh_rounded
-                : (isPlaying ? Icons.pause_circle_filled : Icons.play_circle_filled),
+        if (hasError)
+          IconButton(
+            iconSize: 48,
+            color: AppColors.primary,
+            icon: const Icon(Icons.refresh_rounded),
+            tooltip: _t('feedback_retry'),
+            onPressed: _controller.retry,
+          )
+        else
+          // ▶ → ◌ while the voice is synthesised → ⏸ (feedback §7).
+          TalibPlayButton(
+            key: const ValueKey('ar_play'),
+            size: 48,
+            state: switch (_controller.state) {
+              AudioReaderPlaybackState.loading => TalibPlayState.loading,
+              AudioReaderPlaybackState.playing => TalibPlayState.playing,
+              _ => TalibPlayState.idle,
+            },
+            onPressed: isPlaying ? _controller.pause : _controller.resume,
           ),
-          tooltip: hasError ? _t('feedback_retry') : null,
-          onPressed: hasError ? _controller.retry : (isPlaying ? _controller.pause : _controller.resume),
-        ),
         IconButton(
           icon: const Icon(Icons.forward_10),
           onPressed: () => _controller.skip(const Duration(seconds: 10)),
