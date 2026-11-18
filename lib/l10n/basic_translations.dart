@@ -5730,6 +5730,67 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'قرآن میں مادہ «{r}» — {n} آیات', 'tr': 'Kur’an’da «{r}» kökü — {n} ayet', 'id': 'Akar «{r}» dalam Al-Qur’an — {n} ayat', 'bn': 'কুরআনে «{r}» মূলধাতু — {n}টি আয়াত', 'ha': 'Tushen «{r}» a cikin Alƙur’ani — ayoyi {n}',
     'so': 'Xididka «{r}» ee Quraanka — {n} aayadood', 'fa': 'ریشه «{r}» در قرآن — {n} آیه', 'ms': 'Akar «{r}» dalam al-Quran — {n} ayat',
   },
+  // 2026-11-18: المشجَّرات T1 (tashjeer_library_screen.dart, tashjeer_screen.dart).
+  'tsj_library_title': {
+    'ar': 'المشجَّرات', 'en': 'Knowledge trees', 'am': 'የዕውቀት ዛፎች', 'fr': 'Arbres du savoir', 'sw': 'Miti ya elimu',
+    'ur': 'علمی شجرے', 'tr': 'İlim ağaçları', 'id': 'Pohon ilmu', 'bn': 'জ্ঞানের বৃক্ষ', 'ha': 'Bishiyoyin ilimi',
+    'so': 'Geedaha cilmiga', 'fa': 'درخت‌های دانش', 'ms': 'Pohon ilmu',
+  },
+  'feat_tashjeer': {
+    'ar': 'المشجَّرات', 'en': 'Knowledge trees', 'am': 'የዕውቀት ዛፎች', 'fr': 'Arbres du savoir', 'sw': 'Miti ya elimu',
+    'ur': 'علمی شجرے', 'tr': 'İlim ağaçları', 'id': 'Pohon ilmu', 'bn': 'জ্ঞানের বৃক্ষ', 'ha': 'Bishiyoyin ilimi',
+    'so': 'Geedaha cilmiga', 'fa': 'درخت‌های دانش', 'ms': 'Pohon ilmu',
+  },
+  'tsj_title': {
+    'ar': 'المشجَّر', 'en': 'Knowledge tree', 'am': 'የዕውቀት ዛፍ', 'fr': 'Arbre du savoir', 'sw': 'Mti wa elimu',
+    'ur': 'علمی شجرہ', 'tr': 'İlim ağacı', 'id': 'Pohon ilmu', 'bn': 'জ্ঞানের বৃক্ষ', 'ha': 'Bishiyar ilimi',
+    'so': 'Geedka cilmiga', 'fa': 'درخت دانش', 'ms': 'Pohon ilmu',
+  },
+  'tsj_intro': {
+    'ar': 'كل مشجَّر هنا هو تقسيم المتن نفسه: كل عقدة كلام المؤلف بحروفه مع رقم الصفحة، لا تلخيص ولا رسم مخترع.', 'en': 'Each tree is the text\'s own division: every node is the author\'s exact words with the page number — no summary, no invented chart.', 'am': 'እያንዳንዱ ዛፍ የመጽሐፉ የራሱ ክፍፍል ነው፤ እያንዳንዱ ነጥብ የደራሲው ትክክለኛ ቃል ከገጽ ቁጥሩ ጋር ነው።', 'fr': 'Chaque arbre suit la division du texte lui-même : chaque nœud reprend les mots exacts de l\'auteur avec la page — ni résumé ni schéma inventé.', 'sw': 'Kila mti ni mgawanyo wa matini yenyewe: kila nukta ni maneno halisi ya mwandishi pamoja na ukurasa — hakuna muhtasari wala mchoro wa kubuni.',
+    'ur': 'ہر شجرہ متن کی اپنی تقسیم ہے: ہر نکتہ مصنف کے اصل الفاظ صفحہ نمبر کے ساتھ — نہ خلاصہ، نہ گھڑا ہوا نقشہ۔', 'tr': 'Her ağaç metnin kendi bölümlemesidir: her düğüm yazarın sayfa numarasıyla birlikte aynen sözleridir — özet ya da uydurma şema yok.', 'id': 'Setiap pohon adalah pembagian matan itu sendiri: setiap simpul berisi kata-kata penulis apa adanya beserta nomor halamannya.', 'bn': 'প্রতিটি বৃক্ষ মূল গ্রন্থের নিজস্ব বিভাজন: প্রতিটি অংশে লেখকের হুবহু কথা ও পৃষ্ঠা নম্বর — কোনো সারাংশ বা বানানো চিত্র নয়।', 'ha': 'Kowace bishiya rabe-raben littafin ne da kansa: kowace aya kalmomin marubucin ne daidai tare da lambar shafi.',
+    'so': 'Geed kastaa waa qaybinta qoraalka laftiisa: barta kastaa waa erayada qoraaga oo sax ah iyo lambarka bogga.', 'fa': 'هر درخت تقسیم خودِ متن است: هر گره عین سخن مؤلف با شماره صفحه — نه خلاصه، نه نمودار ساختگی.', 'ms': 'Setiap pohon ialah pembahagian matan itu sendiri: setiap nod ialah kata-kata penulis sebenar berserta nombor halaman.',
+  },
+  'tsj_loading': {
+    'ar': 'جاري فتح المشجَّر…', 'en': 'Opening the tree…', 'am': 'ዛፉን በመክፈት ላይ…', 'fr': 'Ouverture de l\'arbre…', 'sw': 'Inafungua mti…',
+    'ur': 'شجرہ کھل رہا ہے…', 'tr': 'Ağaç açılıyor…', 'id': 'Membuka pohon…', 'bn': 'বৃক্ষ খোলা হচ্ছে…', 'ha': 'Ana buɗe bishiyar…',
+    'so': 'Geedka ayaa la furayaa…', 'fa': 'در حال باز کردن درخت…', 'ms': 'Membuka pohon…',
+  },
+  'tsj_load_error': {
+    'ar': 'تعذّر فتح هذا المشجَّر.', 'en': 'This tree could not be opened.', 'am': 'ይህ ዛፍ ሊከፈት አልቻለም።', 'fr': 'Impossible d\'ouvrir cet arbre.', 'sw': 'Mti huu haukuweza kufunguliwa.',
+    'ur': 'یہ شجرہ نہیں کھل سکا۔', 'tr': 'Bu ağaç açılamadı.', 'id': 'Pohon ini tidak dapat dibuka.', 'bn': 'এই বৃক্ষটি খোলা যায়নি।', 'ha': 'Ba a iya buɗe wannan bishiyar ba.',
+    'so': 'Geedkan lama furi karin.', 'fa': 'این درخت باز نشد.', 'ms': 'Pohon ini tidak dapat dibuka.',
+  },
+  'tsj_from_matn': {
+    'ar': 'من المتن', 'en': 'From the text', 'am': 'ከመጽሐፉ', 'fr': 'Du texte', 'sw': 'Kutoka kwenye matini',
+    'ur': 'متن سے', 'tr': 'Metinden', 'id': 'Dari matan', 'bn': 'মূল গ্রন্থ থেকে', 'ha': 'Daga littafin',
+    'so': 'Qoraalka laga soo xigtay', 'fa': 'از متن', 'ms': 'Daripada matan',
+  },
+  'tsj_open_branch': {
+    'ar': 'افتح هذا الفرع', 'en': 'Open this branch', 'am': 'ይህን ቅርንጫፍ ክፈት', 'fr': 'Ouvrir cette branche', 'sw': 'Fungua tawi hili',
+    'ur': 'یہ شاخ کھولیں', 'tr': 'Bu dalı aç', 'id': 'Buka cabang ini', 'bn': 'এই শাখা খুলুন', 'ha': 'Buɗe wannan reshe',
+    'so': 'Fur laantan', 'fa': 'این شاخه را باز کن', 'ms': 'Buka cabang ini',
+  },
+  'tsj_nodes': {
+    'ar': '{n} عقدة', 'en': '{n} nodes', 'am': '{n} ነጥቦች', 'fr': '{n} nœuds', 'sw': 'Nukta {n}',
+    'ur': '{n} نکات', 'tr': '{n} düğüm', 'id': '{n} simpul', 'bn': '{n}টি অংশ', 'ha': 'Aya {n}',
+    'so': '{n} bar', 'fa': '{n} گره', 'ms': '{n} nod',
+  },
+  'tsj_science_mustalah': {
+    'ar': 'مصطلح الحديث', 'en': 'Hadith terminology', 'am': 'የሐዲስ ቃላት', 'fr': 'Terminologie du hadith', 'sw': 'Istilahi za hadithi',
+    'ur': 'اصولِ حدیث', 'tr': 'Hadis usulü', 'id': 'Mustalah hadis', 'bn': 'হাদিসের পরিভাষা', 'ha': 'Ilimin kalmomin hadisi',
+    'so': 'Ereybixinta xadiiska', 'fa': 'مصطلح الحدیث', 'ms': 'Mustalah hadis',
+  },
+  'tsj_science_fiqh': {
+    'ar': 'الفقه', 'en': 'Fiqh', 'am': 'ፊቅህ', 'fr': 'Fiqh', 'sw': 'Fiqhi',
+    'ur': 'فقہ', 'tr': 'Fıkıh', 'id': 'Fikih', 'bn': 'ফিকহ', 'ha': 'Fiƙihu',
+    'so': 'Fiqi', 'fa': 'فقه', 'ms': 'Fiqh',
+  },
+  'tsj_fiqh_subtitle': {
+    'ar': 'زاد المستقنع، بشرحه وأدلته', 'en': 'Zad al-Mustaqni\', with its commentary and evidence', 'am': 'ዛድ አል-ሙስተቅኒዕ ከማብራሪያውና ማስረጃዎቹ ጋር', 'fr': 'Zad al-Mustaqni\', avec son commentaire et ses preuves', 'sw': 'Zad al-Mustaqni\' pamoja na sharh na dalili zake',
+    'ur': 'زاد المستقنع، شرح اور دلائل کے ساتھ', 'tr': 'Zâdü\'l-Müstakni\', şerhi ve delilleriyle', 'id': 'Zad al-Mustaqni\' beserta syarah dan dalilnya', 'bn': 'যাদুল মুসতাকনি, ব্যাখ্যা ও দলিলসহ', 'ha': 'Zad al-Mustaqni\' tare da sharhi da dalilai',
+    'so': 'Zaad al-Mustaqnic oo sharraxaad iyo caddeyn leh', 'fa': 'زاد المستقنع با شرح و ادله', 'ms': 'Zad al-Mustaqni\' beserta syarah dan dalilnya',
+  },
   // 2026-11-18: حجم الخط في قائمة المصحف (KHATM grain 7) + ترجمة أسماء الأحجام.
   'ts_small': {
     'ar': 'صغير', 'en': 'Small', 'am': 'ትንሽ', 'fr': 'Petit', 'sw': 'Ndogo',

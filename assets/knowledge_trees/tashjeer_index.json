@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "trees": [
+  {
+   "id": "nukhba",
+   "title": "نخبة الفكر",
+   "science": "mustalah",
+   "asset": "assets/knowledge_trees/tashjeer_nukhba.json",
+   "nodes": 71,
+   "source": "نخبة الفكر في مصطلح أهل الأثر",
+   "author": "الحافظ أحمد بن علي بن حجر العسقلاني (ت 852هـ)"
+  }
+ ]
+}

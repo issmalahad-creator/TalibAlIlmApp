@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../screens/knowledge/tashjeer_library_screen.dart';
 import '../screens/activities_screen.dart';
 import '../screens/adab_screen.dart';
 import '../screens/adhkar_screen.dart';
@@ -120,6 +121,7 @@ final appFeatures = <AppFeature>[
   AppFeature('reading_days', AppFeatureGroup.quran, Icons.calendar_month_outlined, const ['أيام القراءة', 'تقويم القراءة', 'سلسلة القراءة', 'كم قرأت', 'reading days', 'reading streak'], (_) => const ReadingDaysScreen()),
   AppFeature('recitation_downloads', AppFeatureGroup.quran, Icons.cloud_download_outlined, const ['تحميل التلاوات', 'تحميل القراء', 'التلاوة بدون انترنت', 'download recitation', 'offline audio'], (_) => const RecitationDownloadsScreen()),
   AppFeature('surah_tree', AppFeatureGroup.quran, Icons.account_tree_outlined, const ['تشجير السور', 'تشجير التفسير', 'شجرة السورة', 'مقاطع السورة', 'surah tree', 'tafsir tree'], (_) => const SurahTreeScreen()),
+  AppFeature('tashjeer', AppFeatureGroup.knowledge, Icons.account_tree_outlined, const ['المشجرات', 'المشجَّرات', 'التشجير', 'نخبة الفكر', 'مصطلح الحديث', 'شجرة العلم', 'tashjeer', 'knowledge trees', 'nukhba'], (_) => const TashjeerLibraryScreen()),
   AppFeature('fiqh_tree', AppFeatureGroup.knowledge, Icons.account_tree_rounded, const ['شجرة الفقه', 'زاد المستقنع', 'بلوغ المرام', 'الروض المربع', 'التشجير', 'fiqh tree', 'zad'], (_) => const FiqhTreeScreen()),
   AppFeature('wasitiyyah', AppFeatureGroup.knowledge, Icons.shield_moon_outlined, const ['العقيدة الواسطية', 'الواسطية', 'العقيدة', 'aqeedah', 'wasitiyyah'], (_) => const WasitiyyahScreen()),
   AppFeature('zad_almaad', AppFeatureGroup.knowledge, Icons.history_edu_outlined, const ['زاد المعاد', 'السيرة', 'zad al maad', 'seerah'], (_) => const ZadAlMaadScreen()),
