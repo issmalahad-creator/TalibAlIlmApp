@@ -275,6 +275,56 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 23
+  },
+  {
+   "id": "hadith_zulm",
+   "title": "يا عبادي إني حرمت الظلم على نفسي",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_zulm.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 24
+  },
+  {
+   "id": "hadith_dathur",
+   "title": "ذهب أهل الدثور بالأجور",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_dathur.json",
+   "nodes": 6,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 25
+  },
+  {
+   "id": "hadith_sulama",
+   "title": "كل سلامى من الناس عليه صدقة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_sulama.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 26
+  },
+  {
+   "id": "hadith_birr",
+   "title": "البر حسن الخلق",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_birr.json",
+   "nodes": 8,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 27
+  },
+  {
+   "id": "hadith_sunna",
+   "title": "عليكم بسنتي وسنة الخلفاء الراشدين",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_sunna.json",
+   "nodes": 9,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 28
   }
  ]
 }
