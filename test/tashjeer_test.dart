@@ -76,6 +76,19 @@ void main() {
     }
   });
 
+  test('الآجرومية: in Ibn Ajurrum’s order; the edition’s note numbers are gone', () {
+    final w = TashjeerTree.fromJson(read('assets/knowledge_trees/tashjeer_ajurrumiyya.json'));
+    expect(w.root.quote, startsWith('الكلامُ: هو اللفظُ المُرَكَّبُ المُفيدُ بالوَضْع'));
+    expect(w.root.children.map((c) => c.id), ['kalam', 'irab', 'murabat', 'afal', 'marfuat', 'mansubat', 'makhfudat']);
+    expect(w.byId['irab']!.children.map((c) => c.title), ['الرفع وعلاماته', 'النصب وعلاماته', 'الخفض وعلاماته', 'الجزم وعلاماته']);
+    expect(w.byId['nasb']!.children.length, 5);
+    for (final n in w.byId.values) {
+      // «أنواع١:» — a variant-reading note number — must not reach the matn.
+      expect(n.quote, isNot(matches(RegExp(r'[ء-ْ][٠-٩]'))), reason: n.id);
+      expect(n.locator, matches(RegExp(r'^ص \d+$')), reason: n.id);
+    }
+  });
+
   test('the view draws three levels; deeper branches are counted, not drawn', () {
     final v = TashjeerView.of(nukhba.root);
     var maxDepth = 0, drawn = 0, hidden = 0;

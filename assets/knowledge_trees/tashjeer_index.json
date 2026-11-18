@@ -27,6 +27,15 @@
    "nodes": 70,
    "source": "الورقات في أصول الفقه",
    "author": "إمام الحرمين أبو المعالي عبد الملك بن عبد الله الجويني (ت 478هـ)"
+  },
+  {
+   "id": "ajurrumiyya",
+   "title": "الآجرومية",
+   "science": "nahw",
+   "asset": "assets/knowledge_trees/tashjeer_ajurrumiyya.json",
+   "nodes": 62,
+   "source": "متن الآجرومية",
+   "author": "أبو عبد الله محمد بن محمد بن داود الصنهاجي، ابن آجُرُّوم (ت 723هـ)"
   }
  ]
 }
