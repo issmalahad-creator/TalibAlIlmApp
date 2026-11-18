@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/basic_translations.dart';
+import 'language_preference_service.dart';
+
 /// App-wide text-size preference — 100_IDEAS_FOR_IMPROVEMENT.md #6, useful
 /// for older users. `ValueNotifier` (not the static-cache-only pattern
 /// `LanguagePreferenceService`/`CalendarPreferenceService` use) since this
@@ -13,9 +16,14 @@ class TextScalePreferenceService {
   /// Presets, not a free slider — a slider invites false precision for
   /// something that only needs "a bit bigger"/"a bit smaller".
   static const presets = [0.85, 1.0, 1.15, 1.3];
-  // Not `const`: Dart disallows `double` keys in const maps (no primitive
-  // equality guarantee), so this is a plain final map instead.
-  static final presetLabels = {0.85: 'صغير', 1.0: 'عادي', 1.15: 'كبير', 1.3: 'أكبر'};
+  static const _labelKeys = ['ts_small', 'ts_normal', 'ts_large', 'ts_larger'];
+
+  /// The preset's name in the UI language («صغير / Small …»).
+  static String label(double scale, [String? lang]) {
+    final i = presets.indexOf(scale);
+    if (i < 0) return '${(scale * 100).round()}%';
+    return basicText(_labelKeys[i], lang ?? LanguagePreferenceService.currentLanguage);
+  }
 
   static final ValueNotifier<double> scaleNotifier = ValueNotifier(defaultScale);
 

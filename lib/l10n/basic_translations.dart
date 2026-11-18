@@ -5730,6 +5730,32 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'قرآن میں مادہ «{r}» — {n} آیات', 'tr': 'Kur’an’da «{r}» kökü — {n} ayet', 'id': 'Akar «{r}» dalam Al-Qur’an — {n} ayat', 'bn': 'কুরআনে «{r}» মূলধাতু — {n}টি আয়াত', 'ha': 'Tushen «{r}» a cikin Alƙur’ani — ayoyi {n}',
     'so': 'Xididka «{r}» ee Quraanka — {n} aayadood', 'fa': 'ریشه «{r}» در قرآن — {n} آیه', 'ms': 'Akar «{r}» dalam al-Quran — {n} ayat',
   },
+  // 2026-11-18: حجم الخط في قائمة المصحف (KHATM grain 7) + ترجمة أسماء الأحجام.
+  'ts_small': {
+    'ar': 'صغير', 'en': 'Small', 'am': 'ትንሽ', 'fr': 'Petit', 'sw': 'Ndogo',
+    'ur': 'چھوٹا', 'tr': 'Küçük', 'id': 'Kecil', 'bn': 'ছোট', 'ha': 'Ƙarami',
+    'so': 'Yar', 'fa': 'کوچک', 'ms': 'Kecil',
+  },
+  'ts_normal': {
+    'ar': 'عادي', 'en': 'Normal', 'am': 'መደበኛ', 'fr': 'Normal', 'sw': 'Kawaida',
+    'ur': 'عام', 'tr': 'Normal', 'id': 'Normal', 'bn': 'সাধারণ', 'ha': 'Na yau da kullum',
+    'so': 'Caadi', 'fa': 'معمولی', 'ms': 'Biasa',
+  },
+  'ts_large': {
+    'ar': 'كبير', 'en': 'Large', 'am': 'ትልቅ', 'fr': 'Grand', 'sw': 'Kubwa',
+    'ur': 'بڑا', 'tr': 'Büyük', 'id': 'Besar', 'bn': 'বড়', 'ha': 'Babba',
+    'so': 'Weyn', 'fa': 'بزرگ', 'ms': 'Besar',
+  },
+  'ts_larger': {
+    'ar': 'أكبر', 'en': 'Larger', 'am': 'በጣም ትልቅ', 'fr': 'Plus grand', 'sw': 'Kubwa zaidi',
+    'ur': 'زیادہ بڑا', 'tr': 'Daha büyük', 'id': 'Lebih besar', 'bn': 'আরও বড়', 'ha': 'Mafi girma',
+    'so': 'Ka weyn', 'fa': 'بزرگ‌تر', 'ms': 'Lebih besar',
+  },
+  'mushaf_font_size_hint': {
+    'ar': 'للتفسير والترجمة ولوحة الكلمة وكل نصوص التطبيق. صفحة المصحف تُكبَّر بإصبعين.', 'en': 'For tafsir, translations, the word panel and all app text. Pinch to enlarge the mushaf page.', 'am': 'ለተፍሲር፣ ለትርጉም፣ ለቃል ፓነል እና ለሁሉም የመተግበሪያ ጽሑፍ። የሙስሐፍ ገጹን ለማጉላት በሁለት ጣቶች ይዘርጉ።', 'fr': 'Pour le tafsir, les traductions, le panneau des mots et tout le texte de l\'application. Pincez pour agrandir la page du mushaf.', 'sw': 'Kwa tafsiri, tarjuma, paneli ya neno na maandishi yote ya programu. Bana kwa vidole viwili kukuza ukurasa wa msahafu.',
+    'ur': 'تفسیر، ترجمہ، لفظ کے پینل اور ایپ کی تمام عبارتوں کے لیے۔ مصحف کا صفحہ دو انگلیوں سے بڑا کریں۔', 'tr': 'Tefsir, meal, kelime paneli ve uygulamadaki tüm metinler için. Mushaf sayfasını iki parmakla büyütün.', 'id': 'Untuk tafsir, terjemahan, panel kata, dan semua teks aplikasi. Cubit dengan dua jari untuk memperbesar halaman mushaf.', 'bn': 'তাফসির, অনুবাদ, শব্দ প্যানেল ও অ্যাপের সব লেখার জন্য। মুসহাফের পৃষ্ঠা দুই আঙুলে বড় করুন।', 'ha': 'Don tafsiri, fassara, allon kalma da duk rubutun manhaja. Yi amfani da yatsu biyu don ƙara girman shafin Mushafi.',
+    'so': 'Tafsiirka, tarjumaadda, guddiga erayga iyo dhammaan qoraalka barnaamijka. Labo farood ku weyneey bogga Mushafka.', 'fa': 'برای تفسیر، ترجمه، پنل واژه و همه متن‌های برنامه. صفحه مصحف را با دو انگشت بزرگ کنید.', 'ms': 'Untuk tafsir, terjemahan, panel perkataan dan semua teks aplikasi. Cubit dengan dua jari untuk membesarkan halaman mushaf.',
+  },
   // 2026-11-18: تحميل التلاوات R5c (recitation_downloads_screen.dart).
   'rdl_title': {
     'ar': 'تحميل التلاوات', 'en': 'Download recitations', 'am': 'ቅራኣቶችን አውርድ', 'fr': 'Télécharger les récitations', 'sw': 'Pakua visomo',

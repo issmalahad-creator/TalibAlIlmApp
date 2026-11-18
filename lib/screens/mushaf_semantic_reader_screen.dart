@@ -21,6 +21,7 @@ import '../repositories/reading_days_repository.dart';
 import 'reading_days_screen.dart';
 import 'recitation_downloads_screen.dart';
 import '../repositories/quran_corpus_repository.dart';
+import '../services/text_scale_preference_service.dart';
 import '../services/screen_awake.dart';
 import '../services/boot/boot_scheduler.dart';
 import '../services/mushaf/tajweed_svg.dart';
@@ -1537,6 +1538,55 @@ class _MushafSemanticReaderScreenState
                     ]),
                   ),
                   div,
+                  // «حجم الخط» — the app-wide text size (tafsir, translations,
+                  // the word panel); the page itself is pinch-zoomed.
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+                    child: Row(
+                      children: [
+                        Icon(Icons.format_size_rounded, size: 22, color: iconC),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Text(
+                            basicText('font_size_label', lang),
+                            style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: fg),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 6, 20, 4),
+                    child: Row(
+                      key: const ValueKey('mushaf_font_size'),
+                      children: [
+                        for (final sc in TextScalePreferenceService.presets)
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 3),
+                              child: _sizePill(
+                                TextScalePreferenceService.label(sc, lang),
+                                sc,
+                                TextScalePreferenceService.scaleNotifier.value == sc,
+                                fg,
+                                () async {
+                                  await TextScalePreferenceService.setScale(sc);
+                                  setSheet(() {});
+                                },
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                    child: Text(
+                      basicText('mushaf_font_size_hint', lang),
+                      style: TextStyle(fontSize: 12, height: 1.5, color: fg.withValues(alpha: 0.6)),
+                    ),
+                  ),
+                  div,
                   tile(
                     Icons.travel_explore_rounded,
                     basicText('ql_topic_index_title', lang),
@@ -2092,6 +2142,42 @@ class _MushafSemanticReaderScreenState
       ),
     );
   }
+
+  /// One «حجم الخط» choice: the label drawn at its own size, so the
+  /// difference shows before it is chosen.
+  Widget _sizePill(String label, double scale, bool selected, Color fg, VoidCallback onTap) => InkWell(
+    borderRadius: BorderRadius.circular(12),
+    onTap: onTap,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: selected ? MushafChrome.brown.withValues(alpha: 0.12) : null,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: selected ? MushafChrome.brown : MushafChrome.line(false), width: selected ? 2 : 1),
+      ),
+      child: SizedBox(
+        height: 44,
+        child: Center(
+          child: MediaQuery.withNoTextScaling(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 13 * scale,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                    color: fg,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 
   /// The slim player shown while the chrome is hidden (R5b): play/pause,
   /// the ayah being recited, how far into this page, ✕.

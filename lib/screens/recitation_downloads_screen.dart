@@ -132,9 +132,12 @@ class _RecitationDownloadsScreenState extends State<RecitationDownloadsScreen> {
 
   static String _size(int bytes) {
     final mb = bytes / (1024 * 1024);
-    // An LTR isolate, so «12.2 MB» never reads «MB 12.2» in Arabic text.
+    // Left-to-right marks on both sides: the number then joins «MB» in one
+    // LTR run, so «12.2 MB» never reads «MB 12.2» in Arabic text. (An
+    // LRI/PDI isolate did not do it on the device.)
     final v = mb >= 1 ? '${mb.toStringAsFixed(1)} MB' : '${(bytes / 1024).ceil()} KB';
-    return '${String.fromCharCode(0x2066)}$v${String.fromCharCode(0x2069)}';
+    final lrm = String.fromCharCode(0x200E);
+    return '$lrm$v$lrm';
   }
 
   String _surahLabel(QuranSurah s) => '${s.number}. ${s.name}';

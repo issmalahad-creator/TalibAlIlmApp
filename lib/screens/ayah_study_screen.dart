@@ -387,7 +387,7 @@ class _AyahStudyScreenState extends State<AyahStudyScreen> {
             children: TextScalePreferenceService.presets.map((scale) {
               final selected = TextScalePreferenceService.scaleNotifier.value == scale;
               return ChoiceChip(
-                label: Text(TextScalePreferenceService.presetLabels[scale] ?? '$scale'),
+                label: Text(TextScalePreferenceService.label(scale)),
                 selected: selected,
                 onSelected: (_) {
                   TextScalePreferenceService.setScale(scale);
