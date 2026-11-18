@@ -33,6 +33,8 @@ class TashjeerNode implements KnowledgeTreeNode {
     required this.quote,
     required this.locator,
     required this.sourceRefId,
+    this.kind,
+    this.opens = const [],
   });
 
   @override
@@ -51,6 +53,17 @@ class TashjeerNode implements KnowledgeTreeNode {
   final String quote;
   final String locator;
   final String sourceRefId;
+
+  /// A grouping heading of ours, with no quote of its own («ألفاظه وحدود معناها»).
+  bool get isHeading => quote.isEmpty;
+
+  /// JAWAMI_AL_KALIM_DESIGN.md §3: qism (a division he states) · qawl (a
+  /// view he reports, attributed) · manzila (its standing) · isnad. Null in
+  /// the matn trees.
+  final String? kind;
+
+  /// Trees this node opens — «مدار الدين» → the hadiths an imam named.
+  final List<String> opens;
 
   @override
   final List<TashjeerNode> children = [];
@@ -98,6 +111,8 @@ class TashjeerTree {
         quote: r['quote'] as String,
         locator: r['locator'] as String,
         sourceRefId: r['source_ref_id'] as String,
+        kind: r['kind'] as String?,
+        opens: [for (final o in (r['opens'] as List? ?? const [])) o as String],
       );
     }
     for (final r in rows) {
@@ -160,7 +175,7 @@ class TashjeerView implements KnowledgeTreeNode {
 
 /// One row of `assets/knowledge_trees/tashjeer_index.json`.
 class TashjeerIndexEntry {
-  const TashjeerIndexEntry({required this.id, required this.title, required this.science, required this.asset, required this.nodes, required this.source, required this.author});
+  const TashjeerIndexEntry({required this.id, required this.title, required this.science, required this.asset, required this.nodes, required this.source, required this.author, this.hadith});
 
   final String id;
   final String title;
@@ -170,6 +185,9 @@ class TashjeerIndexEntry {
   final String source;
   final String author;
 
+  /// The hadith number (Nawawi/Ibn Rajab) a «جوامع الكلم» tree explains.
+  final int? hadith;
+
   factory TashjeerIndexEntry.fromJson(Map<String, dynamic> j) => TashjeerIndexEntry(
     id: j['id'] as String,
     title: j['title'] as String,
@@ -178,5 +196,6 @@ class TashjeerIndexEntry {
     nodes: (j['nodes'] as num).toInt(),
     source: j['source'] as String,
     author: j['author'] as String,
+    hadith: (j['hadith'] as num?)?.toInt(),
   );
 }

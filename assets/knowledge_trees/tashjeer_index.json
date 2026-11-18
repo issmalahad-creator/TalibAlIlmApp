@@ -36,6 +36,45 @@
    "nodes": 62,
    "source": "متن الآجرومية",
    "author": "أبو عبد الله محمد بن محمد بن داود الصنهاجي، ابن آجُرُّوم (ت 723هـ)"
+  },
+  {
+   "id": "jawami_madar",
+   "title": "ما يدور عليه الدين",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_jawami_madar.json",
+   "nodes": 6,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)"
+  },
+  {
+   "id": "hadith_niyyat",
+   "title": "إنما الأعمال بالنيات",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_niyyat.json",
+   "nodes": 26,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 1
+  },
+  {
+   "id": "hadith_ihdath",
+   "title": "من أحدث في أمرنا هذا ما ليس منه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ihdath.json",
+   "nodes": 12,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 5
+  },
+  {
+   "id": "hadith_halal",
+   "title": "الحلال بيّن والحرام بيّن",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_halal.json",
+   "nodes": 20,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 6
   }
  ]
 }

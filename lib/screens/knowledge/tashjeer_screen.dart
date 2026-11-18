@@ -176,6 +176,11 @@ class _TashjeerScreenState extends State<TashjeerScreen> {
                 label: Text(_t('tsj_open_branch')),
               ),
             ],
+            if (n.kind != null) ...[
+              const SizedBox(height: 8),
+              Align(alignment: AlignmentDirectional.centerStart, child: _KindChip(kind: n.kind!, lang: _lang)),
+            ],
+            if (!n.isHeading) ...[
             const SizedBox(height: 14),
             Container(
               key: const ValueKey('tsj_quote'),
@@ -189,7 +194,7 @@ class _TashjeerScreenState extends State<TashjeerScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _t('tsj_from_matn'),
+                    _t(t.science == 'jawami' ? 'tsj_from_sharh' : 'tsj_from_matn'),
                     style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, fontWeight: FontWeight.w700),
                   ),
                   Text('«${n.quote}»', textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 16, height: 1.85)),
@@ -201,6 +206,38 @@ class _TashjeerScreenState extends State<TashjeerScreen> {
                 ],
               ),
             ),
+            ],
+            if (n.opens.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              Text(_t('tsj_open_hadith_tree'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 6),
+              FutureBuilder<List<TashjeerIndexEntry>>(
+                future: TashjeerRepository().index(),
+                builder: (_, snap) {
+                  final byId = {for (final e in snap.data ?? const <TashjeerIndexEntry>[]) e.id: e};
+                  return Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final id in n.opens)
+                        if (byId[id] != null)
+                          ActionChip(
+                            key: ValueKey('tsj_opens_$id'),
+                            avatar: const Icon(Icons.account_tree_outlined, size: 18),
+                            label: Text(byId[id]!.title),
+                            onPressed: () {
+                              Navigator.pop(ctx);
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => TashjeerScreen(asset: byId[id]!.asset)),
+                              );
+                            },
+                          ),
+                    ],
+                  );
+                },
+              ),
+            ],
             if (n.children.isNotEmpty) ...[
               const SizedBox(height: 16),
               Text(
@@ -217,6 +254,38 @@ class _TashjeerScreenState extends State<TashjeerScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// What kind of node this is, in the student's words (JAWAMI_AL_KALIM_DESIGN
+/// §3): a division the scholar states, a view he reports (attributed), the
+/// hadith's standing, or its isnad.
+class _KindChip extends StatelessWidget {
+  const _KindChip({required this.kind, required this.lang});
+  final String kind;
+  final String lang;
+
+  @override
+  Widget build(BuildContext context) {
+    final (icon, color) = switch (kind) {
+      'qawl' => (Icons.format_quote_rounded, const Color(0xFF8A5A00)),
+      'manzila' => (Icons.star_outline_rounded, _gold),
+      'isnad' => (Icons.link_rounded, AppColors.textMuted),
+      _ => (Icons.call_split_rounded, _ink),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 15, color: color),
+        const SizedBox(width: 5),
+        Text(basicText('tsj_kind_$kind', lang), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: color)),
+      ]),
     );
   }
 }

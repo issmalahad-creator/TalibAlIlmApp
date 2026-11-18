@@ -89,6 +89,55 @@ void main() {
     }
   });
 
+  // T3 «جوامع الكلم» (JAWAMI_AL_KALIM_DESIGN.md J1–J3): Ibn Rajab's words only.
+  test('جوامع الكلم: Ibn Rajab verbatim with volume+page; the editor’s headings and notes never reach a quote', () {
+    final index = [
+      for (final r in (read('assets/knowledge_trees/tashjeer_index.json')['trees'] as List).cast<Map<String, dynamic>>())
+        TashjeerIndexEntry.fromJson(r),
+    ];
+    final jawami = index.where((e) => e.science == 'jawami').toList();
+    expect(jawami.map((e) => e.id), ['jawami_madar', 'hadith_niyyat', 'hadith_ihdath', 'hadith_halal']);
+    expect({for (final e in jawami.skip(1)) e.id: e.hadith}, {'hadith_niyyat': 1, 'hadith_ihdath': 5, 'hadith_halal': 6});
+    final ids = {for (final e in index) e.id};
+    for (final e in jawami) {
+      final t = TashjeerTree.fromJson(read(e.asset));
+      for (final n in t.byId.values) {
+        expect(const {null, 'qism', 'qawl', 'manzila', 'isnad'}, contains(n.kind), reason: n.id);
+        for (final o in n.opens) {
+          expect(ids, contains(o), reason: '${n.id} opens $o');
+        }
+        if (n.isHeading) {
+          expect(n.children, isNotEmpty, reason: 'a heading groups something: ${n.id}');
+          continue;
+        }
+        expect(n.locator, matches(RegExp(r'^ج1 ص \d+$')), reason: n.id);
+        expect(n.quote, isNot(contains('(^')), reason: n.id); // the editor's note marks
+        expect(n.quote, isNot(contains('[تخريج')), reason: n.id); // the editor's headings
+        expect(n.quote, isNot(contains('&quot;')), reason: n.id);
+      }
+    }
+    final madar = TashjeerTree.fromJson(read('assets/knowledge_trees/tashjeer_jawami_madar.json'));
+    final ahmad = madar.byId['ahmad']!;
+    expect(ahmad.quote, contains('أصول الإسلام على ثلاثة أحاديث'));
+    expect(ahmad.opens, ['hadith_niyyat', 'hadith_ihdath', 'hadith_halal']);
+    final niyyat = TashjeerTree.fromJson(read('assets/knowledge_trees/tashjeer_hadith_niyyat.json'));
+    // His own division of deeds done for other than Allah, in his order.
+    expect(niyyat.byId['ghayr_allah']!.children.map((c) => c.id), ['riya_mahd', 'riya_shirk', 'ghayr_riya', 'tara', 'thana']);
+    // Views he reports stay attributed: «كثير من المتأخرين» / «الجمهور».
+    expect(niyyat.byId['mutaakhkhirun']!.quote, contains('من المتأخرين'));
+    expect(niyyat.byId['umum']!.quote, contains('الجمهور'));
+  });
+
+  test('no honorific ligature the fonts cannot draw (they show as a box) — only ﷺ', () {
+    final index = (read('assets/knowledge_trees/tashjeer_index.json')['trees'] as List).cast<Map<String, dynamic>>();
+    for (final r in index) {
+      final raw = File(r['asset'] as String).readAsStringSync();
+      for (final c in raw.runes) {
+        if (c >= 0xFD3E && c <= 0xFDFF && c != 0xFDFA) fail('${r['id']}: U+${c.toRadixString(16)} left in a quote');
+      }
+    }
+  });
+
   test('the view draws three levels; deeper branches are counted, not drawn', () {
     final v = TashjeerView.of(nukhba.root);
     var maxDepth = 0, drawn = 0, hidden = 0;

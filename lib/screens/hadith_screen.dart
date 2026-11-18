@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/basic_translations.dart';
+import '../models/tashjeer.dart';
 import '../repositories/hadith_repository.dart';
+import '../repositories/tashjeer_repository.dart';
 import '../repositories/milestone_repository.dart';
 import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/celebration_overlay.dart';
 import 'hadith_quiz_screen.dart';
+import 'knowledge/tashjeer_screen.dart';
 import '../widgets/loading_view.dart';
 
 /// This screen's strings — `basicText` in the current app language.
@@ -27,6 +30,9 @@ class _HadithScreenState extends State<HadithScreen> {
   final _repo = HadithRepository();
   final _milestoneRepo = MilestoneRepository();
   List<NawawiHadith> _hadiths = [];
+
+  /// «شجرة الحديث» (جوامع الكلم) by hadith number — only those built.
+  Map<int, TashjeerIndexEntry> _trees = const {};
   bool _loading = true;
 
   @override
@@ -38,9 +44,14 @@ class _HadithScreenState extends State<HadithScreen> {
   Future<void> _load() async {
     setState(() => _loading = true);
     final hadiths = await _repo.all();
+    Map<int, TashjeerIndexEntry> trees = const {};
+    try {
+      trees = {for (final e in await TashjeerRepository().index()) if (e.hadith != null) e.hadith!: e};
+    } catch (_) {}
     if (!mounted) return;
     setState(() {
       _hadiths = hadiths;
+      _trees = trees;
       _loading = false;
     });
   }
@@ -105,6 +116,18 @@ class _HadithScreenState extends State<HadithScreen> {
                                   children: [
                                     Text(h.text, textAlign: TextAlign.right, style: const TextStyle(fontSize: 15, height: 1.8)),
                                     const SizedBox(height: 12),
+                                    if (_trees[h.id] != null) ...[
+                                      OutlinedButton.icon(
+                                        key: ValueKey('hadith_tree_${h.id}'),
+                                        onPressed: () => Navigator.push(
+                                          context,
+                                          MaterialPageRoute(builder: (_) => TashjeerScreen(asset: _trees[h.id]!.asset)),
+                                        ),
+                                        icon: const Icon(Icons.account_tree_outlined, size: 18),
+                                        label: Text(_t('tsj_hadith_tree')),
+                                      ),
+                                      const SizedBox(height: 8),
+                                    ],
                                     if (!h.memorized)
                                       OutlinedButton(onPressed: () => _markMemorized(h), child: Text(_t('x_memorized_it'), style: TextStyle(fontSize: 12))),
                                   ],

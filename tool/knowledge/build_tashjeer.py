@@ -15,6 +15,7 @@ assets/knowledge_trees/tashjeer_index.json.
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -34,6 +35,17 @@ VERSION = 1
 #   end     — None: to the sentence end (. ؛ ؟); else up to and including
 #             this text. A quote that stops mid-sentence ends in «…».
 # ---------------------------------------------------------------------------
+JAMI_ULUM = {
+    "id": "src:jami_al_ulum",
+    "name": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+    "edition": "turath.io #10443 — ت محمد الأحمدي أبو النور",
+    "url": "https://app.turath.io/book/10443",
+    "license": "public-domain",
+    "notes": "كلام ابن رجب حرفيًّا بالجزء والصفحة. العناوين بين المعقوفين في هذه الطبعة وحواشيها وأرقامها "
+             "«(^١)» من المحقق، فلا تُنقل؛ عناوين العقد وصف لا اقتباس.",
+}
+
 TREES = {
     "nukhba": {
         "title": "نخبة الفكر",
@@ -378,6 +390,151 @@ TREES = {
             ("bil_idafa", "makhfudat", "أقسامه", "المخفوض بالإضافة", "وأما ما يخفض بالإضافة", "وما يقدر بمن"),
         ],
     },
+    # ── جوامع الكلم (JAWAMI_AL_KALIM_DESIGN.md) — Ibn Rajab, «جامع العلوم والحكم».
+    # One book, one cache; each tree reads only its own pages. Titles are ours
+    # (the edition's bracketed headings are the editor's); every quote is his.
+    "jawami_madar": {
+        "title": "ما يدور عليه الدين",
+        "science": "jawami",
+        "book_id": 10443,
+        "cache": "jami_ulum",
+        "pages": (52, 58),
+        "footnotes": True,
+        "locator_prefix": "ج1 ",
+        "source": JAMI_ULUM,
+        "nodes": [
+            ("madar", None, None, "ما يدور عليه الدين", "وهذا الحديث أحد الأحاديث التي يدور الدين عليها", None,
+             {"kind": "manzila"}),
+            ("ahmad", "madar", "أقوال الأئمة في", "الإمام أحمد: أصول الإسلام ثلاثة", "وعن الإمام أحمد", "والحرام بين",
+             {"kind": "qawl", "opens": ["hadith_niyyat", "hadith_ihdath", "hadith_halal"]}),
+            ("ishaq", "madar", "أقوال الأئمة في", "إسحاق بن راهويه: أربعة من أصول الدين", "وعن إسحاق بن راهويه", "من أصول الدين",
+             {"kind": "qawl", "opens": ["hadith_niyyat", "hadith_halal", "hadith_ihdath"]}),
+            ("abu_dawud", "madar", "أقوال الأئمة في", "أبو داود: مدار السنن على أربعة", "وعن أبي داود قال", "على أربعة أحاديث",
+             {"kind": "qawl", "opens": ["hadith_halal", "hadith_niyyat"]}),
+            ("abu_ubayd", "madar", "أقوال الأئمة في", "أبو عبيد: أمر الآخرة وأمر الدنيا", "وروى عثمان بن سعيد عن أبي عبيد", "ويدخلان في كل باب",
+             {"kind": "qawl", "opens": ["hadith_ihdath", "hadith_niyyat"]}),
+            ("shafii", "madar", "أقوال الأئمة في", "الشافعي: ثلث العلم", "فروي عن الشافعي أنه قال", "من الفقه",
+             {"kind": "qawl", "opens": ["hadith_niyyat"]}),
+        ],
+    },
+    "hadith_niyyat": {
+        "title": "إنما الأعمال بالنيات",
+        "science": "jawami",
+        "hadith": 1,
+        "book_id": 10443,
+        "cache": "jami_ulum",
+        "pages": (51, 85),
+        "footnotes": True,
+        "locator_prefix": "ج1 ",
+        "source": JAMI_ULUM,
+        "nodes": [
+            ("niyyat", None, None, "إنما الأعمال بالنيات", "عن أمير المؤمنين", "إلى ما هاجر إليه"),
+            ("manzila", "niyyat", "مباحثه", "منزلته", "وهذا الحديث أحد الأحاديث التي يدور الدين عليها", None, {"kind": "manzila"}),
+            ("ibn_mahdi", "manzila", "أقوال الأئمة في", "عبد الرحمن بن مهدي", "ولهذا قال عبد الرحمن بن مهدي", None, {"kind": "qawl"}),
+            ("shafii", "manzila", "أقوال الأئمة في", "الشافعي", "فروي عن الشافعي أنه قال", "من الفقه", {"kind": "qawl"}),
+            ("abu_ubayd", "manzila", "أقوال الأئمة في", "أبو عبيد", "وروى عثمان بن سعيد عن أبي عبيد", "ويدخلان في كل باب", {"kind": "qawl"}),
+            ("isnad", "niyyat", "مباحثه", "إسناده وصحته", "هذا الحديث تفرد بروايته يحيى بن سعيد", "عن عمر بن الخطاب", {"kind": "isnad"}),
+            ("sihha", "isnad", "مباحثه", "تلقّي الأمة له", "واتفق العلماء على صحته", "وتلقيه بالقبول", {"kind": "isnad"}),
+            ("alfaz", "niyyat", "مباحثه", "ألفاظه وحدود معناها", None, None),
+            ("j1", "alfaz", "جمله", "«إنما الأعمال بالنيات»", "وكلاهما يقتضي الحصر على الصحيح", None),
+            ("mutaakhkhirun", "j1", "أقوال العلماء في", "تقديرها: صحيحة أو مقبولة بالنيات", "(فكثير من المتأخرين يزعم", "المفتقرة إلى النية",
+             {"kind": "qawl"}),
+            ("umum", "j1", "أقوال العلماء في", "على عمومها في كل عمل", "وقال آخرون: بل الأعمال هنا على عمومها", "جمهور المتقدمين",
+             {"kind": "qawl"}),
+            ("ihtimal", "j1", "أقوال العلماء في", "صالحة أو فاسدة بحسب النيات", "ويحتمل أن يكون التقدير", "أو غير مثاب عليها",
+             {"kind": "qawl"}),
+            ("j2", "alfaz", "جمله", "«وإنما لكل امرئ ما نوى»", "وليس هذا تكريرا محضا للجملة الأولى", "بحسب نيته الفاسدة."),
+            ("niyya", "alfaz", "جمله", "النية في كلام العلماء", "والنية في كلام العلماء تقع بمعنيين", "بمعنيين"),
+            ("tamyiz_ibadat", "niyya", "أقسامه", "تمييز العبادات بعضها من بعض", "أحدهما: بمعنى تمييز العبادات", "ونحو ذلك.",
+             {"kind": "qism"}),
+            ("tamyiz_maqsud", "niyya", "أقسامه", "تمييز المقصود بالعمل", "والمعنى الثاني: بمعنى تمييز المقصود بالعمل", "أم الله وغيره؟",
+             {"kind": "qism"}),
+            ("j3", "alfaz", "جمله", "«فمن كانت هجرته…»", "لما ذكر -ﷺ- أن الأعمال بحسب النيات", "على حذو هذا المثال."),
+            ("hijra_asl", "j3", "مباحثه", "أصل الهجرة", "وأصل الهجرة: هجران بلد الشرك", "والمقاصد بها."),
+            ("hijra_lillah", "j3", "أقسامه", "من هاجر حبًّا لله ورسوله", "فمن هاجر إلى دار الإسلام", "إلى الله ورسوله حقا.",
+             {"kind": "qism"}),
+            ("hijra_dunya", "j3", "أقسامه", "من هاجر لدنيا أو امرأة", "ومن كانت هجرته من دار الشرك", "وليس واحد منهما بمهاجر.",
+             {"kind": "qism"}),
+            ("ghayr_allah", "niyyat", "مباحثه", "العمل لغير الله", "واعلم أن العمل لغير الله أقسام", "أقسام"),
+            ("riya_mahd", "ghayr_allah", "أقسامه", "رياء محض", "فتارة يكون رياء محضا", "لغرض دنيوي", {"kind": "qism"}),
+            ("riya_shirk", "ghayr_allah", "أقسامه", "لله ويشاركه الرياء من أصله", "وتارة يكون العمل لله، ويشاركه الرياء",
+             "على بطلانه وحبوطه أيضا.", {"kind": "qism"}),
+            ("ghayr_riya", "ghayr_allah", "أقسامه", "تخالطه نية غير الرياء", "فإن خالط نية الجهاد", "ولم يبطل بالكلية.",
+             {"kind": "qism"}),
+            ("tara", "ghayr_allah", "أقسامه", "لله ثم طرأ عليه الرياء", "وأما إن كات أصل العمل لله", "عن الحسن البصري وغيره.",
+             {"kind": "qism"}),
+            ("thana", "ghayr_allah", "أقسامه", "لله خالصًا ثم أُلقي له الثناء", "فأما إذا عمل لله خالصا", "لم يضره ذلك.",
+             {"kind": "qism"}),
+        ],
+    },
+    "hadith_ihdath": {
+        "title": "من أحدث في أمرنا هذا ما ليس منه",
+        "science": "jawami",
+        "hadith": 5,
+        "book_id": 10443,
+        "cache": "jami_ulum",
+        "pages": (178, 194),
+        "footnotes": True,
+        "locator_prefix": "ج1 ",
+        "source": JAMI_ULUM,
+        "nodes": [
+            ("ihdath", None, None, "من أحدث في أمرنا هذا ما ليس منه", "عن أم المؤمنين: أم عبد الله", "عليه أمرنا فهو رد"),
+            ("manzila", "ihdath", "مباحثه", "منزلته", "وهذا الحديث أصل عظيم من أصول الإسلام", "للأعمال في ظاهرها", {"kind": "manzila"}),
+            ("isnad", "ihdath", "مباحثه", "إسناده", "هذا الحديث خرجاه في الصحيحين", "ومعناها متقارب", {"kind": "isnad"}),
+            ("alfaz", "ihdath", "مباحثه", "ألفاظه وحدود معناها", None, None),
+            ("mantuq", "alfaz", "جمله", "منطوقه ومفهومه", "فهذا الحديث يدل بمنطوقه", "فهو غير مردود."),
+            ("amruna", "alfaz", "جمله", "«ليس عليه أمرنا»", "وقوله \"ليس عليه أمرنا\" إشارة", "فهو مقبول"),
+            ("aqsam", "ihdath", "مباحثه", "الأعمال قسمان", "والأعمال قسمان: عبادات ومعاملات", None, {"kind": "qism"}),
+            ("ibadat_kharij", "aqsam", "أقسامه", "عبادة خارجة عن الشرع بالكلية", "فأما العبادات فما كان منها خارجا",
+             "ورسوله بالكلية", {"kind": "qism"}),
+            ("ibadat_khalt", "aqsam", "أقسامه", "عمل مشروع أُدخل فيه ما ليس منه", "وأما من عمل عملا أصله مشروع",
+             "أو إدخاله ما أدخل فيه", {"kind": "qism"}),
+            ("ibadat_badal", "aqsam", "أقسامه", "مأمور به أُبدل بمنهي عنه", "وقد يبدل بعض ما يؤمر به في العبادة",
+             "أو صلى في بقعة غصب", {"kind": "qism"}),
+            ("muamalat", "aqsam", "أقسامه", "المعاملات", "وأما المعاملات كالعقود والفسوخ", "لا ينتقل به الملك", {"kind": "qism"}),
+            ("aqrab", "muamalat", "مباحثه", "الأقرب: حق الله وحق الآدمي", "والأقرب", "فله الفسخ.", {"kind": "qawl"}),
+        ],
+    },
+    "hadith_halal": {
+        "title": "الحلال بيّن والحرام بيّن",
+        "science": "jawami",
+        "hadith": 6,
+        "book_id": 10443,
+        "cache": "jami_ulum",
+        "pages": (195, 217),
+        "footnotes": True,
+        "locator_prefix": "ج1 ",
+        "source": JAMI_ULUM,
+        "nodes": [
+            ("halal", None, None, "الحلال بيّن والحرام بيّن", "عن أبي عبد الله: النعمان بن بشير", "ألا وهي القلب"),
+            ("isnad", "halal", "مباحثه", "إسناده", "هذا الحديث صحيح متفق على صحته", "أصح أحاديث الباب.", {"kind": "isnad"}),
+            ("alfaz", "halal", "مباحثه", "ألفاظه وحدود معناها", None, None),
+            ("j1", "alfaz", "جمله", "«الحلال بيّن والحرام بيّن وبينهما أمور مشتبهات»", "معناه: أن الحلال المحض بين",
+             "من أي القسمين هي."),
+            ("halal_mahd", "j1", "أقسامه", "الحلال المحض", "فأما الحلال المحض فمثل", "أو غنيمة.", {"kind": "qism"}),
+            ("haram_mahd", "j1", "أقسامه", "الحرام المحض", "والحرام المحض مثل", "ونحو ذلك.", {"kind": "qism"}),
+            ("mushtabih", "j1", "أقسامه", "المشتبه", "وأما المشتبه فمثل", "ونحو ذلك", {"kind": "qism"}),
+            ("j2", "alfaz", "جمله", "«لا يعلمهن كثير من الناس»", "وكلام النبي - ﷺ - يدل على أن هذه المشتبهات", "نوعان"),
+            ("tawaqquf", "j2", "أقسامه", "من يتوقف فيها لاشتباهها عليه", "أحدهما: من يتوقف فيها", "لاشتباهها عليه.",
+             {"kind": "qism"}),
+            ("itiqad", "j2", "أقسامه", "من يعتقدها على غير ما هي عليه", "والثاني: من يعتقدها على غير ما هي عليه", None,
+             {"kind": "qism"}),
+            ("j3", "alfaz", "جمله", "«فمن اتقى الشبهات… ومن وقع في الشبهات…»", "قسم الناس في الأمور المشتبهة إلى قسمين", None),
+            ("alim", "j3", "أقسامه", "العالم بها المتبع لعلمه", "فأما من كان عالما بها", "أفضل الأقسام الثلاثة",
+             {"kind": "qism"}),
+            ("ittaqa", "j3", "أقسامه", "من يتقيها لاشتباهها عليه", "أحدهما من يتقي هذه الشبهات", "فهذا قد استبرأ لدينه",
+             {"kind": "qism"}),
+            ("waqaa", "j3", "أقسامه", "من يقع فيها مع اشتباهها عليه", "القسم الثاني من يقع في الشبهات", "مع كونها مشتبهة عنده",
+             {"kind": "qism"}),
+            ("dharia", "waqaa", "معنياه", "ذريعة إلى الحرام بالتدريج", "أحدهما: أن يكون ارتكابه للشبهة", "بالتدريج والتسامح",
+             {"kind": "qism"}),
+            ("musadafa", "waqaa", "معنياه", "قد يصادف الحرام وهو لا يدري", "والمعنى الثاني أن من أقدم", None, {"kind": "qism"}),
+            ("j4", "alfaz", "جمله", "«كالراعي يرعى حول الحمى»", "وفي هذا إشارة إلى أنه ينبغي التباعد عن المحرمات", None),
+            ("sadd", "j4", "مباحثه", "سد الذرائع", "ويستدل بهذا الحديث من يذهب إلى سد الذرائع", "وتحريم الوسائل إليها"),
+            ("j5", "alfaz", "جمله", "«ألا وإن في الجسد مضغة…»", "فيه إشارة إلى أن صلاح حركات العبد بجوارحه", "صلاح حركة قلبه"),
+            ("malik", "j5", "مباحثه", "القلب ملك والأعضاء جنوده", "ولهذا يقال: القلب ملك الأعضاء", "في شيء من ذلك."),
+        ],
+    },
 }
 
 # Harakat, Quranic marks, superscript alif, tatweel — by code point, never
@@ -403,11 +560,31 @@ def _brackets(m: re.Match) -> str:
     return f" [{inner}]" if len(inner.split()) <= 2 else ""
 
 
+# Honorific ligatures the app's fonts lack (they draw as a box): written out
+# as the words they stand for — the same phrase, by Unicode's own name.
+# «ﷺ» (U+FDFA) is drawn by the fonts and stays.
+_HONORIFICS = {
+    0xFD40: "رحمه الله",
+    0xFD41: "رضي الله عنه",
+    0xFD42: "رضي الله عنها",
+    0xFD43: "رضي الله عنهم",
+    0xFD44: "رضي الله عنهما",
+    0xFD47: "عليه السلام",
+    0xFD4E: "تبارك وتعالى",
+    0xFDFE: "سبحانه وتعالى",
+    0xFDFF: "عز وجل",
+}
+
+
+def _expand_honorifics(text: str) -> str:
+    return "".join(f" {_HONORIFICS[ord(c)]} " if ord(c) in _HONORIFICS else c for c in text)
+
+
 def clean(text: str) -> str:
-    text = unicodedata.normalize("NFC", re.sub(r"<[^>]+>", "", text))
+    text = unicodedata.normalize("NFC", _expand_honorifics(html.unescape(re.sub(r"<[^>]+>", "", text))))
     text = re.sub(r"\(\s*[١-٩0-9]+\s*/\s*[٠-٩0-9]+\s*\)", "", text)  # (١ / ٢٣١) volume marks
     text = re.sub(r"\s*\[([^\]]*)\]", _brackets, text)
-    text = text.replace("*", " ")
+    text = text.replace("*", " ").replace("•", " ")
     text = re.sub(r"\s+", " ", text)
     text = re.sub(r"\s+([.،؛:])", r"\1", text)
     # Punctuation left doubled where a bracket was dropped («،،», «،.», «.،»).
@@ -418,7 +595,7 @@ def clean(text: str) -> str:
 
 
 def fetch(tree_id: str, book_id: int, *, footnotes: bool = False,
-          pages: tuple[int, int] | None = None) -> list[tuple[list[tuple[int, int]], str]]:
+          pages=None, cache_id: str | None = None) -> list[tuple[list[tuple[int, int]], str]]:
     """The book as ONE continuous text: [(page starts, text)] with a single
     entry, `page starts` = [(offset, printed page)]. A sentence that runs
     across a page — or across an inline mark ⦗٧٢٣⦘ — stays whole.
@@ -426,12 +603,19 @@ def fetch(tree_id: str, book_id: int, *, footnotes: bool = False,
     footnotes: the edition puts its notes under «_________» on each page and
       numbers them «(١)» inside the matn — both are the editor's, dropped.
     pages: (first, last) turath pages that hold the matn (skips a poem in
-      praise, a printer's afterword…)."""
-    cache = ROOT / "tool/.cache" / tree_id
+      praise, a printer's afterword…) — or a list of such ranges. Pages
+      outside them are never fetched: a long commentary (جامع العلوم والحكم,
+      1000+ pages) is read only where the tree quotes it.
+    cache_id: trees cut from one book share its cache."""
+    cache = ROOT / "tool/.cache" / (cache_id or tree_id)
+    ranges = [pages] if isinstance(pages, tuple) else (pages or [])
+    last = max((b for _, b in ranges), default=1999)
     cache.mkdir(parents=True, exist_ok=True)
     starts: list[tuple[int, int]] = []
     text = ""
-    for pg in range(1, 2000):
+    for pg in range(1, last + 1):
+        if ranges and not any(a <= pg <= b for a, b in ranges):
+            continue
         f = cache / f"{pg}.json"
         if not f.exists():
             url = f"https://api.turath.io/page?book_id={book_id}&pg={pg}&ver=3"
@@ -444,11 +628,9 @@ def fetch(tree_id: str, book_id: int, *, footnotes: bool = False,
         if not raw.strip():
             f.unlink()
             break
-        if pages and not (pages[0] <= pg <= pages[1]):
-            continue
         if footnotes:
             raw = raw.split("_________")[0]
-            raw = re.sub(r"\s*\([٠-٩]+\)", "", raw)
+            raw = re.sub(r"\s*\(\^?[٠-٩]+\)", "", raw)
             # …or a bare number on the word it annotates: «أنواع١:», «أقسام ١:».
             raw = re.sub("(?<=[\\u0621-\\u0652])\\s?[٠-٩]+(?=\\s*[:،.]|\\s)", "", raw)
         page = int((json.loads(j.get("meta") or "{}")).get("page") or 0)
@@ -506,24 +688,35 @@ def locate(pages, opening: str, end: str | None, ellipsis: bool = True) -> tuple
 
 def build(tree_id: str) -> dict:
     spec = TREES[tree_id]
-    pages = fetch(tree_id, spec["book_id"], footnotes=spec.get("footnotes", False), pages=spec.get("pages"))
+    pages = fetch(tree_id, spec["book_id"], footnotes=spec.get("footnotes", False), pages=spec.get("pages"),
+                  cache_id=spec.get("cache"))
     if not pages:
         raise SystemExit(f"{tree_id}: no text")
     ids = {n[0] for n in spec["nodes"]}
     nodes = []
-    for nid, parent, rel, title, opening, end in spec["nodes"]:
+    for nid, parent, rel, title, opening, end, *extra in spec["nodes"]:
         if parent is not None and parent not in ids:
             raise SystemExit(f"{nid}: unknown parent {parent}")
-        quote, page = locate(pages, opening, end, spec.get("ellipsis", True))
-        nodes.append({
-            "id": nid, "parent": parent, "rel": rel, "title": title,
-            "quote": quote, "locator": f"ص {page}", "source_ref_id": spec["source"]["id"],
-        })
+        node = {"id": nid, "parent": parent, "rel": rel, "title": title,
+                "quote": "", "locator": "", "source_ref_id": spec["source"]["id"]}
+        if opening is not None:
+            quote, page = locate(pages, opening, end, spec.get("ellipsis", True))
+            node["quote"], node["locator"] = quote, f"{spec.get('locator_prefix', '')}ص {page}"
+        # extra: {"kind": qism|qawl|manzila|isnad, "opens": [tree ids]} — JAWAMI_AL_KALIM_DESIGN.md §3–4.
+        if extra:
+            node.update(extra[0])
+        nodes.append(node)
     roots = [n for n in nodes if n["parent"] is None]
     if len(roots) != 1:
         raise SystemExit(f"{tree_id}: {len(roots)} roots")
+    for n in nodes:
+        for t in n.get("opens", []):
+            if t not in TREES:
+                raise SystemExit(f"{n['id']}: opens unknown tree {t}")
     out = {"version": VERSION, "id": tree_id, "title": spec["title"], "science": spec["science"],
            "sources": [spec["source"]], "nodes": nodes}
+    if "hadith" in spec:
+        out["hadith"] = spec["hadith"]
     path = OUT_DIR / f"tashjeer_{tree_id}.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{tree_id}: {len(nodes)} nodes -> {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
@@ -537,7 +730,8 @@ def write_index(built: dict[str, dict]) -> None:
     for tid, t in built.items():
         rows[tid] = {"id": tid, "title": t["title"], "science": t["science"],
                      "asset": f"assets/knowledge_trees/tashjeer_{tid}.json", "nodes": len(t["nodes"]),
-                     "source": t["sources"][0]["name"], "author": t["sources"][0]["author"]}
+                     "source": t["sources"][0]["name"], "author": t["sources"][0]["author"],
+                     **({"hadith": t["hadith"]} if "hadith" in t else {})}
     order = list(TREES)
     trees = sorted(rows.values(), key=lambda r: order.index(r["id"]) if r["id"] in order else 999)
     path.write_text(json.dumps({"version": VERSION, "trees": trees}, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -5796,6 +5796,46 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'نحو', 'tr': 'Arapça nahiv', 'id': 'Nahwu', 'bn': 'নাহু (আরবি ব্যাকরণ)', 'ha': 'Nahawun Larabci',
     'so': 'Naxwaha Carabiga', 'fa': 'نحو', 'ms': 'Nahu',
   },
+  'tsj_science_jawami': {
+    'ar': 'جوامع الكلم', 'en': 'Comprehensive sayings', 'am': 'ጃዋሚዑል ከሊም', 'fr': 'Paroles concises (jawāmiʿ al-kalim)', 'sw': 'Maneno mafupi yenye maana pana',
+    'ur': 'جوامع الکلم', 'tr': 'Cevâmiu\'l-kelim', 'id': 'Jawami\'ul kalim', 'bn': 'জাওয়ামিউল কালিম', 'ha': 'Jawami\'ul kalim',
+    'so': 'Jawaamicul kalim', 'fa': 'جوامع الکلم', 'ms': 'Jawami\'ul kalim',
+  },
+  'tsj_kind_qism': {
+    'ar': 'قسمٌ ذكره', 'en': 'A division he states', 'am': 'የገለጸው ክፍል', 'fr': 'Une division qu\'il énonce', 'sw': 'Mgawanyo alioutaja',
+    'ur': 'ان کی بیان کردہ قسم', 'tr': 'Belirttiği bir kısım', 'id': 'Pembagian yang ia sebut', 'bn': 'তাঁর উল্লেখিত একটি ভাগ', 'ha': 'Rabon da ya ambata',
+    'so': 'Qayb uu sheegay', 'fa': 'قسمی که ذکر کرده', 'ms': 'Pembahagian yang disebutnya',
+  },
+  'tsj_kind_qawl': {
+    'ar': 'قولٌ منقول', 'en': 'A reported view', 'am': 'የተላለፈ አስተያየት', 'fr': 'Un avis rapporté', 'sw': 'Rai iliyonukuliwa',
+    'ur': 'منقول قول', 'tr': 'Nakledilen bir görüş', 'id': 'Pendapat yang dinukil', 'bn': 'বর্ণিত একটি মত', 'ha': 'Ra\'ayin da aka ruwaito',
+    'so': 'Aragti la soo xigtay', 'fa': 'قولی منقول', 'ms': 'Pendapat yang dinukil',
+  },
+  'tsj_kind_manzila': {
+    'ar': 'منزلته', 'en': 'Its standing', 'am': 'ደረጃው', 'fr': 'Son rang', 'sw': 'Hadhi yake',
+    'ur': 'اس کا مقام', 'tr': 'Değeri', 'id': 'Kedudukannya', 'bn': 'এর মর্যাদা', 'ha': 'Matsayinsa',
+    'so': 'Darajadiisa', 'fa': 'جایگاه آن', 'ms': 'Kedudukannya',
+  },
+  'tsj_kind_isnad': {
+    'ar': 'إسناده', 'en': 'Its chain', 'am': 'ሰንሰለቱ', 'fr': 'Sa chaîne', 'sw': 'Isnadi yake',
+    'ur': 'اس کی سند', 'tr': 'Senedi', 'id': 'Sanadnya', 'bn': 'এর সনদ', 'ha': 'Isnadinsa',
+    'so': 'Isnaadkiisa', 'fa': 'سند آن', 'ms': 'Sanadnya',
+  },
+  'tsj_from_sharh': {
+    'ar': 'من الشرح', 'en': 'From the commentary', 'am': 'ከማብራሪያው', 'fr': 'Du commentaire', 'sw': 'Kutoka kwenye sharh',
+    'ur': 'شرح سے', 'tr': 'Şerhten', 'id': 'Dari syarah', 'bn': 'ব্যাখ্যা থেকে', 'ha': 'Daga sharhin',
+    'so': 'Sharraxaadda laga soo xigtay', 'fa': 'از شرح', 'ms': 'Daripada syarah',
+  },
+  'tsj_open_hadith_tree': {
+    'ar': 'شجرة كل حديث', 'en': 'Each hadith\'s tree', 'am': 'የእያንዳንዱ ሐዲስ ዛፍ', 'fr': 'L\'arbre de chaque hadith', 'sw': 'Mti wa kila hadithi',
+    'ur': 'ہر حدیث کا شجرہ', 'tr': 'Her hadisin ağacı', 'id': 'Pohon tiap hadis', 'bn': 'প্রতিটি হাদিসের বৃক্ষ', 'ha': 'Bishiyar kowane hadisi',
+    'so': 'Geedka xadiis kasta', 'fa': 'درخت هر حدیث', 'ms': 'Pohon setiap hadis',
+  },
+  'tsj_hadith_tree': {
+    'ar': 'شجرة الحديث', 'en': 'Hadith tree', 'am': 'የሐዲሱ ዛፍ', 'fr': 'Arbre du hadith', 'sw': 'Mti wa hadithi',
+    'ur': 'حدیث کا شجرہ', 'tr': 'Hadis ağacı', 'id': 'Pohon hadis', 'bn': 'হাদিসের বৃক্ষ', 'ha': 'Bishiyar hadisi',
+    'so': 'Geedka xadiiska', 'fa': 'درخت حدیث', 'ms': 'Pohon hadis',
+  },
   'tsj_science_fiqh': {
     'ar': 'الفقه', 'en': 'Fiqh', 'am': 'ፊቅህ', 'fr': 'Fiqh', 'sw': 'Fiqhi',
     'ur': 'فقہ', 'tr': 'Fıkıh', 'id': 'Fikih', 'bn': 'ফিকহ', 'ha': 'Fiƙihu',
