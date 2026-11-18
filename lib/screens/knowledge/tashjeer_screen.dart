@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import '../../l10n/basic_translations.dart';
 import '../../models/tashjeer.dart';
 import '../../repositories/tashjeer_repository.dart';
+import '../../services/knowledge/tashjeer_recall.dart';
 import '../../services/language_preference_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/knowledge_tree_3d.dart';
 import '../../widgets/loading_view.dart';
+import '../usul/usul_rebuild_screen.dart';
 
 const _page = KnowledgeTreePalette.page;
 const _ink = KnowledgeTreePalette.ink;
@@ -64,6 +66,25 @@ class _TashjeerScreenState extends State<TashjeerScreen> {
       backgroundColor: _page,
       appBar: AppBar(
         backgroundColor: _page,
+        actions: [
+          if (t != null && _focus.children.isNotEmpty)
+            IconButton(
+              key: const ValueKey('tsj_rebuild'),
+              tooltip: _t('usul_rebuild_title'),
+              icon: const Icon(Icons.extension_outlined),
+              // «أعد بناء الشجرة» for this branch (or the whole matn).
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => TreeRebuildScreen(
+                    reviewType: tashjeerReviewType,
+                    subtitle: t.title,
+                    load: () async => tashjeerRecallGroups(t, from: _focus),
+                  ),
+                ),
+              ),
+            ),
+        ],
         title: Column(
           children: [
             Text(

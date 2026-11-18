@@ -14,6 +14,7 @@ import 'hadith_quiz_screen.dart';
 import 'review_screen.dart';
 import 'wasitiyyah_quiz_screen.dart';
 import '../repositories/usul_tree_repository.dart';
+import '../services/knowledge/tashjeer_recall.dart';
 import '../services/usul/usul_rebuild.dart';
 import 'usul/usul_rebuild_screen.dart';
 import '../widgets/feedback/empty_state.dart';
@@ -43,6 +44,7 @@ class _KnowledgeReviewScreenState extends State<KnowledgeReviewScreen> {
   List<String> _wasitiyyahDueTexts = [];
   List<String> _adhkarDueTexts = [];
   List<UsulRebuildGroup> _usulDue = [];
+  List<TreeRecallGroup> _tashjeerDue = [];
 
   @override
   void initState() {
@@ -66,6 +68,10 @@ class _KnowledgeReviewScreenState extends State<KnowledgeReviewScreen> {
     final usulDue = usulRoot == null
         ? <UsulRebuildGroup>[]
         : usulRebuildGroups(usulRoot).where((g) => usulIds.contains(g.itemId)).toList();
+    final tsjIds = (reviewDue['tashjeer'] ?? []).map((d) => d.itemId).toSet();
+    final tashjeerDue = tsjIds.isEmpty
+        ? <TreeRecallGroup>[]
+        : (await allTashjeerRecallGroups()).where((g) => tsjIds.contains(g.itemId)).toList();
 
     if (!mounted) return;
     setState(() {
@@ -74,6 +80,7 @@ class _KnowledgeReviewScreenState extends State<KnowledgeReviewScreen> {
       _wasitiyyahDueTexts = allSections.where((s) => wasitiyyahIds.contains(s.id)).map((s) => s.text).toList();
       _adhkarDueTexts = adhkarItems.map((i) => i.text).toList();
       _usulDue = usulDue;
+      _tashjeerDue = tashjeerDue;
       _loading = false;
     });
   }
@@ -86,7 +93,7 @@ class _KnowledgeReviewScreenState extends State<KnowledgeReviewScreen> {
       appBar: AppBar(title: Text(basicText('knowledge_review_title', lang))),
       body: _loading
           ? AppLoadingView(icon: Icons.fact_check_outlined, message: basicText('assembling_review_message', lang))
-          : (_quranDue == 0 && _hadithDueTexts.isEmpty && _wasitiyyahDueTexts.isEmpty && _adhkarDueTexts.isEmpty && _usulDue.isEmpty)
+          : (_quranDue == 0 && _hadithDueTexts.isEmpty && _wasitiyyahDueTexts.isEmpty && _adhkarDueTexts.isEmpty && _usulDue.isEmpty && _tashjeerDue.isEmpty)
               ? const _EmptyState()
               : RefreshIndicator(
                   onRefresh: _load,
@@ -148,6 +155,26 @@ class _KnowledgeReviewScreenState extends State<KnowledgeReviewScreen> {
                               context,
                               MaterialPageRoute(
                                 builder: (_) => UsulRebuildScreen(onlyItemIds: {for (final g in _usulDue) g.itemId}),
+                              ),
+                            );
+                            _load();
+                          },
+                        ),
+                      if (_tashjeerDue.isNotEmpty)
+                        _PillarSection(
+                          icon: Icons.account_tree_rounded,
+                          title: basicText('tsj_library_title', lang),
+                          count: _tashjeerDue.length,
+                          previewLines: _tashjeerDue.map((g) => g.prompt).toList(),
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => TreeRebuildScreen(
+                                  reviewType: tashjeerReviewType,
+                                  load: allTashjeerRecallGroups,
+                                  onlyItemIds: {for (final g in _tashjeerDue) g.itemId},
+                                ),
                               ),
                             );
                             _load();
