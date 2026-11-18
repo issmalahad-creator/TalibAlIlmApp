@@ -425,6 +425,56 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 38
+  },
+  {
+   "id": "hadith_khata",
+   "title": "إن الله تجاوز لي عن أمتي الخطأ والنسيان",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_khata.json",
+   "nodes": 10,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 39
+  },
+  {
+   "id": "hadith_gharib",
+   "title": "كن في الدنيا كأنك غريب",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_gharib.json",
+   "nodes": 8,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 40
+  },
+  {
+   "id": "hadith_hawa",
+   "title": "لا يؤمن أحدكم حتى يكون هواه تبعًا لما جئت به",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_hawa.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 41
+  },
+  {
+   "id": "hadith_maghfira",
+   "title": "يا ابن آدم إنك ما دعوتني ورجوتني",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_maghfira.json",
+   "nodes": 11,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 42
+  },
+  {
+   "id": "hadith_faraid_ilhaq",
+   "title": "ألحقوا الفرائض بأهلها",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_faraid_ilhaq.json",
+   "nodes": 11,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 43
   }
  ]
 }
