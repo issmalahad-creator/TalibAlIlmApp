@@ -5786,6 +5786,11 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'عقیدہ', 'tr': 'Akide', 'id': 'Akidah', 'bn': 'আকিদা', 'ha': 'Aƙida',
     'so': 'Caqiido', 'fa': 'عقیده', 'ms': 'Akidah',
   },
+  'tsj_science_usul_fiqh': {
+    'ar': 'أصول الفقه', 'en': 'Principles of fiqh', 'am': 'የፊቅህ መሠረቶች', 'fr': 'Fondements du fiqh', 'sw': 'Misingi ya fiqhi',
+    'ur': 'اصولِ فقہ', 'tr': 'Fıkıh usulü', 'id': 'Ushul fikih', 'bn': 'উসুলুল ফিকহ', 'ha': 'Tushen fiƙihu',
+    'so': 'Usuul al-fiqi', 'fa': 'اصول فقه', 'ms': 'Usul fiqh',
+  },
   'tsj_science_fiqh': {
     'ar': 'الفقه', 'en': 'Fiqh', 'am': 'ፊቅህ', 'fr': 'Fiqh', 'sw': 'Fiqhi',
     'ur': 'فقہ', 'tr': 'Fıkıh', 'id': 'Fikih', 'bn': 'ফিকহ', 'ha': 'Fiƙihu',

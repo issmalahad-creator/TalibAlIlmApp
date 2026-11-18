@@ -18,6 +18,15 @@
    "nodes": 41,
    "source": "العقيدة الواسطية",
    "author": "شيخ الإسلام أحمد بن عبد الحليم ابن تيمية (ت 728هـ)"
+  },
+  {
+   "id": "waraqat",
+   "title": "الورقات",
+   "science": "usul_fiqh",
+   "asset": "assets/knowledge_trees/tashjeer_waraqat.json",
+   "nodes": 70,
+   "source": "الورقات في أصول الفقه",
+   "author": "إمام الحرمين أبو المعالي عبد الملك بن عبد الله الجويني (ت 478هـ)"
   }
  ]
 }

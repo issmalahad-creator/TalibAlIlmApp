@@ -62,6 +62,20 @@ void main() {
     expect(w.byId['qadar']!.children.map((c) => c.id), ['daraja1', 'daraja2', 'afal_ibad']);
   });
 
+  test('الورقات: the Juwayni’s own list of abwab is the tree; whole rules, no false «…»', () {
+    final w = TashjeerTree.fromJson(read('assets/knowledge_trees/tashjeer_waraqat.json'));
+    expect(w.byId['abwab']!.quote, startsWith('وأبواب أصُول الْفِقْه أَقسَام الْكَلَام'));
+    // His list: 15 items, «صفة المفتي والمستفتي» one of them — the matn treats
+    // each in its own passage, so the tree has 16 doors.
+    expect(w.byId['abwab']!.children.length, 16);
+    expect(w.byId['ahkam']!.children.map((c) => c.title), ['الواجب', 'المندوب', 'المباح', 'المحظور', 'المكروه', 'الصحيح', 'الباطل']);
+    // The edition ends no rule with a full stop: a whole rule must not read as clipped.
+    for (final n in w.byId.values) {
+      expect(n.quote, isNot(endsWith('…')), reason: n.id);
+      expect(n.locator, matches(RegExp(r'^ص \d+$')), reason: n.id);
+    }
+  });
+
   test('the view draws three levels; deeper branches are counted, not drawn', () {
     final v = TashjeerView.of(nukhba.root);
     var maxDepth = 0, drawn = 0, hidden = 0;
