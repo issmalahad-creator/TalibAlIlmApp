@@ -225,6 +225,56 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 18
+  },
+  {
+   "id": "hadith_ihfaz",
+   "title": "احفظ الله يحفظك",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ihfaz.json",
+   "nodes": 14,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 19
+  },
+  {
+   "id": "hadith_haya",
+   "title": "إذا لم تستح فاصنع ما شئت",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_haya.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 20
+  },
+  {
+   "id": "hadith_istiqama",
+   "title": "قل آمنت بالله ثم استقم",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_istiqama.json",
+   "nodes": 5,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 21
+  },
+  {
+   "id": "hadith_jannah",
+   "title": "أرأيت إذا صليت المكتوبات",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_jannah.json",
+   "nodes": 5,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 22
+  },
+  {
+   "id": "hadith_tuhur",
+   "title": "الطهور شطر الإيمان",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_tuhur.json",
+   "nodes": 9,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 23
   }
  ]
 }
