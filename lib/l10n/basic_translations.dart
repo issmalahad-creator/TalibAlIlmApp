@@ -5730,6 +5730,102 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'قرآن میں مادہ «{r}» — {n} آیات', 'tr': 'Kur’an’da «{r}» kökü — {n} ayet', 'id': 'Akar «{r}» dalam Al-Qur’an — {n} ayat', 'bn': 'কুরআনে «{r}» মূলধাতু — {n}টি আয়াত', 'ha': 'Tushen «{r}» a cikin Alƙur’ani — ayoyi {n}',
     'so': 'Xididka «{r}» ee Quraanka — {n} aayadood', 'fa': 'ریشه «{r}» در قرآن — {n} آیه', 'ms': 'Akar «{r}» dalam al-Quran — {n} ayat',
   },
+  // 2026-11-18: تحميل التلاوات R5c (recitation_downloads_screen.dart).
+  'rdl_title': {
+    'ar': 'تحميل التلاوات', 'en': 'Download recitations', 'am': 'ቅራኣቶችን አውርድ', 'fr': 'Télécharger les récitations', 'sw': 'Pakua visomo',
+    'ur': 'تلاوتیں ڈاؤن لوڈ کریں', 'tr': 'Tilavetleri indir', 'id': 'Unduh bacaan', 'bn': 'তিলাওয়াত ডাউনলোড', 'ha': 'Sauke karatu',
+    'so': 'Soo deji akhrisyada', 'fa': 'دانلود تلاوت‌ها', 'ms': 'Muat turun bacaan',
+  },
+  'feat_recitation_downloads': {
+    'ar': 'تحميل التلاوات', 'en': 'Download recitations', 'am': 'ቅራኣቶችን አውርድ', 'fr': 'Télécharger les récitations', 'sw': 'Pakua visomo',
+    'ur': 'تلاوتیں ڈاؤن لوڈ کریں', 'tr': 'Tilavetleri indir', 'id': 'Unduh bacaan', 'bn': 'তিলাওয়াত ডাউনলোড', 'ha': 'Sauke karatu',
+    'so': 'Soo deji akhrisyada', 'fa': 'دانلود تلاوت‌ها', 'ms': 'Muat turun bacaan',
+  },
+  'rdl_intro': {
+    'ar': 'حمّل تلاوة السور التي تختارها لتستمع إليها في المصحف دون إنترنت. تُحمَّل آيةً آية من EveryAyah، وهي الملفات نفسها التي يحفظها التطبيق حين تستمع.', 'en': 'Download the recitation of the surahs you choose to listen in the mushaf without internet. Files come ayah by ayah from EveryAyah — the same ones the app keeps when you listen.', 'am': 'የመረጧቸውን ሱራዎች ቅራኣት ያለ ኢንተርኔት በሙስሐፉ ለማዳመጥ ያውርዱ። ፋይሎቹ ከEveryAyah በአንቀጽ በአንቀጽ ይወርዳሉ — ሲያዳምጡ መተግበሪያው የሚያስቀምጣቸው ተመሳሳይ ፋይሎች ናቸው።', 'fr': 'Téléchargez la récitation des sourates choisies pour l’écouter dans le mushaf sans internet. Les fichiers viennent verset par verset d’EveryAyah — les mêmes que l’application garde quand vous écoutez.', 'sw': 'Pakua usomaji wa sura unazochagua ili usikilize katika Msahafu bila intaneti. Faili zinatoka aya kwa aya kutoka EveryAyah — zile zile ambazo programu huhifadhi unaposikiliza.',
+    'ur': 'اپنی منتخب سورتوں کی تلاوت ڈاؤن لوڈ کریں تاکہ مصحف میں بغیر انٹرنیٹ سن سکیں۔ فائلیں EveryAyah سے آیت بہ آیت آتی ہیں — وہی جو سنتے وقت ایپ محفوظ کرتی ہے۔', 'tr': 'Seçtiğin surelerin tilavetini indir, mushafta internetsiz dinle. Dosyalar EveryAyah’tan ayet ayet gelir — dinlerken uygulamanın sakladığı dosyaların aynısı.', 'id': 'Unduh bacaan surah pilihanmu untuk didengarkan di mushaf tanpa internet. Berkas diunduh ayat per ayat dari EveryAyah — sama dengan yang disimpan aplikasi saat kamu mendengarkan.', 'bn': 'পছন্দের সূরাগুলোর তিলাওয়াত ডাউনলোড করো, ইন্টারনেট ছাড়াই মুসহাফে শুনতে। ফাইলগুলো EveryAyah থেকে আয়াত-আয়াত আসে — শোনার সময় অ্যাপ যেগুলো রাখে সেগুলোই।', 'ha': 'Sauke karatun surorin da ka zaɓa don sauraro a cikin Mushaf ba tare da intanet ba. Fayilolin suna zuwa aya-aya daga EveryAyah — su ne dai manhajar ke ajiyewa idan kana sauraro.',
+    'so': 'Soo deji akhriska suuradaha aad doorato si aad ugu dhegaysato Mushafka internet la’aan. Faylashu waxay ka yimaadaan EveryAyah aayad aayad — kuwa uu barnaamijku kaydiyo marka aad dhegaysato.', 'fa': 'تلاوت سوره‌های دلخواه را دانلود کن تا در مصحف بدون اینترنت گوش دهی. فایل‌ها آیه‌به‌آیه از EveryAyah می‌آیند — همان‌هایی که برنامه هنگام گوش دادن نگه می‌دارد.', 'ms': 'Muat turun bacaan surah pilihan anda untuk didengar dalam mushaf tanpa internet. Fail dimuat turun ayat demi ayat dari EveryAyah — sama seperti yang disimpan aplikasi semasa anda mendengar.',
+  },
+  'rdl_reciter': {
+    'ar': 'القارئ', 'en': 'Reciter', 'am': 'ቃሪእ', 'fr': 'Récitateur', 'sw': 'Msomaji',
+    'ur': 'قاری', 'tr': 'Kâri', 'id': 'Qari', 'bn': 'কারী', 'ha': 'Mai karatu',
+    'so': 'Akhriste', 'fa': 'قاری', 'ms': 'Qari',
+  },
+  'rdl_from': {
+    'ar': 'من سورة', 'en': 'From surah', 'am': 'ከሱራ', 'fr': 'De la sourate', 'sw': 'Kutoka sura',
+    'ur': 'سورت سے', 'tr': 'Şu sureden', 'id': 'Dari surah', 'bn': 'সূরা থেকে', 'ha': 'Daga sura',
+    'so': 'Laga suurada', 'fa': 'از سوره', 'ms': 'Dari surah',
+  },
+  'rdl_to': {
+    'ar': 'إلى سورة', 'en': 'To surah', 'am': 'እስከ ሱራ', 'fr': 'À la sourate', 'sw': 'Hadi sura',
+    'ur': 'سورت تک', 'tr': 'Şu sureye', 'id': 'Sampai surah', 'bn': 'সূরা পর্যন্ত', 'ha': 'Zuwa sura',
+    'so': 'Ilaa suurada', 'fa': 'تا سوره', 'ms': 'Hingga surah',
+  },
+  'rdl_summary': {
+    'ar': '{n} آية في هذا النطاق · محمَّل منها {d}', 'en': '{n} ayat in this range · {d} already downloaded', 'am': 'በዚህ ክልል {n} አንቀጾች · {d} ወርደዋል', 'fr': '{n} versets dans cette plage · {d} déjà téléchargés', 'sw': 'Aya {n} katika safu hii · {d} zimeshapakuliwa',
+    'ur': 'اس حصے میں {n} آیات · {d} ڈاؤن لوڈ ہو چکیں', 'tr': 'Bu aralıkta {n} ayet · {d} indirilmiş', 'id': '{n} ayat dalam rentang ini · {d} sudah diunduh', 'bn': 'এই পরিসরে {n} আয়াত · {d}টি ডাউনলোড হয়েছে', 'ha': 'Aya {n} a wannan kewayon · an sauke {d}',
+    'so': '{n} aayadood qaybtan · {d} la soo dejiyay', 'fa': '{n} آیه در این بازه · {d} دانلود شده', 'ms': '{n} ayat dalam julat ini · {d} sudah dimuat turun',
+  },
+  'rdl_download': {
+    'ar': 'تحميل', 'en': 'Download', 'am': 'አውርድ', 'fr': 'Télécharger', 'sw': 'Pakua',
+    'ur': 'ڈاؤن لوڈ', 'tr': 'İndir', 'id': 'Unduh', 'bn': 'ডাউনলোড', 'ha': 'Sauke',
+    'so': 'Soo deji', 'fa': 'دانلود', 'ms': 'Muat turun',
+  },
+  'rdl_stop': {
+    'ar': 'إيقاف', 'en': 'Stop', 'am': 'አቁም', 'fr': 'Arrêter', 'sw': 'Simamisha',
+    'ur': 'روکیں', 'tr': 'Durdur', 'id': 'Hentikan', 'bn': 'থামাও', 'ha': 'Tsaya',
+    'so': 'Jooji', 'fa': 'توقف', 'ms': 'Hentikan',
+  },
+  'rdl_stopped': {
+    'ar': 'أُوقف التحميل — ما حُمِّل يبقى.', 'en': 'Download stopped — what was downloaded stays.', 'am': 'ማውረዱ ቆሟል — የወረደው ይቀራል።', 'fr': 'Téléchargement arrêté — ce qui a été téléchargé reste.', 'sw': 'Upakuaji umesimamishwa — kilichopakuliwa kinabaki.',
+    'ur': 'ڈاؤن لوڈ روک دیا گیا — جو ہو چکا وہ باقی ہے۔', 'tr': 'İndirme durduruldu — inenler kalır.', 'id': 'Unduhan dihentikan — yang sudah diunduh tetap ada.', 'bn': 'ডাউনলোড থেমেছে — যা নেমেছে তা থাকবে।', 'ha': 'An dakatar da saukewa — abin da aka sauke yana nan.',
+    'so': 'Soo dejintii waa la joojiyay — wixii la soo dejiyay way haraan.', 'fa': 'دانلود متوقف شد — آنچه دانلود شده می‌ماند.', 'ms': 'Muat turun dihentikan — yang sudah dimuat turun kekal.',
+  },
+  'rdl_progress': {
+    'ar': 'جارٍ التحميل: {d} من {n}', 'en': 'Downloading: {d} of {n}', 'am': 'በማውረድ ላይ፦ {d} ከ{n}', 'fr': 'Téléchargement : {d} sur {n}', 'sw': 'Inapakua: {d} kati ya {n}',
+    'ur': 'ڈاؤن لوڈ جاری: {n} میں سے {d}', 'tr': 'İndiriliyor: {d} / {n}', 'id': 'Mengunduh: {d} dari {n}', 'bn': 'ডাউনলোড হচ্ছে: {n}টির {d}টি', 'ha': 'Ana saukewa: {d} cikin {n}',
+    'so': 'Waa la soo dejinayaa: {d} ka mid ah {n}', 'fa': 'در حال دانلود: {d} از {n}', 'ms': 'Memuat turun: {d} daripada {n}',
+  },
+  'rdl_done': {
+    'ar': 'اكتمل التحميل — تستمع إليها الآن دون إنترنت.', 'en': 'Done — you can now listen without internet.', 'am': 'ተጠናቋል — አሁን ያለ ኢንተርኔት ማዳመጥ ይችላሉ።', 'fr': 'Terminé — vous pouvez écouter sans internet.', 'sw': 'Imekamilika — sasa unaweza kusikiliza bila intaneti.',
+    'ur': 'مکمل — اب بغیر انٹرنیٹ سن سکتے ہیں۔', 'tr': 'Tamamlandı — artık internetsiz dinleyebilirsin.', 'id': 'Selesai — sekarang bisa didengarkan tanpa internet.', 'bn': 'সম্পন্ন — এখন ইন্টারনেট ছাড়াই শুনতে পারো।', 'ha': 'An gama — yanzu za ka iya saurare ba tare da intanet ba.',
+    'so': 'Waa dhammaatay — hadda waad dhegaysan kartaa internet la’aan.', 'fa': 'تمام شد — اکنون بدون اینترنت گوش بده.', 'ms': 'Selesai — kini boleh didengar tanpa internet.',
+  },
+  'rdl_failed': {
+    'ar': 'تعذّر تحميل {n} آية — تحقّق من الاتصال وأعد المحاولة؛ ما حُمِّل يبقى.', 'en': '{n} ayat could not be downloaded — check the connection and try again; what was downloaded stays.', 'am': '{n} አንቀጾች ሊወርዱ አልቻሉም — ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ፤ የወረደው ይቀራል።', 'fr': '{n} versets n’ont pas pu être téléchargés — vérifiez la connexion et réessayez ; le reste est conservé.', 'sw': 'Aya {n} hazikuweza kupakuliwa — angalia muunganisho ujaribu tena; zilizopakuliwa zinabaki.',
+    'ur': '{n} آیات ڈاؤن لوڈ نہ ہو سکیں — کنکشن دیکھ کر دوبارہ کوشش کریں؛ جو ہو چکا وہ باقی ہے۔', 'tr': '{n} ayet indirilemedi — bağlantını kontrol edip yeniden dene; inenler kalır.', 'id': '{n} ayat gagal diunduh — periksa koneksi lalu coba lagi; yang sudah diunduh tetap ada.', 'bn': '{n}টি আয়াত ডাউনলোড হয়নি — সংযোগ দেখে আবার চেষ্টা করো; যা নেমেছে তা থাকবে।', 'ha': 'Ba a iya sauke aya {n} ba — duba haɗin intanet ka sake gwadawa; abin da aka sauke yana nan.',
+    'so': '{n} aayadood lama soo dejin karin — hubi xiriirka oo isku day mar kale; wixii la soo dejiyay way haraan.', 'fa': '{n} آیه دانلود نشد — اتصال را بررسی کن و دوباره تلاش کن؛ آنچه دانلود شده می‌ماند.', 'ms': '{n} ayat tidak dapat dimuat turun — semak sambungan dan cuba lagi; yang sudah dimuat turun kekal.',
+  },
+  'rdl_downloaded_title': {
+    'ar': 'المحمَّل لهذا القارئ', 'en': 'Downloaded for this reciter', 'am': 'ለዚህ ቃሪእ የወረደ', 'fr': 'Téléchargé pour ce récitateur', 'sw': 'Vilivyopakuliwa kwa msomaji huyu',
+    'ur': 'اس قاری کی ڈاؤن لوڈ شدہ', 'tr': 'Bu kâri için indirilenler', 'id': 'Terunduh untuk qari ini', 'bn': 'এই কারীর ডাউনলোড', 'ha': 'Abin da aka sauke na wannan mai karatu',
+    'so': 'Waxa loo soo dejiyay akhristahan', 'fa': 'دانلودشده برای این قاری', 'ms': 'Dimuat turun untuk qari ini',
+  },
+  'rdl_none': {
+    'ar': 'لا شيء محمَّل لهذا القارئ بعد.', 'en': 'Nothing downloaded for this reciter yet.', 'am': 'ለዚህ ቃሪእ እስካሁን የወረደ የለም።', 'fr': 'Rien de téléchargé pour ce récitateur.', 'sw': 'Bado hakuna kilichopakuliwa kwa msomaji huyu.',
+    'ur': 'اس قاری کا ابھی کچھ ڈاؤن لوڈ نہیں ہوا۔', 'tr': 'Bu kâri için henüz bir şey indirilmedi.', 'id': 'Belum ada yang diunduh untuk qari ini.', 'bn': 'এই কারীর এখনো কিছু ডাউনলোড হয়নি।', 'ha': 'Ba a sauke komai na wannan mai karatu ba tukuna.',
+    'so': 'Weli waxba looma soo dejin akhristahan.', 'fa': 'هنوز چیزی برای این قاری دانلود نشده.', 'ms': 'Belum ada yang dimuat turun untuk qari ini.',
+  },
+  'rdl_surah_row': {
+    'ar': '{d} من {n} آية · {size}', 'en': '{d} of {n} ayat · {size}', 'am': '{d} ከ{n} አንቀጾች · {size}', 'fr': '{d} sur {n} versets · {size}', 'sw': 'Aya {d} kati ya {n} · {size}',
+    'ur': '{n} میں سے {d} آیات · {size}', 'tr': '{d} / {n} ayet · {size}', 'id': '{d} dari {n} ayat · {size}', 'bn': '{n}টির {d}টি আয়াত · {size}', 'ha': 'Aya {d} cikin {n} · {size}',
+    'so': '{d} ka mid ah {n} aayadood · {size}', 'fa': '{d} از {n} آیه · {size}', 'ms': '{d} daripada {n} ayat · {size}',
+  },
+  'rdl_delete': {
+    'ar': 'حذف', 'en': 'Delete', 'am': 'ሰርዝ', 'fr': 'Supprimer', 'sw': 'Futa',
+    'ur': 'حذف کریں', 'tr': 'Sil', 'id': 'Hapus', 'bn': 'মুছো', 'ha': 'Goge',
+    'so': 'Tirtir', 'fa': 'حذف', 'ms': 'Padam',
+  },
+  'rdl_total': {
+    'ar': 'المجموع: {size}', 'en': 'Total: {size}', 'am': 'ጠቅላላ፦ {size}', 'fr': 'Total : {size}', 'sw': 'Jumla: {size}',
+    'ur': 'کل: {size}', 'tr': 'Toplam: {size}', 'id': 'Total: {size}', 'bn': 'মোট: {size}', 'ha': 'Jimilla: {size}',
+    'so': 'Wadarta: {size}', 'fa': 'مجموع: {size}', 'ms': 'Jumlah: {size}',
+  },
+  'rdl_stays_open': {
+    'ar': 'أبقِ هذه الشاشة مفتوحة حتى ينتهي التحميل.', 'en': 'Keep this screen open until the download finishes.', 'am': 'ማውረዱ እስኪጠናቀቅ ድረስ ይህን ገጽ ክፍት ያድርጉ።', 'fr': 'Gardez cet écran ouvert jusqu’à la fin du téléchargement.', 'sw': 'Acha skrini hii wazi hadi upakuaji ukamilike.',
+    'ur': 'ڈاؤن لوڈ مکمل ہونے تک یہ اسکرین کھلی رکھیں۔', 'tr': 'İndirme bitene kadar bu ekranı açık tut.', 'id': 'Biarkan layar ini terbuka sampai unduhan selesai.', 'bn': 'ডাউনলোড শেষ না হওয়া পর্যন্ত এই স্ক্রিন খোলা রাখো।', 'ha': 'Bar wannan allon a buɗe har saukewa ta ƙare.',
+    'so': 'Shaashaddan fur ilaa soo dejintu dhammaato.', 'fa': 'این صفحه را تا پایان دانلود باز نگه دار.', 'ms': 'Biarkan skrin ini terbuka sehingga muat turun selesai.',
+  },
   // 2026-11-18: R5b mini player + reciter from the ayah menu.
   'mushaf_listen_other_reciter': {
     'ar': 'استمع بقارئ آخر', 'en': 'Listen with another reciter', 'am': 'በሌላ ቃሪእ ያዳምጡ', 'fr': 'Écouter avec un autre récitateur', 'sw': 'Sikiliza kwa msomaji mwingine',

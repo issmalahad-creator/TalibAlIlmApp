@@ -19,6 +19,7 @@ import '../repositories/mushaf_layout_repository.dart';
 import '../repositories/mushaf_layout_sync.dart';
 import '../repositories/reading_days_repository.dart';
 import 'reading_days_screen.dart';
+import 'recitation_downloads_screen.dart';
 import '../repositories/quran_corpus_repository.dart';
 import '../services/screen_awake.dart';
 import '../services/boot/boot_scheduler.dart';
@@ -1457,6 +1458,12 @@ class _MushafSemanticReaderScreenState
                     Icons.headphones_outlined,
                     basicText('listen_ayah_action', lang),
                     () => then(_toggleAudioBar),
+                  ),
+                  div,
+                  tile(
+                    Icons.cloud_download_outlined,
+                    basicText('rdl_title', lang),
+                    () => go(const RecitationDownloadsScreen()),
                   ),
                   div,
                   toggle(
