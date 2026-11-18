@@ -96,8 +96,13 @@ void main() {
         TashjeerIndexEntry.fromJson(r),
     ];
     final jawami = index.where((e) => e.science == 'jawami').toList();
-    expect(jawami.map((e) => e.id), ['jawami_madar', 'hadith_niyyat', 'hadith_ihdath', 'hadith_halal']);
-    expect({for (final e in jawami.skip(1)) e.id: e.hadith}, {'hadith_niyyat': 1, 'hadith_ihdath': 5, 'hadith_halal': 6});
+    // The «ما يدور عليه الدين» map first, then the hadiths in their own order.
+    expect(jawami.first.id, 'jawami_madar');
+    final nums = [for (final e in jawami.skip(1)) e.hadith!];
+    expect(nums, [...nums]..sort());
+    expect(nums.toSet().length, nums.length);
+    expect(nums, containsAll([1, 5, 6]));
+    expect(nums.every((n) => n >= 1 && n <= 50), isTrue);
     final ids = {for (final e in index) e.id};
     for (final e in jawami) {
       final t = TashjeerTree.fromJson(read(e.asset));
@@ -110,7 +115,7 @@ void main() {
           expect(n.children, isNotEmpty, reason: 'a heading groups something: ${n.id}');
           continue;
         }
-        expect(n.locator, matches(RegExp(r'^ج1 ص \d+$')), reason: n.id);
+        expect(n.locator, matches(RegExp(r'^ج[1-3] ص \d+$')), reason: n.id);
         expect(n.quote, isNot(contains('(^')), reason: n.id); // the editor's note marks
         expect(n.quote, isNot(contains('[تخريج')), reason: n.id); // the editor's headings
         expect(n.quote, isNot(contains('&quot;')), reason: n.id);

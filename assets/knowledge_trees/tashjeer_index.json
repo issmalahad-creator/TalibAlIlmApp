@@ -57,6 +57,36 @@
    "hadith": 1
   },
   {
+   "id": "hadith_jibril",
+   "title": "حديث جبريل: الإسلام والإيمان والإحسان",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_jibril.json",
+   "nodes": 11,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 2
+  },
+  {
+   "id": "hadith_arkan",
+   "title": "بني الإسلام على خمس",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_arkan.json",
+   "nodes": 9,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 3
+  },
+  {
+   "id": "hadith_khalq",
+   "title": "إن أحدكم يجمع خلقه في بطن أمه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_khalq.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 4
+  },
+  {
    "id": "hadith_ihdath",
    "title": "من أحدث في أمرنا هذا ما ليس منه",
    "science": "jawami",
@@ -75,6 +105,26 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 6
+  },
+  {
+   "id": "hadith_nasiha",
+   "title": "الدين النصيحة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_nasiha.json",
+   "nodes": 11,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 7
+  },
+  {
+   "id": "hadith_qital",
+   "title": "أمرت أن أقاتل الناس",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_qital.json",
+   "nodes": 11,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 8
   }
  ]
 }

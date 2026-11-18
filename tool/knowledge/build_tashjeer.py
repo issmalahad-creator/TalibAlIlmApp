@@ -398,9 +398,9 @@ TREES = {
         "science": "jawami",
         "book_id": 10443,
         "cache": "jami_ulum",
+        "volumes": True,  # three volumes: «ج2 ص 611»
         "pages": (52, 58),
         "footnotes": True,
-        "locator_prefix": "ج1 ",
         "source": JAMI_ULUM,
         "nodes": [
             ("madar", None, None, "ما يدور عليه الدين", "وهذا الحديث أحد الأحاديث التي يدور الدين عليها", None,
@@ -423,9 +423,9 @@ TREES = {
         "hadith": 1,
         "book_id": 10443,
         "cache": "jami_ulum",
+        "volumes": True,  # three volumes: «ج2 ص 611»
         "pages": (51, 85),
         "footnotes": True,
-        "locator_prefix": "ج1 ",
         "source": JAMI_ULUM,
         "nodes": [
             ("niyyat", None, None, "إنما الأعمال بالنيات", "عن أمير المؤمنين", "إلى ما هاجر إليه"),
@@ -473,9 +473,9 @@ TREES = {
         "hadith": 5,
         "book_id": 10443,
         "cache": "jami_ulum",
+        "volumes": True,  # three volumes: «ج2 ص 611»
         "pages": (178, 194),
         "footnotes": True,
-        "locator_prefix": "ج1 ",
         "source": JAMI_ULUM,
         "nodes": [
             ("ihdath", None, None, "من أحدث في أمرنا هذا ما ليس منه", "عن أم المؤمنين: أم عبد الله", "عليه أمرنا فهو رد"),
@@ -501,9 +501,9 @@ TREES = {
         "hadith": 6,
         "book_id": 10443,
         "cache": "jami_ulum",
+        "volumes": True,  # three volumes: «ج2 ص 611»
         "pages": (195, 217),
         "footnotes": True,
-        "locator_prefix": "ج1 ",
         "source": JAMI_ULUM,
         "nodes": [
             ("halal", None, None, "الحلال بيّن والحرام بيّن", "عن أبي عبد الله: النعمان بن بشير", "ألا وهي القلب"),
@@ -539,6 +539,78 @@ TREES = {
 
 # Harakat, Quranic marks, superscript alif, tatweel — by code point, never
 # a typed range (a typed range can silently span every letter).
+
+def _hadith(num: int, title: str, pages: tuple[int, int], nodes: list) -> dict:
+    """One «جوامع الكلم» tree: hadith [num] of «جامع العلوم والحكم», read
+    only on its own pages (from the book's index), Ibn Rajab's words only."""
+    return {"title": title, "science": "jawami", "hadith": num, "book_id": 10443, "cache": "jami_ulum",
+            "volumes": True, "pages": pages, "footnotes": True, "source": JAMI_ULUM, "nodes": nodes}
+
+
+# J4 — the rest of the fifty, in batches (JAWAMI_AL_KALIM_DESIGN.md §6).
+TREES.update({
+    "hadith_jibril": _hadith(2, "حديث جبريل: الإسلام والإيمان والإحسان", (93, 142), [
+        ("jibril", None, None, "حديث جبريل: الإسلام والإيمان والإحسان", "عن عمر بن الخطاب رضي الله عنه قال: بينما", "يعلمكم دينكم"),
+        ("isnad", "jibril", "مباحثه", "إسناده", "هذا الحديث تفرد به مسلم عن البخاري", "بإخراجه", {"kind": "isnad"}),
+        ("alfaz", "jibril", "مباحثه", "ألفاظه وحدود معناها", None, None),
+        ("islam", "alfaz", "جمله", "«الإسلام»", "فأما الإسلام فقد فسره النبي", "من القول والعمل"),
+        ("iman", "alfaz", "جمله", "«الإيمان»", "وأما الإيمان فقد فسره النبي", "بالاعتقادات الباطنة"),
+        ("jam", "iman", "مباحثه", "إذا اجتمعا افترقا", "فهكذا اسم الإسلام والإيمان، إذا أفرد أحدهما", "ما يدل عليه الآخر"),
+        ("ihsan", "alfaz", "جمله", "«الإحسان»", "وأما الإحسان فقد جاء ذكره في القرآن في مواضع", None),
+        ("ikhlas", "ihsan", "أقسامه", "مقام الإخلاص", "أحدهما: مقام الإخلاص", None, {"kind": "qism"}),
+        ("mushahada", "ihsan", "أقسامه", "مقام المشاهدة", "والثاني: مقام المشاهدة", None, {"kind": "qism"}),
+        ("saa", "alfaz", "جمله", "«فأخبرني عن أماراتها»", "وقوله: (فأخبرني عن أماراتها)", None),
+        ("riaa", "saa", "مباحثه", "«رعاء الشاء يتطاولون في البنيان»", "والمراد أن أسافل الناس يصيرون رؤساءهم", None),
+    ]),
+    "hadith_arkan": _hadith(3, "بني الإسلام على خمس", (143, 151), [
+        ("arkan", None, None, "بني الإسلام على خمس", "عن أبي عبد الرحمن: عبد الله بن عمر", "وصوم رمضان"),
+        ("isnad", "arkan", "مباحثه", "إسناده", "هذا الحديث خرجاه، في الصحيحين", None, {"kind": "isnad"}),
+        ("alfaz", "arkan", "مباحثه", "ألفاظه وحدود معناها", None, None),
+        ("mabni", "alfaz", "جمله", "«بني الإسلام على خمس»", "والمراد من هذا الحديث أن الإسلام مبني", "والدعائم لبنيانه."),
+        ("shahadatan", "alfaz", "جمله", "الشهادتان", "والمراد بالشهادتين", None),
+        ("salah", "alfaz", "جمله", "إقام الصلاة", "وأما إقام الصلاة فقد وردت أحاديث متعددة", None),
+        ("jihad", "arkan", "مباحثه", "لماذا لم يُذكر الجهاد؟", "وذروة سنامه: أعلى شيء فيه", "لوجهين"),
+        ("kifaya", "jihad", "وجهاه", "فرض كفاية", "أحدهما: أن الجهاد فرض كفاية", None, {"kind": "qism"}),
+        ("la_yastamirr", "jihad", "وجهاه", "لا يستمر إلى آخر الدهر", "والثاني: أن الجهاد لا يستمر فعله", None, {"kind": "qism"}),
+    ]),
+    "hadith_khalq": _hadith(4, "إن أحدكم يجمع خلقه في بطن أمه", (152, 177), [
+        ("khalq", None, None, "إن أحدكم يجمع خلقه في بطن أمه", "عن أبي عبد الرحمن: عبد الله بن مسعود", "أهل الجنة فيدخلها"),
+        ("isnad", "khalq", "مباحثه", "إسناده", "هذا الحديث متفق على صحته", None, {"kind": "isnad"}),
+        ("alfaz", "khalq", "مباحثه", "ألفاظه وحدود معناها", None, None),
+        ("ruh", "alfaz", "جمله", "نفخ الروح", "فأما نفخ الروح فقد روي صريحا عن الصحابة", "بعد أربعة أشهر"),
+        ("kitaba", "alfaz", "جمله", "كتابة الملك", "وأما كتابة الملك فحديث ابن مسعود يدل", None),
+        ("saada", "alfaz", "جمله", "السعادة والشقاوة", "ففي هذا الحديث أن السعادة والشقاوة قد سبق الكتاب بهما", "مقدر بحسب الأعمال"),
+        ("khatima", "alfaz", "جمله", "«فيما يبدو للناس»: سوء الخاتمة", "وقوله فيما يبدو للناس إشارة", "دسيسة باطنة"),
+    ]),
+    "hadith_nasiha": _hadith(7, "الدين النصيحة", (218, 229), [
+        ("nasiha", None, None, "الدين النصيحة", "عن أبي رقية: تميم بن أوس الداري", "وعامتهم"),
+        ("manzila", "nasiha", "مباحثه", "منزلته", "وقد ذكرنا في أول الكتاب عن أبي داود", "يدور عليها الفقه.", {"kind": "manzila"}),
+        ("isnad", "nasiha", "مباحثه", "إسناده", "هذا الحديث خرجه مسلم من رواية سهيل", None, {"kind": "isnad"}),
+        ("tafsir", "nasiha", "مباحثه", "تفسيرها عند بعض أهل العلم (نقله محمد بن نصر)", "قال محمد بن نصر: قال بعض أهل العلم",
+         "وهي على وجهين", {"kind": "qawl"}),
+        ("fard", "tafsir", "وجهاه", "النصيحة المفترضة لله", "فالنصيحة المفترضة لله هي", None, {"kind": "qawl"}),
+        ("nafila", "tafsir", "وجهاه", "النصيحة النافلة", "وأما النصيحة التي هي نافلة فهي إيثار محبته", "ما كان لنفسه.", {"kind": "qawl"}),
+        ("kitab", "tafsir", "وجهاه", "النصيحة لكتاب الله", "وأما النصيحة لكتاب الله فشدة حبه", "وتعظيم قدره", {"kind": "qawl"}),
+        ("rasul", "tafsir", "وجهاه", "النصيحة للرسول ﷺ في حياته", "وأما النصيحة للرسول", "ونصرته", {"kind": "qawl"}),
+        ("wafat", "tafsir", "وجهاه", "وبعد وفاته", "وأما بعد وفاته فالعناية بطلب سنته", "وتعظيم أمره", {"kind": "qawl"}),
+        ("aimma", "tafsir", "وجهاه", "النصيحة لأئمة المسلمين", "وأما النصيحة لأئمة المسلمين فحب صلاحهم", "وعدلهم", {"kind": "qawl"}),
+        ("amma", "tafsir", "وجهاه", "النصيحة لعامة المسلمين", "وأما النصيحة للمسلمين فأن يحب لهم", "ما يكره لنفسه", {"kind": "qawl"}),
+    ]),
+    "hadith_qital": _hadith(8, "أمرت أن أقاتل الناس", (230, 242), [
+        ("qital", None, None, "أمرت أن أقاتل الناس", "عن عبد الله بن عمر - رضي الله تعالى عنهما", "على الله"),
+        ("isnad", "qital", "مباحثه", "إسناده", "هذا الحديث خرجاه في الصحيحين من رواية واقد", "واقد بن محمد", {"kind": "isnad"}),
+        ("alfaz", "qital", "مباحثه", "ألفاظه وحدود معناها", None, None),
+        ("bihaqqiha", "alfaz", "جمله", "«إلا بحقها»", "وقوله - ﷺ - \"إلا بحقها\"", None),
+        ("hisab", "alfaz", "جمله", "«وحسابهم على الله»", "وأما في الآخرة فحسابه على الله", "أدخله الله بذلك الجنة"),
+        ("tark", "qital", "مباحثه", "من امتنع عن الأركان", "وأما قتل الواحد", None, {"kind": "qawl"}),
+        ("zakah", "tark", "مباحثه", "الممتنع عن الزكاة", "وأما قتل المتنع عن أداء الزكاة ففيه قولان", None),
+        ("zakah_1", "zakah", "قولاه", "يقتل", "أحدهما: يقتل أيضا وهو المشهور عن أحمد", None, {"kind": "qawl"}),
+        ("zakah_2", "zakah", "قولاه", "لا يقتل", "والثاني: لا يقتل، وهو قول مالك", None, {"kind": "qawl"}),
+        ("sawm", "tark", "مباحثه", "الممتنع عن الصوم", "وأما الصوم فقال مالك وأحمد", None, {"kind": "qawl"}),
+        ("hajj", "tark", "مباحثه", "الممتنع عن الحج", "وأما الحج فعن أحمد", None, {"kind": "qawl"}),
+    ]),
+})
+
 _TASHKEEL = re.compile("[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]")
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
@@ -569,8 +641,17 @@ _HONORIFICS = {
     0xFD42: "رضي الله عنها",
     0xFD43: "رضي الله عنهم",
     0xFD44: "رضي الله عنهما",
+    0xFD45: "رضي الله عنهن",
+    0xFD46: "صلى الله عليه وآله",
     0xFD47: "عليه السلام",
+    0xFD48: "عليهم السلام",
+    0xFD49: "عليهما السلام",
+    0xFD4A: "عليه الصلاة والسلام",
+    0xFD4B: "قدس سره",
+    0xFD4C: "صلى الله عليه وآله وسلم",
+    0xFD4D: "عليها السلام",
     0xFD4E: "تبارك وتعالى",
+    0xFD4F: "رحمهم الله",
     0xFDFE: "سبحانه وتعالى",
     0xFDFF: "عز وجل",
 }
@@ -595,7 +676,7 @@ def clean(text: str) -> str:
 
 
 def fetch(tree_id: str, book_id: int, *, footnotes: bool = False,
-          pages=None, cache_id: str | None = None) -> list[tuple[list[tuple[int, int]], str]]:
+          pages=None, cache_id: str | None = None, volumes: bool = False) -> list[tuple[list[tuple[int, int]], str]]:
     """The book as ONE continuous text: [(page starts, text)] with a single
     entry, `page starts` = [(offset, printed page)]. A sentence that runs
     across a page — or across an inline mark ⦗٧٢٣⦘ — stays whole.
@@ -630,10 +711,16 @@ def fetch(tree_id: str, book_id: int, *, footnotes: bool = False,
             break
         if footnotes:
             raw = raw.split("_________")[0]
+            # An editor's heading on a line of its own («[معنى الحديث]:») — not the author's.
+            raw = re.sub(r"(?m)^[ \t]*\[[^\]\r\n]*\][ \t]*:?[ \t\r]*$", "", raw)
+            # …or marked up as a title span (turath's own heading markup).
+            raw = re.sub(r'<span data-type="title"[^>]*>.*?</span>', "", raw, flags=re.S)
             raw = re.sub(r"\s*\(\^?[٠-٩]+\)", "", raw)
             # …or a bare number on the word it annotates: «أنواع١:», «أقسام ١:».
             raw = re.sub("(?<=[\\u0621-\\u0652])\\s?[٠-٩]+(?=\\s*[:،.]|\\s)", "", raw)
-        page = int((json.loads(j.get("meta") or "{}")).get("page") or 0)
+        meta = json.loads(j.get("meta") or "{}")
+        page = int(meta.get("page") or 0)
+        vol = str(meta.get("vol") or "") if volumes else ""
         parts = re.split(r"⦗([٠-٩0-9]+)⦘", raw)
         for i, part in enumerate(parts):
             if i % 2 == 1:
@@ -643,7 +730,7 @@ def fetch(tree_id: str, book_id: int, *, footnotes: bool = False,
             if t:
                 if text:
                     text += " "
-                starts.append((len(text), page))
+                starts.append((len(text), page if not vol else f"ج{vol} ص {page}"))
                 text += t
     return [(starts, text)] if text else []
 
@@ -671,7 +758,7 @@ def locate(pages, opening: str, end: str | None, ellipsis: bool = True) -> tuple
         tail = ""
     else:
         e = base.find(norm(end), k)
-        if e < 0 or e - k > 900:
+        if e < 0 or e - k > 1500:
             raise SystemExit(f"«{opening}»: end «{end}» not found")
         j = e + len(norm(end))
         tail = "" if not ellipsis or end.rstrip().endswith((".", "؛", "؟")) else " …"
@@ -681,7 +768,7 @@ def locate(pages, opening: str, end: str | None, ellipsis: bool = True) -> tuple
     while b < len(text) and _TASHKEEL.match(text[b]):  # keep the last letter's marks
         b += 1
     quote = text[a:b].strip().rstrip("،:") + tail
-    if len(quote) > 700:
+    if len(quote) > 1500:
         raise SystemExit(f"«{opening}»: quote too long ({len(quote)})")
     return quote, page
 
@@ -689,7 +776,7 @@ def locate(pages, opening: str, end: str | None, ellipsis: bool = True) -> tuple
 def build(tree_id: str) -> dict:
     spec = TREES[tree_id]
     pages = fetch(tree_id, spec["book_id"], footnotes=spec.get("footnotes", False), pages=spec.get("pages"),
-                  cache_id=spec.get("cache"))
+                  cache_id=spec.get("cache"), volumes=spec.get("volumes", False))
     if not pages:
         raise SystemExit(f"{tree_id}: no text")
     ids = {n[0] for n in spec["nodes"]}
@@ -701,7 +788,8 @@ def build(tree_id: str) -> dict:
                 "quote": "", "locator": "", "source_ref_id": spec["source"]["id"]}
         if opening is not None:
             quote, page = locate(pages, opening, end, spec.get("ellipsis", True))
-            node["quote"], node["locator"] = quote, f"{spec.get('locator_prefix', '')}ص {page}"
+            # A multi-volume book's pages carry «ج2 ص 611»; a single volume, the page.
+            node["quote"], node["locator"] = quote, page if isinstance(page, str) else f"ص {page}"
         # extra: {"kind": qism|qawl|manzila|isnad, "opens": [tree ids]} — JAWAMI_AL_KALIM_DESIGN.md §3–4.
         if extra:
             node.update(extra[0])
@@ -733,7 +821,14 @@ def write_index(built: dict[str, dict]) -> None:
                      "source": t["sources"][0]["name"], "author": t["sources"][0]["author"],
                      **({"hadith": t["hadith"]} if "hadith" in t else {})}
     order = list(TREES)
-    trees = sorted(rows.values(), key=lambda r: order.index(r["id"]) if r["id"] in order else 999)
+
+    def key(r):
+        # The fifty in their own order, after the «ما يدور عليه الدين» map.
+        if r.get("hadith"):
+            return (order.index("jawami_madar"), r["hadith"])
+        return (order.index(r["id"]) if r["id"] in order else 999, 0)
+
+    trees = sorted(rows.values(), key=key)
     path.write_text(json.dumps({"version": VERSION, "trees": trees}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
