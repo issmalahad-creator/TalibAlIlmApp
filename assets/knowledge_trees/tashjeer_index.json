@@ -125,6 +125,56 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 8
+  },
+  {
+   "id": "hadith_nahy",
+   "title": "ما نهيتكم عنه فاجتنبوه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_nahy.json",
+   "nodes": 8,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 9
+  },
+  {
+   "id": "hadith_tayyib",
+   "title": "إن الله طيب لا يقبل إلا طيبًا",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_tayyib.json",
+   "nodes": 13,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 10
+  },
+  {
+   "id": "hadith_raib",
+   "title": "دع ما يريبك إلى ما لا يريبك",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_raib.json",
+   "nodes": 6,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 11
+  },
+  {
+   "id": "hadith_ma_la_yanih",
+   "title": "من حسن إسلام المرء تركه ما لا يعنيه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ma_la_yanih.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 12
+  },
+  {
+   "id": "hadith_yuhibb",
+   "title": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_yuhibb.json",
+   "nodes": 5,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 13
   }
  ]
 }

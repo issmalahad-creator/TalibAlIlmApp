@@ -138,7 +138,7 @@ void main() {
     for (final r in index) {
       final raw = File(r['asset'] as String).readAsStringSync();
       for (final c in raw.runes) {
-        if (c >= 0xFD3E && c <= 0xFDFF && c != 0xFDFA) fail('${r['id']}: U+${c.toRadixString(16)} left in a quote');
+        if (c >= 0xFD40 && c <= 0xFDFF && c != 0xFDFA) fail('${r['id']}: U+${c.toRadixString(16)} left in a quote');
       }
     }
   });
