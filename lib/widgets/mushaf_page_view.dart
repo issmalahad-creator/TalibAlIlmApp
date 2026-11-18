@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -42,6 +43,9 @@ const double _kContentRectPad = 0.09;
 /// No proximity / nearest-word. No per-word `GestureDetector`. No knowledge
 /// logic here — this widget knows only geometry and paints the Selection
 /// Layer highlight it is told to show.
+/// How long a press must hold to open the ayah menu.
+const kMushafLongPress = Duration(milliseconds: 400);
+
 class MushafPageView extends StatelessWidget {
   final MushafPageLayout layout;
 
@@ -199,8 +203,8 @@ class MushafPageView extends StatelessWidget {
         void handleLongPress(Offset widgetLocal) {
           final p = toLocalViewBox(widgetLocal);
           if (onAyahLongPress != null) {
-            final mark = layout.ayaMarkAtPoint(p.dx, p.dy);
-            final w = mark == null ? layout.wordAtPoint(p.dx, p.dy) : null;
+            final mark = layout.ayaMarkAtPoint(p.dx, p.dy, pad: 4);
+            final w = mark == null ? layout.wordForLongPress(p.dx, p.dy) : null;
             final key = mark != null
                 ? (surah: mark.surah, ayah: mark.ayah)
                 : (w != null ? (surah: w.surah, ayah: w.ayah) : null);
@@ -216,7 +220,7 @@ class MushafPageView extends StatelessWidget {
             return;
           }
           if (onWordLongPress == null) return;
-          final w = layout.wordAtPoint(p.dx, p.dy);
+          final w = layout.wordForLongPress(p.dx, p.dy);
           if (w != null) onWordLongPress!.call(w);
         }
 
@@ -251,10 +255,20 @@ class MushafPageView extends StatelessWidget {
             ? const <MushafBox>[]
             : layout.ayahBoxes(sel.surah, sel.ayah);
 
-        return GestureDetector(
+        // A shorter hold than the platform's 500 ms: the ayah menu answers
+        // sooner, still well past a tap or the start of a scroll.
+        return RawGestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTapUp: (d) => handleTap(d.localPosition),
-          onLongPressStart: (d) => handleLongPress(d.localPosition),
+          gestures: {
+            TapGestureRecognizer: GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
+              TapGestureRecognizer.new,
+              (r) => r.onTapUp = (d) => handleTap(d.localPosition),
+            ),
+            LongPressGestureRecognizer: GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
+              () => LongPressGestureRecognizer(duration: kMushafLongPress),
+              (r) => r.onLongPressStart = (d) => handleLongPress(d.localPosition),
+            ),
+          },
           child: SizedBox(
             width: maxW,
             height: maxH,
