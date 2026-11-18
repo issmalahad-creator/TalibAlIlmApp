@@ -375,6 +375,56 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 33
+  },
+  {
+   "id": "hadith_munkar",
+   "title": "من رأى منكم منكرًا فليغيره",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_munkar.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 34
+  },
+  {
+   "id": "hadith_tahasud",
+   "title": "لا تحاسدوا ولا تناجشوا",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_tahasud.json",
+   "nodes": 8,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 35
+  },
+  {
+   "id": "hadith_kurba",
+   "title": "من نفس عن مؤمن كربة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_kurba.json",
+   "nodes": 8,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 36
+  },
+  {
+   "id": "hadith_hasanat",
+   "title": "إن الله كتب الحسنات والسيئات",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_hasanat.json",
+   "nodes": 9,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 37
+  },
+  {
+   "id": "hadith_wali",
+   "title": "من عادى لي وليًّا",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_wali.json",
+   "nodes": 9,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 38
   }
  ]
 }
