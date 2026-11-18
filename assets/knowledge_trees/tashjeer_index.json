@@ -325,6 +325,56 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 28
+  },
+  {
+   "id": "hadith_ras_amr",
+   "title": "رأس الأمر الإسلام وعموده الصلاة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ras_amr.json",
+   "nodes": 11,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 29
+  },
+  {
+   "id": "hadith_faraid",
+   "title": "إن الله فرض فرائض فلا تضيعوها",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_faraid.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 30
+  },
+  {
+   "id": "hadith_zuhd",
+   "title": "ازهد في الدنيا يحبك الله",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_zuhd.json",
+   "nodes": 8,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 31
+  },
+  {
+   "id": "hadith_darar",
+   "title": "لا ضرر ولا ضرار",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_darar.json",
+   "nodes": 8,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 32
+  },
+  {
+   "id": "hadith_bayyina",
+   "title": "البينة على المدعي واليمين على من أنكر",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_bayyina.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 33
   }
  ]
 }
