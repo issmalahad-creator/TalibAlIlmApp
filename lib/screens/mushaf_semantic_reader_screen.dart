@@ -390,8 +390,12 @@ class _MushafSemanticReaderScreenState
   /// so «next/previous ayah» never leaves two recitation loops running.
   int _playGen = 0;
 
+  /// Recites from [start] on this page and — like a muṣḥaf player should —
+  /// turns the page and carries on with the next one (R5b), until the end
+  /// of the Quran, ✕, or the student picks another ayah.
   Future<void> _playFrom(int start) async {
-    final ayat = _pageAyat;
+    var page = _current;
+    var ayat = _pageAyat;
     if (ayat.isEmpty) return;
     final gen = ++_playGen;
     setState(() {
@@ -399,38 +403,51 @@ class _MushafSemanticReaderScreenState
       _paused = false;
       _audioIdx = start.clamp(0, ayat.length - 1);
     });
-    for (var i = _audioIdx; i < ayat.length; i++) {
-      if (!mounted || !_playing || gen != _playGen) return;
-      while (_paused) {
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-        if (!mounted || !_playing || gen != _playGen) return;
-      }
-      setState(() {
-        _audioIdx = i;
-        _playingAyah = ayat[i];
-      });
-      for (var r = 0; _repeat == 0 || r < _repeat; r++) {
+    var from = _audioIdx;
+    while (true) {
+      for (var i = from; i < ayat.length; i++) {
         if (!mounted || !_playing || gen != _playGen) return;
         while (_paused) {
           await Future<void>.delayed(const Duration(milliseconds: 200));
           if (!mounted || !_playing || gen != _playGen) return;
         }
-        if (i + 1 < ayat.length) _audio.prefetch(_reciterId, ayat[i + 1].surah, ayat[i + 1].ayah);
-        final ok = await _audio.playAyah(_reciterId, ayat[i].surah, ayat[i].ayah);
-        if (!ok) {
-          // Offline and not downloaded: say so and stop, don't spin forever.
-          if (mounted && gen == _playGen) {
-            setState(() {
-              _playing = false;
-              _playingAyah = null;
-            });
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text(basicText('mushaf_audio_offline', LanguagePreferenceService.currentLanguage)),
-            ));
+        setState(() {
+          _audioIdx = i;
+          _playingAyah = ayat[i];
+        });
+        for (var r = 0; _repeat == 0 || r < _repeat; r++) {
+          if (!mounted || !_playing || gen != _playGen) return;
+          while (_paused) {
+            await Future<void>.delayed(const Duration(milliseconds: 200));
+            if (!mounted || !_playing || gen != _playGen) return;
           }
-          return;
+          if (i + 1 < ayat.length) _audio.prefetch(_reciterId, ayat[i + 1].surah, ayat[i + 1].ayah);
+          final ok = await _audio.playAyah(_reciterId, ayat[i].surah, ayat[i].ayah);
+          if (!ok) {
+            // Offline and not downloaded: say so and stop, don't spin forever.
+            if (mounted && gen == _playGen) {
+              setState(() {
+                _playing = false;
+                _playingAyah = null;
+              });
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                content: Text(basicText('mushaf_audio_offline', LanguagePreferenceService.currentLanguage)),
+              ));
+            }
+            return;
+          }
         }
       }
+      // The page is done: the next page follows on, the reader turns to it.
+      if (!mounted || !_playing || gen != _playGen || page >= _pageCount) break;
+      final next = await _layout(page + 1);
+      if (!mounted || !_playing || gen != _playGen) return;
+      if (next == null || next.ayat.isEmpty) break;
+      page++;
+      _jumpToPage(page);
+      // An ayah carried over the page break is not recited twice.
+      from = next.ayat.first == ayat.last ? 1 : 0;
+      ayat = next.ayat;
     }
     if (mounted && gen == _playGen) {
       setState(() {
@@ -459,7 +476,7 @@ class _MushafSemanticReaderScreenState
     if (next >= 0 && next < _pageAyat.length) _playFrom(next);
   }
 
-  Future<void> _pickReciter(String lang) async {
+  Future<bool> _pickReciter(String lang) async {
     final reciters = QuranAudioProviderRegistry.reciters();
     final picked = await showModalBottomSheet<String>(
       context: context,
@@ -480,7 +497,7 @@ class _MushafSemanticReaderScreenState
         ),
       ),
     );
-    if (picked == null || !mounted) return;
+    if (picked == null || !mounted) return false;
     _audio.stop();
     setState(() {
       _reciterId = picked;
@@ -489,6 +506,7 @@ class _MushafSemanticReaderScreenState
       _playingAyah = null;
     });
     (await SharedPreferences.getInstance()).setString(_reciterPrefKey, picked);
+    return true;
   }
 
   // ── timed reading session ────────────────────────────────────────
@@ -1090,6 +1108,11 @@ class _MushafSemanticReaderScreenState
           basicText('listen_ayah_action', lang),
         ),
         MushafAyahMenuItem(
+          'reciter',
+          Icons.record_voice_over_rounded,
+          basicText('mushaf_listen_other_reciter', lang),
+        ),
+        MushafAyahMenuItem(
           'fav',
           fav ? Icons.bookmark_remove_rounded : Icons.bookmark_rounded,
           basicText(
@@ -1127,6 +1150,12 @@ class _MushafSemanticReaderScreenState
         );
       case 'listen':
         _listenFrom(page, surah, ayah);
+      case 'reciter':
+        // Open the bar first: it loads the saved reciter, which would
+        // otherwise overwrite this pick.
+        if (!_audioBar) await _toggleAudioBar();
+        if (!mounted) return;
+        if (await _pickReciter(lang) && mounted) _listenFrom(page, surah, ayah);
       case 'fav':
         if (fav) {
           await quran.removeFavorite(surah, ayah);
@@ -2057,6 +2086,80 @@ class _MushafSemanticReaderScreenState
     );
   }
 
+  /// The slim player shown while the chrome is hidden (R5b): play/pause,
+  /// the ayah being recited, how far into this page, ✕.
+  Widget _miniPlayer(String lang, Color bg, Color onBg) {
+    final ayat = _pageAyat;
+    final idx = ayat.isEmpty ? 0 : _audioIdx.clamp(0, ayat.length - 1);
+    final at = _playingAyah ?? (ayat.isEmpty ? null : ayat[idx]);
+    final progress = ayat.isEmpty ? 0.0 : (idx + 1) / ayat.length;
+    return Material(
+      key: const ValueKey('mushaf_mini_player'),
+      color: bg.withValues(alpha: 0.95),
+      shape: StadiumBorder(side: BorderSide(color: MushafChrome.gold.withValues(alpha: 0.55))),
+      elevation: 3,
+      clipBehavior: Clip.antiAlias,
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 2, 4, 0),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            ValueListenableBuilder<bool>(
+              valueListenable: _audio.loading,
+              builder: (context, loading, _) => loading
+                  ? const SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: Padding(
+                        padding: EdgeInsets.all(11),
+                        child: CircularProgressIndicator(strokeWidth: 2.4, color: AppColors.primary),
+                      ),
+                    )
+                  : IconButton(
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon((_playing && !_paused) ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                          color: AppColors.primary),
+                      tooltip: basicText('mushaf_audio_play_pause', lang),
+                      onPressed: ayat.isEmpty ? null : _playPause,
+                    ),
+            ),
+            if (at != null)
+              Flexible(
+                child: Text(
+                  '${_surahName(at.surah)} — ${mushafDigits(at.ayah, lang)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: onBg),
+                ),
+              ),
+            if (_repeat != 1)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 6),
+                child: Text(_repeat == 0 ? '∞' : '×$_repeat',
+                    textDirection: TextDirection.ltr,
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: onBg)),
+              ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              icon: Icon(Icons.close_rounded, size: 20, color: onBg),
+              tooltip: basicText('mushaf_audio_stop', lang),
+              onPressed: _toggleAudioBar,
+            ),
+          ]),
+        ),
+        SizedBox(
+          width: 150,
+          child: LinearProgressIndicator(
+            value: progress,
+            minHeight: 2.5,
+            backgroundColor: MushafChrome.gold.withValues(alpha: 0.18),
+            color: MushafChrome.gold,
+          ),
+        ),
+        const SizedBox(height: 5),
+      ]),
+    );
+  }
+
   String _surahName(int n) {
     for (final s in quranSurahs) {
       if (s.number == n) return s.name;
@@ -2237,6 +2340,15 @@ class _MushafSemanticReaderScreenState
                     if (_audioBar) _buildAudioBar(lang),
                   ]),
                 ),
+              ),
+            // R5b: the chrome is hidden but the recitation goes on — a slim
+            // player stays so it can be paused or closed without the bars.
+            if (!_chromeVisible && _audioBar)
+              Positioned(
+                bottom: 14,
+                left: 64,
+                right: 64,
+                child: SafeArea(top: false, child: Center(child: _miniPlayer(lang, bg, onBg))),
               ),
             // The active reading khatma, with a one-tap «record up to here».
             if (_chromeVisible &&

@@ -5730,6 +5730,22 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'قرآن میں مادہ «{r}» — {n} آیات', 'tr': 'Kur’an’da «{r}» kökü — {n} ayet', 'id': 'Akar «{r}» dalam Al-Qur’an — {n} ayat', 'bn': 'কুরআনে «{r}» মূলধাতু — {n}টি আয়াত', 'ha': 'Tushen «{r}» a cikin Alƙur’ani — ayoyi {n}',
     'so': 'Xididka «{r}» ee Quraanka — {n} aayadood', 'fa': 'ریشه «{r}» در قرآن — {n} آیه', 'ms': 'Akar «{r}» dalam al-Quran — {n} ayat',
   },
+  // 2026-11-18: R5b mini player + reciter from the ayah menu.
+  'mushaf_listen_other_reciter': {
+    'ar': 'استمع بقارئ آخر', 'en': 'Listen with another reciter', 'am': 'በሌላ ቃሪእ ያዳምጡ', 'fr': 'Écouter avec un autre récitateur', 'sw': 'Sikiliza kwa msomaji mwingine',
+    'ur': 'کسی اور قاری سے سنیں', 'tr': 'Başka bir kâriden dinle', 'id': 'Dengarkan dengan qari lain', 'bn': 'অন্য কারীর কণ্ঠে শুনুন', 'ha': 'Saurara da wani mai karatu',
+    'so': 'Ku dhegayso akhriste kale', 'fa': 'با قاری دیگری گوش کن', 'ms': 'Dengar dengan qari lain',
+  },
+  'mushaf_audio_play_pause': {
+    'ar': 'تشغيل / إيقاف مؤقت', 'en': 'Play / pause', 'am': 'አጫውት / ለአፍታ አቁም', 'fr': 'Lecture / pause', 'sw': 'Cheza / simamisha kwa muda',
+    'ur': 'چلائیں / وقفہ', 'tr': 'Oynat / duraklat', 'id': 'Putar / jeda', 'bn': 'চালু / বিরতি', 'ha': 'Kunna / dakata',
+    'so': 'Daar / jooji', 'fa': 'پخش / مکث', 'ms': 'Main / jeda',
+  },
+  'mushaf_audio_stop': {
+    'ar': 'إيقاف التلاوة', 'en': 'Stop the recitation', 'am': 'ቅራኣቱን አቁም', 'fr': 'Arrêter la récitation', 'sw': 'Simamisha usomaji',
+    'ur': 'تلاوت بند کریں', 'tr': 'Tilaveti durdur', 'id': 'Hentikan bacaan', 'bn': 'তিলাওয়াত বন্ধ করুন', 'ha': 'Tsayar da karatun',
+    'so': 'Jooji akhriska', 'fa': 'توقف تلاوت', 'ms': 'Hentikan bacaan',
+  },
   // 2026-11-17: أيام القراءة R7c (reading_days_screen.dart).
   'rd_title': {
     'ar': 'أيام القراءة', 'en': 'Reading days', 'am': 'የንባብ ቀናት', 'fr': 'Jours de lecture', 'sw': 'Siku za kusoma',
