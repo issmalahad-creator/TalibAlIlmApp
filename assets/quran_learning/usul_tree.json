@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "sources": [
   {
    "id": "src:muqaddima_usul_tafsir",
@@ -11,7 +11,7 @@
    "license": "public-domain",
    "license_use": "bundled_ok",
    "authority": "classical",
-   "retrieved_at": "2026-09-30",
+   "retrieved_at": "2026-11-18",
    "confidence": 1.0,
    "classification": "VERIFIED",
    "notes": "Backbone of the usul-tafsir tree (USUL_TAFSIR_TREE.md §10). Quotes are verbatim, located by tool/build_usul_tree.py."
@@ -412,6 +412,270 @@
     [
      "question",
      "هل في تفسيرها رأي مجرد؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:israiliyyat",
+   "domain": "usul_tafsir",
+   "title_ar": "الأخبار الإسرائيلية",
+   "short_def_ar": "ولكن هذه الأحاديث الإسرائيلية تذكر للاستشهاد لا للاعتقاد …",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "ولكن هذه الأحاديث الإسرائيلية تذكر للاستشهاد لا للاعتقاد …",
+     "src:muqaddima_usul_tafsir",
+     "ص 42"
+    ],
+    [
+     "question",
+     "هل في تفسير الآية أخبار عن أهل الكتاب؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:isr_sahih",
+   "domain": "usul_tafsir",
+   "title_ar": "ما علمنا صحته",
+   "short_def_ar": "أحدها: ما علمنا صحته مما بأيدينا مما يشهد له بالصدق فذاك صحيح.",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "أحدها: ما علمنا صحته مما بأيدينا مما يشهد له بالصدق فذاك صحيح.",
+     "src:muqaddima_usul_tafsir",
+     "ص 42"
+    ],
+    [
+     "question",
+     "هل يشهد لهذا الخبر ما بأيدينا بالصدق؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:isr_kadhib",
+   "domain": "usul_tafsir",
+   "title_ar": "ما علمنا كذبه",
+   "short_def_ar": "والثاني: ما علمنا كذبه بما عندنا مما يخالفه.",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "والثاني: ما علمنا كذبه بما عندنا مما يخالفه.",
+     "src:muqaddima_usul_tafsir",
+     "ص 42"
+    ],
+    [
+     "question",
+     "هل عندنا ما يخالف هذا الخبر؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:isr_maskut",
+   "domain": "usul_tafsir",
+   "title_ar": "المسكوت عنه",
+   "short_def_ar": "والثالث: ما هو مسكوت عنه لا من هذا القبيل ولا من هذا القبيل، فلا نؤمن به ولا نكذبه وتجوز حكايته؛",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "والثالث: ما هو مسكوت عنه لا من هذا القبيل ولا من هذا القبيل، فلا نؤمن به ولا نكذبه وتجوز حكايته؛",
+     "src:muqaddima_usul_tafsir",
+     "ص 42"
+    ],
+    [
+     "question",
+     "هل الخبر مما لا نؤمن به ولا نكذّبه؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:marasil",
+   "domain": "usul_tafsir",
+   "title_ar": "المراسيل إذا تعددت طرقها",
+   "short_def_ar": "والمراسيل إذا تعددت طرقها وخلت عن المواطأة قصدًا أو الاتفاق بغير قصد كانت صحيحة قطعا …",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "والمراسيل إذا تعددت طرقها وخلت عن المواطأة قصدًا أو الاتفاق بغير قصد كانت صحيحة قطعا …",
+     "src:muqaddima_usul_tafsir",
+     "ص 25"
+    ],
+    [
+     "question",
+     "هل رُوي في الآية مرسل تعدّدت طرقه؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:istidlal_mana",
+   "domain": "usul_tafsir",
+   "title_ar": "من اعتقد معنى ثم حمل اللفظ عليه",
+   "short_def_ar": "إحداهما: قوم اعتقدوا معاني، ثم أرادوا حمل ألفاظ القرآن عليها.",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "إحداهما: قوم اعتقدوا معاني، ثم أرادوا حمل ألفاظ القرآن عليها.",
+     "src:muqaddima_usul_tafsir",
+     "ص 33"
+    ],
+    [
+     "question",
+     "هل حُمل لفظ الآية على معنى اعتُقد قبلها؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:istidlal_lugha",
+   "domain": "usul_tafsir",
+   "title_ar": "من فسّر بمجرد اللغة",
+   "short_def_ar": "والثانية: قوم فسروا القرآن بمجرد ما يسوغ أن يريده بكلامه من كان من الناطقين بلغة العرب، من غير نظر إلى المتكلم بالقرآن، والمنزل عليه والمخاطب به.",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "والثانية: قوم فسروا القرآن بمجرد ما يسوغ أن يريده بكلامه من كان من الناطقين بلغة العرب، من غير نظر إلى المتكلم بالقرآن، والمنزل عليه والمخاطب به.",
+     "src:muqaddima_usul_tafsir",
+     "ص 33"
+    ],
+    [
+     "question",
+     "هل فُسّرت الآية بمجرد ما يسوغ في اللغة دون نظر إلى المتكلم بها؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:awjuh",
+   "domain": "usul_tafsir",
+   "title_ar": "أوجه التفسير الأربعة",
+   "short_def_ar": "قال ابن عباس: التفسير على أربعة أوجه: وجه تعرفه العرب من كلامها. وتفسير لا يعذر أحد بجهالته. وتفسير يعلمه العلماء. وتفسير لا يعلمه إلا الله …",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "قال ابن عباس: التفسير على أربعة أوجه: وجه تعرفه العرب من كلامها. وتفسير لا يعذر أحد بجهالته. وتفسير يعلمه العلماء. وتفسير لا يعلمه إلا الله …",
+     "src:muqaddima_usul_tafsir",
+     "ص 50"
+    ],
+    [
+     "question",
+     "من أي وجوه التفسير معنى هذه الآية؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:wajh_arab",
+   "domain": "usul_tafsir",
+   "title_ar": "وجه تعرفه العرب من كلامها",
+   "short_def_ar": "وجه تعرفه العرب من كلامها.",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "وجه تعرفه العرب من كلامها.",
+     "src:muqaddima_usul_tafsir",
+     "ص 50"
+    ],
+    [
+     "question",
+     "هل يُعرف معناها من كلام العرب؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:wajh_la_yudhar",
+   "domain": "usul_tafsir",
+   "title_ar": "تفسير لا يُعذر أحد بجهالته",
+   "short_def_ar": "وتفسير لا يعذر أحد بجهالته.",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "وتفسير لا يعذر أحد بجهالته.",
+     "src:muqaddima_usul_tafsir",
+     "ص 50"
+    ],
+    [
+     "question",
+     "هل معناها مما لا يُعذر أحد بجهله؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:wajh_ulama",
+   "domain": "usul_tafsir",
+   "title_ar": "تفسير يعلمه العلماء",
+   "short_def_ar": "وتفسير يعلمه العلماء.",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "وتفسير يعلمه العلماء.",
+     "src:muqaddima_usul_tafsir",
+     "ص 50"
+    ],
+    [
+     "question",
+     "هل معناها مما يعلمه العلماء؟",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "concept:usul:wajh_allah",
+   "domain": "usul_tafsir",
+   "title_ar": "تفسير لا يعلمه إلا الله",
+   "short_def_ar": "وتفسير لا يعلمه إلا الله …",
+   "source_ref_ids": [
+    "src:muqaddima_usul_tafsir"
+   ],
+   "blocks": [
+    [
+     "definition",
+     "وتفسير لا يعلمه إلا الله …",
+     "src:muqaddima_usul_tafsir",
+     "ص 50"
+    ],
+    [
+     "question",
+     "هل فيها ما لا يعلمه إلا الله؟",
      null
     ]
    ]
@@ -947,7 +1211,87 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:naql:002:073:022",
+   "id": "usul:isr_maskut:018:009:022",
+   "domain": "usul_tafsir",
+   "anchor": {
+    "surah": 18,
+    "ayah": 9,
+    "scope": "ayah"
+   },
+   "payload": {
+    "concept_id": "concept:usul:isr_maskut",
+    "kind": "example",
+    "text": "كما يذكرون في مثل هذا أسماء أصحاب الكهف، ولون كلبهم، وعدتهم، وعصا موسى من أي الشجر كانت، وأسماء الطيور التي أحياها الله لإبراهيم، وتعيين البعض الذي ضرب به القتيل من البقرة …",
+    "locator": "ص 42"
+   },
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "id": "usul:isr_maskut:018:018:022",
+   "domain": "usul_tafsir",
+   "anchor": {
+    "surah": 18,
+    "ayah": 18,
+    "scope": "ayah"
+   },
+   "payload": {
+    "concept_id": "concept:usul:isr_maskut",
+    "kind": "example",
+    "text": "كما يذكرون في مثل هذا أسماء أصحاب الكهف، ولون كلبهم، وعدتهم، وعصا موسى من أي الشجر كانت، وأسماء الطيور التي أحياها الله لإبراهيم، وتعيين البعض الذي ضرب به القتيل من البقرة …",
+    "locator": "ص 42"
+   },
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "id": "usul:isr_maskut:020:018:022",
+   "domain": "usul_tafsir",
+   "anchor": {
+    "surah": 20,
+    "ayah": 18,
+    "scope": "ayah"
+   },
+   "payload": {
+    "concept_id": "concept:usul:isr_maskut",
+    "kind": "example",
+    "text": "كما يذكرون في مثل هذا أسماء أصحاب الكهف، ولون كلبهم، وعدتهم، وعصا موسى من أي الشجر كانت، وأسماء الطيور التي أحياها الله لإبراهيم، وتعيين البعض الذي ضرب به القتيل من البقرة …",
+    "locator": "ص 42"
+   },
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "id": "usul:isr_maskut:002:260:022",
+   "domain": "usul_tafsir",
+   "anchor": {
+    "surah": 2,
+    "ayah": 260,
+    "scope": "ayah"
+   },
+   "payload": {
+    "concept_id": "concept:usul:isr_maskut",
+    "kind": "example",
+    "text": "كما يذكرون في مثل هذا أسماء أصحاب الكهف، ولون كلبهم، وعدتهم، وعصا موسى من أي الشجر كانت، وأسماء الطيور التي أحياها الله لإبراهيم، وتعيين البعض الذي ضرب به القتيل من البقرة …",
+    "locator": "ص 42"
+   },
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "id": "usul:isr_maskut:002:073:022",
+   "domain": "usul_tafsir",
+   "anchor": {
+    "surah": 2,
+    "ayah": 73,
+    "scope": "ayah"
+   },
+   "payload": {
+    "concept_id": "concept:usul:isr_maskut",
+    "kind": "example",
+    "text": "كما يذكرون في مثل هذا أسماء أصحاب الكهف، ولون كلبهم، وعدتهم، وعصا موسى من أي الشجر كانت، وأسماء الطيور التي أحياها الله لإبراهيم، وتعيين البعض الذي ضرب به القتيل من البقرة …",
+    "locator": "ص 42"
+   },
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "id": "usul:naql:002:073:023",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 2,
@@ -963,7 +1307,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:naql:018:074:023",
+   "id": "usul:naql:018:074:024",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 18,
@@ -979,7 +1323,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:naql:018:022:024",
+   "id": "usul:naql:018:022:025",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 18,
@@ -995,7 +1339,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:naql:018:022:025",
+   "id": "usul:naql:018:022:026",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 18,
@@ -1011,7 +1355,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:naql:013:007:026",
+   "id": "usul:naql:013:007:027",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 13,
@@ -1027,7 +1371,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:naql:069:012:026",
+   "id": "usul:naql:069:012:027",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 69,
@@ -1043,7 +1387,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:naql:005:055:026",
+   "id": "usul:naql:005:055:027",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 5,
@@ -1059,7 +1403,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:111:001:027",
+   "id": "usul:istidlal_mana:111:001:028",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 111,
@@ -1067,7 +1411,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: ﴿تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ﴾ [المسد: ١] هما أبو بكر وعمر …",
     "locator": "ص 36"
@@ -1075,7 +1419,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:039:065:028",
+   "id": "usul:istidlal_mana:039:065:029",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 39,
@@ -1083,7 +1427,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … و﴿لَئِنْ أَشْرَكْتَ لَيَحْبَطَنَّ عَمَلُكَ﴾ [الزمر: ٦٥] …",
     "locator": "ص 36"
@@ -1091,7 +1435,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:002:067:029",
+   "id": "usul:istidlal_mana:002:067:030",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 2,
@@ -1099,7 +1443,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … و﴿إِنَّ اللهَ يَأْمُرُكُمْ أَنْ تَذْبَحُواْ بَقَرَةً﴾ [البقرة: ٦٧] هي عائشة …",
     "locator": "ص 36"
@@ -1107,7 +1451,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:009:012:030",
+   "id": "usul:istidlal_mana:009:012:031",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 9,
@@ -1115,7 +1459,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … و﴿فَقَاتِلُواْ أَئِمَّةَ الْكُفْرِ﴾ [التوبة: ١٢] طلحة والزبير …",
     "locator": "ص 36"
@@ -1123,7 +1467,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:055:019:031",
+   "id": "usul:istidlal_mana:055:019:032",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 55,
@@ -1131,7 +1475,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … و﴿مَرَجَ الْبَحْرَيْنِ﴾ [الرحمن: ١٩] على وفاطمة …",
     "locator": "ص 36"
@@ -1139,7 +1483,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:055:022:032",
+   "id": "usul:istidlal_mana:055:022:033",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 55,
@@ -1147,7 +1491,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … و﴿اللُّؤْلُؤُ وَالْمَرْجَانُ﴾ [الرحمن: ٢٢] الحسن والحسين …",
     "locator": "ص 36"
@@ -1155,7 +1499,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:036:012:033",
+   "id": "usul:istidlal_mana:036:012:034",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 36,
@@ -1163,7 +1507,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … و﴿وَكُلَّ شَيْءٍ أحْصَيْنَاهُ فِي إِمَامٍ مُبِينٍ﴾ [يس: ١٢] فى علي بن أبي طالب …",
     "locator": "ص 36"
@@ -1171,7 +1515,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:078:001:034",
+   "id": "usul:istidlal_mana:078:001:035",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 78,
@@ -1179,7 +1523,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … و﴿عَمَّ يَتَسَاءلُونَ عَنِ النَّبَإِ الْعَظِيمِ﴾ [النبأ: ١، ٢] علي بن أبي طالب …",
     "locator": "ص 36"
@@ -1187,7 +1531,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:078:002:034",
+   "id": "usul:istidlal_mana:078:002:035",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 78,
@@ -1195,7 +1539,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … و﴿عَمَّ يَتَسَاءلُونَ عَنِ النَّبَإِ الْعَظِيمِ﴾ [النبأ: ١، ٢] علي بن أبي طالب …",
     "locator": "ص 36"
@@ -1203,7 +1547,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:005:055:035",
+   "id": "usul:istidlal_mana:005:055:036",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 5,
@@ -1211,7 +1555,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … و﴿إِنَّمَا وَلِيُّكُمُ اللهُ وَرَسُولُهُ وَالَّذِينَ آمَنُواْ الَّذِينَ يُقِيمُونَ الصَّلاَةَ وَيُؤْتُونَ الزَّكَاةَ وَهُمْ رَاكِعُون﴾ [المائدة: ٥٥] هو علي.",
     "locator": "ص 36"
@@ -1219,7 +1563,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:002:157:036",
+   "id": "usul:istidlal_mana:002:157:037",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 2,
@@ -1227,7 +1571,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "فتفسير الرافضة كقولهم: … وكذلك قوله: ﴿أُولَئِكَ عَلَيْهِمْ صَلَوَاتٌ مِّن رَّبِّهِمْ وَرَحْمَةٌ﴾ [البقرة: ١٥٧] نزلت في علي لما أصيب بحمزة.",
     "locator": "ص 36"
@@ -1235,7 +1579,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:095:001:037",
+   "id": "usul:istidlal_mana:095:001:038",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 95,
@@ -1243,7 +1587,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وأعجب من ذلك قول بعضهم ﴿وَالتِّينِ﴾ أبو بكر ﴿وَالزَّيْتُونِ﴾ عمر ﴿وَطُورِ سِينِينَ﴾ عثمان ﴿وَهَذَا الْبَلَدِ الْأَمِينِ﴾ [التين: ١-٣] علي …",
     "locator": "ص 37"
@@ -1251,7 +1595,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:095:002:037",
+   "id": "usul:istidlal_mana:095:002:038",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 95,
@@ -1259,7 +1603,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وأعجب من ذلك قول بعضهم ﴿وَالتِّينِ﴾ أبو بكر ﴿وَالزَّيْتُونِ﴾ عمر ﴿وَطُورِ سِينِينَ﴾ عثمان ﴿وَهَذَا الْبَلَدِ الْأَمِينِ﴾ [التين: ١-٣] علي …",
     "locator": "ص 37"
@@ -1267,7 +1611,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:095:003:037",
+   "id": "usul:istidlal_mana:095:003:038",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 95,
@@ -1275,7 +1619,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وأعجب من ذلك قول بعضهم ﴿وَالتِّينِ﴾ أبو بكر ﴿وَالزَّيْتُونِ﴾ عمر ﴿وَطُورِ سِينِينَ﴾ عثمان ﴿وَهَذَا الْبَلَدِ الْأَمِينِ﴾ [التين: ١-٣] علي …",
     "locator": "ص 37"
@@ -1283,7 +1627,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:095:001:038",
+   "id": "usul:istidlal_mana:095:001:039",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 95,
@@ -1291,7 +1635,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وأمثال هذه الخرافات التي تتضمن تارة تفسير اللفظ بما لا يدل عليه بحال …",
     "locator": "ص 37"
@@ -1299,7 +1643,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:095:002:038",
+   "id": "usul:istidlal_mana:095:002:039",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 95,
@@ -1307,7 +1651,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وأمثال هذه الخرافات التي تتضمن تارة تفسير اللفظ بما لا يدل عليه بحال …",
     "locator": "ص 37"
@@ -1315,7 +1659,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:095:003:038",
+   "id": "usul:istidlal_mana:095:003:039",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 95,
@@ -1323,7 +1667,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وأمثال هذه الخرافات التي تتضمن تارة تفسير اللفظ بما لا يدل عليه بحال …",
     "locator": "ص 37"
@@ -1331,7 +1675,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:048:029:038",
+   "id": "usul:istidlal_mana:048:029:039",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 48,
@@ -1339,7 +1683,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وأمثال هذه الخرافات التي تتضمن تارة تفسير اللفظ بما لا يدل عليه بحال …",
     "locator": "ص 37"
@@ -1347,7 +1691,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:048:029:039",
+   "id": "usul:istidlal_mana:048:029:040",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 48,
@@ -1355,7 +1699,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وقوله تعالى: ﴿وَالَّذِينَ مَعَهُ أَشِدَّاء عَلَى الْكُفَّارِ رُحَمَاء بَيْنَهُمْ تَرَاهُمْ رُكَّعًا سُجَّدًا﴾ كل ذلك نعت للذين معه، وهي التي يسميها النحاة خبرًا بعد خبر.",
     "locator": "ص 37"
@@ -1363,7 +1707,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:005:055:040",
+   "id": "usul:istidlal_mana:005:055:041",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 5,
@@ -1371,7 +1715,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وتتضمن تارة جعل اللفظ المطلق العام منحصرا في شخص واحد كقوله: إن قوله: ﴿إِنَّمَا وَلِيُّكُمُ اللهُ وَرَسُولُهُ وَالَّذِينَ آمَنُواْ﴾ أريد بها علي وحده …",
     "locator": "ص 37"
@@ -1379,7 +1723,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:039:033:040",
+   "id": "usul:istidlal_mana:039:033:041",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 39,
@@ -1387,7 +1731,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وتتضمن تارة جعل اللفظ المطلق العام منحصرا في شخص واحد كقوله: إن قوله: ﴿إِنَّمَا وَلِيُّكُمُ اللهُ وَرَسُولُهُ وَالَّذِينَ آمَنُواْ﴾ أريد بها علي وحده …",
     "locator": "ص 37"
@@ -1395,7 +1739,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:057:010:040",
+   "id": "usul:istidlal_mana:057:010:041",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 57,
@@ -1403,7 +1747,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وتتضمن تارة جعل اللفظ المطلق العام منحصرا في شخص واحد كقوله: إن قوله: ﴿إِنَّمَا وَلِيُّكُمُ اللهُ وَرَسُولُهُ وَالَّذِينَ آمَنُواْ﴾ أريد بها علي وحده …",
     "locator": "ص 37"
@@ -1411,7 +1755,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:039:033:041",
+   "id": "usul:istidlal_mana:039:033:042",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 39,
@@ -1419,7 +1763,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وقول بعضهم: إن قوله: ﴿وَالَّذِي جَاء بِالصِّدْقِ وَصَدَّقَ بِهِ﴾ [الزمر: ٣٣] أريد بها أبو بكر وحده …",
     "locator": "ص 37"
@@ -1427,7 +1771,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:057:010:042",
+   "id": "usul:istidlal_mana:057:010:043",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 57,
@@ -1435,7 +1779,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "وقوله: ﴿لَا يَسْتَوِي مِنكُم مَّنْ أَنفَقَ مِن قَبْلِ الْفَتْحِ وَقَاتَلَ﴾ [الحديد: ١٠] أريد بها أبو بكر وحده ونحو ذلك.",
     "locator": "ص 37"
@@ -1443,7 +1787,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:111:001:043",
+   "id": "usul:istidlal_mana:111:001:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 111,
@@ -1451,7 +1795,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1459,7 +1803,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:039:065:043",
+   "id": "usul:istidlal_mana:039:065:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 39,
@@ -1467,7 +1811,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1475,7 +1819,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:002:067:043",
+   "id": "usul:istidlal_mana:002:067:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 2,
@@ -1483,7 +1827,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1491,7 +1835,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:009:012:043",
+   "id": "usul:istidlal_mana:009:012:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 9,
@@ -1499,7 +1843,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1507,7 +1851,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:055:019:043",
+   "id": "usul:istidlal_mana:055:019:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 55,
@@ -1515,7 +1859,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1523,7 +1867,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:055:022:043",
+   "id": "usul:istidlal_mana:055:022:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 55,
@@ -1531,7 +1875,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1539,7 +1883,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:036:012:043",
+   "id": "usul:istidlal_mana:036:012:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 36,
@@ -1547,7 +1891,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1555,7 +1899,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:078:001:043",
+   "id": "usul:istidlal_mana:078:001:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 78,
@@ -1563,7 +1907,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1571,7 +1915,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:078:002:043",
+   "id": "usul:istidlal_mana:078:002:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 78,
@@ -1579,7 +1923,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1587,7 +1931,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:005:055:043",
+   "id": "usul:istidlal_mana:005:055:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 5,
@@ -1595,7 +1939,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1603,7 +1947,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:002:157:043",
+   "id": "usul:istidlal_mana:002:157:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 2,
@@ -1611,7 +1955,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1619,7 +1963,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:048:029:043",
+   "id": "usul:istidlal_mana:048:029:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 48,
@@ -1627,7 +1971,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1635,7 +1979,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:095:001:043",
+   "id": "usul:istidlal_mana:095:001:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 95,
@@ -1643,7 +1987,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1651,7 +1995,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:095:002:043",
+   "id": "usul:istidlal_mana:095:002:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 95,
@@ -1659,7 +2003,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1667,7 +2011,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:095:003:043",
+   "id": "usul:istidlal_mana:095:003:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 95,
@@ -1675,7 +2019,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1683,7 +2027,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:039:033:043",
+   "id": "usul:istidlal_mana:039:033:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 39,
@@ -1691,7 +2035,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1699,7 +2043,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:istidlal:057:010:043",
+   "id": "usul:istidlal_mana:057:010:044",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 57,
@@ -1707,7 +2051,7 @@
     "scope": "ayah"
    },
    "payload": {
-    "concept_id": "concept:usul:istidlal",
+    "concept_id": "concept:usul:istidlal_mana",
     "kind": "error",
     "text": "والمقصود أن مثل هؤلاء اعتقدوا رأيا ثم حملوا ألفاظ القرآن عليه …",
     "locator": "ص 35"
@@ -1715,7 +2059,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:bil_ray:080:031:044",
+   "id": "usul:bil_ray:080:031:045",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 80,
@@ -1731,7 +2075,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:bil_ray:080:031:045",
+   "id": "usul:bil_ray:080:031:046",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 80,
@@ -1747,7 +2091,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:bil_ray:080:031:046",
+   "id": "usul:bil_ray:080:031:047",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 80,
@@ -1763,7 +2107,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:bil_ray:032:005:047",
+   "id": "usul:bil_ray:032:005:048",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 32,
@@ -1779,7 +2123,7 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:bil_ray:070:004:047",
+   "id": "usul:bil_ray:070:004:048",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 70,
@@ -1795,54 +2139,6 @@
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
-   "id": "usul:bil_sunna:004:105:048",
-   "domain": "usul_tafsir",
-   "anchor": {
-    "surah": 4,
-    "ayah": 105,
-    "scope": "ayah"
-   },
-   "payload": {
-    "concept_id": "concept:usul:bil_sunna",
-    "kind": "basis",
-    "text": "فإن أعياك ذلك فعليك بالسنة …",
-    "locator": "ص 39"
-   },
-   "source_ref_id": "src:muqaddima_usul_tafsir"
-  },
-  {
-   "id": "usul:bil_sunna:016:044:048",
-   "domain": "usul_tafsir",
-   "anchor": {
-    "surah": 16,
-    "ayah": 44,
-    "scope": "ayah"
-   },
-   "payload": {
-    "concept_id": "concept:usul:bil_sunna",
-    "kind": "basis",
-    "text": "فإن أعياك ذلك فعليك بالسنة …",
-    "locator": "ص 39"
-   },
-   "source_ref_id": "src:muqaddima_usul_tafsir"
-  },
-  {
-   "id": "usul:bil_sunna:016:064:048",
-   "domain": "usul_tafsir",
-   "anchor": {
-    "surah": 16,
-    "ayah": 64,
-    "scope": "ayah"
-   },
-   "payload": {
-    "concept_id": "concept:usul:bil_sunna",
-    "kind": "basis",
-    "text": "فإن أعياك ذلك فعليك بالسنة …",
-    "locator": "ص 39"
-   },
-   "source_ref_id": "src:muqaddima_usul_tafsir"
-  },
-  {
    "id": "usul:bil_sunna:004:105:049",
    "domain": "usul_tafsir",
    "anchor": {
@@ -1853,7 +2149,7 @@
    "payload": {
     "concept_id": "concept:usul:bil_sunna",
     "kind": "basis",
-    "text": "قال الإمام أبو عبد الله محمد بن إدريس الشافعي: كل ما حكم به رسول الله ﷺ فهو مما فهمه من القرآن …",
+    "text": "فإن أعياك ذلك فعليك بالسنة …",
     "locator": "ص 39"
    },
    "source_ref_id": "src:muqaddima_usul_tafsir"
@@ -1869,13 +2165,61 @@
    "payload": {
     "concept_id": "concept:usul:bil_sunna",
     "kind": "basis",
-    "text": "قال الإمام أبو عبد الله محمد بن إدريس الشافعي: كل ما حكم به رسول الله ﷺ فهو مما فهمه من القرآن …",
+    "text": "فإن أعياك ذلك فعليك بالسنة …",
     "locator": "ص 39"
    },
    "source_ref_id": "src:muqaddima_usul_tafsir"
   },
   {
    "id": "usul:bil_sunna:016:064:049",
+   "domain": "usul_tafsir",
+   "anchor": {
+    "surah": 16,
+    "ayah": 64,
+    "scope": "ayah"
+   },
+   "payload": {
+    "concept_id": "concept:usul:bil_sunna",
+    "kind": "basis",
+    "text": "فإن أعياك ذلك فعليك بالسنة …",
+    "locator": "ص 39"
+   },
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "id": "usul:bil_sunna:004:105:050",
+   "domain": "usul_tafsir",
+   "anchor": {
+    "surah": 4,
+    "ayah": 105,
+    "scope": "ayah"
+   },
+   "payload": {
+    "concept_id": "concept:usul:bil_sunna",
+    "kind": "basis",
+    "text": "قال الإمام أبو عبد الله محمد بن إدريس الشافعي: كل ما حكم به رسول الله ﷺ فهو مما فهمه من القرآن …",
+    "locator": "ص 39"
+   },
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "id": "usul:bil_sunna:016:044:050",
+   "domain": "usul_tafsir",
+   "anchor": {
+    "surah": 16,
+    "ayah": 44,
+    "scope": "ayah"
+   },
+   "payload": {
+    "concept_id": "concept:usul:bil_sunna",
+    "kind": "basis",
+    "text": "قال الإمام أبو عبد الله محمد بن إدريس الشافعي: كل ما حكم به رسول الله ﷺ فهو مما فهمه من القرآن …",
+    "locator": "ص 39"
+   },
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "id": "usul:bil_sunna:016:064:050",
    "domain": "usul_tafsir",
    "anchor": {
     "surah": 16,
@@ -2002,6 +2346,90 @@
    "rel": "مراتبه",
    "to": "concept:usul:bil_ray",
    "ord": 16,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:naql",
+   "rel": "صوره",
+   "to": "concept:usul:israiliyyat",
+   "ord": 17,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:israiliyyat",
+   "rel": "أقسامه",
+   "to": "concept:usul:isr_sahih",
+   "ord": 18,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:israiliyyat",
+   "rel": "أقسامه",
+   "to": "concept:usul:isr_kadhib",
+   "ord": 19,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:israiliyyat",
+   "rel": "أقسامه",
+   "to": "concept:usul:isr_maskut",
+   "ord": 20,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:naql",
+   "rel": "صوره",
+   "to": "concept:usul:marasil",
+   "ord": 21,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:istidlal",
+   "rel": "أنواعه",
+   "to": "concept:usul:istidlal_mana",
+   "ord": 22,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:istidlal",
+   "rel": "أنواعه",
+   "to": "concept:usul:istidlal_lugha",
+   "ord": 23,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:usul",
+   "rel": "أقسامه",
+   "to": "concept:usul:awjuh",
+   "ord": 24,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:awjuh",
+   "rel": "أقسامه",
+   "to": "concept:usul:wajh_arab",
+   "ord": 25,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:awjuh",
+   "rel": "أقسامه",
+   "to": "concept:usul:wajh_la_yudhar",
+   "ord": 26,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:awjuh",
+   "rel": "أقسامه",
+   "to": "concept:usul:wajh_ulama",
+   "ord": 27,
+   "source_ref_id": "src:muqaddima_usul_tafsir"
+  },
+  {
+   "from": "concept:usul:awjuh",
+   "rel": "أقسامه",
+   "to": "concept:usul:wajh_allah",
+   "ord": 28,
    "source_ref_id": "src:muqaddima_usul_tafsir"
   }
  ]

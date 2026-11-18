@@ -51,7 +51,13 @@ void main() {
     final roots = ids.difference(children);
     expect(roots, {'concept:usul:usul'});
     final branches = relations.where((r) => r['from'] == 'concept:usul:usul').map((r) => r['to']).toList();
-    expect(branches, ['concept:usul:bayan', 'concept:usul:ikhtilaf', 'concept:usul:naql_istidlal', 'concept:usul:turuq']);
+    expect(branches, [
+      'concept:usul:bayan',
+      'concept:usul:ikhtilaf',
+      'concept:usul:naql_istidlal',
+      'concept:usul:turuq',
+      'concept:usul:awjuh', // U7 — Ibn Abbas's four aspects, at the matn's close
+    ]);
     for (final r in relations) {
       expect(ids, contains(r['from']));
       expect(ids, contains(r['to']));
@@ -127,7 +133,7 @@ void main() {
       expect(const {'example', 'error', 'basis'}, contains(p['kind']));
       // A mistaken tafsir is only ever cited under the two nodes that warn.
       if (p['kind'] == 'error') {
-        expect(const {'concept:usul:istidlal', 'concept:usul:naql'}, contains(p['concept_id']), reason: f['id'] as String);
+        expect(const {'concept:usul:istidlal_mana', 'concept:usul:naql'}, contains(p['concept_id']), reason: f['id'] as String);
       }
       expect((p['text'] as String).trim(), isNotEmpty);
       ayat.add('${a['surah']}:${a['ayah']}');
@@ -142,7 +148,8 @@ void main() {
     expect(kindOf('tanawwu_ibara', 1, 6), 'example'); // الصراط المستقيم
     expect(kindOf('tanawwu_mithal', 35, 32), 'example'); // ظالم لنفسه / مقتصد / سابق
     expect(kindOf('muhtamal', 74, 51), 'example'); // قسورة
-    expect(kindOf('istidlal', 111, 1), 'error'); // تبت يدا أبي لهب
+    expect(kindOf('istidlal_mana', 111, 1), 'error'); // تبت يدا أبي لهب — a belief, then the words
+    expect(kindOf('isr_maskut', 18, 18), 'example'); // لون كلبهم — left unnamed by the Quran
     expect(kindOf('bil_ray', 80, 31), 'example'); // وفاكهة وأبًّا
   });
 
@@ -150,8 +157,8 @@ void main() {
     await QuranLearningSync().ingestFromJson(merged);
     final repo = UsulTreeRepository();
     final ex = await repo.examplesFor(111, 1);
-    expect(ex['concept:usul:istidlal']!.map((e) => e.kind), everyElement('error'));
-    expect(ex['concept:usul:istidlal']!.first.locator, matches(RegExp(r'^ص \d+$')));
+    expect(ex['concept:usul:istidlal_mana']!.map((e) => e.kind), everyElement('error'));
+    expect(ex['concept:usul:istidlal_mana']!.first.locator, matches(RegExp(r'^ص \d+$')));
     expect(await repo.examplesFor(1, 2), isEmpty);
     final index = await repo.exampleAyat();
     expect(index.first.surah, 1, reason: 'mushaf order');
@@ -169,9 +176,13 @@ void main() {
       'أقسام أصول التفسير',
       'أنواع اختلاف السلف في التفسير',
       'أنواع الاختلاف من جهة النقل ومن جهة الاستدلال',
+      'صور ما مستنده النقل',
+      'أقسام الأخبار الإسرائيلية',
+      'أنواع ما يُعلم بالاستدلال',
       'مراتب أحسن طرق التفسير',
+      'أقسام أوجه التفسير الأربعة',
     ]);
-    expect(groups.map((g) => g.children.length), [4, 5, 2, 5]);
+    expect(groups.map((g) => g.children.length), [5, 5, 2, 2, 3, 2, 5, 4]);
     expect(groups.map((g) => g.itemId).toSet().length, groups.length);
     // The id is a pure function of the concept id — the same on every device.
     expect(usulItemId('concept:usul:usul'), usulItemId('concept:usul:usul'));
@@ -192,5 +203,39 @@ void main() {
     final broken = jsonDecode(jsonEncode(merged)) as Map<String, dynamic>;
     (broken['relations'] as List).add({'from': 'concept:usul:usul', 'rel': 'أقسامه', 'to': 'concept:usul:nowhere', 'ord': 99});
     expect(QuranLearningSync().validate(broken).ok, isFalse);
+  });
+
+  // U7 — the rest of the matn: the Israelite reports and their three kinds,
+  // the mursal, the two sides of «الاستدلال», and Ibn Abbas's four aspects.
+  test('U7: the remaining branches, each a verbatim quote with its page, at their real depth', () async {
+    await QuranLearningSync().ingestFromJson(merged);
+    final root = (await UsulTreeRepository().tree())!;
+    UsulTreeNode find(String id) {
+      UsulTreeNode? hit;
+      void walk(UsulTreeNode n) {
+        if (n.id == 'concept:usul:$id') hit = n;
+        n.children.forEach(walk);
+      }
+
+      walk(root);
+      return hit!;
+    }
+
+    final isr = find('israiliyyat');
+    expect(isr.parentId, 'concept:usul:naql');
+    expect(isr.children.map((c) => c.title), ['ما علمنا صحته', 'ما علمنا كذبه', 'المسكوت عنه']);
+    expect(isr.children.first.depth, 4, reason: 'usul › naql_istidlal › naql › israiliyyat › kind');
+    expect(isr.definition, startsWith('ولكن هذه الأحاديث الإسرائيلية تذكر للاستشهاد لا للاعتقاد'));
+    expect(isr.locator, 'ص 42');
+    expect(find('marasil').locator, 'ص 25');
+    expect(find('istidlal').children.map((c) => c.id.split(':').last), ['istidlal_mana', 'istidlal_lugha']);
+    expect(find('istidlal_lugha').definition, contains('من الناطقين بلغة العرب'));
+    final awjuh = find('awjuh');
+    expect(awjuh.definition, startsWith('قال ابن عباس: التفسير على أربعة أوجه'));
+    expect(awjuh.children.length, 4);
+    for (final c in awjuh.children) {
+      expect(c.locator, 'ص 50');
+      expect(c.answerKey, isNull, reason: 'no per-ayah classification is ever guessed');
+    }
   });
 }
