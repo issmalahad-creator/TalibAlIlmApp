@@ -5781,6 +5781,11 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'اصولِ حدیث', 'tr': 'Hadis usulü', 'id': 'Mustalah hadis', 'bn': 'হাদিসের পরিভাষা', 'ha': 'Ilimin kalmomin hadisi',
     'so': 'Ereybixinta xadiiska', 'fa': 'مصطلح الحدیث', 'ms': 'Mustalah hadis',
   },
+  'tsj_science_aqeedah': {
+    'ar': 'العقيدة', 'en': 'Creed', 'am': 'ዐቂዳ', 'fr': 'Croyance', 'sw': 'Itikadi',
+    'ur': 'عقیدہ', 'tr': 'Akide', 'id': 'Akidah', 'bn': 'আকিদা', 'ha': 'Aƙida',
+    'so': 'Caqiido', 'fa': 'عقیده', 'ms': 'Akidah',
+  },
   'tsj_science_fiqh': {
     'ar': 'الفقه', 'en': 'Fiqh', 'am': 'ፊቅህ', 'fr': 'Fiqh', 'sw': 'Fiqhi',
     'ur': 'فقہ', 'tr': 'Fıkıh', 'id': 'Fikih', 'bn': 'ফিকহ', 'ha': 'Fiƙihu',

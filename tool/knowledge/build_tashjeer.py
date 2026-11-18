@@ -130,6 +130,72 @@ TREES = {
             ("taqdim", "khatima", "مباحثه", "الجرح مقدم على التعديل", "والجرح مقدم على التعديل", None),
         ],
     },
+    "wasitiyya": {
+        "title": "العقيدة الواسطية",
+        "science": "aqeedah",
+        "book_id": 18098,
+        "footnotes": True,
+        "pages": (2, 30),  # pg1 = a poem in praise, pg31–32 = the printer's afterword
+        "source": {
+            "id": "src:aqida_wasitiyya",
+            "name": "العقيدة الواسطية",
+            "author": "شيخ الإسلام أحمد بن عبد الحليم ابن تيمية (ت 728هـ)",
+            "edition": "turath.io #18098 — ت محمد بن عبد العزيز بن مانع",
+            "url": "https://app.turath.io/book/18098",
+            "license": "public-domain",
+            "notes": "المتن حرفيًّا بصفحات المطبوع. حواشي ابن مانع (تحت الخط) وأرقامها داخل المتن من المحقق، "
+                     "فلا تُنقل. العناوين الجانبية في هذه الطبعة من المحقق أيضًا؛ عناوين العقد هنا وصف لا اقتباس.",
+        },
+        "nodes": [
+            ("wasitiyya", None, None, "العقيدة الواسطية", "فهذا اعتقاد الفرقة الناجية", None),
+            # الإيمان بالله: الأسماء والصفات
+            ("billah", "wasitiyya", "أصوله", "الإيمان بالله: الأسماء والصفات", "ومن الإيمان بالله الإيمان بما وصف به نفسه", "وهو السميع البصير."),
+            ("manhaj", "billah", "مباحثه", "بلا تحريف ولا تعطيل، ولا تكييف ولا تمثيل", "فلا ينفون عنه ما وصف به نفسه", "من خلقه."),
+            ("nafy_ithbat", "billah", "مباحثه", "الجمع بين النفي والإثبات", "وهو سبحانه قد جمع فيما وصف", "عما جاء به المرسلون."),
+            ("sifat_quran", "billah", "مباحثه", "الصفات في القرآن", "وقد دخل في هذه الجملة ما وصف به نفسه في سورة الإخلاص", "تعدل ثلث القرآن"),
+            ("sifat_sunna", "billah", "مباحثه", "الصفات في السنة", "ثم في سنة رسول الله", "وجب الإيمان بها."),
+            ("uluw", "billah", "مباحثه", "العلو والمعية", "وقد دخل فيما ذكرناه من الإيمان بالله الإيمان بما أخبر به", "يعلم ما هم عاملون"),
+            ("qurb", "billah", "مباحثه", "القرب والإجابة", "وقد دخل في ذلك الإيمان بأنه قريب مجيب", "قريب في علوه."),
+            ("ruya", "billah", "مباحثه", "رؤية المؤمنين ربهم", "وقد دخل أيضًا فيما ذكرناه من الإيمان به وبكتبه", "كما يشاء الله تعالى."),
+            # الإيمان بالكتب
+            ("quran", "wasitiyya", "أصوله", "القرآن كلام الله", "ومن الإيمان بالله وكتبه", "وإليه يعود"),
+            # الإيمان باليوم الآخر
+            ("akhira", "wasitiyya", "أصوله", "الإيمان باليوم الآخر", "ومن الإيمان باليوم الآخر", "بعد الموت."),
+            ("qabr", "akhira", "مباحثه", "فتنة القبر ونعيمه وعذابه", "فيؤمن بفتنة القبر", "ونعيمه."),
+            ("qiyama", "akhira", "مباحثه", "القيامة الكبرى", "إلى أن تقوم القيامة الكبرى", "ويلجمهم العرق"),
+            ("mawazin", "akhira", "مباحثه", "الموازين", "فتنصب الموازين", "أعمال العباد"),
+            ("dawawin", "akhira", "مباحثه", "الدواوين والحساب", "وتنشر الدواوين", "أو من وراء ظهره"),
+            ("hawd", "akhira", "مباحثه", "الحوض", "وفي عرصات القيامة الحوض", None),
+            ("sirat", "akhira", "مباحثه", "الصراط", "والصراط منصوب على متن جهنم", "على قدر أعمالهم"),
+            ("shafaa", "akhira", "مباحثه", "الشفاعات الثلاث", "وله ﷺ في القيامة ثلاث شفاعات", "حتى تنتهي إليه."),
+            # الإيمان بالقدر
+            ("qadar", "wasitiyya", "أصوله", "الإيمان بالقدر", "وتؤمن الفرقة الناجية", "كل درجة تتضمن شيئين"),
+            ("daraja1", "qadar", "درجاته", "الدرجة الأولى: العلم والكتابة", "الإيمان بأن الله تعالى عليم بما الخلق عاملون", "مقادير الخلق"),
+            ("daraja2", "qadar", "درجاته", "الدرجة الثانية: المشيئة والخلق", "فهي مشيئة الله النافذة", "وما لم يشأ لم يكن"),
+            ("afal_ibad", "qadar", "مباحثه", "أفعال العباد", "والعباد فاعلون حقيقة", None),
+            # من أصول أهل السنة
+            ("iman", "wasitiyya", "أصوله", "الدين والإيمان قول وعمل", "ومن أصول أهل السنة والجماعة أن الدين", "والجوارح."),
+            ("yazid", "iman", "مباحثه", "يزيد بالطاعة وينقص بالمعصية", "وأن الإيمان يزيد بالطاعة", "بالمعصية"),
+            ("fasiq", "iman", "مباحثه", "الفاسق الملّي", "ونقول: هو مؤمن ناقص الإيمان", None),
+            ("sahaba", "wasitiyya", "أصوله", "الصحابة وأهل البيت", "ومن أصول أهل السنة والجماعة سلامة قلوبهم", "لأصحاب رسول الله"),
+            ("tafdil", "sahaba", "مباحثه", "خير الأمة بعد نبيها", "ويقرون بما تواتر به النقل", "ويربعون بعلي"),
+            ("ahl_bayt", "sahaba", "مباحثه", "أهل البيت", "ويحبون أهل بيت رسول الله", "ويحفظون فيهم وصية رسول الله"),
+            ("azwaj", "sahaba", "مباحثه", "أمهات المؤمنين", "ويتولون أزواج رسول الله", "أزواجه في الآخرة"),
+            ("shajar", "sahaba", "مباحثه", "الإمساك عما شجر بينهم", "ويمسكون عما شجر من الصحابة", "وغير عن وجهه."),
+            ("karamat", "wasitiyya", "أصوله", "كرامات الأولياء", "ومن أصول أهل السنة: التصديق بكرامات", "والتأثيرات"),
+            ("ittiba", "wasitiyya", "أصوله", "الاتباع: الكتاب والسنة والإجماع", "ثم من طريقة أهل السنة والجماعة اتباع آثار", "والأنصار"),
+            ("usul3", "ittiba", "مباحثه", "الأصول الثلاثة", "وهم يزنون بهذه الأصول الثلاثة", None),
+            ("akhlaq", "wasitiyya", "أصوله", "الأمر بالمعروف ومكارم الأخلاق", "ثم هم مع هذه الأصول يأمرون", "على ما توجبه الشريعة"),
+            ("makarim", "akhlaq", "مباحثه", "مكارم الأخلاق", "ويدعون إلى مكارم الأخلاق", "ومحاسن الأعمال"),
+            # الوسطية بين الفرق
+            ("wasat", "wasitiyya", "أصوله", "الوسط بين فرق الأمة", "بل هم الوسط في فرقة الأمة", "في الأمم"),
+            ("wasat_sifat", "wasat", "أبوابه", "في صفات الله", "فهم وسط في باب صفات الله", "وأهل التمثيل المشبهة"),
+            ("wasat_afal", "wasat", "أبوابه", "في أفعال الله", "وهم وسط في باب أفعال الله", "والقدرية وغيرهم"),
+            ("wasat_waid", "wasat", "أبوابه", "في وعيد الله", "وفي باب وعيد الله", "من القدرية وغيرهم"),
+            ("wasat_asma", "wasat", "أبوابه", "في أسماء الإيمان والدين", "وفي باب أسماء الإيمان", "المرجئة والجهمية"),
+            ("wasat_sahaba", "wasat", "أبوابه", "في أصحاب رسول الله ﷺ", "وفي أصحاب رسول الله ﷺ بين الرافضة", "والخوارج"),
+        ],
+    },
 }
 
 # Harakat, Quranic marks, superscript alif, tatweel — by code point, never
@@ -169,13 +235,20 @@ def clean(text: str) -> str:
     return text.strip()
 
 
-def fetch(tree_id: str, book_id: int) -> list[tuple[list[tuple[int, int]], str]]:
-    """[(page starts, cleaned text)] per turath page. An inline mark ⦗٧٢٣⦘
-    starts a new printed page mid-text: `page starts` = [(offset, page)], so
-    a sentence that runs across the mark stays whole."""
+def fetch(tree_id: str, book_id: int, *, footnotes: bool = False,
+          pages: tuple[int, int] | None = None) -> list[tuple[list[tuple[int, int]], str]]:
+    """The book as ONE continuous text: [(page starts, text)] with a single
+    entry, `page starts` = [(offset, printed page)]. A sentence that runs
+    across a page — or across an inline mark ⦗٧٢٣⦘ — stays whole.
+
+    footnotes: the edition puts its notes under «_________» on each page and
+      numbers them «(١)» inside the matn — both are the editor's, dropped.
+    pages: (first, last) turath pages that hold the matn (skips a poem in
+      praise, a printer's afterword…)."""
     cache = ROOT / "tool/.cache" / tree_id
     cache.mkdir(parents=True, exist_ok=True)
-    out: list[tuple[list[tuple[int, int]], str]] = []
+    starts: list[tuple[int, int]] = []
+    text = ""
     for pg in range(1, 2000):
         f = cache / f"{pg}.json"
         if not f.exists():
@@ -189,19 +262,24 @@ def fetch(tree_id: str, book_id: int) -> list[tuple[list[tuple[int, int]], str]]
         if not raw.strip():
             f.unlink()
             break
+        if pages and not (pages[0] <= pg <= pages[1]):
+            continue
+        if footnotes:
+            raw = raw.split("_________")[0]
+            raw = re.sub(r"\s*\([٠-٩]+\)", "", raw)
         page = int((json.loads(j.get("meta") or "{}")).get("page") or 0)
         parts = re.split(r"⦗([٠-٩0-9]+)⦘", raw)
-        starts, text = [(0, page)], ""
         for i, part in enumerate(parts):
             if i % 2 == 1:
-                starts.append((len(text), int(part.translate(_AR_DIGITS))))
+                page = int(part.translate(_AR_DIGITS))
                 continue
             t = clean(part)
             if t:
-                text = (text + " " + t).strip() if text else t
-        if text:
-            out.append((starts, text))
-    return out
+                if text:
+                    text += " "
+                starts.append((len(text), page))
+                text += t
+    return [(starts, text)] if text else []
 
 
 def locate(pages, opening: str, end: str | None) -> tuple[str, int]:
@@ -244,7 +322,7 @@ def locate(pages, opening: str, end: str | None) -> tuple[str, int]:
 
 def build(tree_id: str) -> dict:
     spec = TREES[tree_id]
-    pages = fetch(tree_id, spec["book_id"])
+    pages = fetch(tree_id, spec["book_id"], footnotes=spec.get("footnotes", False), pages=spec.get("pages"))
     if not pages:
         raise SystemExit(f"{tree_id}: no text")
     ids = {n[0] for n in spec["nodes"]}

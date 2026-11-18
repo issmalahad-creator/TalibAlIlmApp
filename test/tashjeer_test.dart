@@ -47,6 +47,21 @@ void main() {
     expect(nukhba.byId['tan']!.children.length, 8);
   });
 
+  test('العقيدة الواسطية: the editor footnotes and their numbers never reach a quote', () {
+    final w = TashjeerTree.fromJson(read('assets/knowledge_trees/tashjeer_wasitiyya.json'));
+    expect(w.root.quote, startsWith('فهذا اعتقاد الفرقة الناجية المنصورة'));
+    expect(w.byId.length, greaterThanOrEqualTo(35));
+    for (final n in w.byId.values) {
+      expect(n.locator, matches(RegExp(r'^ص \d+$')), reason: n.id);
+      expect(n.quote, isNot(contains('_____')), reason: n.id);
+      expect(n.quote, isNot(matches(RegExp(r'\([٠-٩]+\)'))), reason: n.id); // «(١)» = a footnote number
+    }
+    // The five doors of «الوسط», in his order, the sentence whole across pages 13–16.
+    expect(w.byId['wasat']!.children.map((c) => c.title),
+        ['في صفات الله', 'في أفعال الله', 'في وعيد الله', 'في أسماء الإيمان والدين', 'في أصحاب رسول الله ﷺ']);
+    expect(w.byId['qadar']!.children.map((c) => c.id), ['daraja1', 'daraja2', 'afal_ibad']);
+  });
+
   test('the view draws three levels; deeper branches are counted, not drawn', () {
     final v = TashjeerView.of(nukhba.root);
     var maxDepth = 0, drawn = 0, hidden = 0;

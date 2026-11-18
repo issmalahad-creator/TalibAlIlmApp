@@ -9,6 +9,15 @@
    "nodes": 71,
    "source": "نخبة الفكر في مصطلح أهل الأثر",
    "author": "الحافظ أحمد بن علي بن حجر العسقلاني (ت 852هـ)"
+  },
+  {
+   "id": "wasitiyya",
+   "title": "العقيدة الواسطية",
+   "science": "aqeedah",
+   "asset": "assets/knowledge_trees/tashjeer_wasitiyya.json",
+   "nodes": 41,
+   "source": "العقيدة الواسطية",
+   "author": "شيخ الإسلام أحمد بن عبد الحليم ابن تيمية (ت 728هـ)"
   }
  ]
 }
