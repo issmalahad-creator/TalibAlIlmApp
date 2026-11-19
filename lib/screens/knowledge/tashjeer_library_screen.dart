@@ -7,6 +7,7 @@ import '../../services/language_preference_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/loading_view.dart';
 import 'fiqh_tree_screen.dart';
+import 'mizan_screen.dart';
 import 'tashjeer_screen.dart';
 
 /// «المشجَّرات» (TASHJEER_LIBRARY.md): the classical matns as trees, by
@@ -49,6 +50,19 @@ class _TashjeerLibraryScreenState extends State<TashjeerLibraryScreen> {
               children: [
                 Text(_t('tsj_intro'), style: const TextStyle(fontSize: 13.5, height: 1.7, color: AppColors.textMuted)),
                 const SizedBox(height: 12),
+                Card(
+                  key: const ValueKey('tsj_mizan'),
+                  margin: const EdgeInsets.only(bottom: 14),
+                  color: AppColors.primary.withValues(alpha: 0.08),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    leading: const Icon(Icons.balance_rounded, color: AppColors.primary),
+                    title: Text(_t('mzn_title'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                    subtitle: Text(_t('mzn_card_subtitle'), style: const TextStyle(height: 1.5)),
+                    trailing: const Icon(Icons.chevron_left_rounded),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MizanScreen())),
+                  ),
+                ),
                 for (final e in trees)
                   _card(
                     key: ValueKey('tsj_tree_${e.id}'),

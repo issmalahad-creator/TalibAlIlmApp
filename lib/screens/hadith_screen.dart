@@ -9,6 +9,7 @@ import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/celebration_overlay.dart';
 import 'hadith_quiz_screen.dart';
+import 'knowledge/mizan_screen.dart';
 import 'knowledge/tashjeer_screen.dart';
 import '../widgets/loading_view.dart';
 
@@ -125,6 +126,16 @@ class _HadithScreenState extends State<HadithScreen> {
                                         ),
                                         icon: const Icon(Icons.account_tree_outlined, size: 18),
                                         label: Text(_t('tsj_hadith_tree')),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      OutlinedButton.icon(
+                                        key: ValueKey('hadith_mizan_${h.id}'),
+                                        onPressed: () => Navigator.push(
+                                          context,
+                                          MaterialPageRoute(builder: (_) => MizanScreen(pinnedHadith: h.id)),
+                                        ),
+                                        icon: const Icon(Icons.balance_rounded, size: 18),
+                                        label: Text(_t('mzn_weigh_this')),
                                       ),
                                       const SizedBox(height: 8),
                                     ],

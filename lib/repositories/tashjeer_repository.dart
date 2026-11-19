@@ -14,10 +14,15 @@ class TashjeerRepository {
 
   final AssetBundle _bundle;
   static final Map<String, TashjeerTree> _cache = {};
+  static List<TashjeerIndexEntry>? _index;
 
+  /// Parsed once and kept (≈ 60 small rows) — the library, the hadith
+  /// screen and «ميزان الكلام» all ask for it.
   Future<List<TashjeerIndexEntry>> index() async {
+    final hit = _index;
+    if (hit != null) return hit;
     final j = jsonDecode(await _bundle.loadString(indexAsset)) as Map<String, dynamic>;
-    return [for (final r in (j['trees'] as List).cast<Map<String, dynamic>>()) TashjeerIndexEntry.fromJson(r)];
+    return _index = [for (final r in (j['trees'] as List).cast<Map<String, dynamic>>()) TashjeerIndexEntry.fromJson(r)];
   }
 
   Future<TashjeerTree> tree(String asset) async {
