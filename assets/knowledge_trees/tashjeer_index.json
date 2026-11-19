@@ -525,6 +525,26 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 48
+  },
+  {
+   "id": "hadith_tawakkul",
+   "title": "لو أنكم توكلون على الله حق توكله",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_tawakkul.json",
+   "nodes": 9,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 49
+  },
+  {
+   "id": "hadith_dhikr",
+   "title": "لا يزال لسانك رطبًا من ذكر الله",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_dhikr.json",
+   "nodes": 7,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 50
   }
  ]
 }
