@@ -475,6 +475,56 @@
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 43
+  },
+  {
+   "id": "hadith_rada",
+   "title": "الرضاعة تحرم ما تحرم الولادة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_rada.json",
+   "nodes": 9,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 44
+  },
+  {
+   "id": "hadith_bay_khamr",
+   "title": "إن الله ورسوله حرم بيع الخمر",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_bay_khamr.json",
+   "nodes": 10,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 45
+  },
+  {
+   "id": "hadith_muskir",
+   "title": "كل مسكر حرام",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_muskir.json",
+   "nodes": 6,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 46
+  },
+  {
+   "id": "hadith_batn",
+   "title": "ما ملأ ابن آدم وعاء شرًّا من بطن",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_batn.json",
+   "nodes": 6,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 47
+  },
+  {
+   "id": "hadith_nifaq",
+   "title": "أربع من كن فيه كان منافقًا",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_nifaq.json",
+   "nodes": 9,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 48
   }
  ]
 }
