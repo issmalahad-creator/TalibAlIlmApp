@@ -5,8 +5,8 @@ import 'package:talib_alilm_app/screens/knowledge/mizan_screen.dart';
 /// «ميزان الكلام» M2/M3 on the real bundled trees (no ayah markers in the
 /// inputs, so the muṣḥaf database is never touched here).
 void main() {
-  Future<void> weigh(WidgetTester tester, String text, {int? pinned}) async {
-    await tester.pumpWidget(MaterialApp(home: MizanScreen(pinnedHadith: pinned)));
+  Future<void> weigh(WidgetTester tester, String text, {int? pinned, MizanNoteSaver? save}) async {
+    await tester.pumpWidget(MaterialApp(home: MizanScreen(pinnedHadith: pinned, saveNote: save)));
     await tester.enterText(find.byKey(const ValueKey('mzn_input')), text);
     await tester.tap(find.byKey(const ValueKey('mzn_weigh')));
     // Asset loading + compute() need real time.
@@ -51,5 +51,28 @@ void main() {
     await weigh(tester, 'التوكل أن تترك الأسباب وتجلس في بيتك', pinned: 49);
     expect(find.byKey(const ValueKey('mzn_hadith_49')), findsOneWidget);
     expect(find.byKey(const ValueKey('mzn_touch_49_asl')), findsOneWidget);
+  });
+
+  testWidgets("«أضف لدفتري» files the weighing on Ibn Rajab's page, with the speaker's words", (tester) async {
+    final saved = <MizanNote>[];
+    await weigh(tester, 'التوكل أن تترك الأسباب وتجلس في بيتك', pinned: 49, save: (n) async => saved.add(n));
+    final btn = find.byKey(const ValueKey('mzn_save_49_asl'));
+    await tester.scrollUntilVisible(btn, 200, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(btn);
+    await tester.pumpAndSettle();
+    await tester.tap(btn);
+    await tester.pumpAndSettle();
+    final field = tester.widget<TextField>(find.byKey(const ValueKey('mzn_note_field')));
+    expect(field.controller!.text, contains('التوكل أن تترك الأسباب'));
+    expect(field.controller!.text, contains('أصل في التوكل'));
+    await tester.enterText(find.byKey(const ValueKey('mzn_note_field')), '${field.controller!.text}أراجع شيخي في هذا');
+    await tester.tap(find.byKey(const ValueKey('mzn_note_save')));
+    await tester.pumpAndSettle();
+    expect(saved, hasLength(1));
+    expect(saved.single.bookId, 10443);
+    expect(saved.single.volume, '3');
+    expect(saved.single.pg, greaterThan(1000));
+    expect(saved.single.body, endsWith('أراجع شيخي في هذا'));
+    expect(find.byType(SnackBar), findsOneWidget);
   });
 }

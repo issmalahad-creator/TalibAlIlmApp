@@ -5,27 +5,68 @@ import '../../l10n/basic_translations.dart';
 import '../../models/tashjeer.dart';
 import '../../repositories/quran_search_repository.dart';
 import '../../repositories/tashjeer_repository.dart';
+import '../../repositories/turath_repository.dart';
+import '../../models/turath_models.dart' show StudyAnnotationColors;
 import '../../services/language_preference_service.dart';
 import '../../services/mizan/mizan_corpus.dart';
 import '../../services/mizan/mizan_engine.dart';
 import '../../theme/app_theme.dart';
 import '../ayah_study_screen.dart';
+import '../turath_study_notebook_screen.dart';
 import 'tashjeer_screen.dart';
 
 /// «ميزان الكلام» (docs/quran/MIZAN_AL_KALAM_DESIGN.md): the student pastes
 /// words they heard; the app finds which of the 50 hadiths / which ayah is
 /// cited and lays the scholars' own words beside it. It never judges.
 class MizanScreen extends StatefulWidget {
-  const MizanScreen({super.key, this.pinnedHadith, this.initialText});
+  const MizanScreen({super.key, this.pinnedHadith, this.initialText, this.saveNote});
 
   /// Opened from a hadith («زِن كلامًا عن هذا الحديث»): compare with this
   /// hadith's tree even when the pasted words don't quote it.
   final int? pinnedHadith;
   final String? initialText;
 
+  /// For tests — defaults to a Turath page note ([saveMizanNote]).
+  final MizanNoteSaver? saveNote;
+
   @override
   State<MizanScreen> createState() => _MizanScreenState();
 }
+
+/// Files a weighing in the study notebook (§9-٣).
+typedef MizanNoteSaver = Future<void> Function(MizanNote note);
+
+/// One weighing as the student files it: on Ibn Rajab's page in the Turath
+/// book, so it sits with the student's other notes on «جامع العلوم والحكم».
+class MizanNote {
+  const MizanNote({
+    required this.bookId,
+    required this.pg,
+    required this.volume,
+    required this.bookName,
+    required this.author,
+    required this.body,
+  });
+  final int bookId;
+  final int pg;
+  final String? volume;
+  final String bookName;
+  final String author;
+  final String body;
+}
+
+/// The default saver: a page note (`turath_annotations`, source_kind
+/// `page_note`) in the «سؤال / إشكال» colour — no new table, it flows into
+/// the unified study notebook and the reader's page marks as it is.
+Future<void> saveMizanNote(MizanNote n) => TurathRepository().addPageNote(
+  bookId: n.bookId,
+  pageNumber: n.pg,
+  volume: n.volume,
+  colorKey: StudyAnnotationColors.question,
+  noteBody: n.body,
+  bookName: n.bookName,
+  authorName: n.author,
+);
 
 /// Longest paste weighed; the rest is cut with a note (design §6-5).
 const int kMizanMaxChars = 5000;
@@ -268,7 +309,60 @@ class _MizanScreenState extends State<MizanScreen> {
               x.node.quote,
               [if (src != null) '${src.name} — ${src.author}', x.node.locator].join('، '),
             ),
+            if (r.tree.turathBookId != null && x.node.pg != null && src != null) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  key: ValueKey('mzn_save_${r.hadith.number}_${x.node.id}'),
+                  onPressed: () => _save(r, x, src),
+                  icon: const Icon(Icons.edit_note_rounded, size: 18),
+                  label: Text(_t('ql_add_to_notebook')),
+                ),
+              ),
+            ],
           ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _save(_HadithResult r, MizanTouch x, TashjeerSource src) async {
+    final body = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => _NoteSheet(
+        initial: '⚖️ ${_t('mzn_title')}: ${r.hadith.title} — ${x.node.title}\n'
+            '${_t('mzn_speaker_said')}: «${_excerpt(_text)}»\n\n',
+        title: _t('ql_add_to_notebook'),
+        place: '${src.name}، ${x.node.locator}',
+        hint: _t('mzn_note_hint'),
+        saveLabel: _t('save_action'),
+      ),
+    );
+    if (body == null || body.isEmpty || !mounted) return;
+    final vol = RegExp(r'ج\s*(\d+)').firstMatch(x.node.locator)?.group(1);
+    final note = MizanNote(
+      bookId: r.tree.turathBookId!,
+      pg: x.node.pg!,
+      volume: vol,
+      bookName: src.name,
+      author: src.author,
+      body: body,
+    );
+    await (widget.saveNote ?? saveMizanNote)(note);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(_t('mzn_saved')),
+        action: SnackBarAction(
+          label: _t('mzn_open_notebook'),
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => TurathStudyNotebookScreen(bookId: note.bookId, bookTitle: note.bookName)),
+          ),
         ),
       ),
     );
@@ -338,6 +432,56 @@ class _MizanScreenState extends State<MizanScreen> {
           const SizedBox(height: 2),
           Text(locator, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
         ],
+      ],
+    ),
+  );
+}
+
+/// The «أضف لدفتري» sheet. Owns its controller so it is disposed only when
+/// the sheet is really gone (not while its closing animation still draws).
+class _NoteSheet extends StatefulWidget {
+  const _NoteSheet({required this.initial, required this.title, required this.place, required this.hint, required this.saveLabel});
+  final String initial, title, place, hint, saveLabel;
+
+  @override
+  State<_NoteSheet> createState() => _NoteSheetState();
+}
+
+class _NoteSheetState extends State<_NoteSheet> {
+  late final TextEditingController _draft = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _draft.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.viewInsetsOf(context).bottom),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(widget.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: _ink)),
+        const SizedBox(height: 4),
+        Text(widget.place, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
+        const SizedBox(height: 10),
+        TextField(
+          key: const ValueKey('mzn_note_field'),
+          controller: _draft,
+          minLines: 4,
+          maxLines: 10,
+          autofocus: true,
+          textDirection: TextDirection.rtl,
+          decoration: InputDecoration(hintText: widget.hint, border: const OutlineInputBorder()),
+        ),
+        const SizedBox(height: 10),
+        FilledButton(
+          key: const ValueKey('mzn_note_save'),
+          onPressed: () => Navigator.pop(context, _draft.text.trim()),
+          child: Text(widget.saveLabel),
+        ),
       ],
     ),
   );

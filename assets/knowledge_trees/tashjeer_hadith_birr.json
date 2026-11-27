@@ -3,6 +3,7 @@
  "id": "hadith_birr",
  "title": "البر حسن الخلق",
  "science": "jawami",
+ "turath_book_id": 10443,
  "sources": [
   {
    "id": "src:jami_al_ulum",
@@ -22,7 +23,8 @@
    "title": "البر حسن الخلق",
    "quote": "عَنِ النَّوّاسِ بْنِ سَمْعانَ رضي الله عنه عَنِ النَّبيِّ - ﷺ - قَالِ: \"الْبِرُّ حُسْنُ الخُلق، وَالإِثمُ مَا حَاكَ في نَفْسكَ، وَكرِهْت أَنْ يَطَّلعَ عَلَيْهِ النَّاسُ …",
    "locator": "ج2 ص 729",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 697
   },
   {
    "id": "isnad",
@@ -32,6 +34,7 @@
    "quote": "وأما حديث وابصة فخرجه الإمام أحمد من طريق حَمّاد بن سَلَمهَ …",
    "locator": "ج2 ص 729",
    "source_ref_id": "src:jami_al_ulum",
+   "pg": 697,
    "kind": "isnad"
   },
   {
@@ -50,7 +53,8 @@
    "title": "«والإثم ما حاك في صدرك»",
    "quote": "والمراد ما أثر في القلب ضيقًا وحرَجًا ونفورًا وكراهَةً.",
    "locator": "ج2 ص 733",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 701
   },
   {
    "id": "wabisa",
@@ -59,7 +63,8 @@
    "title": "«البر ما اطمأن إليه القلب» (حديث وابصة)",
    "quote": "وأما في حديث وابصة فقال: \"البرُّ ما أطمأنّ إليه القلبُ، واطمأنت إليه النفس\".",
    "locator": "ج2 ص 736",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 704
   },
   {
    "id": "rujue",
@@ -68,7 +73,8 @@
    "title": "الرجوع إلى القلوب عند الاشتباه",
    "quote": "فدل حديث وابصة وما في معناه على الرجوع إلى القلوب عند الاشتباه …",
    "locator": "ج2 ص 738",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 706
   },
   {
    "id": "aftaka",
@@ -77,7 +83,8 @@
    "title": "«وإن أفتاك المفتون»",
    "quote": "وقوله في حديث وابصة، وأبي ثعلبة \"وإن أفتاك المفتون\" يعني: أن ما حاك في صدر الإنسان فهو إثم، وإن أفتاه غيرُه بأنه ليس بإثم.",
    "locator": "ج2 ص 739",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 707
   },
   {
    "id": "dalil",
@@ -86,7 +93,8 @@
    "title": "إن كان مع الفتوى دليل شرعي",
    "quote": "فأما إن كان مع المفتَى به دليل شرعي فالواجب على المستفتى الرجوعُ إليه وإن لم ينشرح له صدره.",
    "locator": "ج2 ص 739",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 707
   }
  ],
  "hadith": 27

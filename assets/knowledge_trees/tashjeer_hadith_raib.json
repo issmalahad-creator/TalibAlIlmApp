@@ -3,6 +3,7 @@
  "id": "hadith_raib",
  "title": "دع ما يريبك إلى ما لا يريبك",
  "science": "jawami",
+ "turath_book_id": 10443,
  "sources": [
   {
    "id": "src:jami_al_ulum",
@@ -22,7 +23,8 @@
    "title": "دع ما يريبك إلى ما لا يريبك",
    "quote": "عن أبي مُحمَّدٍ: الحَسنِ بْنِ عَلي بْن أَبِي طالِب رضي الله عنهما سِبْط رَسُولِ الله - ﷺ - وَرَيْحَانِتِه قَالَ: حَفِظْتُ مِنْ رَسُولِ الله - ﷺ -: \"دَعْ ما يَريبُكَ إلى ما لا يَريبُكَ …",
    "locator": "ج1 ص 297",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 288
   },
   {
    "id": "isnad",
@@ -32,6 +34,7 @@
    "quote": "هذا الحديث خرجه الإمام أحمد والترمذي والنسائي وابن حبان في صحيحه …",
    "locator": "ج1 ص 297",
    "source_ref_id": "src:jami_al_ulum",
+   "pg": 288,
    "kind": "isnad"
   },
   {
@@ -50,7 +53,8 @@
    "title": "معناه: الوقوف عند الشبهات",
    "quote": "ومعنى هذا الحديث يرجع إلى الوقوف عند الشبهات واتقائها …",
    "locator": "ج1 ص 299",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 290
   },
   {
    "id": "muntahik",
@@ -59,7 +63,8 @@
    "title": "من ينتهك المحرمات ثم يتورع في الدقائق",
    "quote": "فأما من يقع في انتهاك المحرمات الظاهرة ثم يريد أن يتورّع عن شيء من دقائق الشبه فإنه لا يُحتَمل له ذلك، بل يُنكَر عليه؛",
    "locator": "ج1 ص 303",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 294
   },
   {
    "id": "tumanina",
@@ -68,7 +73,8 @@
    "title": "«فإن الخير طمأنينة وإن الشر ريبة»",
    "quote": "يعني أن الخير تطمئن به القلوب عند الاشتباه، والشر ترتاب به، ولا تطمئن إليه.",
    "locator": "ج1 ص 305",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 296
   }
  ],
  "hadith": 11

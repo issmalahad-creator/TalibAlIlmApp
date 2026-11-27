@@ -3,6 +3,7 @@
  "id": "hadith_yuhibb",
  "title": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه",
  "science": "jawami",
+ "turath_book_id": 10443,
  "sources": [
   {
    "id": "src:jami_al_ulum",
@@ -22,7 +23,8 @@
    "title": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه",
    "quote": "عن أبي حَمْزَةَ: أَنَس بْنِ مالِك - رضي الله عنه - خادِمِ رَسُولِ الله - ﷺ - قال: \"لا يُؤمِنُ أَحَدُكُمْ حَتى يُحبَّ لأَخِيه ما يُحبُّ لنَفْسِهِ …",
    "locator": "ج1 ص 325",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 315
   },
   {
    "id": "isnad",
@@ -32,6 +34,7 @@
    "quote": "هذا الحديث خرجاه في الصحيحين، من حديث قتادة، عن أنس …",
    "locator": "ج1 ص 325",
    "source_ref_id": "src:jami_al_ulum",
+   "pg": 315,
    "kind": "isnad"
   },
   {
@@ -50,7 +53,8 @@
    "title": "«لا يؤمن»: نفي بلوغ حقيقته",
    "quote": "وهذه الرواية تبين معنى الرواية المخرجة في الصحيحين، وأن المراد بنفي الإيمان: نفي بلوغ حقيقته ونهايته …",
    "locator": "ج1 ص 326",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 316
   },
   {
    "id": "saghair",
@@ -59,7 +63,8 @@
    "title": "مرتكب الصغائر مؤمن ناقص الإيمان",
    "quote": "فأما من ارتكب الصغائر فلا يزول عنه اسم الإيمان بالكلية، بل هو مؤمن ناقص الإيمان …",
    "locator": "ج1 ص 326",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 316
   }
  ],
  "hadith": 13

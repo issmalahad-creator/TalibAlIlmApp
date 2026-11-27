@@ -196,4 +196,16 @@ void main() {
     expect(find.text('السقط من الإسناد'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
+
+  test('every quote knows its Turath page (pg) and every tree its Turath book', () {
+    final idx = jsonDecode(File('assets/knowledge_trees/tashjeer_index.json').readAsStringSync()) as Map;
+    for (final e in (idx['trees'] as List).cast<Map<String, dynamic>>()) {
+      final t = TashjeerTree.fromJson(jsonDecode(File(e['asset'] as String).readAsStringSync()) as Map<String, dynamic>);
+      expect(t.turathBookId, isNotNull, reason: t.id);
+      for (final n in t.byId.values) {
+        if (n.isHeading) continue;
+        expect(n.pg, isNotNull, reason: '${t.id}/${n.id}');
+      }
+    }
+  });
 }

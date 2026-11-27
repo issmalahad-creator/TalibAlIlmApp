@@ -1204,13 +1204,14 @@ def fetch(tree_id: str, book_id: int, *, footnotes: bool = False,
             if t:
                 if text:
                     text += " "
-                starts.append((len(text), page if not vol else f"ج{vol} ص {page}"))
+                starts.append((len(text), page if not vol else f"ج{vol} ص {page}", pg))
                 text += t
     return [(starts, text)] if text else []
 
 
-def locate(pages, opening: str, end: str | None, ellipsis: bool = True) -> tuple[str, int]:
-    """The verbatim quote and its printed page; fails unless found exactly once."""
+def locate(pages, opening: str, end: str | None, ellipsis: bool = True) -> tuple[str, int, int]:
+    """The verbatim quote, its printed page and its Turath `pg` (the reader's
+    page id); fails unless found exactly once."""
     want = norm(opening)
     hits = []
     for starts, text in pages:
@@ -1237,14 +1238,14 @@ def locate(pages, opening: str, end: str | None, ellipsis: bool = True) -> tuple
         j = e + len(norm(end))
         tail = "" if not ellipsis or end.rstrip().endswith((".", "؛", "؟")) else " …"
     a = idx[k]
-    page = [p for off, p in starts if off <= a][-1]
+    page, pg = [(p, g) for off, p, g in starts if off <= a][-1]
     b = idx[j - 1] + 1
     while b < len(text) and _TASHKEEL.match(text[b]):  # keep the last letter's marks
         b += 1
     quote = text[a:b].strip().rstrip("،:") + tail
     if len(quote) > 1500:
         raise SystemExit(f"«{opening}»: quote too long ({len(quote)})")
-    return quote, page
+    return quote, page, pg
 
 
 def build(tree_id: str) -> dict:
@@ -1261,9 +1262,10 @@ def build(tree_id: str) -> dict:
         node = {"id": nid, "parent": parent, "rel": rel, "title": title,
                 "quote": "", "locator": "", "source_ref_id": spec["source"]["id"]}
         if opening is not None:
-            quote, page = locate(pages, opening, end, spec.get("ellipsis", True))
+            quote, page, pg = locate(pages, opening, end, spec.get("ellipsis", True))
             # A multi-volume book's pages carry «ج2 ص 611»; a single volume, the page.
             node["quote"], node["locator"] = quote, page if isinstance(page, str) else f"ص {page}"
+            node["pg"] = pg  # the Turath reader's page — where a study note on this quote lands
         # extra: {"kind": qism|qawl|manzila|isnad, "opens": [tree ids]} — JAWAMI_AL_KALIM_DESIGN.md §3–4.
         if extra:
             node.update(extra[0])
@@ -1276,7 +1278,7 @@ def build(tree_id: str) -> dict:
             if t not in TREES:
                 raise SystemExit(f"{n['id']}: opens unknown tree {t}")
     out = {"version": VERSION, "id": tree_id, "title": spec["title"], "science": spec["science"],
-           "sources": [spec["source"]], "nodes": nodes}
+           "turath_book_id": spec["book_id"], "sources": [spec["source"]], "nodes": nodes}
     if "hadith" in spec:
         out["hadith"] = spec["hadith"]
     path = OUT_DIR / f"tashjeer_{tree_id}.json"

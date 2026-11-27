@@ -35,6 +35,7 @@ class TashjeerNode implements KnowledgeTreeNode {
     required this.sourceRefId,
     this.kind,
     this.opens = const [],
+    this.pg,
   });
 
   @override
@@ -53,6 +54,10 @@ class TashjeerNode implements KnowledgeTreeNode {
   final String quote;
   final String locator;
   final String sourceRefId;
+
+  /// The Turath reader's page id (`pg`) of the quote — where a study note
+  /// on it is filed (MIZAN_AL_KALAM_DESIGN.md §9-٣). Null on headings.
+  final int? pg;
 
   /// A grouping heading of ours, with no quote of its own («ألفاظه وحدود معناها»).
   bool get isHeading => quote.isEmpty;
@@ -73,7 +78,15 @@ class TashjeerNode implements KnowledgeTreeNode {
 }
 
 class TashjeerTree {
-  TashjeerTree({required this.id, required this.title, required this.science, required this.sources, required this.root, required this.byId});
+  TashjeerTree({
+    required this.id,
+    required this.title,
+    required this.science,
+    required this.sources,
+    required this.root,
+    required this.byId,
+    this.turathBookId,
+  });
 
   final String id;
   final String title;
@@ -81,6 +94,9 @@ class TashjeerTree {
   final Map<String, TashjeerSource> sources;
   final TashjeerNode root;
   final Map<String, TashjeerNode> byId;
+
+  /// The Turath book the quotes come from (its `book_id`).
+  final int? turathBookId;
 
   /// Parses the built asset. Throws [FormatException] on a malformed tree
   /// (no single root, a parent that does not exist) — a broken asset must
@@ -113,6 +129,7 @@ class TashjeerTree {
         sourceRefId: r['source_ref_id'] as String,
         kind: r['kind'] as String?,
         opens: [for (final o in (r['opens'] as List? ?? const [])) o as String],
+        pg: r['pg'] as int?,
       );
     }
     for (final r in rows) {
@@ -128,6 +145,7 @@ class TashjeerTree {
       },
       root: byId[roots.single['id']]!,
       byId: byId,
+      turathBookId: j['turath_book_id'] as int?,
     );
   }
 

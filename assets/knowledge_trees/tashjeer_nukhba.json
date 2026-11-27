@@ -3,6 +3,7 @@
  "id": "nukhba",
  "title": "نخبة الفكر",
  "science": "mustalah",
+ "turath_book_id": 5940,
  "sources": [
   {
    "id": "src:nukhbat_al_fikr",
@@ -22,7 +23,8 @@
    "title": "نخبة الفكر",
    "quote": "فإن التصانيف في اصطلاح أهل الحديث قد كثرت، وبسطت واختصرت، فسألني بعض الإخوان أن ألخص له المهم من ذلك، فأجبته إلى سؤاله رجاء الاندراج في تلك المسالك.",
    "locator": "ص 721",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 2
   },
   {
    "id": "turuq",
@@ -31,7 +33,8 @@
    "title": "الخبر باعتبار عدد طرقه",
    "quote": "فأقول: الخبر إما أن يكون له: طرق بلا عدد معين. أو مع حصر بما فوق الاثنتين. أو بهما. أو بواحد.",
    "locator": "ص 721",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 3
   },
   {
    "id": "mutawatir",
@@ -40,7 +43,8 @@
    "title": "المتواتر",
    "quote": "فالأول: المتواتر المفيد للعلم اليقيني بشروطه.",
    "locator": "ص 721",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 3
   },
   {
    "id": "mashhur",
@@ -49,7 +53,8 @@
    "title": "المشهور",
    "quote": "والثاني: المشهور وهو المستفيض على رأي.",
    "locator": "ص 721",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 3
   },
   {
    "id": "aziz",
@@ -58,7 +63,8 @@
    "title": "العزيز",
    "quote": "والثالث: العزيز، وليس شرطًا للصحيح خلافًا لمن زعمه.",
    "locator": "ص 721",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 3
   },
   {
    "id": "gharib",
@@ -67,7 +73,8 @@
    "title": "الغريب",
    "quote": "والرابع: الغريب.",
    "locator": "ص 721",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 3
   },
   {
    "id": "fard_mutlaq",
@@ -76,7 +83,8 @@
    "title": "الفرد المطلق",
    "quote": "ثُمَّ الْغَرَابَةُ: إِمَّا أَنْ تَكُونَ فِي أَصْلِ السَّنَدِ، أَوْ لَا. فالأول: الفرد المطلق.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 4
   },
   {
    "id": "fard_nisbi",
@@ -85,7 +93,8 @@
    "title": "الفرد النسبي",
    "quote": "والثاني: الفرد النسبي، ويقل إطلاق الفرد عليه.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 4
   },
   {
    "id": "mutabi",
@@ -94,7 +103,8 @@
    "title": "المتابع",
    "quote": "وَالْفَرْدُ النِّسْبِيُّ: إِنْ وَافَقَهُ غَيْرُهُ فَهُوَ الْمُتَابِعُ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 5
   },
   {
    "id": "shahid",
@@ -103,7 +113,8 @@
    "title": "الشاهد",
    "quote": "وَإِنْ وُجِدَ مَتْنٌ يُشْبِهُهُ فَهُوَ الشَّاهِدُ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 5
   },
   {
    "id": "itibar",
@@ -112,7 +123,8 @@
    "title": "الاعتبار",
    "quote": "وَتَتَبُّعُ الطُّرُقِ لِذَلِكَ هُوَ الِاعْتِبَارُ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 5
   },
   {
    "id": "qabul_radd",
@@ -121,7 +133,8 @@
    "title": "المقبول والمردود",
    "quote": "وفيها المقبول والمردود لتوقف الاستدلال بها على البحث عن أحوال رواتها دون الأول …",
    "locator": "ص 721",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 3
   },
   {
    "id": "maqbul",
@@ -130,7 +143,8 @@
    "title": "المقبول",
    "quote": "وَتَتَفَاوَتُ رُتَبُهُ بِتَفَاوُتِ هَذِهِ الْأَوْصَافِ. وَمِنْ ثَمَّ قُدِّمَ صَحِيحُ الْبُخَارِيِّ، ثُمَّ مُسِلِمٍ، ثُمَّ شَرْطُهُمَا …",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 4
   },
   {
    "id": "sahih",
@@ -139,7 +153,8 @@
    "title": "الصحيح لذاته",
    "quote": "وَخَبَرُ الْآحَادِ بِنَقْلِ عَدْلٍ تَامِّ الضَّبْطِ، مُتَّصِلِ السَّنَدِ، غَيْرِ مُعَلَّلٍ وَلَا شَاذٍّ: هُوَ الصَّحِيحُ لِذَاتِهِ …",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 4
   },
   {
    "id": "hasan",
@@ -148,7 +163,8 @@
    "title": "الحسن لذاته، والصحيح لغيره",
    "quote": "فَإِنْ خَفَّ الضَّبْطُ: فَالْحَسَنُ لِذَاتِهِ، وَبِكَثْرَةِ طُرُقِهِ يُصَحَّحُ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 4
   },
   {
    "id": "hasan_lighayrih",
@@ -157,7 +173,8 @@
    "title": "الحسن لغيره",
    "quote": "وَمَتَى تُوبِعَ سَيْئُّ الْحِفْظِ بِمُعْتَبَرٍ، وَكَذَا الْمَسْتُورُ وَالْمُرْسَلُ، وَالْمُدلَّسُ: صَارَ حَدِيثُهُمْ حَسَنًا لَا لِذَاتِهِ، بَلْ بِ [اعتبار] الْمَجْمُوعِ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 13
   },
   {
    "id": "ziyada",
@@ -166,7 +183,8 @@
    "title": "زيادة الثقة",
    "quote": "وَزِيَادَةُ رَاوِيهِمَا مَقْبُولَةٌ مَا لَمْ تَقَعْ مُنَافِيَةً لِـ [رواية] مَنْ هُوَ أَوْثَقُ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 4
   },
   {
    "id": "mahfuz",
@@ -175,7 +193,8 @@
    "title": "المحفوظ والشاذ، والمعروف والمنكر",
    "quote": "فَإِنْ خُولِفَ بِأَرْجَحَ فَالرَّاجِحُ الْمَحْفُوظُ، وَمُقَابِلُهُ الشَّاذُّ، وَ مَعَ الضَّعْفِ فَالرَّاجِحُ الْمَعْرُوفُ، وَمُقَابِلُهُ الْمُنْكَرُ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 4
   },
   {
    "id": "muhkam",
@@ -184,7 +203,8 @@
    "title": "المحكم ومختلف الحديث",
    "quote": "ثُمَّ الْمَقْبُولُ: إِنْ سَلِمَ مِنَ الْمُعَارَضَةِ فَهُوَ الْمُحْكَمُ. وَإِنْ عُورِضَ بِمِثْلِهِ: فَإِنْ أَمْكَنَ الْجَمْعُ [بغير تعسف] فَمُخْتَلِفُ الْحَدِيثِ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 6
   },
   {
    "id": "naskh",
@@ -193,7 +213,8 @@
    "title": "الناسخ والمنسوخ",
    "quote": "أَوْ لَا وثَبَتَ الْمُتَأَخِّرُ [عرف بالتاريخ] فَهُوَ النَّاسِخُ، وَالْآخَرُ الْمَنْسُوخُ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 6
   },
   {
    "id": "tarjih",
@@ -202,7 +223,8 @@
    "title": "الترجيح ثم التوقف",
    "quote": "وَإِلَّا فَالتَّرْجِيحُ، ثُمَّ التَّوَقُّفُ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 6
   },
   {
    "id": "mardud",
@@ -211,7 +233,8 @@
    "title": "المردود",
    "quote": "ثُمَّ الْمَرْدُودُ: إِمَّا أَنْ يَكُونَ لِسَقْطٍ [من إسناد] أَوْ طَعْنٍ [في راو].",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 7
   },
   {
    "id": "saqt",
@@ -220,7 +243,8 @@
    "title": "السقط من الإسناد",
    "quote": "فَالسَّقْطُ: إِمَّا أَنْ يَكُونَ مِنْ مَبَادِئِ السَّنَدِ مِنْ [تصرف] أَوْ مِنْ آخِرِهِ بَعْدَ التَّابِعِيِّ، أَوْ غَيْرِ ذَلِكَ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 8
   },
   {
    "id": "muallaq",
@@ -229,7 +253,8 @@
    "title": "المعلق",
    "quote": "فَالْأَوَّلُ: الْمُعَلَّقُ.",
    "locator": "ص 722",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 8
   },
   {
    "id": "mursal",
@@ -238,7 +263,8 @@
    "title": "المرسل",
    "quote": "وَالثَّانِي: هُوَ الْمُرْسَلُ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 8
   },
   {
    "id": "mudal",
@@ -247,7 +273,8 @@
    "title": "المعضل والمنقطع",
    "quote": "وَالثَّالِثُ: إِنْ كَانَ بِاثْنَيْنِ فَصَاعِدًا مَعَ التَّوَالِي فَهُوَ الْمُعْضَلُ، وَإِلَّا فَالْمُنْقَطِعُ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 8
   },
   {
    "id": "mudallas",
@@ -256,7 +283,8 @@
    "title": "المدلس",
    "quote": "والثاني: المدلس ويرد بصيغة تحتمل [وقوع] اللقي: كعن، وقال …",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 8
   },
   {
    "id": "mursal_khafi",
@@ -265,7 +293,8 @@
    "title": "المرسل الخفي",
    "quote": "وكذا المرسل الخفي، من معاصر لم يلق من حدث عنه …",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 8
   },
   {
    "id": "tan",
@@ -274,7 +303,8 @@
    "title": "الطعن في الراوي",
    "quote": "ثُمَّ الطَّعْنُ: إِمَّا أَنْ يَكُونَ لِكَذِبِ الرَّاوِي، أَوْ تُهْمَتِهِ بِذَلِكَ، أَوْ فُحْشِ غَلَطِهِ، أَوْ غَفْلَتِهِ [عن الإتقان]، أَوْ فِسْقِهِ، أَوْ وَهْمِهِ، أَوْ مُخَالَفَتِهِ [للثقات]، أَوْ جَهَالَتِهِ، أَوْ بِدْعَتِهِ، أَوْ سُوءِ حِفْظِهِ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 9
   },
   {
    "id": "mawdu",
@@ -283,7 +313,8 @@
    "title": "الموضوع",
    "quote": "فَالْأَوَّلُ: الْمَوْضُوعُ …",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 9
   },
   {
    "id": "matruk",
@@ -292,7 +323,8 @@
    "title": "المتروك",
    "quote": "وَالثَّانِي: الْمَتْرُوكُ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 9
   },
   {
    "id": "munkar",
@@ -301,7 +333,8 @@
    "title": "المنكر",
    "quote": "وَالثَّالِثُ: الْمُنْكَرُ عَلَى رَأْيٍ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 9
   },
   {
    "id": "muallal",
@@ -310,7 +343,8 @@
    "title": "المعلل",
    "quote": "ثُمَّ الْوَهْمُ: إِنِ اطُّلِعَ عَلَيْهِ بِالْقَرَائِنِ، وَجَمْعِ الطُّرُقِ: فَ [هو] الْمُعَلَّلُ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 10
   },
   {
    "id": "mukhalafa",
@@ -319,7 +353,8 @@
    "title": "المخالفة",
    "quote": "ثُمَّ الْمُخَالَفَةُ: إِنْ كَانَتْ بِتَغْيِيرِ السِّيَاقِ [سياق الإسناد]: فَمُدْرَجُ الْإِسْنَادِ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 11
   },
   {
    "id": "mudraj_matn",
@@ -328,7 +363,8 @@
    "title": "مدرج المتن",
    "quote": "أَوْ بِدَمْجِ مَوْقُوفٍ بِمَرْفُوعٍ: فَمُدْرَجُ الْمَتْنِ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 11
   },
   {
    "id": "maqlub",
@@ -337,7 +373,8 @@
    "title": "المقلوب",
    "quote": "أَوْ بِتَقْدِيمٍ أَوْ تَأْخِيرٍ: فَالْمَقْلُوبُ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 11
   },
   {
    "id": "mazid",
@@ -346,7 +383,8 @@
    "title": "المزيد في متصل الأسانيد",
    "quote": "أَوْ بِزِيَادَةِ رَاوٍ: فَالْمَزِيدُ فِي مُتَّصِلِ الْأَسَانِيدِ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 11
   },
   {
    "id": "mudtarib",
@@ -355,7 +393,8 @@
    "title": "المضطرب",
    "quote": "أَوْ بِإِبْدَالِهِ وَلَا مُرَجِّحَ: فَالْمُضْطَّرِبُ …",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 11
   },
   {
    "id": "musahhaf",
@@ -364,7 +403,8 @@
    "title": "المصحف والمحرف",
    "quote": "أَوْ بِتَغْيِيرٍ [حروف] مَعَ بَقَاءِ لسِّيَاقِ: فَالْمُصَحَّفُ [في النقط] وَالْمُحَرَّفُ …",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 11
   },
   {
    "id": "jahala",
@@ -373,7 +413,8 @@
    "title": "الجهالة",
    "quote": "ثُمَّ الْجَهَالَةُ: وَسَبَبُهَا أَنَّ الرَّاوِيَ قَدْ تَكْثُرُ نُعُوتُهُ فَيُذْكَرُ بِغَيْرِ مَا اشْتُهِرَ بِهِ لِغَرَضٍ، وَصَنَّفُوا فِيهِ الْمُوَضِّحَ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 12
   },
   {
    "id": "mubham",
@@ -382,7 +423,8 @@
    "title": "المبهم",
    "quote": "وَفِيهِ المُبْهَمَاتُ، وَلَا يُقْبَلُ المُبْهَمُ وَلَوْ أُبْهِمَ بِلَفْظِ التَّعْدِيلِ عَلَى الْأَصَّحِ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 12
   },
   {
    "id": "majhul",
@@ -391,7 +433,8 @@
    "title": "مجهول العين، ومجهول الحال (المستور)",
    "quote": "فَإِنْ سُمِّيَ وَانْفَرَدَ وَاحِدٌ عَنْهُ فمَجْهُولُ الْعَيْنِ، أَوِ اثْنَانِ فَصَاعِدًا، وَلَمْ يُوَثَّقْ: فَمَجْهُولُ الحَالِ، وَهُوَ الْمَسْتُورُ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 12
   },
   {
    "id": "bida",
@@ -400,7 +443,8 @@
    "title": "البدعة",
    "quote": "ثُمَّ الْبِدْعَةُ: إِمَّا بِمُكَفِّرٍ، أَوْ بِمُفَسِّقٍ.",
    "locator": "ص 723",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 12
   },
   {
    "id": "su_hifz",
@@ -409,7 +453,8 @@
    "title": "سوء الحفظ: الشاذ على رأي، والمختلط",
    "quote": "ثُمَّ سُوءُ الْحِفْظِ: إِنْ كَانَ لَازِمًا فَهُوَ الشَّاذُّ عَلَى رَأْيٍ، أَوْ طَارِئًا فَالْمُخْتَلِطُ …",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 13
   },
   {
    "id": "isnad",
@@ -418,7 +463,8 @@
    "title": "الإسناد ومنتهاه",
    "quote": "ثُمَّ الْإِسْنَادُ: إِمَّا أَنْ يَنْتَهِيَ إِلَى النَّبيِّ -صَلَّى اللَّهُ تَعَالَى عَلَيْهِ وَسِلَّمَ-، تَصْرِيحًا، أَوْ حُكْمًا: مِنْ قَوْلِهِ، أَوْ فِعْلِهِ، أَوْ تَقْرِيرِهِ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "marfu",
@@ -427,7 +473,8 @@
    "title": "المرفوع والموقوف والمقطوع",
    "quote": "فَالْأَوَّلُ: الْمَرْفُوع ُ، وَالثَّانِي: الْمَوْقُوفُ، وَالثَّالِثُ: الْمَقْطُوعُ ُ، وَمَنْ دُونَ التَّابِعِيِّ فِيهِ مِثْلُهُ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "athar",
@@ -436,7 +483,8 @@
    "title": "الأثر",
    "quote": "وَيُقَالُ لِلأَخِيرَيْنِ: الْأَثَرُ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "musnad",
@@ -445,7 +493,8 @@
    "title": "المسند",
    "quote": "وَالْمُسْنَدُ: مَرْفُوعُ صَحَابِيٍّ بِسَنَدٍ ظَاهِرُهُ الْاتِّصَالُ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "uluw",
@@ -454,7 +503,8 @@
    "title": "العلو والنزول",
    "quote": "فَإِنْ قَلَّ عَدَدُهُ: َإِمَّا أَنْ يَنْتَهِيَ إِلَى النَّبِيِّ -صَلَّى اللَّهُ عَلَيْهِ وَعَلَى آَلِهِ وَسَلَّمَ-، أَوْ إِلَى إِمَامٍ ذِي صِفَةٍ عَلِيَّةٍ كَشُعْبَةَ …",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "uluw_mutlaq",
@@ -463,7 +513,8 @@
    "title": "العلو المطلق",
    "quote": "فَالْأَوَّلُ: الْعُلُوُّ الْمُطْلَقُ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "uluw_nisbi",
@@ -472,7 +523,8 @@
    "title": "العلو النسبي",
    "quote": "وَالثَّانِي: النِّسْبِيُّ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "muwafaqa",
@@ -481,7 +533,8 @@
    "title": "الموافقة",
    "quote": "وَفِيهِ الْمُوَافَقَةُ: وَهِيَ الْوُصُولُ إِلَى شَيْخِ أَحَدِ الْمُصَنِّفِينَ مِنْ غَيْرِ طَرِيقِهِ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "badal",
@@ -490,7 +543,8 @@
    "title": "البدل",
    "quote": "وَفِيهِ الْبَدَلُ: وَهُوَ الْوُصُولُ إِلَى شَيْخِ شَيْخِهِ كَذَلِكَ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "musawat",
@@ -499,7 +553,8 @@
    "title": "المساواة",
    "quote": "وَفِيهِ الْمُسَاوَاةُ: وَهِيَ اسْتِوَاءُ عَدَدِ الْإِسْنَادِ مِنَ الرَّاوِي إِلَى آَخِرِهِ [آخر الإسناد]، مَعَ إِسْنَادِ أَحَدِ الْمُصنِّفِينَ.",
    "locator": "ص 724",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "musafaha",
@@ -508,7 +563,8 @@
    "title": "المصافحة",
    "quote": "وفيه المصافحة: وهي الاستواء مع تلميذ ذلك المصنف.",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "nuzul",
@@ -517,7 +573,8 @@
    "title": "النزول",
    "quote": "ويقابل العلو بأقسامه النزول.",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "aqran",
@@ -526,7 +583,8 @@
    "title": "رواية الأقران",
    "quote": "فَإِنْ تَشَارَكَ الرَّاوِي وَمَنْ رَوَى عَنْهُ فِي السِّنِّ وَاللُّقِيّ فَهُوَ [رواية] الْأَقْرَانُ.",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "mudabbaj",
@@ -535,7 +593,8 @@
    "title": "المدبج",
    "quote": "كُلٌّ مِنْهُمَا عَنِ الْآَخَرِ: فَالْمُدْبَجُ …",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "akabir",
@@ -544,7 +603,8 @@
    "title": "الأكابر عن الأصاغر",
    "quote": "وَإِنْ رَوَى عَمَّنْ دُونَهُ: فَالْأَكَابِرُ عَنِ الْأَصَاغِرِ، وَمِنْهُ الْآَبَاءُ عَنِ الْأَبْنَاءِ، وَفِي عَكْسِهِ كَثْرَةٌ، وَمِنْهُ مَنْ رَوَى عَنْ أَبِيهِ عَنْ جَدِّهِ.",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "sabiq",
@@ -553,7 +613,8 @@
    "title": "السابق واللاحق",
    "quote": "وَإِنِ اشْتَرَكَ اثْنَانِ عَنْ شَيْخٍ، وَتَقدَّمَ مَوْتُ أَحَدِهِمَا، فَهُوَ: السَّابِقُ وَاللَّاحِقُ ُ.",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "muhmal",
@@ -562,7 +623,8 @@
    "title": "المهمل",
    "quote": "وَإِنْ رَوَى عَنْ اثْنَيْنِ مُتَّفِقِي الْاسْمِ ولم يتميزا، وَلَمْ يَتَمَيْزَا، فَبِاخْتِصَاصِهِ بِأَحَدِهِمَا يَتَبَيْنُ الْمُهْمَلُ.",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "musalsal",
@@ -571,7 +633,8 @@
    "title": "المسلسل",
    "quote": "وَإِنِ اتَّفَقَ الرُّوَاةُ فِي صِيَغِ الْأَدَاءِ َوْ غَيْرَهَا مِنَ الْحَالَاتِ، فَهُوَ الْمُسَلْسَلُ.",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 14
   },
   {
    "id": "ada",
@@ -580,7 +643,8 @@
    "title": "صيغ الأداء",
    "quote": "وَصِيَغُ الْأَدَاءِ: سَمِعْتُ وَحَدَّثَنِي، ثُمَّ أَخْبَرَنِي، وَقَرَأْتُ عَلَيْهِ، ثُمَّ قُرِئَ عَلَيْهِ وَأَنَا أَسْمَعُ، ثُمَّ أَنْبَأَنِي، ثُمَّ نَاوَلَنِي، ثُمَّ شَافَهَنِي.",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 15
   },
   {
    "id": "ruwat",
@@ -589,7 +653,8 @@
    "title": "أسماء الرواة",
    "quote": "ثُمَّ الرُّوَاةُ إَنِ اتَّفَقَتْ أَسْمَاؤُهُمْ، وَأَسْمَاءُ آَبَائِهِمْ فَصَاعِدًا، وَاخْتُلِفَتْ أَشْخَاصُهُمْ: فَهُوَ الْمُتَّفِقُ وَالْمُفْتَرِقُ، وَإِنِ اتَّفَقَتِ الْأَسْمَاءُ خَطًا، وَاخْتَلَفَتْ نُطْقًا: فَهُوَ الْمُؤْتَلِفُ وَالْمُخْتَلِفُ ُ. وَإِنِ اتَّفَقَتِ الْأَسْمَاءُ وَاخْتَلَفَتِ الْآَبَاءُ، أَوْ بِالْعَكْسِ: فَهُوَ الْمُتَشَابِهُ …",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 16
   },
   {
    "id": "muttafiq",
@@ -598,7 +663,8 @@
    "title": "المتفق والمفترق",
    "quote": "ثُمَّ الرُّوَاةُ إَنِ اتَّفَقَتْ أَسْمَاؤُهُمْ، وَأَسْمَاءُ آَبَائِهِمْ فَصَاعِدًا، وَاخْتُلِفَتْ أَشْخَاصُهُمْ: فَهُوَ الْمُتَّفِقُ وَالْمُفْتَرِقُ …",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 16
   },
   {
    "id": "mutalif",
@@ -607,7 +673,8 @@
    "title": "المؤتلف والمختلف",
    "quote": "وَإِنِ اتَّفَقَتِ الْأَسْمَاءُ خَطًا، وَاخْتَلَفَتْ نُطْقًا: فَهُوَ الْمُؤْتَلِفُ وَالْمُخْتَلِفُ …",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 16
   },
   {
    "id": "mutashabih",
@@ -616,7 +683,8 @@
    "title": "المتشابه",
    "quote": "وَإِنِ اتَّفَقَتِ الْأَسْمَاءُ وَاخْتَلَفَتِ الْآَبَاءُ، أَوْ بِالْعَكْسِ: فَهُوَ الْمُتَشَابِهُ …",
    "locator": "ص 725",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 16
   },
   {
    "id": "khatima",
@@ -625,7 +693,8 @@
    "title": "خاتمة: من المهم",
    "quote": "وَمِنَ الْمُهِمِّ: مَعْرِفَةُ طَبَقَاتِ الرُّوَاةِ وَمَوَالِيدِهِمْ، وَوَفِيَاتِهِمْ، وَبُلْدَانِهِمْ، وَأَحْوَالِهِمْ تَعْدِيلًا وَتَجْرِيحًا وَجَهَالَةً.",
    "locator": "ص 726",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 17
   },
   {
    "id": "jarh",
@@ -634,7 +703,8 @@
    "title": "مراتب الجرح",
    "quote": "وَمرَاتِبُ الْجَرْحِ: وَأَسْوَؤُهَا الْوَصْفُ بِأَفْعَلَ، كَأَكْذَبِ النَّاسِ، ثُمَّ دَجَّالٍ، أَوْ وَضَّاعٍ، أَوْ كَذَّابٍ. وَأَسْهَلُهَا: لَيْنٌ، أَوْ سَيِّئُ الْحِفْظِ، أَوْ فِيهِ مَقَالٌ.",
    "locator": "ص 726",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 17
   },
   {
    "id": "tadil",
@@ -643,7 +713,8 @@
    "title": "مراتب التعديل",
    "quote": "وَمرَاتِبُ التَّعْدِيلِ: وَأَرْفَعُهَا الْوَصْفُ بَأَفْعَلَ: كَأَوْثَقِ النَّاسِ، ثُمَّ مَا تَأكَدَ بِصِفَةٍ أَوْ صِفَتَيْنِ كَثِقَةٍ ثِقَةٍ، أَوْ ثِقَةٍ حَافِظٍ وَأَدْنَاهَا مَا أَشْعَرَ بِالْقُرْبِ مِنْ أَسْهَلِ التَّجْرِيحِ: كَشَيْخٍ …",
    "locator": "ص 726",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 17
   },
   {
    "id": "taqdim",
@@ -652,7 +723,8 @@
    "title": "الجرح مقدم على التعديل",
    "quote": "وَالْجَرْحُ مُقَدَّمٌ عَلَى التَّعْدِيلِ إِنْ صَدَرَ مُبَيِنًا مِنْ عَارِفٍ بِأْسْبَابِهِ، فَإِنْ خَلَا عَنِ التَّعْدِيلِ قُبِلَ مُجْمَلًا عَلَى الْمُخْتَارِ.",
    "locator": "ص 726",
-   "source_ref_id": "src:nukhbat_al_fikr"
+   "source_ref_id": "src:nukhbat_al_fikr",
+   "pg": 17
   }
  ]
 }

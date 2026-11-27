@@ -3,6 +3,7 @@
  "id": "hadith_darar",
  "title": "لا ضرر ولا ضرار",
  "science": "jawami",
+ "turath_book_id": 10443,
  "sources": [
   {
    "id": "src:jami_al_ulum",
@@ -22,7 +23,8 @@
    "title": "لا ضرر ولا ضرار",
    "quote": "عَنْ أَبي سَعِيد: سَعْدِ بْنِ مالِكِ بْنِ سِنَانٍ الخُدْرِيِّ رضي الله عنه أَنَّ رَسُولَ اللهِ - ﷺ - قالَ: \"لا ضَرَرَ وَلا ضِرَارَ …",
    "locator": "ج3 ص 905",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 859
   },
   {
    "id": "alfaz",
@@ -40,7 +42,8 @@
    "title": "«لا ضرر ولا ضرار»",
    "quote": "وقوله صلى الله عليه وآله وسلم: \"لا ضَرَرَ ولا ضِرار\" هذه الرواية الصحيحة ضرار بغير همزة.",
    "locator": "ج3 ص 911",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 865
   },
   {
    "id": "bihaqq",
@@ -49,7 +52,8 @@
    "title": "إدخال الضرر بحق",
    "quote": "فأما إدخال الضرر على أحد بحق إما لكونه تعدى حدود الله؛",
    "locator": "ج3 ص 912",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 866
   },
   {
    "id": "milk",
@@ -58,7 +62,8 @@
    "title": "التصرف في الملك بما يضر الغير",
    "quote": "فأما الأول وهو التصرف في مِلْكه بما يتعدى ضررُه إلى غيره.",
    "locator": "ج3 ص 921",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 875
   },
   {
    "id": "milk_1",
@@ -68,6 +73,7 @@
    "quote": "أحدهما: لا يُمنع من ذلك، وهو قول الشافعي وأبي حنيفة وغيرهما.",
    "locator": "ج3 ص 921",
    "source_ref_id": "src:jami_al_ulum",
+   "pg": 875,
    "kind": "qawl"
   },
   {
@@ -78,6 +84,7 @@
    "quote": "والثاني: المنع، وهو قول أحمد، ووافقه مالك في بعض الصور.",
    "locator": "ج3 ص 921",
    "source_ref_id": "src:jami_al_ulum",
+   "pg": 875,
    "kind": "qawl"
   },
   {
@@ -87,7 +94,8 @@
    "title": "منع الجار من الانتفاع بملكه",
    "quote": "وأما الثاني: وهو منع الجار من الانتفاع بملكه والارتفاق به فإن كان ذلك يضر بمن انتفع بملكه فله المنع كمن له جدار واهٍ لا يحمل أن يطرح عليه خشب وأما إنْ لم يضرَّ به فهل يجب عليه التمكين، ويحرم عليه الامتناع أمْ لا؟",
    "locator": "ج3 ص 925",
-   "source_ref_id": "src:jami_al_ulum"
+   "source_ref_id": "src:jami_al_ulum",
+   "pg": 879
   }
  ],
  "hadith": 32
