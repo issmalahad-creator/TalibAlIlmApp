@@ -109,7 +109,11 @@ All platform checks go through one small `PlatformCapabilities` service, so scre
 - Data: books are content packs, never inside the core install; the user picks the drive.
 - Phone app: unaffected; desktop-only code sits behind `PlatformCapabilities`.
 
-## Decisions needed before building (recommendation first)
+## Decisions (DECIDED 2026-11-28: Ismail accepted all five recommendations)
+
+Final: D0 approved as its own small `TODO.md` phase after the current one · app stays free and ad-free, OpenITI credited · library defaults to the drive with most free space · Shamela importer only after D2, local use only · web companion after D5 + Supabase go-ahead. **Building still waits for an explicit "start D0".**
+
+The options as they were presented:
 
 1. **Go-ahead for D0** (make it run on Windows) as its own small `TODO.md` phase, after the current phase. *Recommended: yes, it's low-risk and unlocks everything else.*
 2. **Book licence posture:** keep Talib al-Ilm free and ad-free so OpenITI's CC BY-NC-SA texts can be used, with attribution in each book and in «عن المصادر». *Recommended.* The alternative is limiting the library to public-domain texts we digitize or license ourselves, which is far smaller.
