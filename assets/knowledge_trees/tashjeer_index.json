@@ -61,7 +61,7 @@
    "title": "حديث جبريل: الإسلام والإيمان والإحسان",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_jibril.json",
-   "nodes": 11,
+   "nodes": 23,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 2
@@ -71,7 +71,7 @@
    "title": "بني الإسلام على خمس",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_arkan.json",
-   "nodes": 9,
+   "nodes": 15,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 3
@@ -81,7 +81,7 @@
    "title": "إن أحدكم يجمع خلقه في بطن أمه",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_khalq.json",
-   "nodes": 7,
+   "nodes": 22,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 4
@@ -91,7 +91,7 @@
    "title": "من أحدث في أمرنا هذا ما ليس منه",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_ihdath.json",
-   "nodes": 12,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 5
