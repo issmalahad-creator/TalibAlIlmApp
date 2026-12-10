@@ -411,7 +411,7 @@
    "title": "إن الله كتب الحسنات والسيئات",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_hasanat.json",
-   "nodes": 9,
+   "nodes": 25,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 37
@@ -421,7 +421,7 @@
    "title": "من عادى لي وليًّا",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_wali.json",
-   "nodes": 9,
+   "nodes": 23,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 38
@@ -431,7 +431,7 @@
    "title": "إن الله تجاوز لي عن أمتي الخطأ والنسيان",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_khata.json",
-   "nodes": 10,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 39
@@ -441,7 +441,7 @@
    "title": "كن في الدنيا كأنك غريب",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_gharib.json",
-   "nodes": 8,
+   "nodes": 19,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 40
