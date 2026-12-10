@@ -261,7 +261,7 @@
    "title": "أرأيت إذا صليت المكتوبات",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_jannah.json",
-   "nodes": 5,
+   "nodes": 19,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 22
@@ -271,7 +271,7 @@
    "title": "الطهور شطر الإيمان",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_tuhur.json",
-   "nodes": 9,
+   "nodes": 23,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 23
@@ -281,7 +281,7 @@
    "title": "يا عبادي إني حرمت الظلم على نفسي",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_zulm.json",
-   "nodes": 7,
+   "nodes": 23,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 24
@@ -291,7 +291,7 @@
    "title": "ذهب أهل الدثور بالأجور",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_dathur.json",
-   "nodes": 6,
+   "nodes": 16,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 25
