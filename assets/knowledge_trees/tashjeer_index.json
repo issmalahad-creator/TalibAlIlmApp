@@ -111,7 +111,7 @@
    "title": "الدين النصيحة",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_nasiha.json",
-   "nodes": 11,
+   "nodes": 26,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 7
@@ -121,7 +121,7 @@
    "title": "أمرت أن أقاتل الناس",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_qital.json",
-   "nodes": 11,
+   "nodes": 23,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 8
@@ -131,7 +131,7 @@
    "title": "ما نهيتكم عنه فاجتنبوه",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_nahy.json",
-   "nodes": 8,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 9
@@ -141,7 +141,7 @@
    "title": "إن الله طيب لا يقبل إلا طيبًا",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_tayyib.json",
-   "nodes": 13,
+   "nodes": 27,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 10
@@ -151,7 +151,7 @@
    "title": "دع ما يريبك إلى ما لا يريبك",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_raib.json",
-   "nodes": 6,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 11
@@ -161,7 +161,7 @@
    "title": "من حسن إسلام المرء تركه ما لا يعنيه",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_ma_la_yanih.json",
-   "nodes": 7,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 12
@@ -171,7 +171,7 @@
    "title": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_yuhibb.json",
-   "nodes": 5,
+   "nodes": 25,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 13
