@@ -341,7 +341,7 @@
    "title": "إن الله فرض فرائض فلا تضيعوها",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_faraid.json",
-   "nodes": 7,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 30
@@ -351,7 +351,7 @@
    "title": "ازهد في الدنيا يحبك الله",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_zuhd.json",
-   "nodes": 8,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 31
@@ -361,7 +361,7 @@
    "title": "لا ضرر ولا ضرار",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_darar.json",
-   "nodes": 8,
+   "nodes": 23,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 32
