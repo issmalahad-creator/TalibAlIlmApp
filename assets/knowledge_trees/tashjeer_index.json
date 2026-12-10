@@ -501,7 +501,7 @@
    "title": "كل مسكر حرام",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_muskir.json",
-   "nodes": 6,
+   "nodes": 17,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 46
@@ -511,7 +511,7 @@
    "title": "ما ملأ ابن آدم وعاء شرًّا من بطن",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_batn.json",
-   "nodes": 6,
+   "nodes": 16,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 47
@@ -521,7 +521,7 @@
    "title": "أربع من كن فيه كان منافقًا",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_nifaq.json",
-   "nodes": 9,
+   "nodes": 19,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 48
@@ -531,7 +531,7 @@
    "title": "لو أنكم توكلون على الله حق توكله",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_tawakkul.json",
-   "nodes": 9,
+   "nodes": 20,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 49
@@ -541,7 +541,7 @@
    "title": "لا يزال لسانك رطبًا من ذكر الله",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_dhikr.json",
-   "nodes": 7,
+   "nodes": 18,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 50
