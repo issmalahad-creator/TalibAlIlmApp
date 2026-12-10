@@ -371,7 +371,7 @@
    "title": "البينة على المدعي واليمين على من أنكر",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_bayyina.json",
-   "nodes": 7,
+   "nodes": 21,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 33
@@ -381,7 +381,7 @@
    "title": "من رأى منكم منكرًا فليغيره",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_munkar.json",
-   "nodes": 7,
+   "nodes": 21,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 34
@@ -391,7 +391,7 @@
    "title": "لا تحاسدوا ولا تناجشوا",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_tahasud.json",
-   "nodes": 8,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 35
@@ -401,7 +401,7 @@
    "title": "من نفس عن مؤمن كربة",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_kurba.json",
-   "nodes": 8,
+   "nodes": 23,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 36
