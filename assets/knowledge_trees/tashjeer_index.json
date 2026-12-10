@@ -221,7 +221,7 @@
    "title": "اتق الله حيثما كنت",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_taqwa.json",
-   "nodes": 7,
+   "nodes": 26,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 18
@@ -231,7 +231,7 @@
    "title": "احفظ الله يحفظك",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_ihfaz.json",
-   "nodes": 14,
+   "nodes": 26,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 19
@@ -241,7 +241,7 @@
    "title": "إذا لم تستح فاصنع ما شئت",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_haya.json",
-   "nodes": 7,
+   "nodes": 22,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 20
@@ -251,7 +251,7 @@
    "title": "قل آمنت بالله ثم استقم",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_istiqama.json",
-   "nodes": 5,
+   "nodes": 16,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 21
