@@ -301,7 +301,7 @@
    "title": "كل سلامى من الناس عليه صدقة",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_sulama.json",
-   "nodes": 7,
+   "nodes": 22,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 26
@@ -311,7 +311,7 @@
    "title": "البر حسن الخلق",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_birr.json",
-   "nodes": 8,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 27
@@ -321,7 +321,7 @@
    "title": "عليكم بسنتي وسنة الخلفاء الراشدين",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_sunna.json",
-   "nodes": 9,
+   "nodes": 25,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 28
@@ -331,7 +331,7 @@
    "title": "رأس الأمر الإسلام وعموده الصلاة",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_ras_amr.json",
-   "nodes": 11,
+   "nodes": 23,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 29
