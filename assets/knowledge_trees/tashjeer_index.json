@@ -451,7 +451,7 @@
    "title": "لا يؤمن أحدكم حتى يكون هواه تبعًا لما جئت به",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_hawa.json",
-   "nodes": 7,
+   "nodes": 15,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 41
@@ -461,7 +461,7 @@
    "title": "يا ابن آدم إنك ما دعوتني ورجوتني",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_maghfira.json",
-   "nodes": 11,
+   "nodes": 25,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 42
@@ -471,7 +471,7 @@
    "title": "ألحقوا الفرائض بأهلها",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_faraid_ilhaq.json",
-   "nodes": 11,
+   "nodes": 24,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 43
@@ -481,7 +481,7 @@
    "title": "الرضاعة تحرم ما تحرم الولادة",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_rada.json",
-   "nodes": 9,
+   "nodes": 17,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 44
@@ -491,7 +491,7 @@
    "title": "إن الله ورسوله حرم بيع الخمر",
    "science": "jawami",
    "asset": "assets/knowledge_trees/tashjeer_hadith_bay_khamr.json",
-   "nodes": 10,
+   "nodes": 18,
    "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
    "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
    "hadith": 45
