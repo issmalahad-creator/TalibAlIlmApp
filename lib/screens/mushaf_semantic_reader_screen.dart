@@ -91,6 +91,14 @@ class MushafSemanticReaderScreen extends StatefulWidget {
       _MushafSemanticReaderScreenState();
 }
 
+/// The page last read in ANY open reader (Ismail 2026-12-10: «القرآن عند
+/// إغلاق التطبيق لا يعود من حيث توقفت»). The main shell keeps one reader
+/// alive as Home while the home card / wird / companion push a second one;
+/// both used to save `mushaf_last_page`, and the stale one, back on top,
+/// saved its old page over the one just read. Every reader now follows
+/// this, so there is one «where I stopped» for the whole app.
+final ValueNotifier<int?> mushafLastPage = ValueNotifier<int?>(null);
+
 class _MushafSemanticReaderScreenState
     extends State<MushafSemanticReaderScreen>
     with SingleTickerProviderStateMixin {
@@ -229,9 +237,18 @@ class _MushafSemanticReaderScreenState
         _chromeVisible = !_chromeVisible;
       });
 
+  /// Another reader moved on — follow it (offstage or not), so this one is
+  /// never the stale copy that saves an old page.
+  void _followLastPage() {
+    final p = mushafLastPage.value;
+    if (p == null || p == _current || !mounted) return;
+    _jumpToPage(p);
+  }
+
   @override
   void initState() {
     super.initState();
+    mushafLastPage.addListener(_followLastPage);
     // As the start screen, this is Home: release the after-Home boot tasks
     // (notification scheduling…) once the first frame is up.
     if (widget.asHome) {
@@ -258,7 +275,7 @@ class _MushafSemanticReaderScreenState
       if (tj == true && mounted) setState(() => _tajweedMode = true);
       final vert = p.getBool(_verticalPrefKey) ?? true;
       final z = (p.getDouble(_zoomPrefKey) ?? 1).clamp(1.0, _maxZoom);
-      final last = widget.initialPage == null ? p.getInt(_lastPagePrefKey) : null;
+      final last = widget.initialPage == null ? (mushafLastPage.value ?? p.getInt(_lastPagePrefKey)) : null;
       final resume = last != null && last > 1 && last <= _pageCount && last != _current;
       Map<int, int> marks = {};
       try {
@@ -334,6 +351,7 @@ class _MushafSemanticReaderScreenState
 
   @override
   void dispose() {
+    mushafLastPage.removeListener(_followLastPage);
     _dwell?.cancel();
     ScreenAwake.release();
     _sessionTimer?.cancel();
@@ -783,6 +801,7 @@ class _MushafSemanticReaderScreenState
     });
     MushafPageCache.instance.preloadAround(_current);
     _armDwell();
+    mushafLastPage.value = page;
     SharedPreferences.getInstance().then((p) => p.setInt(_lastPagePrefKey, page));
   }
 
@@ -798,60 +817,142 @@ class _MushafSemanticReaderScreenState
         _bookmarksPrefKey, jsonEncode({for (final e in _bookmarks.entries) '${e.key}': e.value}));
   }
 
-  /// The ribbon button: pick a colour for this page, or remove its mark.
+  /// The ribbon button (Ismail 2026-12-10: «المختصر فوق يفتح لي جميع
+  /// العلامات المرجعية»): one sheet — this page's colour (or remove) on top,
+  /// and every bookmark below, each opened by a tap or removed by ✕. No more
+  /// hunting for the bookmarks list in the «⋮» menu.
   Future<void> _bookmarkSheet(String lang) async {
     final page = _current;
-    final had = _bookmarks[page];
-    final picked = await showModalBottomSheet<int>(
+    final pages = _bookmarks.keys.toList()..sort();
+    final names = <int, String>{};
+    for (final pg in pages) {
+      final b = await _repo.ayahBoundsForPage(pg);
+      if (b != null) names[pg] = _surahName(b.firstSurah);
+    }
+    if (!mounted) return;
+    // (kind, value): ('color', i) · ('remove', page) · ('jump', page)
+    final result = await showModalBottomSheet<(String, int)>(
       context: context,
       backgroundColor: _night ? AppColors.surfaceNight : MushafChrome.paper,
       showDragHandle: true,
+      isScrollControlled: true,
       builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text('${basicText('mushaf_bookmark_page', lang)} · ${mushafDigits(page, lang)}',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: MushafChrome.fg(_night))),
-            const SizedBox(height: 16),
-            Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-              for (var i = 0; i < _bookmarkColors.length; i++)
-                GestureDetector(
-                  onTap: () => Navigator.pop(ctx, i),
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: _bookmarkColors[i],
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                          color: had == i ? MushafChrome.fg(_night) : Colors.white, width: had == i ? 3 : 2),
-                      boxShadow: DepthShadows.soft(_bookmarkColors[i]),
+        child: StatefulBuilder(builder: (ctx, setSheet) {
+          final had = _bookmarks[page];
+          final all = _bookmarks.keys.toList()..sort();
+          return ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.75),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text('${basicText('mushaf_bookmark_page', lang)} (${mushafDigits(page, lang)})',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: MushafChrome.fg(_night))),
+                const SizedBox(height: 14),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                  for (var i = 0; i < _bookmarkColors.length; i++)
+                    GestureDetector(
+                      key: ValueKey('bm_color_$i'),
+                      onTap: () => Navigator.pop(ctx, ('color', i)),
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: _bookmarkColors[i],
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: had == i ? MushafChrome.fg(_night) : Colors.white, width: had == i ? 3 : 2),
+                          boxShadow: DepthShadows.soft(_bookmarkColors[i]),
+                        ),
+                        child: had == i ? const Icon(Icons.check_rounded, color: Colors.white) : null,
+                      ),
                     ),
-                    child: had == i ? const Icon(Icons.check_rounded, color: Colors.white) : null,
+                ]),
+                if (had != null) ...[
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    key: const ValueKey('bm_remove_here'),
+                    onPressed: () => Navigator.pop(ctx, ('remove', page)),
+                    icon: const Icon(Icons.bookmark_remove_outlined),
+                    label: Text(basicText('mushaf_bookmark_remove', lang)),
                   ),
-                ),
-            ]),
-            if (had != null) ...[
-              const SizedBox(height: 12),
-              TextButton.icon(
-                onPressed: () => Navigator.pop(ctx, -1),
-                icon: const Icon(Icons.bookmark_remove_outlined),
-                label: Text(basicText('mushaf_bookmark_remove', lang)),
-              ),
-            ],
-          ]),
-        ),
+                ],
+                const Divider(height: 24),
+                Text('${basicText('mushaf_bookmarks', lang)} (${mushafDigits(all.length, lang)})',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: MushafChrome.fg(_night))),
+                if (all.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(basicText('mushaf_no_bookmarks', lang),
+                        textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
+                  )
+                else
+                  Flexible(
+                    child: ListView(shrinkWrap: true, children: [
+                      for (final pg in all)
+                        ListTile(
+                          key: ValueKey('bm_row_$pg'),
+                          contentPadding: EdgeInsets.zero,
+                          leading: Icon(Icons.bookmark_rounded,
+                              color: _bookmarkColors[_bookmarks[pg]!.clamp(0, _bookmarkColors.length - 1)]),
+                          title: Text('${basicText('page_label', lang)} ${mushafDigits(pg, lang)}',
+                              style: TextStyle(fontWeight: FontWeight.w700, color: MushafChrome.fg(_night))),
+                          subtitle: names[pg] == null ? null : Text('${basicText('surah_word', lang)} ${names[pg]}'),
+                          trailing: IconButton(
+                            key: ValueKey('bm_delete_$pg'),
+                            tooltip: basicText('mushaf_bookmark_remove', lang),
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: () {
+                              setState(() => _bookmarks.remove(pg));
+                              _saveBookmarks();
+                              setSheet(() {});
+                            },
+                          ),
+                          onTap: () => Navigator.pop(ctx, ('jump', pg)),
+                        ),
+                    ]),
+                  ),
+              ]),
+            ),
+          );
+        }),
       ),
     );
-    if (picked == null || !mounted) return;
-    setState(() {
-      if (picked < 0) {
-        _bookmarks.remove(page);
-      } else {
-        _bookmarks[page] = picked;
-      }
-    });
+    if (result == null || !mounted) return;
+    switch (result) {
+      case ('jump', final pg):
+        _jumpToPage(pg);
+      case ('remove', final pg):
+        _removeBookmark(pg, lang);
+      case ('color', final i):
+        setState(() => _bookmarks[page] = i);
+        _saveBookmarks();
+      default:
+        break;
+    }
+  }
+
+  /// Removes a page's mark — from the sheet, or by tapping the ribbon on the
+  /// page itself — with «تراجع» for a mistaken tap.
+  void _removeBookmark(int page, String lang) {
+    final was = _bookmarks[page];
+    if (was == null) return;
+    setState(() => _bookmarks.remove(page));
     _saveBookmarks();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        duration: const Duration(seconds: 4),
+        content: Text('${basicText('mushaf_bookmark_removed', lang)} · ${basicText('page_label', lang)} ${mushafDigits(page, lang)}'),
+        action: SnackBarAction(
+          label: basicText('undo_action', lang),
+          onPressed: () {
+            if (!mounted) return;
+            setState(() => _bookmarks[page] = was);
+            _saveBookmarks();
+          },
+        ),
+      ));
   }
 
   Future<void> _openBookmarks(String lang) async {
@@ -2619,10 +2720,17 @@ class _MushafSemanticReaderScreenState
         top: 0,
         left: 0,
         right: 0,
-        child: IgnorePointer(
-          child: Center(
-            child: Icon(Icons.bookmark_rounded,
-                size: 30, color: _bookmarkColors[mark.clamp(0, _bookmarkColors.length - 1)]),
+        // tap the ribbon itself to take the mark off this page
+        child: Center(
+          child: GestureDetector(
+            key: ValueKey('bm_ribbon_$page'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _removeBookmark(page, lang),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Icon(Icons.bookmark_rounded,
+                  size: 30, color: _bookmarkColors[mark.clamp(0, _bookmarkColors.length - 1)]),
+            ),
           ),
         ),
       ),

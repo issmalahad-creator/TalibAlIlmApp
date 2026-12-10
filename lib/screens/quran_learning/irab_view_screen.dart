@@ -11,6 +11,7 @@ import '../../repositories/quran_learning_repository.dart';
 import '../../repositories/quran_reading_repository.dart';
 import '../../services/language_preference_service.dart';
 import '../../services/quran_audio/quran_audio_provider_registry.dart';
+import '../../services/quran_audio_download_service.dart';
 import '../../theme/app_theme.dart';
 import '../ayah_notebook_screen.dart';
 import 'corpus_panels.dart';
@@ -123,15 +124,16 @@ class _IrabViewScreenState extends State<IrabViewScreen> {
   }
 
   Future<void> _playAyah() async {
-    final url = QuranAudioProviderRegistry.ayahAudioUrl(
-      reciterId: 'Husary_Muallim_128kbps',
-      surah: widget.surah,
-      ayah: widget.ayah,
-    );
+    const reciter = 'Husary_Muallim_128kbps';
+    final url = QuranAudioProviderRegistry.ayahAudioUrl(reciterId: reciter, surah: widget.surah, ayah: widget.ayah);
     if (url == null) return;
     setState(() => _playing = true);
     try {
-      await _audio.play(UrlSource(url));
+      // From the shared ayah cache (downloaded once, then played from disk),
+      // streaming only if the download fails.
+      final local = await QuranAudioDownloadService().ensureAyahDownloaded(reciter, widget.surah, widget.ayah);
+      if (!mounted) return;
+      await _audio.play(local != null ? DeviceFileSource(local.path) : UrlSource(url));
     } catch (_) {
       if (mounted) setState(() => _playing = false);
     }

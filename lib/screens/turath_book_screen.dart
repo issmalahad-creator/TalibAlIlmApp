@@ -72,9 +72,17 @@ class _TurathBookScreenState extends State<TurathBookScreen> {
     setState(() => _isFavorite = !_isFavorite);
   }
 
-  void _startReading() {
+  /// Opens where the student stopped — read fresh on every tap: this screen
+  /// stays under the reader, so a value loaded when it opened was already
+  /// stale after one reading session (it reopened at the old page).
+  Future<void> _startReading() async {
+    final last = await _repo.lastRead(widget.bookId);
+    if (!mounted) return;
+    _lastRead = last ?? _lastRead;
     final startPage = _lastRead?.pageNumber ?? _book?.indexes.firstOrNull?.page ?? 1;
-    Navigator.push(context, MaterialPageRoute(builder: (_) => TurathReaderScreen(bookId: widget.bookId, bookName: widget.bookName, pageNumber: startPage)));
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => TurathReaderScreen(bookId: widget.bookId, bookName: widget.bookName, pageNumber: startPage)));
+    final after = await _repo.lastRead(widget.bookId);
+    if (mounted && after != null) setState(() => _lastRead = after);
   }
 
   @override

@@ -89,8 +89,11 @@ class PersonalLibraryTextSource implements ReadableTextSource {
     final cached = _document;
     if (cached != null) return cached;
     final file = await _ensureDownloaded();
-    final bytes = await file.readAsBytes();
-    final doc = await PdfDocument.openData(Uint8List.fromList(bytes), sourceName: bookKey);
+    // Open the file in place: reading it into memory and copying it again
+    // (readAsBytes → Uint8List.fromList → openData) held 2–3 copies of a
+    // whole book at once — on a phone, next to the viewer's own copy, enough
+    // to have the app killed while listening.
+    final doc = await PdfDocument.openFile(file.path);
     _document = doc;
     return doc;
   }
@@ -120,8 +123,11 @@ class PersonalLibraryTextSource implements ReadableTextSource {
       if (cached.isNotEmpty) return cached;
     }
 
+    // ≈300 dpi, but never wider than 2000 px: a 300-dpi A4 render is ~35 MB
+    // of raw pixels before PNG encoding — the other half of the memory spike.
     const dpi = 300.0;
-    final scale = dpi / 72.0;
+    var scale = dpi / 72.0;
+    if (page.width * scale > 2000) scale = 2000 / page.width;
     final fullWidth = page.width * scale;
     final fullHeight = page.height * scale;
     final image = await page.render(fullWidth: fullWidth, fullHeight: fullHeight);
@@ -192,6 +198,13 @@ class PersonalLibraryTextSource implements ReadableTextSource {
     await _repo.saveBookmark(
       BookBookmark(bookKey: bookKey, lastPage: unitIndex - 1, totalPages: total, lastUpdatedDate: todayDate()),
     );
+  }
+
+  @override
+  Future<void> close() async {
+    final doc = _document;
+    _document = null;
+    await doc?.dispose();
   }
 
   static String _sanitize(String key) => key.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');

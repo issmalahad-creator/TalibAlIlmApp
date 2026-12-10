@@ -73,6 +73,10 @@ class _AudioReaderViewState extends State<AudioReaderView> {
   void dispose() {
     _controller.removeListener(_onControllerChanged);
     _controller.dispose();
+    // A page fetch may still be in flight when the sheet closes; free the
+    // source a little later so it never runs on a disposed PDF document.
+    final source = widget.source;
+    Future<void>.delayed(const Duration(seconds: 5), source.close);
     super.dispose();
   }
 

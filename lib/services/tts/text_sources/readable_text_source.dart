@@ -3,6 +3,8 @@
 /// `docs/audio-reader/TEXT_SOURCE_ADAPTERS.md` §1.
 library;
 
+import 'arabic_presentation_forms.dart';
+
 abstract class ReadableTextSource {
   /// مثال: 'turath:137' أو 'library:bookKey'. مفتاح فريد يدخل في مفتاح
   /// التخزين المؤقت المستقبلي (§2 من نفس الملف).
@@ -22,6 +24,10 @@ abstract class ReadableTextSource {
 
   /// يُكتَب لنفس مصدر التتبّع الأصلي لهذا النظام.
   Future<void> saveLastListenedUnit(int unitIndex);
+
+  /// Frees what the source holds (a PDFium document for «مكتبتي») when the
+  /// listening sheet closes — native memory the Dart GC does not see.
+  Future<void> close();
 }
 
 final RegExp _speakableContentPattern = RegExp(r'[\p{L}\p{N}]', unicode: true);
@@ -65,7 +71,15 @@ List<String> splitIntoPlayableParagraphs(String normalizedText) {
 
   final sanitized = _stripTtsUnsafeMarks(
     _stripIsolatedAsciiPunctuationTokens(
-      _neutralizeLeadingDecimalPoint(_replaceForwardSlash(_expandHonorificLigatures(_stripBidiFormatChars(normalizedText)))),
+      _neutralizeLeadingDecimalPoint(
+        _replaceForwardSlash(
+          keepTtsSafeChars(
+            fixVisualOrderArabic(
+              normalizeArabicPresentationForms(_expandHonorificLigatures(_stripBidiFormatChars(normalizedText))),
+            ),
+          ),
+        ),
+      ),
     ),
   );
   final lines = sanitized.split('\n').map((p) => p.trim()).where((p) => p.isNotEmpty && _hasSpeakableContent(p));
@@ -320,3 +334,64 @@ List<String> _splitLongLine(String line) {
 
   return chunks.where((c) => c.isNotEmpty).toList();
 }
+
+/// Arabic PDFs (book scans with a text layer, «مكتبتي») often store each
+/// joined glyph as a Presentation Form (FB50–FDFF / FE70–FEFF) instead of the
+/// base letter. espeak-ng/Piper know only base letters: left as is they are
+/// read as noise («الاستماع متلخبط») or reach the same native crash class
+/// as the other marks this file strips. Mapped from Unicode NFKC
+/// ([kArabicPresentationForms], generated — never hand-typed).
+String normalizeArabicPresentationForms(String text) {
+  if (!text.runes.any((r) => (r >= 0xFB50 && r <= 0xFDFF) || (r >= 0xFE70 && r <= 0xFEFF))) return text;
+  final b = StringBuffer();
+  for (final r in text.runes) {
+    final m = kArabicPresentationForms[r];
+    if (m != null) {
+      b.write(m);
+    } else if (r >= 0xFE70 && r <= 0xFEFF) {
+      // An unmapped form in the B block (e.g. U+FEFF BOM) carries no letter.
+    } else {
+      b.writeCharCode(r);
+    }
+  }
+  return b.toString();
+}
+
+/// Some PDFs keep Arabic in VISUAL order (each line stored left-to-right), so
+/// extracted words come out mirrored: «ملعلا» for «العلم». Detected per line,
+/// never guessed: the definite article «ال» starts many Arabic words; mirrored,
+/// it shows up as «لا» ending them. A line whose mirrored count clearly wins
+/// (≥ 2 and more than the forward count) is reversed back, keeping digit and
+/// Latin runs in their own order.
+String fixVisualOrderArabic(String text) {
+  if (!text.contains('ال') && !text.contains('لا')) return text;
+  return text.split('\n').map(_fixVisualLine).join('\n');
+}
+
+final RegExp _arabicWord = RegExp(r'[ء-يً-ْٰ]+');
+final RegExp _ltrRun = RegExp(r'[0-9A-Za-z٠-٩]+');
+
+String _fixVisualLine(String line) {
+  var forward = 0, mirrored = 0;
+  for (final m in _arabicWord.allMatches(line)) {
+    final w = m.group(0)!;
+    if (w.length < 4) continue;
+    if (w.startsWith('ال')) forward++;
+    if (w.endsWith('لا')) mirrored++;
+  }
+  if (mirrored < 2 || mirrored <= forward) return line;
+  final reversed = String.fromCharCodes(line.runes.toList().reversed);
+  // Digits/Latin were reversed with the line — put each run back.
+  return reversed.replaceAllMapped(_ltrRun, (m) => String.fromCharCodes(m.group(0)!.runes.toList().reversed));
+}
+
+/// Last gate before the voice engine — an ALLOW list, not another block
+/// list. Every crash recorded in this file was one more character the engine
+/// did not know; anything that is not an Arabic letter/ḥaraka, a digit, a
+/// Latin letter, whitespace or punctuation the engine pauses on becomes a
+/// space, so a new odd character can never reach `generate()` again.
+String keepTtsSafeChars(String text) => text.replaceAll(_ttsUnsafeChar, ' ');
+
+final RegExp _ttsUnsafeChar = RegExp(
+  r'[^ء-غف-يً-ْٰ٠-٩۰-۹0-9A-Za-z\s.،؛!؟:()\-,?/]',
+);
