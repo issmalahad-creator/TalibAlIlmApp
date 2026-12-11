@@ -1,6 +1,6 @@
 # Talib al-Ilm for Windows (and later the web): a library stronger than al-Maktaba al-Shamela
 
-Status: **plan only, not approved for build** (2026-11-28). Per `CLAUDE.md`: one phase at a time, each phase added to `TODO.md` before it starts, `lightweight-feature-rules` gate answered, every string translation-ready, `full` and `lite` stay at parity.
+Status: **D0 started 2026-12-11** (Ismail: "start D0"). D1 onwards still waits for its own go-ahead. Plan written 2026-11-28. Per `CLAUDE.md`: one phase at a time, each phase added to `TODO.md` before it starts, `lightweight-feature-rules` gate answered, every string translation-ready, `full` and `lite` stay at parity.
 
 ## Recommendation in one line
 
@@ -120,6 +120,64 @@ The options as they were presented:
 3. **Library location on first run:** default to the drive with the most free space, user can change it. *Recommended.*
 4. **Shamela importer:** build it only after D2 works with OpenITI, and only for local use of the user's own installed books. *Recommended.*
 5. **Web companion timing:** after D5 and the Supabase go-ahead. *Recommended.*
+
+## Seeds already prepared (added 2026-12-11, when Ismail said "start D0")
+
+Ismail asked that the work planned on 2026-12-11 be folded into this build plan («قم بادخال ما خططنا له اليوم ضمن تشكيلة البناء»). None of it is in the app yet. Each item below names the phase that will use it. **Nothing here is copied into the repo before its phase starts.**
+
+### D2 seed: three full books, already indexed
+
+Downloaded with Ismail's OK on 2026-12-11, from al-Maktaba al-Shamela's epub export. Each page keeps its verbatim text **with tashkeel**, plus the printed volume and page.
+
+| Key | Book | Shamela id | Edition | Pages | Words |
+|---|---|---|---|---|---|
+| `madarij` | مدارج السالكين (ابن القيم) | 8370 | دار الكتاب العربي، ت محمد المعتصم بالله البغدادي، ط3 1416هـ | 1,459 | 376,424 |
+| `zad` | زاد المعاد في هدي خير العباد (ابن القيم) | 21713 | مؤسسة الرسالة، ت شعيب وعبد القادر الأرنؤوط | 2,628 | 563,676 |
+| `bidaya` | البداية والنهاية (ابن كثير) | 4445 | دار هجر، ت عبد الله بن عبد المحسن التركي، 1417–1420هـ (20 ج) | 13,099 | 2,303,605 |
+
+- **Data:** `G:\Automation\content\books\`: `epub/` (the three source files), `<key>.jsonl` (one page record per line: book, n, vol, page, headings, text, plain, has_ayah), `books.sqlite` (table `pages` + FTS5 `pages_fts` over the tashkeel-free text, about 108 MB).
+- **Builder and search CLI:** `G:\Automation\lab\books\build_books.py` (`python -I build_books.py search madarij|zad|bidaya|all "كلمات"`). Its `plain()` normalizer and FTS5 table are the prototype for D2's search engine. D2 must still add the alef/yaa/taa-marbuta unification this plan asks for.
+- **Gotcha: page ids.** For `madarij` and `zad`, the epub page number equals the Shamela page id, so `https://shamela.ws/book/<id>/<n>` is built directly. For `bidaya` the site's numbering is **offset** from the file's. Use `resolve_url(key, n, vol, page)`, which looks the page up online. Example: the obituary of Ibn al-Qayyim, ج18 ص523 = `https://shamela.ws/book/4445/12004`. D2's citation copy must store the printed ج/ص and never derive it from the Shamela id.
+- **Provenance and licence (required before shipping):**
+  - The authors' texts are classical and in the public domain.
+  - The **editions** are modern critical editions (al-Arna'ut, al-Turki, al-Baghdadi). Their footnotes, tahqiq and page layout may carry the publishers' rights. Shamela redistributes them, but that does not make them free to bundle.
+  - Posture until D2 decides: **local study use only**. They are not bundled in `full`, not published as a content pack, and not put on the web companion.
+  - At D2, either use the OpenITI version of the same book (CC BY-NC-SA, credited), or keep the Shamela edition as a user-side import (decision 4's local-only importer).
+  - Each book gets a provenance line: «المصدر: المكتبة الشاملة، كتاب <id>؛ الطبعة: …؛ نزّل 2026-12-11».
+
+### D3 seed: the trees of the three books
+
+`G:\Automation\content\books\BOOK_MAPS.md` maps each book as a tree of chapters with page ranges, built from the full text:
+- **Madarij:** the Fatiha section (ج1 ص27–142), then the 100+ منازل of «إياك نعبد», each with its pages.
+- **Zad:** its 5 volumes, by subject.
+- **al-Bidaya:** its 20 volumes, from creation to the fitan.
+
+These become the first library-native التشجيرات in D3. Each node links to its printed page in the book, which is the "tree node → exact passage" link D3 is about. Use the same `knowledge_concepts`/`knowledge_relations` engine the app's existing trees (Zad, Taharah, Usul al-Tafsir, the mushajjarat) already use. Do not build a new tree engine.
+
+### Scholar-accuracy layer (new; shown in D2, data from D3 on)
+
+`G:\Automation\content\scholars\EXPERT_IBN_QAYYIM_IBN_KATHIR.md` is a sourced reference on both imams:
+- the **31 printed works whose attribution to Ibn al-Qayyim is established** (Bakr Abu Zayd, «التقريب لعلوم ابن القيم» ص18–23);
+- **sayings spread in his name with no source** (four examples, each with a la-tnshor source);
+- **a book wrongly attributed to him:** «الفوائد المشوّق», which its editor gives to Ibn al-Naqib;
+- **his death date settled** as 13 Rajab 751 by his student Ibn Kathir, al-Bidaya 18/523;
+- the teacher–student link between the two imams.
+
+**Proposal: how the library shows attribution** (to be built in D2, not before):
+1. **Author record** (`authors` table): name, death date, and `death_date_source` (book + ج/ص). Where reports differ, show the settled date with its source, plus a small «فيه خلاف» chip that lists the other date.
+2. **Work attribution status** on each book, one of: `established` (ثابت النسبة, with its source: Bakr Abu Zayd's list), `disputed` (مختلف في نسبته), `misattributed` (لا تصح نسبته). A `disputed` or `misattributed` book shows a calm amber banner above its title page, «نسبة هذا الكتاب إلى … لا تثبت: رجّح محققه أنه لابن النقيب»: one sentence plus the source, never a pop-up and never blocking the text.
+3. **Citation guard:** «انسخ الاقتباس» on a `misattributed` book cites the real or probable author, not the famous one.
+4. **"Unsourced saying" check:** reuse «ميزان الكلام»'s deterministic matcher. A pasted «قال ابن القيم: …» is searched in that author's books (FTS5). If it is found, show the passage with its ج/ص. If not, show «لم نجده في كتبه المتاحة» and, when it is on the known-unsourced list, «منتشر بلا أصل» with the source. No AI verdict, and no "fake" stamp on a saying merely not found.
+5. Data lives in a small, sourced JSON per scholar (one content pack, a few KB), validated like the other sourced data (every claim has a URL or a book+page).
+
+### Future content from the sibling project «الوحدة الكونية» (not copied yet)
+
+`D:\toba\cosmic-unity` is a separate repo. **Do not edit it from here.**
+- **The Ruqya chapter** (`docs/RUQYA.md`, commit `5c141e5`): 44 verbatim quotes from Zad, Madarij and Ibn Kathir, each tested against its page. Candidate for a D3 study tree («هدي النبي ﷺ في الرقية»): each node is a quote linked to its passage in the D2 library.
+- **Ibn al-Qayyim and Ibn Kathir texts from OpenITI**, with page citations. Candidate library books for D2: same licence posture as other OpenITI texts (CC BY-NC-SA, credited).
+- Both are brought in only when their phase starts, through the normal content-pack path, with provenance lines.
+
+**Out of scope for this plan:** the social-video pipeline (`G:\Automation\lab\SYNC_LEARNING.md`). It is a separate system, and video making is paused by Ismail.
 
 ## Order relative to TODO.md
 
