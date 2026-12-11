@@ -31,6 +31,7 @@ import 'services/daily_benefit_service.dart';
 import 'services/language_preference_service.dart';
 import 'services/packs/content_pack_engine.dart';
 import 'services/packs/pack_installers.dart';
+import 'services/platform/desktop_database.dart';
 import 'services/notification_service.dart';
 import 'services/quran_corpus_download_service.dart';
 import 'services/quran_import_service.dart';
@@ -104,6 +105,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   BootScheduler.instance; // starts the boot stopwatch as early as possible
   _installErrorWidgetBuilder();
+  // Windows/Linux: SQLite through FFI, before any repository opens a DB.
+  await initDesktopDatabase();
   initHijriLocale();
   await CalendarPreferenceService.load();
   await TextScalePreferenceService.load();

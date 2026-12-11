@@ -38,6 +38,9 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   sqflite: ^2.4.1
+  # Windows/Linux desktop: SQLite through FFI. The factory is set once in
+  # main() (lib/services/platform/desktop_database.dart), docs/WINDOWS_DESKTOP_PLAN.md D0.
+  sqflite_common_ffi: ^2.3.4+4
   path: ^1.9.0
   path_provider: ^2.1.4
   http: ^1.2.2
@@ -85,7 +88,6 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
-  sqflite_common_ffi: ^2.3.4+4
 
 flutter_launcher_icons:
   android: true

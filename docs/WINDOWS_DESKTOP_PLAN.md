@@ -53,6 +53,24 @@ All platform checks go through one small `PlatformCapabilities` service, so scre
 - `flutter config --enable-windows-desktop`, then `flutter run -d windows`.
 - Add `sqflite_common_ffi` + desktop init; stub the phone-only plugins behind `PlatformCapabilities`.
 - **Done when:** Home, the mushaf (all 604 pages), Turath reader and the knowledge trees open on Windows, `flutter analyze` is clean, and all tests pass.
+- **Built 2026-12-12:**
+  - `sqflite_common_ffi` is a runtime dependency. `initDesktopDatabase()` (`lib/services/platform/desktop_database.dart`) runs first in `main()` on Windows/Linux and puts the databases in `%APPDATA%\com.sunnahinstitute\talib_alilm_app\databases`. SQLite itself comes from the `sqlite3` package's build hook (FTS5 included), so no DLL is shipped by hand.
+  - `PlatformCapabilities` (`lib/services/platform/platform_capabilities.dart`):
+    - qibla opens on the map tab and hides the compass and AR tabs;
+    - the compass and rotation sensor are never subscribed;
+    - the platform speech engine reports «no recogniser» without asking for the mic;
+    - YouTube series open in the browser.
+  - Notifications and location already degrade safely (try/catch). Windows toasts are a later step.
+  - **Flavor:** `python tool/build_windows.py --flavor full|lite [--mode debug] [--run]` strips `LITE_STRIP` for lite exactly like `build_apk.py`, and passes `--dart-define=FLAVOR=<flavor>` as a **build label only**. No Dart code reads it, because `test/flavor_parity_test.dart` forbids flavor branches.
+  - **Verified on this PC** with the debug build:
+    - Home, the mushaf (page 1 and «اذهب إلى صفحة» → 604), the Turath library, a Turath book page, and the Zad fiqh tree all open;
+    - no exception in the run log;
+    - `flutter analyze` is clean, and 953/953 tests pass.
+  - **First launch seeds the corpus:** «home ready» took about 30 s, the same one-time work as the phone's first run.
+  - **Found for D1:**
+    - mouse-wheel/drag page turning is not wired;
+    - the mushaf's top surah-name strip is oversized in a wide window;
+    - the window title is `talib_alilm_app`.
 
 ### D1: Desktop shell (1 week)
 - Resizable multi-pane layout: **library tree | text | commentary/notebook**, with panes you can open and close.
