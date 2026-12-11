@@ -139,11 +139,18 @@ The options as they were presented:
 4. **Shamela importer:** build it only after D2 works with OpenITI, and only for local use of the user's own installed books. *Recommended.*
 5. **Web companion timing:** after D5 and the Supabase go-ahead. *Recommended.*
 
-## Seeds already prepared (added 2026-12-11, when Ismail said "start D0")
+## Content Ismail added on 2026-12-11/12: all of it goes into the app
 
-Ismail asked that the work planned on 2026-12-11 be folded into this build plan («قم بادخال ما خططنا له اليوم ضمن تشكيلة البناء»). None of it is in the app yet. Each item below names the phase that will use it. **Nothing here is copied into the repo before its phase starts.**
+On 2026-12-11 Ismail said «قم بادخال ما خططنا له اليوم ضمن تشكيلة البناء». On 2026-12-12 he widened it: «اضف في التطبيق الذي سنبنيه كل ما حللناه اليوم من رقيه وكتب والخ الخ».
 
-### D2 seed: three full books, already indexed
+Everything below is now **app content**, each item in its own phase (see "Content phases" and `TODO.md` row و5). One phase at a time still applies. Nothing is copied into the repo before its phase starts, and nothing ships before Ismail approves it (`review_status: "approved"`).
+
+**Three sessions work together** («تعاونو ثلاثتكم مع بعض»):
+- **This app (desktop-d0 session):** consumes data. It does not author religious content.
+- **«الوحدة الكونية»** (`D:\toba\cosmic-unity`, separate repo): produces generated, verbatim-tested JSON packs, each with a schema doc. A field change is requested from that session, which regenerates the pack. **Never hand-edit its JSON.**
+- **The coordinator session:** owns the indexed books in `G:\Automation\content\books` and the EXPERT scholar file, and relays with Ismail.
+
+### D2 content: three full books, already indexed
 
 Downloaded with Ismail's OK on 2026-12-11, from al-Maktaba al-Shamela's epub export. Each page keeps its verbatim text **with tashkeel**, plus the printed volume and page.
 
@@ -159,11 +166,15 @@ Downloaded with Ismail's OK on 2026-12-11, from al-Maktaba al-Shamela's epub exp
 - **Provenance and licence (required before shipping):**
   - The authors' texts are classical and in the public domain.
   - The **editions** are modern critical editions (al-Arna'ut, al-Turki, al-Baghdadi). Their footnotes, tahqiq and page layout may carry the publishers' rights. Shamela redistributes them, but that does not make them free to bundle.
-  - Posture until D2 decides: **local study use only**. They are not bundled in `full`, not published as a content pack, and not put on the web companion.
-  - At D2, either use the OpenITI version of the same book (CC BY-NC-SA, credited), or keep the Shamela edition as a user-side import (decision 4's local-only importer).
+  - **In the app (D2):** each book is a content pack, built from `<key>.jsonl`. `full` bundles it and `lite` downloads it once (skill `content-packs`; the flavor parity test stays green). al-Bidaya alone is 2.3M words, so it is never in the core install.
+  - **Text only.** The pack keeps the classical text, headings and printed ج/ص, and drops the editors' footnotes and takhrij (al-Arna'ut, al-Turki). Keeping any footnotes is Ismail's decision.
+  - **No duplicates.** The app already has *excerpts* of both Ibn al-Qayyim books: `assets/fiqh_seerah/zad_almaad_vol1.json` (65 sections of vol. 1, read-tracking) and `assets/aqeedah/madarij_part1.json` → `madarij_sections` (`MadarijRepository`, advanced tier). The Turath reader also opens both online.
+    - D2 **upgrades** these to the full books: the existing sections become anchors (section → printed page) in the full text.
+    - Reading progress, notes and curriculum links (`curriculum_levels.dart`, `wird_templates.dart`) carry over.
+    - Run the `معمارية` skill first. No second Zad table.
   - Each book gets a provenance line: «المصدر: المكتبة الشاملة، كتاب <id>؛ الطبعة: …؛ نزّل 2026-12-11».
 
-### D3 seed: the trees of the three books
+### D3 content: the trees of the three books
 
 `G:\Automation\content\books\BOOK_MAPS.md` maps each book as a tree of chapters with page ranges, built from the full text:
 - **Madarij:** the Fatiha section (ج1 ص27–142), then the 100+ منازل of «إياك نعبد», each with its pages.
@@ -172,31 +183,121 @@ Downloaded with Ismail's OK on 2026-12-11, from al-Maktaba al-Shamela's epub exp
 
 These become the first library-native التشجيرات in D3. Each node links to its printed page in the book, which is the "tree node → exact passage" link D3 is about. Use the same `knowledge_concepts`/`knowledge_relations` engine the app's existing trees (Zad, Taharah, Usul al-Tafsir, the mushajjarat) already use. Do not build a new tree engine.
 
-### Scholar-accuracy layer (new; shown in D2, data from D3 on)
+### Scholar-accuracy layer (phase C2; shown in D2's book pages)
 
-`G:\Automation\content\scholars\EXPERT_IBN_QAYYIM_IBN_KATHIR.md` is a sourced reference on both imams:
-- the **31 printed works whose attribution to Ibn al-Qayyim is established** (Bakr Abu Zayd, «التقريب لعلوم ابن القيم» ص18–23);
-- **sayings spread in his name with no source** (four examples, each with a la-tnshor source);
-- **a book wrongly attributed to him:** «الفوائد المشوّق», which its editor gives to Ibn al-Naqib;
-- **his death date settled** as 13 Rajab 751 by his student Ibn Kathir, al-Bidaya 18/523;
+**Source.** `G:\Automation\content\scholars\EXPERT_IBN_QAYYIM_IBN_KATHIR.md` is a sourced reference on both imams. It holds:
+- the **31 printed works established as Ibn al-Qayyim's** (Bakr Abu Zayd, «التقريب لعلوم ابن القيم» ص18–23);
+- **sayings spread in his name with no source** (four examples, each with its source);
+- **a misattributed book:** «الفوائد المشوّق», which its editor gives to Ibn al-Naqib;
+- **his death date, settled** as 13 Rajab 751 by his student Ibn Kathir (al-Bidaya 18/523);
 - the teacher–student link between the two imams.
 
-**Proposal: how the library shows attribution** (to be built in D2, not before):
-1. **Author record** (`authors` table): name, death date, and `death_date_source` (book + ج/ص). Where reports differ, show the settled date with its source, plus a small «فيه خلاف» chip that lists the other date.
-2. **Work attribution status** on each book, one of: `established` (ثابت النسبة, with its source: Bakr Abu Zayd's list), `disputed` (مختلف في نسبته), `misattributed` (لا تصح نسبته). A `disputed` or `misattributed` book shows a calm amber banner above its title page, «نسبة هذا الكتاب إلى … لا تثبت: رجّح محققه أنه لابن النقيب»: one sentence plus the source, never a pop-up and never blocking the text.
-3. **Citation guard:** «انسخ الاقتباس» on a `misattributed` book cites the real or probable author, not the famous one.
-4. **"Unsourced saying" check:** reuse «ميزان الكلام»'s deterministic matcher. A pasted «قال ابن القيم: …» is searched in that author's books (FTS5). If it is found, show the passage with its ج/ص. If not, show «لم نجده في كتبه المتاحة» and, when it is on the known-unsourced list, «منتشر بلا أصل» with the source. No AI verdict, and no "fake" stamp on a saying merely not found.
-5. Data lives in a small, sourced JSON per scholar (one content pack, a few KB), validated like the other sourced data (every claim has a URL or a book+page).
+**In the app:**
+- an **author card** for each imam;
+- the **verified-works list**, each work linking to its library book where we have it;
+- the **attribution warnings** below.
 
-### Future content from the sibling project «الوحدة الكونية» (not copied yet)
+**How attribution shows:**
+1. **Author record** (`authors`): name, death date, and `death_date_source` (book + ج/ص). Where reports differ, show the settled date with its source, plus a small «فيه خلاف» chip.
+2. **Work attribution status** on each book: `established` / `disputed` / `misattributed`.
+   - A non-established book shows a calm amber banner above its title page, one sentence plus the source: «نسبة هذا الكتاب إلى … لا تثبت: رجّح محققه أنه لابن النقيب».
+   - The banner never pops up and never blocks the text.
+3. **Citation guard:** «انسخ الاقتباس» on a `misattributed` book cites the probable author, not the famous one.
+4. **Unsourced-saying check.** Reuse «ميزان الكلام»'s deterministic matcher: a pasted «قال ابن القيم: …» is searched in his books (FTS5).
+   - Found: show the passage with its ج/ص.
+   - Not found: «لم نجده في كتبه المتاحة».
+   - On the known-unsourced list: «منتشر بلا أصل», with its source.
+   - No AI verdict, and no "fake" stamp on a saying merely not found.
+5. **Data:** a small sourced JSON per scholar, a few KB. Ask the coordinator or «الوحدة الكونية» to export it with a schema. The app does not re-research it.
 
-`D:\toba\cosmic-unity` is a separate repo. **Do not edit it from here.**
-- **The Ruqya chapter** (`docs/RUQYA.md`, commit `5c141e5`): 44 verbatim quotes from Zad, Madarij and Ibn Kathir, each tested against its page. Candidate for a D3 study tree («هدي النبي ﷺ في الرقية»): each node is a quote linked to its passage in the D2 library.
-- **Ibn al-Qayyim and Ibn Kathir texts from OpenITI**, with page citations. Candidate library books for D2: same licence posture as other OpenITI texts (CC BY-NC-SA, credited).
-- Both are brought in only when their phase starts, through the normal content-pack path, with provenance lines.
+## Content phases (after D3, one at a time, plan only)
 
-**Out of scope for this plan:** the social-video pipeline (`G:\Automation\lab\SYNC_LEARNING.md`). It is a separate system, and video making is paused by Ismail.
+Every pack below is generated by «الوحدة الكونية», read only through its schema doc, and shown only when `review_status == "approved"`. All are `pending_ismail` today.
+
+**Fixed rules for all of them:**
+- the TTS and the generated voice never recite Quran;
+- an ayah is shown from the mushaf text by its `(surah, ayah)` id only;
+- every quote keeps its book, ج/ص and link.
+
+### C1: Study chapters (الرقية، الصلاة)
+
+**Packs:** `docs/packs/ruqya.json` and `docs/packs/salah.json`, schema `docs/PACKS_SCHEMA.md`, commit `ceb96ab`.
+- Ruqya: 44 verbatim quotes from Zad, Madarij and Ibn Kathir, each tested against its page (`docs/RUQYA.md`, `5c141e5`).
+
+**In the app:** one chapter screen, sections → quotes, each quote with source, ج/ص and link.
+- When D2 has the book, the link opens the D2 library page; before that, it opens Shamela.
+- Salah quotes carry `masala_id`, which links into the existing `zad_salah` knowledge tree (ش7). The chapter and the tree point at each other.
+
+**Done when:**
+- both chapters render from the packs with no hand-edits;
+- an unapproved pack is hidden;
+- every link opens its page.
+
+### C2: Scholar cards and attribution layer
+
+As described above.
+
+**Done when:**
+- both author cards and the 31-work list show;
+- «الفوائد المشوّق» carries its banner;
+- the unsourced-saying check works on the four known sayings.
+
+### C3: More Ibn al-Qayyim and Ibn Kathir books (OpenITI)
+
+**Source:** `D:\toba\cosmic-unity\sources\ibn_qayyim\`:
+- مدارج السالكين
+- مفتاح دار السعادة
+- الفوائد
+- بدائع الفوائد
+- التبيان في أقسام القرآن
+- التفسير القيم
+- أسرار الصلاة / الصلاة
+
+Ibn Kathir's tafsir is also available (the app already has it as a tafsir edition: reuse it, don't duplicate).
+
+**Licence:** OpenITI, CC BY-NC-SA. Credit OpenITI on each book and in «عن المصادر», and the app stays free and ad-free (decision 2).
+
+**Import:** through D2's OpenITI mARkdown importer, as content packs. Ask «الوحدة الكونية» for an export if page cites need cleaning; do not re-extract.
+
+**Madarij overlap:** where Madarij exists both from Shamela (D2) and from OpenITI, keep **one** book. Prefer the printed-page edition and record both provenances.
+
+### T1: «تفكّر» (science × Quran, after D3)
+
+**Pack:** `docs/tafakkur_cards.json`, schema `docs/TAFAKKUR_CARDS_SCHEMA.md`, latest commit `7087af0`.
+
+**The 10 cards:**
+- `hdd-kitab-amal`
+- `dna`
+- `rna`
+- `chr-amshaj`
+- `chr-shabah`
+- `chr-dhakar-untha`
+- `chr-ubur`
+- `chr-nucleus-order`
+- `binary-azwaj`
+- `entanglement`
+
+**Fields:** id, title, science (with evidence badge), ayat, link_type («تشبيه للتفكّر» or «إعجاز», the latter only where the scholars say so), ayah_link_valid, reflection, guard, practical_lesson, scholars (verbatim Ibn Kathir / Ibn al-Qayyim with ج/ص in `cite`; Ibn al-Qayyim URLs point to the book only), review_status.
+
+**Hard rules (Ismail):**
+- Show only `approved` cards. Never show the pack's `dropped` list.
+- String theory and water memory are **out completely**, not even as refuted claims.
+- `rna`, `chr-ubur`, `chr-nucleus-order` have `ayah_link_valid=false`. They show with **no ayah**, and no mushaf entry point.
+- Quantum entanglement is framed as humility only.
+- **No numerical patterns** in this phase. They wait for a random-text control that is not built yet, and must then show their control verdict.
+
+**Chromosomes study chapter:** `docs/packs/chromosomes.json` (from `docs/CHROMOSOMES.md`, `cc48adb`). It has 15 sourced science facts and 20 verbatim scholar anchors (Ibn al-Qayyim's Tibyan, Ibn Kathir). It renders with C1's chapter screen.
+
+**UI:**
+1. Tap an ayah in the mushaf. If an approved card links it, a small «تفكّر» chip appears on the Ayah Knowledge Surface (a quick card plus «للمزيد», per the Quick-Card rule).
+2. A theory page links to its ayat, the tafsir pages, the library books (D2/C3) and the tree nodes (D3).
+3. All links key on the canonical `(surah, ayah, wordIndex)` spine.
+
+**Done when:**
+- approved cards appear on their ayat, and unapproved or dropped ones never do;
+- invalid-link cards have no ayah;
+- the parity test is green.
 
 ## Order relative to TODO.md
 
-`TODO.md` stays the source of truth. D0 is small enough to slot in after the current phase; D2 onwards is the start of the roadmap's "مكتبة النصوص الإسلامية" pillar (`QURAN_COMPANION_ROADMAP.md` §4.9), which hasn't started yet, so it needs Ismail's explicit go-ahead and its own `TODO.md` phase.
+`TODO.md` stays the source of truth. Order: D0 ✅ → D1 → D2 → D3 → C1 → C2 → C3 → T1 → D4 → D5 → W1, each with Ismail's go-ahead. D0 is small enough to slot in after the current phase; D2 onwards is the start of the roadmap's "مكتبة النصوص الإسلامية" pillar (`QURAN_COMPANION_ROADMAP.md` §4.9), which hasn't started yet, so it needs Ismail's explicit go-ahead and its own `TODO.md` phase.
