@@ -18,7 +18,9 @@ import '../utils/study_annotation_anchor.dart';
 import '../widgets/annotated_page_text.dart';
 import '../widgets/audio_reader_view.dart';
 import '../widgets/reading_keys.dart';
+import '../utils/open_link.dart';
 import 'desktop/desktop_library_screen.dart';
+import '../services/books/offline_book_store.dart';
 import 'turath_book_search_screen.dart';
 import '../utils/digits.dart';
 
@@ -95,7 +97,14 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
       if (c != null && StudyAnnotationColors.all.contains(c) && mounted) setState(() => _penColor = c);
     }).catchError((Object _) {});
     _load();
+    _repo.offlineBook(widget.bookId).then((b) {
+      if (mounted && b != null) setState(() => _offline = b);
+    });
   }
+
+  /// D2: set when this book is an offline pack on this device (no network;
+  /// page ids may have gaps; a Shamela link per page).
+  OfflineBook? _offline;
 
   /// Desktop shell (D1): names the tab after this book while it is open.
   DesktopTabScope? _tabScope;
@@ -205,6 +214,12 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
 
   void _openBookSearch() {
     Navigator.push(context, MaterialPageRoute(builder: (_) => TurathBookSearchScreen(bookId: widget.bookId, bookName: widget.bookName)));
+  }
+
+  /// Next/previous page: offline books skip the ids their edition lacks.
+  Future<void> _step(int step) async {
+    final target = await _repo.adjacentPage(widget.bookId, _pageNumber, step);
+    if (target != null && mounted) _goToPage(target);
   }
 
   void _goToPage(int page) {
@@ -715,6 +730,38 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
                     ],
                   ),
                 ),
+                if (_offline != null) ...[
+                  PopupMenuItem(
+                    onTap: () => _copyCitation(lang),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.format_quote_rounded),
+                        const SizedBox(width: 12),
+                        Text(basicText('bk_copy_citation', lang)),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem(
+                    onTap: () => openLink(context, _offline!.shamelaUrl(_pageNumber)),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.open_in_new_rounded),
+                        const SizedBox(width: 12),
+                        Text(basicText('bk_open_in_shamela', lang)),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem(
+                    onTap: () => _showProvenance(lang),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.verified_outlined),
+                        const SizedBox(width: 12),
+                        Text(basicText('bk_about_edition', lang)),
+                      ],
+                    ),
+                  ),
+                ],
                 PopupMenuItem(
                   onTap: _pickFontSize,
                   child: Row(
@@ -734,8 +781,8 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
         // a phone. Lines stop at a readable width in a wide window.
         body: ReadingKeys(
           scrollController: _scrollController,
-          onNextPage: _status == _PageStatus.success ? () => _goToPage(_pageNumber + 1) : null,
-          onPreviousPage: _status == _PageStatus.success && _pageNumber > 1 ? () => _goToPage(_pageNumber - 1) : null,
+          onNextPage: _status == _PageStatus.success ? () => _step(1) : null,
+          onPreviousPage: _status == _PageStatus.success && _pageNumber > 1 ? () => _step(-1) : null,
           onSearch: _openBookSearch,
           onGoToPage: _status == _PageStatus.success ? () => _pickPage(lang) : null,
           child: Center(
@@ -933,22 +980,63 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             TextButton.icon(
-              onPressed: _pageNumber > 1 ? () => _goToPage(_pageNumber - 1) : null,
+              onPressed: _pageNumber > 1 ? () => _step(-1) : null,
               icon: const Icon(Icons.arrow_forward_rounded, size: 18),
               label: Text(basicText('previous_page_action', lang)),
             ),
             GestureDetector(
               onTap: () => _pickPage(lang),
-              child: Text('$_pageNumber', style: TextStyle(fontWeight: FontWeight.w800, color: _nightMode ? Colors.white : AppColors.textDark)),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('$_pageNumber', style: TextStyle(fontWeight: FontWeight.w800, color: _nightMode ? Colors.white : AppColors.textDark)),
+                  // The printed volume/page, for citing (D2): never derived from the page id.
+                  if ((_page?.volume ?? '').isNotEmpty && (_page?.pageNumber ?? 0) > 0)
+                    Text(
+                      '${basicText('bk_vol_short', lang)} ${_page!.volume} · ${basicText('bk_page_short', lang)} ${_page!.pageNumber}',
+                      style: TextStyle(fontSize: 11, color: _nightMode ? Colors.white70 : AppColors.textMuted),
+                    ),
+                ],
+              ),
             ),
             TextButton.icon(
-              onPressed: () => _goToPage(_pageNumber + 1),
+              onPressed: () => _step(1),
               icon: const Icon(Icons.arrow_back_rounded, size: 18),
               label: Text(basicText('next_page_action', lang)),
               iconAlignment: IconAlignment.end,
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// «الكتاب، المؤلف، ج/ص» from the printed volume/page (D2), never the id.
+  Future<void> _copyCitation(String lang) async {
+    final b = _offline, page = _page;
+    if (b == null || page == null) return;
+    final ref = [
+      if (page.volume.isNotEmpty) '${basicText('bk_vol_short', lang)}${page.volume}',
+      if (page.pageNumber > 0) '${basicText('bk_page_short', lang)}${page.pageNumber}',
+    ].join('/');
+    await Clipboard.setData(ClipboardData(text: '${b.title}، ${b.author}، ${b.edition}، $ref'));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(basicText('bk_citation_copied', lang))));
+  }
+
+  void _showProvenance(String lang) {
+    final b = _offline;
+    if (b == null) return;
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(b.title, textDirection: TextDirection.rtl),
+        content: Text(
+          '${b.author}${b.deathHijri == null ? '' : ' (ت ${b.deathHijri}هـ)'}\n\n${b.provenance}\n\n${basicText('bk_offline_note', lang)}',
+          textDirection: TextDirection.rtl,
+          style: const TextStyle(height: 1.7),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(basicText('dl_close', lang)))],
       ),
     );
   }

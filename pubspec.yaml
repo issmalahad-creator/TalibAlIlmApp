@@ -122,6 +122,11 @@ flutter:
     - assets/brand/daily_benefits.json
     # Content-packs manifest snapshot (22 KB) — sizes/titles offline (CONTENT_PACKS_ARCHITECTURE.md §3.2).
     - assets/packs/packs_manifest.json
+    # Phase D2 full books: the catalog (titles, provenance, excerpt anchors, 3 KB)
+    # is in every build; the books themselves are content packs (full bundles
+    # them, lite downloads them) — tool/build_book_packs.py.
+    - assets/books/books_catalog.json
+    - assets/books/packs/
     - assets/quran/quran-uthmani.txt
     - assets/quran/quran-data.js
     # Non-core tafsir editions — content packs (tafsir.<key> on GitHub packs-v1);
