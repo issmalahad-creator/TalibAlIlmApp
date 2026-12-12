@@ -32,6 +32,7 @@ import 'services/language_preference_service.dart';
 import 'services/packs/content_pack_engine.dart';
 import 'services/packs/pack_installers.dart';
 import 'services/platform/desktop_database.dart';
+import 'services/platform/desktop_window.dart';
 import 'services/notification_service.dart';
 import 'services/quran_corpus_download_service.dart';
 import 'services/quran_import_service.dart';
@@ -115,6 +116,8 @@ Future<void> main() async {
   // preference silently never took effect on relaunch. See
   // `LanguagePreferenceService`'s doc comment for the full bug list.
   await LanguagePreferenceService.load();
+  // Desktop only: translated window title + remembered size (D1).
+  await DesktopWindow.init();
   // Android keeps its splash (same mark) up until the Flutter mark is decoded
   // (≤1.2 s) — no blank frame at the hand-off.
   holdFirstFrameUntilBrandMarkReady();

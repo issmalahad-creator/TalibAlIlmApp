@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../screens/desktop/desktop_library_screen.dart';
 import '../screens/knowledge/tashjeer_library_screen.dart';
 import '../screens/activities_screen.dart';
 import '../screens/adab_screen.dart';
@@ -48,7 +49,6 @@ import '../screens/support_screen.dart';
 import '../screens/tajweed_screen.dart';
 import '../screens/tasbih_screen.dart';
 import '../screens/time_awareness_screen.dart';
-import '../screens/turath_library_screen.dart';
 import '../screens/understanding_screen.dart';
 import '../screens/wasitiyyah_screen.dart';
 import '../screens/wird_screen.dart';
@@ -112,7 +112,7 @@ final appFeatures = <AppFeature>[
   AppFeature('medications', AppFeatureGroup.health, Icons.medication_outlined, const ['علاجاتي', 'العلاج', 'الدواء', 'ادويتي', 'منبه الادوية', 'المضاد الحيوي', 'medicine', 'medications', 'pills'], (_) => const MedicationsScreen()),
   // ---- العلم والمكتبة
   AppFeature('hadith', AppFeatureGroup.knowledge, Icons.format_quote_rounded, const ['الاحاديث', 'الحديث', 'الاربعين النووية', 'hadith', 'nawawi'], (_) => const HadithScreen()),
-  AppFeature('turath_library', AppFeatureGroup.knowledge, Icons.local_library_outlined, const ['مكتبة التراث', 'التراث', 'الكتب', 'turath', 'books library'], (_) => const TurathLibraryScreen()),
+  AppFeature('turath_library', AppFeatureGroup.knowledge, Icons.local_library_outlined, const ['مكتبة التراث', 'التراث', 'الكتب', 'turath', 'books library'], (_) => turathLibraryEntry()),
   AppFeature('personal_library', AppFeatureGroup.knowledge, Icons.collections_bookmark_outlined, const ['مكتبتي', 'كتبي', 'my library', 'my books'], (_) => const PersonalLibraryScreen()),
   AppFeature('audio_library', AppFeatureGroup.knowledge, Icons.podcasts_outlined, const ['المكتبة الصوتية', 'الدروس الصوتية', 'المحاضرات', 'audio library', 'lectures'], (_) => const AudioLibraryScreen()),
   AppFeature('curriculum_map', AppFeatureGroup.knowledge, Icons.map_rounded, const ['خريطة المنهج', 'المنهج', 'curriculum', 'curriculum map'], (_) => const CurriculumMapScreen()),

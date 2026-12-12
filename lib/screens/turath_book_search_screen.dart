@@ -81,6 +81,10 @@ class _TurathBookSearchScreenState extends State<TurathBookSearchScreen> {
                 autofocus: true,
                 textDirection: TextDirection.rtl,
                 onChanged: _onQueryChanged,
+                // Keyboard (D1): Enter opens the first result; Tab walks the list.
+                onSubmitted: (_) {
+                  if (_status == _Status.success && _results.isNotEmpty) _openResult(_results.first.page);
+                },
                 decoration: InputDecoration(
                   hintText: basicText('turath_search_in_book_action', lang),
                   prefixIcon: const Icon(Icons.search_rounded),
@@ -95,6 +99,10 @@ class _TurathBookSearchScreenState extends State<TurathBookSearchScreen> {
         ),
       ),
     );
+  }
+
+  void _openResult(int page) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => TurathReaderScreen(bookId: widget.bookId, bookName: widget.bookName, pageNumber: page)));
   }
 
   Widget _buildBody(String lang) {
@@ -133,7 +141,7 @@ class _TurathBookSearchScreenState extends State<TurathBookSearchScreen> {
                   style: const TextStyle(fontFamily: 'Amiri', fontSize: 13.5, height: 1.7),
                 ),
                 subtitle: Text('ص ${r.page}', textDirection: TextDirection.rtl, style: const TextStyle(color: AppColors.primary, fontSize: 11, fontWeight: FontWeight.w700)),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TurathReaderScreen(bookId: widget.bookId, bookName: widget.bookName, pageNumber: r.page))),
+                onTap: () => _openResult(r.page),
               ),
             );
           },

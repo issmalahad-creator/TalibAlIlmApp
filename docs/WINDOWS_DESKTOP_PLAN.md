@@ -71,12 +71,29 @@ All platform checks go through one small `PlatformCapabilities` service, so scre
     - mouse-wheel/drag page turning is not wired;
     - the mushaf's top surah-name strip is oversized in a wide window;
     - the window title is `talib_alilm_app`.
+    - All three fixed in D1.
 
 ### D1: Desktop shell (1 week)
 - Resizable multi-pane layout: **library tree | text | commentary/notebook**, with panes you can open and close.
 - Tabs for open books (like a browser), keyboard shortcuts (Ctrl+F search, Ctrl+T new tab, Alt+←/→ history), mouse-wheel page turning, window size remembered.
 - Proper RTL, Arabic fonts (Amiri/Scheherazade/KFGQPC), adjustable text size.
 - **Done when:** you can read two books side by side and search inside one with the keyboard only.
+- **Built 2026-12-12** (Ismail: «Start D1»):
+  - **Library shell** `lib/screens/desktop/desktop_library_screen.dart`. On desktop, «مكتبة التراث» (drawer search + Home card) opens it through `turathLibraryEntry()`; a phone still gets `TurathLibraryScreen`.
+    - Browser-style **tabs**. Each tab is its own `Navigator` starting at the Turath library, so search → book → page stay in the tab and the phone's screens are reused unchanged. A tab is named after the open book (`DesktopTabScope`, pushed by `TurathReaderScreen`).
+    - **Two tabs side by side** with a draggable divider (Ctrl+\). The pane last clicked gets the keyboard and a thin green line.
+    - **Study notebook pane** (`TurathStudyNotebookScreen`), closable and resizable (Ctrl+Shift+N).
+    - Keys: Ctrl+T new tab (cursor lands in the library search), Ctrl+W close, Ctrl+Tab / Ctrl+Shift+Tab switch, Alt+← or Esc back in the tab. A ⌨ button lists every shortcut.
+    - **Alt+→ (forward) is not built:** Flutter's `Navigator` keeps no forward history. Left for D2 if the history model needs it.
+    - No separate "library tree" pane yet: the tab's own library screen is that tree until D2 brings the TOC tree.
+  - **`ReadingKeys`** (`lib/widgets/reading_keys.dart`), shared by the Turath reader and the mushaf. ← / PgDn next page, → / PgUp previous (Arabic book order), Ctrl+F search in the book, Ctrl+G go to page, Ctrl+= / Ctrl+- text size (the shared `TextScalePreferenceService`).
+    - **Wheel:** a long book page scrolls first and turns only at its end or top; the horizontal mushaf turns one page per notch (450 ms cooldown); the vertical mushaf keeps plain scrolling.
+    - A click gives the pane the keyboard. Inert on a phone (no key or wheel events).
+  - **Book search by keyboard:** Enter in «بحث داخل الكتاب» opens the first result. The reader's lines stop at 920 px in a wide window.
+  - **Window** `lib/services/platform/desktop_window.dart` (`window_manager` + `screen_retriever`, desktop only): translated title (`desktop_window_title`), minimum 820×560, size/position/maximized saved in SharedPreferences and restored only if it still overlaps a connected screen. `windows/runner/main.cpp` titles the native window «طالب العلم» before Dart starts.
+  - **Mushaf on desktop** keeps a printed page's proportions (width = 0.72 × height, centred) instead of stretching to the window: fixes the giant surah banner. Phone unchanged.
+  - 16 new strings × 13 languages (`dl_*`, `desktop_window_title`).
+  - **Lightweight gate:** (1) startup: only `DesktopWindow.init()` on desktop, a few platform calls, no files or network; nothing on a phone. (2) lazy: the shell is built when the library is opened. (3) data: none; `window_manager` + `screen_retriever` add no Android code. (4) RAM: hidden tabs stay alive offstage (their page, scroll, history) and are freed when the tab closes. (5) CPU: none new. (6) DB: no schema change. (7) loaded on opening the library. (8) released on closing the tab or the shell. (9) Home: untouched, the card only routes. (10) asks the user for nothing.
 
 ### D2: The library core (2–3 weeks), the heart of "stronger than Shamela"
 - Book model: book → volumes → pages (with printed page numbers) → headings (TOC tree) → footnotes.

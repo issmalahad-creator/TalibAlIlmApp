@@ -21,7 +21,11 @@ import '../widgets/library/book_3d.dart';
 /// subjects, 2026-08-29) reached via the tile below -- not crammed into
 /// this screen as a horizontal chip row that hid most of them.
 class TurathLibraryScreen extends StatefulWidget {
-  const TurathLibraryScreen({super.key});
+  /// Desktop shell (D1): a new tab puts the cursor in the search box, so
+  /// Ctrl+T then typing searches the library with the keyboard only.
+  final bool autofocusSearch;
+
+  const TurathLibraryScreen({super.key, this.autofocusSearch = false});
 
   @override
   State<TurathLibraryScreen> createState() => _TurathLibraryScreenState();
@@ -99,6 +103,7 @@ class _TurathLibraryScreenState extends State<TurathLibraryScreen> {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
               child: TextField(
                 controller: _controller,
+                autofocus: widget.autofocusSearch,
                 textDirection: TextDirection.rtl,
                 onChanged: _onQueryChanged,
                 decoration: InputDecoration(

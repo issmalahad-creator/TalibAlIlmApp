@@ -77,6 +77,12 @@ dependencies:
   # family, which conflicted with the existing excel dependency).
   pdfrx: ^2.4.5
 
+  # Desktop window (D1, docs/WINDOWS_DESKTOP_PLAN.md): translated title, minimum
+  # size, size/position remembered. No Android/iOS side; only called when
+  # PlatformCapabilities.isDesktop (lib/services/platform/desktop_window.dart).
+  window_manager: ^0.5.2
+  screen_retriever: ^0.2.2 # already transitive via window_manager: keeps a saved window on a connected screen
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

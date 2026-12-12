@@ -17,6 +17,8 @@ import '../theme/app_theme.dart';
 import '../utils/study_annotation_anchor.dart';
 import '../widgets/annotated_page_text.dart';
 import '../widgets/audio_reader_view.dart';
+import '../widgets/reading_keys.dart';
+import 'desktop/desktop_library_screen.dart';
 import 'turath_book_search_screen.dart';
 import '../utils/digits.dart';
 
@@ -95,8 +97,23 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
     _load();
   }
 
+  /// Desktop shell (D1): names the tab after this book while it is open.
+  DesktopTabScope? _tabScope;
+  Object? _tabTitleToken;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_tabTitleToken == null) {
+      _tabScope = DesktopTabScope.maybeOf(context);
+      _tabTitleToken = _tabScope?.push(widget.bookName);
+    }
+  }
+
   @override
   void dispose() {
+    final token = _tabTitleToken;
+    if (token != null) _tabScope?.remove(token);
     ScreenAwake.release();
     _scrollController.dispose();
     super.dispose();
@@ -184,6 +201,10 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
     await _repo.toggleFavoritePage(widget.bookId, widget.bookName, _pageNumber);
     if (!mounted) return;
     setState(() => _isFavoritePage = !_isFavoritePage);
+  }
+
+  void _openBookSearch() {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => TurathBookSearchScreen(bookId: widget.bookId, bookName: widget.bookName)));
   }
 
   void _goToPage(int page) {
@@ -650,7 +671,7 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
             // فرعية بعرض ثابت صغير لا يفيض أبدًا.
             IconButton(
               icon: const Icon(Icons.search_rounded),
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TurathBookSearchScreen(bookId: widget.bookId, bookName: widget.bookName))),
+              onPressed: _openBookSearch,
             ),
             if (_status == _PageStatus.success)
               IconButton(
@@ -708,7 +729,22 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
             ),
           ],
         ),
-        body: _buildBody(lang),
+        // D1: keyboard (← next, → previous, PgDn/PgUp, Ctrl+F search,
+        // Ctrl+G page, Ctrl+=/-) and wheel-at-the-edge page turns. Inert on
+        // a phone. Lines stop at a readable width in a wide window.
+        body: ReadingKeys(
+          scrollController: _scrollController,
+          onNextPage: _status == _PageStatus.success ? () => _goToPage(_pageNumber + 1) : null,
+          onPreviousPage: _status == _PageStatus.success && _pageNumber > 1 ? () => _goToPage(_pageNumber - 1) : null,
+          onSearch: _openBookSearch,
+          onGoToPage: _status == _PageStatus.success ? () => _pickPage(lang) : null,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 920),
+              child: _buildBody(lang),
+            ),
+          ),
+        ),
         // «قلم التظليل» — one tap in, then a stroke = a highlight.
         floatingActionButton: _status == _PageStatus.success && !_penMode && _editRangeId == null
             ? FloatingActionButton.small(
