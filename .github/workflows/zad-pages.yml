@@ -8,11 +8,6 @@ name: zad-pages
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/d3-library-trees]
-    paths:
-      - tool/knowledge/build_zad_tree.py
-      - .github/workflows/zad-pages.yml
 
 jobs:
   pages:

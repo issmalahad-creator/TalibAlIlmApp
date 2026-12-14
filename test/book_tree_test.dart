@@ -150,6 +150,29 @@ void main() {
     }
   });
 
+  test("D3's «done when»: every Zad ruling knows its page in Zad and in al-Rawd, in book order", () {
+    final idx = jsonDecode(File('assets/knowledge_trees/index.json').readAsStringSync()) as Map<String, dynamic>;
+    for (final e in (idx['trees'] as List).cast<Map<String, dynamic>>()) {
+      final t = FiqhTree.fromJson(jsonDecode(File(e['asset'] as String).readAsStringSync()) as Map<String, dynamic>);
+      var zad = 0;
+      for (final c in t.chapters) {
+        expect(c.zadPage, isNotNull, reason: c.id);
+        expect(c.zadPage!, greaterThanOrEqualTo(zad), reason: c.id);
+        zad = c.zadPage!;
+        var rawd = c.sharhPage;
+        for (final m in c.masail) {
+          expect(m.page, isNotNull, reason: m.id);
+          expect(m.page!, greaterThanOrEqualTo(zad), reason: m.id);
+          zad = m.page!;
+          if (m.sharh == null) continue;
+          expect(m.rawdPage, isNotNull, reason: m.id);
+          expect(m.rawdPage!, greaterThanOrEqualTo(rawd), reason: m.id);
+          rawd = m.rawdPage!;
+        }
+      }
+    }
+  });
+
   test('the repository finds a cited page and nothing on an uncited one', () async {
     PageLinksRepository.reset();
     final repo = PageLinksRepository();
