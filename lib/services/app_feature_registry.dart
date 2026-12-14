@@ -4,6 +4,7 @@ import '../screens/knowledge/tashjeer_library_screen.dart';
 import '../screens/activities_screen.dart';
 import '../screens/adab_screen.dart';
 import '../screens/adhkar_screen.dart';
+import '../screens/ruqya_screen.dart';
 import '../screens/akhlaq/akhlaq_home_screen.dart';
 import '../screens/application_screen.dart';
 import '../screens/arabic_curriculum_screen.dart';
@@ -104,6 +105,7 @@ final appFeatures = <AppFeature>[
   AppFeature('prayer_times', AppFeatureGroup.worship, Icons.access_time_outlined, const ['مواقيت الصلاة', 'مواعيد الصلاة', 'اوقات الصلاة', 'الاذان', 'prayer times', 'adhan'], (_) => const PrayerTimesScreen()),
   AppFeature('qibla', AppFeatureGroup.worship, Icons.explore_outlined, const ['القبلة', 'اتجاه القبلة', 'qibla', 'qiblah'], (_) => const QiblaScreen()),
   AppFeature('adhkar', AppFeatureGroup.worship, Icons.nights_stay_outlined, const ['الاذكار', 'اذكار الصباح', 'اذكار المساء', 'حصن المسلم', 'adhkar', 'azkar'], (_) => const AdhkarScreen()),
+  AppFeature('ruqya', AppFeatureGroup.worship, Icons.healing_outlined, const ['الرقية', 'الرقية الشرعية', 'رقية', 'العين', 'الحسد', 'السحر', 'ruqya', 'ruqyah', 'roqya'], (_) => const RuqyaScreen()),
   AppFeature('tasbih', AppFeatureGroup.worship, Icons.touch_app_outlined, const ['التسبيح', 'عداد التسبيح', 'المسبحة', 'tasbih', 'dhikr counter'], (_) => const TasbihScreen()),
   AppFeature('salah', AppFeatureGroup.worship, Icons.mosque_outlined, const ['رفيق الصلاة', 'متابعة الصلاة', 'صلاتي', 'salah tracker', 'my prayers'], (_) => const SalahTrackerScreen()),
   AppFeature('worship_coach', AppFeatureGroup.worship, Icons.self_improvement_rounded, const ['مدرب العبادة', 'العبادة', 'worship coach'], (_) => const WorshipCoachScreen()),

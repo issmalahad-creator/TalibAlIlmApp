@@ -6,6 +6,7 @@ import '../services/language_preference_service.dart';
 import '../repositories/adhkar_repository.dart';
 import '../theme/app_theme.dart';
 import 'adhkar_category_screen.dart';
+import 'ruqya_screen.dart';
 import '../widgets/loading_view.dart';
 
 /// This screen's strings — `basicText` in the current app language.
@@ -164,6 +165,18 @@ class _AdhkarScreenState extends State<AdhkarScreen> {
                 minutes: _minutes[c.id] ?? 0,
                 onTap: () => _open(c),
               )),
+          const SizedBox(height: 14),
+          // «الرقية الشرعية» — its own section; a door from here too.
+          Card(
+            margin: EdgeInsets.zero,
+            child: ListTile(
+              leading: const Icon(Icons.healing_outlined, color: AppColors.primaryDark),
+              title: Text(_t('feat_ruqya'), style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+              subtitle: Text(_t('ruqya_intro_title'), style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
+              trailing: const Icon(Icons.chevron_left, color: AppColors.textMuted),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RuqyaScreen())),
+            ),
+          ),
           if (dhikr.isNotEmpty) ...[
             const SizedBox(height: 24),
             _SectionHeader(icon: Icons.spa_outlined, title: _t('ad_dhikr')),
