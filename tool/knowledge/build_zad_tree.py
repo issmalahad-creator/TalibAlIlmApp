@@ -311,6 +311,7 @@ SOURCES = {
 
 
 def zad_rulings(start, end, titles):
+    """[(ruling, page id where it starts)] — one Zad ruling per line."""
     lines = []
     for pg in range(start, end):
         for kind, val in zad_lines(get('page', book_id=ZAD, pg=pg)['text'], titles):
@@ -318,11 +319,30 @@ def zad_rulings(start, end, titles):
                 continue
             # a ruling the print split across two pages («…أو رفع بقليله / حدث…»):
             # a line that doesn't end in a stop continues on the next line
-            if lines and not re.search(r'[.:؛؟!]$', lines[-1]):
-                lines[-1] = lines[-1] + ' ' + val
+            if lines and not re.search(r'[.:؛؟!]$', lines[-1][0]):
+                lines[-1] = (lines[-1][0] + ' ' + val, lines[-1][1])
             else:
-                lines.append(val)
+                lines.append((val, pg))
     return lines
+
+
+def page_of(book, first, last, text, words=8):
+    """D3: the page id in [first, last] where [text] begins — its first words
+    found in that page (or starting on it and running onto the next)."""
+    want = ' '.join(qnorm(text)[:words])
+    if not want:
+        return None
+
+    def norm(pg):
+        return ' '.join(qnorm(TAG.sub(' ', body(get('page', book_id=book, pg=pg)['text']))))
+
+    for pg in range(first, last + 1):
+        if want in norm(pg):
+            return pg
+    for pg in range(first, last):
+        if want in norm(pg) + ' ' + norm(pg + 1):
+            return pg
+    return None
 
 
 # ---------------------------------------------------------------- ش4: al-Rawd's own ayah citations
@@ -541,6 +561,8 @@ def enrich(trees):
             for m, p in zip(c['masail'], passages):
                 report['rulings'] += 1
                 m['sharh'] = p
+                if p:
+                    m['rawd_page'] = page_of(RAWD, p0, end, p)
                 m['ayat'], m['hadith'] = [], []
                 if not p:
                     continue
@@ -601,7 +623,9 @@ def build_kitab(key, zad_kitab, bulugh_kitab, rawd_kitab, table, babs, stats):
         chapters.append({
             'id': f'zad.{key}.{cid}',
             'title': label or ztitle,
-            'masail': [{'id': f'zad.{key}.{cid}.{i + 1}', 'text': l, 'ruling': ruling_words(l)} for i, l in enumerate(rulings)],
+            'zad_page': start,
+            'masail': [{'id': f'zad.{key}.{cid}.{i + 1}', 'text': l, 'page': pg, 'ruling': ruling_words(l)}
+                       for i, (l, pg) in enumerate(rulings)],
             'sharh': {'source': 'rawd', 'chapter': rname, 'page': rpage,
                       'excerpt': rawd_excerpt(get('page', book_id=RAWD, pg=rpage)['text'], rname)},
             'evidence': {'source': 'bulugh', 'chapter': bkey},
@@ -611,7 +635,55 @@ def build_kitab(key, zad_kitab, bulugh_kitab, rawd_kitab, table, babs, stats):
             'chapters': chapters, 'bulugh': hadith_by}
 
 
+MASALA_ORDER = ('id', 'text', 'page', 'ruling', 'sharh', 'rawd_page', 'ayat', 'hadith')
+CHAPTER_ORDER = ('id', 'title', 'zad_page', 'masail')
+
+
+def ordered(d, first):
+    return {**{k: d[k] for k in first if k in d}, **{k: v for k, v in d.items() if k not in first}}
+
+
+def pages_only():
+    """D3 (docs/WINDOWS_DESKTOP_PLAN.md): add to the shipped trees, without
+    rebuilding a word of them, the page id of each ruling in Zad al-Mustaqni'
+    (`page`), of its explanation in al-Rawd (`rawd_page`) and of each
+    chapter in Zad (`zad_page`) — so a ruling opens both books side by side
+    at its own place. Fails if Zad's text no longer matches the shipped one."""
+    missing = []
+    for key, zad_kitab, _bulugh, _rawd, _table in KITABS:
+        out = OUT_DIR / f'zad_{key}.json'
+        data = json.loads(out.read_text(encoding='utf-8'))
+        zstart, zend = kitab_bounds(ZAD, zad_kitab)
+        zch = chapters_in(ZAD, zad_kitab) or [(None, zstart, zend)]
+        titles = {bare(t) for t, *_ in zch if t} | {'مدخل', bare(zad_kitab)}
+        pages = sorted({c['sharh']['page'] for c in data['chapters']})
+        kitab_end = min([h['page'] for h in headings(RAWD) if h['level'] == 1 and h['page'] > pages[-1]] or [pages[-1] + 1])
+        assert len(zch) == len(data['chapters']), key
+        for i, ((_, start, end), c) in enumerate(zip(zch, data['chapters'])):
+            got = zad_rulings(start, end, titles)
+            assert [l for l, _ in got] == [m['text'] for m in c['masail']], (key, c['id'])
+            p0 = c['sharh']['page']
+            rend = next((p for p in pages if p > p0), kitab_end)
+            c['zad_page'] = start
+            for m, (_, pg) in zip(c['masail'], got):
+                m['page'] = pg
+                if m.get('sharh'):
+                    m['rawd_page'] = page_of(RAWD, p0, rend, m['sharh'])
+                    if m['rawd_page'] is None:
+                        missing.append(m['id'])
+            c['masail'] = [ordered(m, MASALA_ORDER) for m in c['masail']]
+            data['chapters'][i] = ordered(c, CHAPTER_ORDER)
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding='utf-8')
+        n = sum(len(c['masail']) for c in data['chapters'])
+        r = sum(1 for c in data['chapters'] for m in c['masail'] if m.get('rawd_page'))
+        print(f'{zad_kitab}: {n} rulings with their Zad page, {r} with their al-Rawd page')
+    print(f'no al-Rawd page found for: {missing or "none"}')
+
+
 def main():
+    if '--pages-only' in sys.argv:
+        pages_only()
+        return
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     babs = bulugh_babs()
     index = []

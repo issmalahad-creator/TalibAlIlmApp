@@ -1,0 +1,32 @@
+# D3 (docs/WINDOWS_DESKTOP_PLAN.md): adds each Zad al-Mustaqni' ruling's page
+# id in Zad and in al-Rawd to the shipped fiqh trees, without rebuilding
+# their text (build_zad_tree.py --pages-only fails if Zad's text changed).
+# It reads turath.io, so it runs here, not on a machine that can't reach it.
+# The result comes back as an artifact to review and commit by hand.
+name: zad-pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/d3-library-trees]
+    paths:
+      - tool/knowledge/build_zad_tree.py
+      - .github/workflows/zad-pages.yml
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Add page ids
+        run: python3 tool/knowledge/build_zad_tree.py --pages-only
+      - name: What changed
+        run: git diff --stat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zad-trees-with-pages
+          path: assets/knowledge_trees/zad_*.json
