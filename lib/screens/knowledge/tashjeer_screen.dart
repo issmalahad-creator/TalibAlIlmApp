@@ -8,6 +8,7 @@ import '../../services/language_preference_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/knowledge_tree_3d.dart';
 import '../../widgets/loading_view.dart';
+import '../turath_reader_screen.dart';
 import '../usul/usul_rebuild_screen.dart';
 
 const _page = KnowledgeTreePalette.page;
@@ -67,7 +68,7 @@ class _TashjeerScreenState extends State<TashjeerScreen> {
       appBar: AppBar(
         backgroundColor: _page,
         actions: [
-          if (t != null && _focus.children.isNotEmpty)
+          if (t != null && _focus.children.isNotEmpty && !_isBook)
             IconButton(
               key: const ValueKey('tsj_rebuild'),
               tooltip: _t('usul_rebuild_title'),
@@ -116,7 +117,7 @@ class _TashjeerScreenState extends State<TashjeerScreen> {
           ? AppLoadingView(icon: Icons.account_tree_outlined, message: _t('tsj_loading'))
           : KnowledgeTree3D(
               key: ValueKey(_focus.id),
-              root: TashjeerView.of(_focus),
+              root: TashjeerView.of(_focus, levels: TashjeerView.levelsFor(_focus)),
               look: (n) {
                 final v = n as TashjeerView;
                 return KnowledgeNodeLook(
@@ -127,13 +128,42 @@ class _TashjeerScreenState extends State<TashjeerScreen> {
                   highlighted: true,
                 );
               },
-              onTap: (n) => _open((n as TashjeerView).node),
+              onTap: (n) => _tap((n as TashjeerView).node),
             ),
+    );
+  }
+
+  /// D3: a book's table of contents (BookTree) — a heading with nothing
+  /// under it is a place in the book, so it opens there at once.
+  bool get _isBook => _tree?.science == 'book';
+
+  void _tap(TashjeerNode n) {
+    if (_isBook && n.children.isEmpty && n.pg != null) {
+      _read(n);
+    } else {
+      _open(n);
+    }
+  }
+
+  /// D3: the node's own page in the Turath reader (the offline pack when the
+  /// book has one, else turath.io).
+  void _read(TashjeerNode n) {
+    final t = _tree!;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TurathReaderScreen(
+          bookId: t.turathBookId!,
+          bookName: t.sources[n.sourceRefId]?.name ?? t.title,
+          pageNumber: n.pg!,
+        ),
+      ),
     );
   }
 
   Future<void> _open(TashjeerNode n) async {
     final t = _tree!;
+    final canRead = n.pg != null && t.turathBookId != null;
     final src = t.sources[n.sourceRefId];
     final parent = n.parentId == null ? null : t.byId[n.parentId];
     final canFocus = n.children.isNotEmpty && n.id != _focus.id;
@@ -159,6 +189,22 @@ class _TashjeerScreenState extends State<TashjeerScreen> {
                 // and its vocabulary are Arabic in every UI language.
                 'من ${n.rel!.endsWith('ه') ? n.rel!.substring(0, n.rel!.length - 1) : n.rel}: ${parent.title}',
                 style: const TextStyle(fontSize: 13.5, color: AppColors.textMuted),
+              ),
+            ],
+            if (n.isHeading && n.locator.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(n.locator, style: const TextStyle(fontSize: 13, color: AppColors.textMuted)),
+            ],
+            if (canRead) ...[
+              const SizedBox(height: 12),
+              FilledButton.tonalIcon(
+                key: const ValueKey('tsj_read_in_book'),
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  _read(n);
+                },
+                icon: const Icon(Icons.menu_book_rounded),
+                label: Text(_t('tsj_read_in_book')),
               ),
             ],
             if (canFocus) ...[

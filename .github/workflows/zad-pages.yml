@@ -2,7 +2,8 @@
 # id in Zad and in al-Rawd to the shipped fiqh trees, without rebuilding
 # their text (build_zad_tree.py --pages-only fails if Zad's text changed).
 # It reads turath.io, so it runs here, not on a machine that can't reach it.
-# The result comes back as an artifact to review and commit by hand.
+# The result comes back as an artifact, and the page ids alone are printed
+# in the log («PAGES {...}»), to review and commit by hand.
 name: zad-pages
 
 on:
@@ -25,7 +26,18 @@ jobs:
       - name: Add page ids
         run: python3 tool/knowledge/build_zad_tree.py --pages-only
       - name: What changed
-        run: git diff --stat
+        run: |
+          git diff --stat
+          python3 - <<'PY'
+          import json, glob
+          out = {}
+          for f in sorted(glob.glob('assets/knowledge_trees/zad_*.json')):
+              for c in json.load(open(f, encoding='utf-8'))['chapters']:
+                  out[c['id']] = c.get('zad_page')
+                  for m in c['masail']:
+                      out[m['id']] = [m.get('page'), m.get('rawd_page')]
+          print('PAGES ' + json.dumps(out, separators=(',', ':')))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: zad-trees-with-pages

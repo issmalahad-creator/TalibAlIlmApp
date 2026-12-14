@@ -78,6 +78,18 @@ class OfflineBook {
   String shamelaUrl(int pg) => 'https://shamela.ws/book/$bookId/$pg';
 }
 
+/// One table-of-contents entry of an offline book, with where it is printed.
+@immutable
+class BookTocRow {
+  final int pg;
+  final int level;
+  final String title;
+  final int? volume;
+  final int? page;
+
+  const BookTocRow({required this.pg, required this.level, required this.title, this.volume, this.page});
+}
+
 /// A search hit inside an offline book.
 @immutable
 class OfflineSearchHit {
@@ -348,6 +360,23 @@ class OfflineBookStore {
           .map((r) => TurathIndexEntry(title: r['title'] as String, page: r['pg'] as int, level: (r['level'] as int) + 1))
           .toList(),
     );
+  }
+
+  /// D3: the table of contents with each entry's printed volume and page
+  /// (the toc's page id may be one the edition lacks: then the next page).
+  Future<List<BookTocRow>> tocRows(int bookId) async {
+    final db = await database(bookId);
+    if (db == null) return const [];
+    final rows = await db.rawQuery(
+      'SELECT t.pg AS pg, t.level AS level, t.title AS title, '
+      '(SELECT vol FROM pages WHERE pg >= t.pg ORDER BY pg LIMIT 1) AS vol, '
+      '(SELECT page FROM pages WHERE pg >= t.pg ORDER BY pg LIMIT 1) AS page '
+      'FROM toc t ORDER BY t.id',
+    );
+    return [
+      for (final r in rows)
+        BookTocRow(pg: r['pg'] as int, level: r['level'] as int, title: r['title'] as String, volume: r['vol'] as int?, page: r['page'] as int?),
+    ];
   }
 
   // ------------------------------------------------------------- search
