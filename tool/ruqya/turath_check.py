@@ -8,144 +8,19 @@ knowledge-tree builders use), so a rebuild works offline once fetched.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import re
-import time
-import urllib.parse
-import urllib.request
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / 'tool/.cache/turath'
-
-AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.arabic import (_MARKS, AR_DIGITS, ar_num, fold, fold_with_map,  # noqa: E402,F401
+                        locate, locate_all, to_int)
+from lib.turath import CACHE, get, html_to_text, page, search  # noqa: E402,F401
 
 
 class CheckError(Exception):
     pass
-
-
-def ar_num(n: int) -> str:
-    return ''.join(AR_DIGITS[int(c)] for c in str(n))
-
-
-def to_int(ar: str) -> int:
-    return int(''.join(str(AR_DIGITS.index(c)) if c in AR_DIGITS else c for c in ar))
-
-
-# --------------------------------------------------------------------- fetch
-
-def get(path: str, **params) -> dict:
-    query = urllib.parse.urlencode({**params, 'ver': 3})
-    key = path + '_' + hashlib.sha1(query.encode('utf-8')).hexdigest()[:16]
-    if path == 'page':
-        key = f"page_book_id{params['book_id']}_pg{params['pg']}"
-    f = CACHE / f'{key}.json'
-    if f.exists():
-        return json.loads(f.read_text(encoding='utf-8'))
-    req = urllib.request.Request(f'https://api.turath.io/{path}?{query}',
-                                 headers={'User-Agent': 'Mozilla/5.0'})
-    for attempt in range(7):
-        try:
-            with urllib.request.urlopen(req, timeout=40) as r:
-                data = json.loads(r.read().decode('utf-8'))
-            break
-        except Exception as e:
-            if attempt == 6:
-                raise
-            # 429 = the library asks us to slow down: wait properly
-            time.sleep((15 if getattr(e, 'code', None) == 429 else 2) * (attempt + 1))
-    CACHE.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
-    time.sleep(0.8)  # be gentle with the library
-    return data
-
-
-def page(book: int, page_id: int, footnotes: bool = False) -> tuple[str, dict]:
-    """Page text; without the editor's footnotes (below «_________») unless asked."""
-    d = get('page', book_id=book, pg=page_id)
-    meta = d.get('meta') or {}
-    if isinstance(meta, str):
-        meta = json.loads(meta)
-    text = html_to_text(d.get('text') or '')
-    if not footnotes:
-        text = text.split('_________')[0]
-    return text, meta
-
-
-def html_to_text(s: str) -> str:
-    s = re.sub(r'<[^>]+>', '', s)
-    return (s.replace('&quot;', '"').replace('&amp;', '&')
-             .replace('&lt;', '<').replace('&gt;', '>'))
-
-
-def search(q: str, book: int) -> list[int]:
-    """page_ids of the hits for q inside one book."""
-    d = get('search', q=q, book=book)
-    out = []
-    for r in d.get('data', []):
-        m = json.loads(r['meta']) if isinstance(r['meta'], str) else r['meta']
-        out.append(int(m['page_id']))
-    return out
-
-
-# ------------------------------------------------------------- normalisation
-
-_MARKS = re.compile('[ؐ-ًؚ-ٰٟۖ-ۭـ]')
-_FOLD = str.maketrans({'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي',
-                       'ة': 'ه', 'ؤ': 'و', 'ئ': 'ي', 'ء': ''})
-
-
-def _fold_char(ch: str) -> str:
-    if _MARKS.match(ch):
-        return ''
-    ch = ch.translate(_FOLD)
-    if ch.isalpha():
-        return ch
-    return ' '
-
-
-def fold(s: str) -> str:
-    """Letters only, one space between words: for comparing wordings."""
-    return re.sub(r' +', ' ', ''.join(_fold_char(c) for c in s)).strip()
-
-
-def fold_with_map(s: str) -> tuple[str, list[int]]:
-    """fold(s) plus, for every folded char, its index in s."""
-    out, idx = [], []
-    for i, c in enumerate(s):
-        f = _fold_char(c)
-        if f == ' ':
-            if out and out[-1] == ' ':
-                continue
-        elif not f:
-            continue
-        out.append(f)
-        idx.append(i)
-    return ''.join(out), idx
-
-
-def locate_all(text: str, quote: str) -> list[tuple[int, int]]:
-    """Every span (start, end) of quote inside text, comparing folded wordings."""
-    ft, m = fold_with_map(text)
-    fq = fold(quote)
-    out: list[tuple[int, int]] = []
-    if not fq:
-        return out
-    k = ft.find(fq)
-    while k >= 0:
-        end = m[k + len(fq) - 1] + 1
-        while end < len(text) and (_MARKS.match(text[end]) or text[end] == 'ء'):
-            end += 1  # keep the last letter's harakat (and a final hamza)
-        out.append((m[k], end))
-        k = ft.find(fq, k + 1)
-    return out
-
-
-def locate(text: str, quote: str) -> tuple[int, int] | None:
-    spans = locate_all(text, quote)
-    return spans[0] if spans else None
 
 
 # --------------------------------------------------------- hadith by number
