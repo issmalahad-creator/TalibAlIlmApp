@@ -76,6 +76,7 @@ assets/knowledge_trees/<id>.json
 ```
 
 - **الباني** `tool/knowledge/build_tashjeer.py` يعمّم `build_usul_tree.py`: يأخذ قائمة عقد (عنوان + افتتاح الاقتباس)، يجلب صفحات Turath مرة ويحفظها في `tool/.cache/<book>`، **يفشل إن لم يجد الاقتباس حرفيًا** — نفس الضمانة.
+  - (2026-12-14) بيانات الأشجار (العناوين والافتتاحات والصفحات) في `tool/knowledge/tashjeer_trees.py`، والباني يحوي المنطق فقط. `build_tashjeer.py --check` يعيد بناء الكل في الذاكرة ويقارنه بالملفات المشحونة دون كتابة (وفي GitHub: Actions → rebuild-check). `tool/tests/test_tashjeer.py` يتحقق دون إنترنت من تطابق البيانات والأصول (المعرّفات والعناوين والآباء والفهرس).
 - **الشاشة** `TashjeerScreen(id)` فوق `KnowledgeTree3D` (يدعم أي عمق منذ U7) + البطاقة السريعة + «أعد بناء الشجرة» (`usulRebuildGroups` يُعمَّم: كل أب = بطاقة تذكّر على `KnowledgeReviewRepository`).
 - **الفهرس** `assets/knowledge_trees/index.json` الموجود يُوسَّع بحقل `science`؛ شاشة «المشجَّرات» تعرض العلوم ثم مشجَّراتها.
 - **الحجم:** كل مشجَّر متن نصّه قصير (< 60 KB)؛ يُضمَّن في full وlite (`lightweight-feature-rules`: نص صغير، لا شيء عند الإقلاع، يُحمَّل عند فتح الشاشة).
