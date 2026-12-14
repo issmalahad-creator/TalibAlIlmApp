@@ -65,6 +65,7 @@ J5 complete), and they reached GitHub only inside PR #3.
 | #5 | `claude/tashjeer-data-split` → #3's branch | Tree data moved out of `build_tashjeer.py`, `--check` rebuild, `rebuild-check` workflow, probe scripts archived | Draft, CI green |
 | #4 | `claude/zealous-blackburn-656505` → `master` | Windows desktop D0–D2: runs on Windows, library shell, offline books with FTS5 search | Draft, CI green |
 | #6 | `claude/d3-library-trees` → #4's branch | D3 first slice: every Zad ruling opens at its page in Zad and al-Rawd, side by side | Draft, CI green |
+| #7 | `claude/project-context` → `master` | This file, the `project-context` skill, the CLAUDE.md rule | Draft, docs only |
 | #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` or #3 by hash; similar work exists in #3 under other hashes. Ask Ismail before merging or closing it |
 
 **Merge order when Ismail decides:** #3, then #5; #4, then #6. A stacked PR
@@ -121,7 +122,7 @@ shows only its own change; after its base merges, retarget it to `master`.
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
 - 2026-12-14 · cloud · Wrote this file, the `project-context` skill and the
-  CLAUDE.md rule to keep it current · PR "Project context" · each session
+  CLAUDE.md rule to keep it current · #7 · each session
   updates §4, §5 and this log when it finishes.
 - 2026-12-14 · cloud · D3 first slice: Zad rulings open at their page in Zad
   and al-Rawd · #6 · rest of D3 in §5.
