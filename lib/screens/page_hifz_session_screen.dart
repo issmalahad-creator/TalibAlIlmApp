@@ -11,6 +11,7 @@ import '../repositories/mushaf_layout_repository.dart';
 import '../repositories/quran_reading_repository.dart';
 import '../services/language_preference_service.dart';
 import '../services/quran_audio_engine.dart';
+import '../services/quran_audio/quran_audio_provider_registry.dart';
 import '../theme/app_theme.dart';
 import '../utils/month.dart';
 import '../widgets/mushaf/mushaf_chrome_style.dart';
@@ -43,6 +44,17 @@ class _PageHifzSessionScreenState extends State<PageHifzSessionScreen> {
   static const _reciters = [
     ('Husary_Muallim_128kbps', 'hz3_reciter_husary'),
     ('Minshawy_Murattal_128kbps', 'hz3_reciter_minshawi'),
+  ];
+
+  /// The reader's and «التنزيلات»'s reciter setting — shared with hifz.
+  static const _sharedReciterKey = 'quran_reading_reciter';
+
+  /// The two teaching reciters, plus the student's own reciter when it is
+  /// another one (so their downloads are one tap away here too).
+  List<(String, String)> get _reciterChoices => [
+    for (final (id, key) in _reciters) (id, _t(key)),
+    if (!_reciters.any((r) => r.$1 == _reciter))
+      (_reciter, QuranAudioProviderRegistry.reciters().firstWhere((r) => r.id == _reciter).nameAr),
   ];
 
   final _layout = MushafLayoutRepository();
@@ -92,7 +104,16 @@ class _PageHifzSessionScreenState extends State<PageHifzSessionScreen> {
         _count[i] = int.tryParse(saved[i + 1]) ?? 0;
       }
     }
-    _reciter = p.getString('hifz3_reciter') ?? _reciter;
+    // One reciter across the app (Ismail 2026-12-10: «اجعله متصل»): what
+    // was downloaded or heard in the reader/«التنزيلات» is what hifz plays
+    // from disk — no second download under another reciter's folder.
+    final known = {for (final r in QuranAudioProviderRegistry.reciters()) r.id};
+    for (final id in [p.getString('hifz3_reciter'), p.getString(_sharedReciterKey)]) {
+      if (id != null && known.contains(id)) {
+        _reciter = id;
+        break;
+      }
+    }
     if (!mounted) return;
     setState(() {
       _ayat = ayat;
@@ -205,15 +226,18 @@ class _PageHifzSessionScreenState extends State<PageHifzSessionScreen> {
                   lang: lang,
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     Wrap(spacing: 8, alignment: WrapAlignment.center, children: [
-                      for (final (id, key) in _reciters)
+                      for (final (id, label) in _reciterChoices)
                         ChoiceChip(
-                          label: Text(_t(key)),
+                          key: ValueKey('hz3_reciter_$id'),
+                          label: Text(label),
                           selected: _reciter == id,
                           onSelected: _listening
                               ? null
                               : (_) {
                                   setState(() => _reciter = id);
-                                  SharedPreferences.getInstance().then((p) => p.setString('hifz3_reciter', id));
+                                  SharedPreferences.getInstance().then((p) => p
+                                    ..setString('hifz3_reciter', id)
+                                    ..setString(_sharedReciterKey, id));
                                 },
                         ),
                     ]),

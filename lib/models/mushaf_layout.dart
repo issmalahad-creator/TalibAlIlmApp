@@ -428,6 +428,28 @@ class MushafPageLayout {
     return best;
   }
 
+  /// For a LONG-PRESS only (an explicit "this ayah" gesture, never a tap):
+  /// the word under the finger, or — when the press lands in the gap
+  /// between words or past a line's end — the closest word on the SAME
+  /// line, within [maxGap] viewBox units. Never jumps to another line.
+  MushafWord? wordForLongPress(double x, double y, {double maxGap = 40}) {
+    final hit = wordAtPoint(x, y, pad: 3);
+    if (hit != null) return hit;
+    MushafWord? best;
+    var bestGap = maxGap;
+    for (final w in words) {
+      final b = w.box;
+      final slack = b.h * 0.35;
+      if (y < b.y - slack || y > b.y + b.h + slack) continue;
+      final gap = x < b.x ? b.x - x : (x > b.x + b.w ? x - (b.x + b.w) : 0.0);
+      if (gap <= bestGap) {
+        bestGap = gap;
+        best = w;
+      }
+    }
+    return best;
+  }
+
   /// Per-line highlight boxes for one ayah (one rect per line it occupies),
   /// so a verse spanning several lines lights up fully, not as one big block.
   List<MushafBox> ayahBoxes(int surah, int ayah) {

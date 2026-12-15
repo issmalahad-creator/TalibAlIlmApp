@@ -182,6 +182,22 @@ void main() {
     expect(r.contains(topLeft + _toWidget(_layout(), _size, const Offset(265, 50))), isTrue);
   });
 
+  test('long-press in the gap between words / past the line end finds the '
+      'nearest word on that line — never another line, never far away', () {
+    final l = _layout();
+    // between 2:6 word 2 (240..290) and word 1 (300..340), line 1
+    expect(l.wordForLongPress(295, 50)?.wordIndex, isNotNull);
+    expect(l.wordForLongPress(295, 50)?.ayah, 6);
+    // just past the line's right end
+    expect(l.wordForLongPress(355, 50)?.wordIndex, 1);
+    // line 2, left of خَتَمَ → 2:7
+    expect(l.wordForLongPress(280, 90)?.ayah, 7);
+    // between the lines' bands (y 66): nothing — no guessing a line
+    expect(l.wordForLongPress(320, 70), isNull);
+    // far from any word on the line
+    expect(l.wordForLongPress(100, 50), isNull);
+  });
+
   testWidgets('a tap in empty space resolves to nothing', (tester) async {
     var tapped = false;
     await tester.pumpWidget(MaterialApp(

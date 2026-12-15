@@ -85,17 +85,17 @@ class _MedicationEditScreenState extends State<MedicationEditScreen> {
       firstDate: DateTime.now().subtract(const Duration(days: 60)),
       lastDate: DateTime.now().add(const Duration(days: 365)),
     );
-    if (d != null) setState(() => _start = DateTime(d.year, d.month, d.day, _start.hour, _start.minute));
+    if (d != null && mounted) setState(() => _start = DateTime(d.year, d.month, d.day, _start.hour, _start.minute));
   }
 
   Future<void> _pickStartTime() async {
     final t = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(_start));
-    if (t != null) setState(() => _start = DateTime(_start.year, _start.month, _start.day, t.hour, t.minute));
+    if (t != null && mounted) setState(() => _start = DateTime(_start.year, _start.month, _start.day, t.hour, t.minute));
   }
 
   Future<void> _addTime() async {
     final t = await showTimePicker(context: context, initialTime: const TimeOfDay(hour: 14, minute: 0));
-    if (t == null) return;
+    if (t == null || !mounted) return;
     final m = t.hour * 60 + t.minute;
     if (!_times.contains(m)) setState(() => _times = [..._times, m]..sort());
   }
@@ -103,7 +103,7 @@ class _MedicationEditScreenState extends State<MedicationEditScreen> {
   Future<void> _editTime(int i) async {
     final cur = _times[i];
     final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: cur ~/ 60, minute: cur % 60));
-    if (t == null) return;
+    if (t == null || !mounted) return;
     setState(() => _times = ([..._times]..[i] = t.hour * 60 + t.minute).toSet().toList()..sort());
   }
 

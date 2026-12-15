@@ -107,3 +107,7 @@ lib/config/app_config.dart
 /.lite_build_backup/
 # Build-tool caches (fetched source pages) — regenerable, never committed.
 /tool/.cache/
+
+# Python tool caches
+__pycache__/
+.pytest_cache/

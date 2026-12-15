@@ -446,6 +446,26 @@ const Map<String, Map<String, String>> basicTranslations = {
   'feat_qibla': {'ar': 'القبلة', 'en': 'Qibla', 'am': 'ቂብላ', 'fr': 'Qibla', 'sw': 'Kibla', 'ur': 'قبلہ', 'tr': 'Kıble', 'id': 'Kiblat', 'bn': 'কিবলা', 'ha': 'Alƙibla', 'so': 'Qiblada', 'fa': 'قبله', 'ms': 'Kiblat'},
   'feat_adhkar': {'ar': 'الأذكار', 'en': 'Adhkar', 'am': 'አዝካር', 'fr': 'Adhkar', 'sw': 'Adhkari', 'ur': 'اذکار', 'tr': 'Zikirler', 'id': 'Zikir', 'bn': 'যিকির', 'ha': 'Azkar', 'so': 'Adkaarta', 'fa': 'اذکار', 'ms': 'Zikir'},
   'feat_tasbih': {'ar': 'التسبيح', 'en': 'Tasbih', 'am': 'ተስቢሕ', 'fr': 'Tasbih', 'sw': 'Tasbihi', 'ur': 'تسبیح', 'tr': 'Tesbih', 'id': 'Tasbih', 'bn': 'তাসবিহ', 'ha': 'Tasbihi', 'so': 'Tasbiixda', 'fa': 'تسبیح', 'ms': 'Tasbih'},
+  // ---- الرقية الشرعية (ruqya_screen.dart, 2026-12-14)
+  'feat_ruqya': {'ar': 'الرقية الشرعية', 'en': 'Ruqya (Sharia healing)', 'am': 'ሩቅያ (ሸሪዓዊ ፈውስ)', 'fr': 'Roqya (guérison légale)', 'sw': 'Ruqya ya kisheria', 'ur': 'شرعی رقیہ', 'tr': 'Şer\'î rukye', 'id': 'Ruqyah syar\'iyyah', 'bn': 'শরয়ী রুকইয়াহ', 'ha': 'Ruqya ta shari\'a', 'so': 'Ruqyada sharciga ah', 'fa': 'رقیه شرعی', 'ms': 'Ruqyah syar\'iyyah'},
+  'ruqya_loading': {'ar': 'جاري فتح الرقية…', 'en': 'Opening the ruqya…', 'am': 'ሩቅያው እየተከፈተ ነው…', 'fr': 'Ouverture de la roqya…', 'sw': 'Inafungua ruqya…', 'ur': 'رقیہ کھل رہا ہے…', 'tr': 'Rukye açılıyor…', 'id': 'Membuka ruqyah…', 'bn': 'রুকইয়াহ খোলা হচ্ছে…', 'ha': 'Ana buɗe ruqya…', 'so': 'Ruqyada waa la furayaa…', 'fa': 'در حال باز کردن رقیه…', 'ms': 'Membuka ruqyah…'},
+  'ruqya_load_error': {'ar': 'تعذّر فتح الرقية. أعد المحاولة.', 'en': 'Could not open the ruqya. Please try again.', 'am': 'ሩቅያውን መክፈት አልተቻለም። እንደገና ይሞክሩ።', 'fr': 'Impossible d\'ouvrir la roqya. Réessayez.', 'sw': 'Imeshindwa kufungua ruqya. Jaribu tena.', 'ur': 'رقیہ نہیں کھل سکا۔ دوبارہ کوشش کریں۔', 'tr': 'Rukye açılamadı. Tekrar deneyin.', 'id': 'Ruqyah tidak dapat dibuka. Coba lagi.', 'bn': 'রুকইয়াহ খোলা যায়নি। আবার চেষ্টা করুন।', 'ha': 'Ba a iya buɗe ruqya ba. Sake gwadawa.', 'so': 'Ruqyada lama furi karin. Isku day mar kale.', 'fa': 'رقیه باز نشد. دوباره تلاش کنید.', 'ms': 'Ruqyah tidak dapat dibuka. Cuba lagi.'},
+  'ruqya_intro_title': {'ar': 'رقية صحيحة، كل بند بمصدره', 'en': 'Authentic ruqya, every item with its source', 'am': 'ትክክለኛ ሩቅያ፣ እያንዳንዱ ከምንጩ ጋር', 'fr': 'Une roqya authentique, chaque élément avec sa source', 'sw': 'Ruqya sahihi, kila kipengele na chanzo chake', 'ur': 'صحیح رقیہ، ہر چیز اپنے حوالے کے ساتھ', 'tr': 'Sahih rukye, her madde kaynağıyla', 'id': 'Ruqyah yang sahih, setiap butir dengan sumbernya', 'bn': 'বিশুদ্ধ রুকইয়াহ, প্রতিটির সূত্রসহ', 'ha': 'Ruqya ingantacciya, kowane abu da tushensa', 'so': 'Ruqyo sugan, shay walba iyo ilihiisa', 'fa': 'رقیه صحیح، هر مورد با منبعش', 'ms': 'Ruqyah yang sahih, setiap item dengan sumbernya'},
+  'ruqya_intro_body': {'ar': 'كل ما هنا من القرآن، أو من حديث في الصحيحين، أو من حديث صحّحه أو حسّنه الألباني، مع رقمه. ونصّ الآيات من المصحف في التطبيق. والقسم الأخير «ما ذكره العلماء» من كلام أهل العلم بنصّه وصفحته، وليس مرفوعًا إلى النبي ﷺ.', 'en': 'Everything here is from the Quran, from a hadith in al-Bukhari or Muslim, or from a hadith al-Albani graded sahih or hasan, with its number. The ayat are taken from the app\'s own mushaf. The last section, «What scholars mentioned», quotes scholars with their page; it is not attributed to the Prophet ﷺ.', 'am': 'እዚህ ያለው ሁሉ ከቁርኣን፣ ከቡኻሪ ወይም ከሙስሊም ሐዲሥ፣ ወይም አልባኒ ሶሒሕ ወይም ሐሰን ካሉት ሐዲሥ ነው፣ ከቁጥሩ ጋር። የመጨረሻው ክፍል የዑለማ ንግግር ነው፣ ወደ ነቢዩ ﷺ የተጠጋ አይደለም።', 'fr': 'Tout ici vient du Coran, d\'un hadith d\'al-Bukhari ou de Muslim, ou d\'un hadith jugé authentique ou bon par al-Albani, avec son numéro. La dernière section cite des savants avec leur page ; elle n\'est pas attribuée au Prophète ﷺ.', 'sw': 'Kila kilichopo hapa ni kutoka Qur\'ani, hadithi ya Bukhari au Muslim, au hadithi aliyoisahihisha au kuihasanisha al-Albani, pamoja na namba yake. Sehemu ya mwisho ni maneno ya wanazuoni na ukurasa wake; si ya Mtume ﷺ.', 'ur': 'یہاں سب کچھ قرآن سے، بخاری یا مسلم کی حدیث سے، یا ایسی حدیث سے ہے جسے البانی نے صحیح یا حسن کہا، نمبر کے ساتھ۔ آخری حصہ علماء کے اقوال ان کے صفحے کے ساتھ ہے؛ یہ نبی ﷺ کی طرف منسوب نہیں۔', 'tr': 'Buradaki her şey Kur\'an\'dan, Buhârî veya Müslim\'deki bir hadisten ya da Elbânî\'nin sahih veya hasen dediği bir hadisten, numarasıyla. Son bölüm âlimlerin sözleridir, sayfasıyla; Peygamber ﷺ\'e nispet edilmez.', 'id': 'Semua di sini dari Al-Qur\'an, hadits al-Bukhari atau Muslim, atau hadits yang disahihkan atau dihasankan al-Albani, beserta nomornya. Bagian terakhir kutipan ulama beserta halamannya; bukan dari Nabi ﷺ.', 'bn': 'এখানে সবকিছু কুরআন, বুখারি বা মুসলিমের হাদিস, অথবা আলবানি যে হাদিসকে সহিহ বা হাসান বলেছেন তা থেকে, নম্বরসহ। শেষ অংশে আলেমদের উক্তি পৃষ্ঠাসহ; এটি নবী ﷺ-এর দিকে সম্পৃক্ত নয়।', 'ha': 'Duk abin da ke nan daga Alƙur\'ani ne, ko hadisin Bukhari ko Muslim, ko hadisin da Albani ya inganta, tare da lambarsa. Sashe na ƙarshe maganganun malamai ne da shafinsu; ba na Annabi ﷺ ba.', 'so': 'Wax kasta oo halkan ah waa Quraanka, xadiis Bukhari ama Muslim, ama xadiis uu Albaani saxiixay ama xasan ka dhigay, lambarkiisa la socda. Qaybta ugu dambaysa waa hadalka culimada iyo boggiisa; looma nisbeeyo Nabiga ﷺ.', 'fa': 'همه‌چیز اینجا از قرآن، از حدیثی در بخاری یا مسلم، یا از حدیثی است که آلبانی صحیح یا حسن دانسته، با شماره‌اش. بخش آخر سخن علما با صفحهٔ آن است و به پیامبر ﷺ نسبت داده نمی‌شود.', 'ms': 'Semua di sini daripada al-Quran, hadis al-Bukhari atau Muslim, atau hadis yang disahihkan atau dihasankan al-Albani, berserta nombornya. Bahagian terakhir petikan ulama berserta halamannya; bukan daripada Nabi ﷺ.'},
+  'ruqya_count': {'ar': '{n} بندًا، كلٌّ بمصدره', 'en': '{n} items, each with its source', 'am': '{n} ንጥሎች፣ እያንዳንዱ ከምንጩ ጋር', 'fr': '{n} éléments, chacun avec sa source', 'sw': 'Vipengele {n}, kila kimoja na chanzo chake', 'ur': '{n} چیزیں، ہر ایک حوالے کے ساتھ', 'tr': '{n} madde, her biri kaynağıyla', 'id': '{n} butir, masing-masing dengan sumbernya', 'bn': '{n}টি বিষয়, প্রতিটির সূত্রসহ', 'ha': 'Abubuwa {n}, kowanne da tushensa', 'so': '{n} shay, mid walba ilihiisa', 'fa': '{n} مورد، هر کدام با منبع', 'ms': '{n} item, setiap satu dengan sumbernya'},
+  'ruqya_items': {'ar': '{n} بنود', 'en': '{n} items', 'am': '{n} ንጥሎች', 'fr': '{n} éléments', 'sw': 'Vipengele {n}', 'ur': '{n} چیزیں', 'tr': '{n} madde', 'id': '{n} butir', 'bn': '{n}টি', 'ha': 'Abubuwa {n}', 'so': '{n} shay', 'fa': '{n} مورد', 'ms': '{n} item'},
+  'ruqya_ulama_hint': {'ar': 'من كلام العلماء بنصّه وصفحته، لا من الحديث', 'en': 'Scholars\' own words with their page, not hadith', 'am': 'የዑለማ ንግግር ከገጹ ጋር፣ ሐዲሥ አይደለም', 'fr': 'Paroles des savants avec leur page, pas des hadiths', 'sw': 'Maneno ya wanazuoni na ukurasa wake, si hadithi', 'ur': 'علماء کے اپنے الفاظ صفحے کے ساتھ، حدیث نہیں', 'tr': 'Âlimlerin sözleri sayfasıyla, hadis değil', 'id': 'Perkataan ulama beserta halamannya, bukan hadits', 'bn': 'আলেমদের নিজস্ব কথা পৃষ্ঠাসহ, হাদিস নয়', 'ha': 'Maganganun malamai da shafinsu, ba hadisi ba', 'so': 'Hadalka culimada iyo boggiisa, ma aha xadiis', 'fa': 'سخن خود علما با صفحه، نه حدیث', 'ms': 'Kata-kata ulama berserta halamannya, bukan hadis'},
+  'ruqya_copy': {'ar': 'انسخ مع المصدر', 'en': 'Copy with source', 'am': 'ከምንጩ ጋር ቅዳ', 'fr': 'Copier avec la source', 'sw': 'Nakili pamoja na chanzo', 'ur': 'حوالے کے ساتھ کاپی کریں', 'tr': 'Kaynağıyla kopyala', 'id': 'Salin beserta sumber', 'bn': 'সূত্রসহ কপি করুন', 'ha': 'Kwafa tare da tushe', 'so': 'Koobiyee iyo ilaha', 'fa': 'کپی با منبع', 'ms': 'Salin berserta sumber'},
+  'ruqya_copied': {'ar': 'نُسخ مع مصدره', 'en': 'Copied with its source', 'am': 'ከምንጩ ጋር ተቀድቷል', 'fr': 'Copié avec sa source', 'sw': 'Imenakiliwa pamoja na chanzo', 'ur': 'حوالے کے ساتھ کاپی ہو گیا', 'tr': 'Kaynağıyla kopyalandı', 'id': 'Disalin beserta sumbernya', 'bn': 'সূত্রসহ কপি হয়েছে', 'ha': 'An kwafa tare da tushensa', 'so': 'Waa la koobiyeeyay iyo ilihiisa', 'fa': 'با منبعش کپی شد', 'ms': 'Disalin berserta sumbernya'},
+  'ruqya_whole_surah': {'ar': 'تُقرأ السورة كاملة؛ هذا أولها.', 'en': 'The whole surah is read; this is its opening.', 'am': 'ሱራው ሙሉ ይነበባል፤ ይህ መጀመሪያው ነው።', 'fr': 'On lit la sourate entière ; ceci en est le début.', 'sw': 'Sura nzima husomwa; huu ni mwanzo wake.', 'ur': 'پوری سورت پڑھی جاتی ہے؛ یہ اس کا آغاز ہے۔', 'tr': 'Surenin tamamı okunur; bu başıdır.', 'id': 'Dibaca seluruh surah; ini awalnya.', 'bn': 'পুরো সূরা পড়া হয়; এটি তার শুরু।', 'ha': 'Ana karanta surar gaba ɗaya; wannan farkonta ne.', 'so': 'Suuradda oo dhan ayaa la akhriyaa; kani waa bilowgeeda.', 'fa': 'کل سوره خوانده می‌شود؛ این آغاز آن است.', 'ms': 'Seluruh surah dibaca; ini permulaannya.'},
+  'ruqya_sec_usul': {'ar': 'أصول الرقية', 'en': 'The basis of ruqya', 'am': 'የሩቅያ መሠረት', 'fr': 'Les fondements de la roqya', 'sw': 'Misingi ya ruqya', 'ur': 'رقیہ کی بنیاد', 'tr': 'Rukyenin esasları', 'id': 'Dasar-dasar ruqyah', 'bn': 'রুকইয়াহর ভিত্তি', 'ha': 'Tushen ruqya', 'so': 'Aasaaska ruqyada', 'fa': 'اصول رقیه', 'ms': 'Asas ruqyah'},
+  'ruqya_sec_quran': {'ar': 'القرآن الذي رُقي به', 'en': 'The Quran used for ruqya', 'am': 'ለሩቅያ የሚነበበው ቁርኣን', 'fr': 'Le Coran utilisé pour la roqya', 'sw': 'Qur\'ani inayotumika kwa ruqya', 'ur': 'رقیہ میں پڑھا جانے والا قرآن', 'tr': 'Rukyede okunan Kur\'an', 'id': 'Al-Qur\'an untuk ruqyah', 'bn': 'রুকইয়াহয় পঠিত কুরআন', 'ha': 'Alƙur\'anin da ake ruqya da shi', 'so': 'Quraanka ruqyada lagu sameeyo', 'fa': 'قرآنی که با آن رقیه می‌شود', 'ms': 'Al-Quran untuk ruqyah'},
+  'ruqya_sec_dua': {'ar': 'أدعية الرقية من السنة', 'en': 'Ruqya duas from the Sunnah', 'am': 'ከሱና የሩቅያ ዱዓዎች', 'fr': 'Invocations de roqya de la Sunna', 'sw': 'Dua za ruqya kutoka Sunna', 'ur': 'سنت سے رقیہ کی دعائیں', 'tr': 'Sünnetten rukye duaları', 'id': 'Doa ruqyah dari Sunnah', 'bn': 'সুন্নাহ থেকে রুকইয়াহর দোয়া', 'ha': 'Addu\'o\'in ruqya daga Sunna', 'so': 'Ducooyinka ruqyada ee Sunnada', 'fa': 'دعاهای رقیه از سنت', 'ms': 'Doa ruqyah daripada Sunnah'},
+  'ruqya_sec_hisn': {'ar': 'التحصين قبل البلاء', 'en': 'Protection beforehand', 'am': 'ከመከሰቱ በፊት ጥበቃ', 'fr': 'Se protéger à l\'avance', 'sw': 'Kinga kabla ya balaa', 'ur': 'مصیبت سے پہلے حفاظت', 'tr': 'Belâdan önce korunma', 'id': 'Perlindungan sebelum musibah', 'bn': 'বিপদের আগে সুরক্ষা', 'ha': 'Kariya kafin bala\'i', 'so': 'Ka hortag ka hor dhibaatada', 'fa': 'حفاظت پیش از بلا', 'ms': 'Perlindungan sebelum musibah'},
+  'ruqya_sec_ayn': {'ar': 'العين والحسد', 'en': 'The evil eye and envy', 'am': 'ቡዳ እና ምቀኝነት', 'fr': 'Le mauvais œil et l\'envie', 'sw': 'Kijicho na husuda', 'ur': 'نظرِ بد اور حسد', 'tr': 'Nazar ve haset', 'id': 'Penyakit ain dan hasad', 'bn': 'বদনজর ও হিংসা', 'ha': 'Kambun baka da hassada', 'so': 'Il-ka iyo xaasidnimada', 'fa': 'چشم‌زخم و حسد', 'ms': 'Penyakit ain dan hasad'},
+  'ruqya_sec_hamm': {'ar': 'الهم والحزن والكرب', 'en': 'Worry, grief and distress', 'am': 'ጭንቀት፣ ሐዘን እና መከራ', 'fr': 'Souci, tristesse et angoisse', 'sw': 'Wasiwasi, huzuni na dhiki', 'ur': 'غم، حزن اور پریشانی', 'tr': 'Tasa, hüzün ve sıkıntı', 'id': 'Gelisah, sedih dan kesusahan', 'bn': 'দুশ্চিন্তা, দুঃখ ও বিপদ', 'ha': 'Damuwa, baƙin ciki da ƙunci', 'so': 'Walwal, murug iyo cidhiidhi', 'fa': 'اندوه، غم و گرفتاری', 'ms': 'Gelisah, sedih dan kesusahan'},
+  'ruqya_sec_waswasa': {'ar': 'الوسوسة والفزع والغضب والحمى', 'en': 'Whispers, fright, anger and fever', 'am': 'ወስዋሳ፣ ፍርሃት፣ ቁጣ እና ትኩሳት', 'fr': 'Murmures, frayeur, colère et fièvre', 'sw': 'Wasiwasi, hofu, hasira na homa', 'ur': 'وسوسہ، خوف، غصہ اور بخار', 'tr': 'Vesvese, korku, öfke ve ateş', 'id': 'Was-was, ketakutan, marah dan demam', 'bn': 'ওয়াসওয়াসা, ভয়, রাগ ও জ্বর', 'ha': 'Waswasi, tsoro, fushi da zazzaɓi', 'so': 'Waswaas, cabsi, xanaaq iyo qandho', 'fa': 'وسوسه، ترس، خشم و تب', 'ms': 'Was-was, ketakutan, marah dan demam'},
+  'ruqya_sec_ulama': {'ar': 'ما ذكره العلماء', 'en': 'What scholars mentioned', 'am': 'ዑለማዎች የጠቀሱት', 'fr': 'Ce que les savants ont mentionné', 'sw': 'Waliyoyataja wanazuoni', 'ur': 'علماء نے جو ذکر کیا', 'tr': 'Âlimlerin zikrettikleri', 'id': 'Yang disebutkan para ulama', 'bn': 'আলেমগণ যা উল্লেখ করেছেন', 'ha': 'Abin da malamai suka ambata', 'so': 'Waxa culimadu sheegeen', 'fa': 'آنچه علما ذکر کرده‌اند', 'ms': 'Yang disebut oleh ulama'},
   'feat_salah': {'ar': 'رفيق الصلاة', 'en': 'Prayer companion', 'am': 'የሶላት ጓደኛ', 'fr': 'Compagnon de prière', 'sw': 'Mwenzi wa swala', 'ur': 'نماز کا ساتھی', 'tr': 'Namaz arkadaşı', 'id': 'Teman salat', 'bn': 'নামাজের সঙ্গী', 'ha': 'Abokin sallah', 'so': 'Saaxiibka salaadda', 'fa': 'همراه نماز', 'ms': 'Teman solat'},
   'feat_worship_coach': {'ar': 'مدرّب العبادة', 'en': 'Worship coach', 'am': 'የአምልኮ አሰልጣኝ', 'fr': 'Coach d’adoration', 'sw': 'Kocha wa ibada', 'ur': 'عبادت کوچ', 'tr': 'İbadet koçu', 'id': 'Pelatih ibadah', 'bn': 'ইবাদত কোচ', 'ha': 'Mai horar da ibada', 'so': 'Tababaraha cibaadada', 'fa': 'مربی عبادت', 'ms': 'Jurulatih ibadah'},
   'feat_wird': {'ar': 'الورد والختمة', 'en': 'Daily wird & khatma', 'am': 'ዊርድና ኸትማ', 'fr': 'Wird et khatma', 'sw': 'Wiridi na khitma', 'ur': 'ورد اور ختم', 'tr': 'Vird ve hatim', 'id': 'Wirid dan khatam', 'bn': 'ওয়ির্দ ও খতম', 'ha': 'Wirdi da sauka', 'so': 'Wirdiga iyo khatmiga', 'fa': 'ورد و ختم', 'ms': 'Wirid dan khatam'},
@@ -2501,6 +2521,11 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ar': 'اذهب إلى صفحة', 'en': 'Go to page', 'am': 'ወደ ገጽ ሂድ', 'fr': 'Aller à la page', 'sw': 'Nenda ukurasa',
     'ur': 'صفحہ پر جائیں', 'tr': 'Sayfaya git', 'id': 'Ke halaman', 'bn': 'পৃষ্ঠায় যান', 'ha': 'Je shafi',
     'so': 'Aad bogga', 'fa': 'رفتن به صفحه', 'ms': 'Pergi ke halaman',
+  },
+  'mushaf_retry': {
+    'ar': 'إعادة المحاولة', 'en': 'Try again', 'am': 'እንደገና ይሞክሩ', 'fr': 'Réessayer', 'sw': 'Jaribu tena',
+    'ur': 'دوبارہ کوشش کریں', 'tr': 'Tekrar dene', 'id': 'Coba lagi', 'bn': 'আবার চেষ্টা করুন', 'ha': 'Sake gwadawa',
+    'so': 'Isku day mar kale', 'fa': 'تلاش دوباره', 'ms': 'Cuba lagi',
   },
   'mushaf_not_ready': {
     'ar': 'لم تُجهَّز طبقة المصحف بعد — حاول بعد قليل', 'en': 'The Mushaf layer isn’t ready yet — try again shortly',
@@ -5591,6 +5616,445 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'فقہ میں: اس سے استدلال کیا گیا', 'tr': 'Fıkıhta: delil olarak getirildiği yer', 'id': 'Dalam fikih: dijadikan dalil dalam', 'bn': 'ফিকহে: দলিল হিসেবে এসেছে', 'ha': 'A fiƙihu: an kafa hujja da ita a',
     'so': 'Fiqhiga: caddayn ahaan loogu soo qaatay', 'fa': 'در فقه: بدان استدلال شده در', 'ms': 'Dalam fiqh: dijadikan dalil dalam',
   },
+  // 2026-11-17: تشجير السور (lib/screens/knowledge/surah_tree_screen.dart).
+  'feat_surah_tree': {
+    'ar': 'تشجير السور', 'en': 'Surah trees', 'am': 'የሱራዎች ዛፍ', 'fr': 'Arbres des sourates', 'sw': 'Miti ya sura',
+    'ur': 'سورتوں کا شجرہ', 'tr': 'Sure ağaçları', 'id': 'Pohon surah', 'bn': 'সূরার বৃক্ষ', 'ha': 'Bishiyoyin surori',
+    'so': 'Geedaha suuradaha', 'fa': 'درخت سوره‌ها', 'ms': 'Pohon surah',
+  },
+  'st_sources_line': {
+    'ar': 'الفروع: ركوعات المصحف (Tanzil) · الأوراق: الآيات كما فسّرها السعدي معًا · الموضوع: الأكثر تغطيةً من فهرس Quranpedia', 'en': 'Branches: the mushaf’s ruku‘ sections (Tanzil) · Leaves: the ayat as al-Sa‘di explains them together · Topic: the best-covering one in the Quranpedia index', 'am': 'ቅርንጫፎች፦ የሙስሐፉ የሩኩዕ ክፍሎች (Tanzil) · ቅጠሎች፦ አስ-ሰዕዲ በአንድ ያብራራቸው አንቀጾች · ርዕስ፦ ከQuranpedia ማውጫ በብዛት የሚሸፍነው', 'fr': 'Branches : les sections (ruku‘) du mushaf (Tanzil) · Feuilles : les versets qu’al-Sa‘dî explique ensemble · Thème : celui de l’index Quranpedia qui les couvre le plus', 'sw': 'Matawi: sehemu za ruku‘ za msahafu (Tanzil) · Majani: aya kama al-Sa‘di alivyozieleza pamoja · Mada: inayozienea zaidi katika faharasa ya Quranpedia',
+    'ur': 'شاخیں: مصحف کے رکوع (Tanzil) · پتے: آیات جیسے السعدی نے انہیں اکٹھے تفسیر کیا · موضوع: Quranpedia فہرست میں سب سے زیادہ احاطہ کرنے والا', 'tr': 'Dallar: mushafın rükû bölümleri (Tanzil) · Yapraklar: es-Sa‘dî’nin birlikte tefsir ettiği âyetler · Konu: Quranpedia dizininde en çok kapsayan', 'id': 'Cabang: bagian ruku‘ mushaf (Tanzil) · Daun: ayat-ayat yang ditafsirkan as-Sa‘di bersama · Topik: yang paling mencakup dari indeks Quranpedia', 'bn': 'শাখা: মুসহাফের রুকু (Tanzil) · পাতা: আস-সাদি যে আয়াতগুলো একসাথে তাফসির করেছেন · বিষয়: Quranpedia সূচিতে সবচেয়ে বেশি আচ্ছাদনকারী', 'ha': 'Rassa: sassan ruku‘ na mushafi (Tanzil) · Ganye: ayoyin da al-Sa‘di ya fassara tare · Jigo: wanda ya fi rufe su a fihirisar Quranpedia',
+    'so': 'Laamaha: qaybaha ruku‘ ee mushafka (Tanzil) · Caleemaha: aayadaha al-Sa‘di wada fasiray · Mawduuca: kan ugu badan ee tusmada Quranpedia', 'fa': 'شاخه‌ها: رکوع‌های مصحف (Tanzil) · برگ‌ها: آیاتی که سعدی با هم تفسیر کرده · موضوع: پرپوشش‌ترین موضوع فهرست Quranpedia', 'ms': 'Cabang: bahagian ruku‘ mushaf (Tanzil) · Daun: ayat yang ditafsir as-Sa‘di bersama · Topik: yang paling meliputi daripada indeks Quranpedia',
+  },
+  'st_pick_surah': {
+    'ar': 'اختر سورة', 'en': 'Choose a surah', 'am': 'ሱራ ይምረጡ', 'fr': 'Choisir une sourate', 'sw': 'Chagua sura',
+    'ur': 'سورت منتخب کریں', 'tr': 'Sure seç', 'id': 'Pilih surah', 'bn': 'সূরা বাছাই করুন', 'ha': 'Zaɓi sura',
+    'so': 'Dooro suurad', 'fa': 'انتخاب سوره', 'ms': 'Pilih surah',
+  },
+  'st_ayat': {
+    'ar': 'الآيات', 'en': 'Ayat', 'am': 'አንቀጾች', 'fr': 'Versets', 'sw': 'Aya',
+    'ur': 'آیات', 'tr': 'Âyetler', 'id': 'Ayat', 'bn': 'আয়াত', 'ha': 'Ayoyi',
+    'so': 'Aayadaha', 'fa': 'آیات', 'ms': 'Ayat',
+  },
+  'st_ruku_note': {
+    'ar': 'ركوع من ركوعات المصحف', 'en': 'One ruku‘ section of the mushaf', 'am': 'የሙስሐፉ አንድ ሩኩዕ', 'fr': 'Une section (ruku‘) du mushaf', 'sw': 'Sehemu moja ya ruku‘ ya msahafu',
+    'ur': 'مصحف کا ایک رکوع', 'tr': 'Mushafın bir rükû bölümü', 'id': 'Satu ruku‘ mushaf', 'bn': 'মুসহাফের একটি রুকু', 'ha': 'Sashe ɗaya na ruku‘ na mushafi',
+    'so': 'Hal ruku‘ oo mushafka ah', 'fa': 'یک رکوع از رکوع‌های مصحف', 'ms': 'Satu ruku‘ mushaf',
+  },
+  'st_group_note': {
+    'ar': 'آيات فسّرها السعدي معًا', 'en': 'Ayat al-Sa‘di explains together', 'am': 'አስ-ሰዕዲ በአንድ ያብራራቸው አንቀጾች', 'fr': 'Versets qu’al-Sa‘dî explique ensemble', 'sw': 'Aya alizozieleza al-Sa‘di pamoja',
+    'ur': 'وہ آیات جن کی السعدی نے اکٹھے تفسیر کی', 'tr': 'es-Sa‘dî’nin birlikte tefsir ettiği âyetler', 'id': 'Ayat yang ditafsirkan as-Sa‘di bersama', 'bn': 'আস-সাদি যে আয়াতগুলো একসাথে তাফসির করেছেন', 'ha': 'Ayoyin da al-Sa‘di ya fassara tare',
+    'so': 'Aayado al-Sa‘di wada fasiray', 'fa': 'آیاتی که سعدی با هم تفسیر کرده', 'ms': 'Ayat yang ditafsir as-Sa‘di bersama',
+  },
+  'st_saadi': {
+    'ar': 'السعدي', 'en': 'al-Sa‘di', 'am': 'አስ-ሰዕዲ', 'fr': 'al-Sa‘dî', 'sw': 'al-Sa‘di',
+    'ur': 'السعدی', 'tr': 'es-Sa‘dî', 'id': 'as-Sa‘di', 'bn': 'আস-সাদি', 'ha': 'al-Sa‘di',
+    'so': 'al-Sa‘di', 'fa': 'سعدی', 'ms': 'as-Sa‘di',
+  },
+  'st_saadi_attr': {
+    'ar': 'تيسير الكريم الرحمن، لعبد الرحمن السعدي', 'en': 'Taysir al-Karim al-Rahman, by ‘Abd al-Rahman al-Sa‘di', 'am': 'ተይሲር አል-ከሪም አር-ረሕማን፣ በዐብዱራሕማን አስ-ሰዕዲ', 'fr': 'Taysîr al-Karîm al-Rahmân, de ‘Abd al-Rahmân al-Sa‘dî', 'sw': 'Taysir al-Karim al-Rahman, ya ‘Abd al-Rahman al-Sa‘di',
+    'ur': 'تیسیر الکریم الرحمن، عبد الرحمن السعدی', 'tr': 'Teysîru’l-Kerîmi’r-Rahmân, Abdurrahman es-Sa‘dî', 'id': 'Taisir al-Karim ar-Rahman, karya Abdurrahman as-Sa‘di', 'bn': 'তাইসিরুল কারিমির রহমান, আবদুর রহমান আস-সাদি', 'ha': 'Taysir al-Karim al-Rahman, na ‘Abd al-Rahman al-Sa‘di',
+    'so': 'Taysir al-Karim al-Rahman, ee ‘Abd al-Rahman al-Sa‘di', 'fa': 'تیسیر الکریم الرحمن، عبدالرحمن سعدی', 'ms': 'Taisir al-Karim ar-Rahman, oleh Abdurrahman as-Sa‘di',
+  },
+  'st_mukhtasar': {
+    'ar': 'المختصر', 'en': 'al-Mukhtasar', 'am': 'አል-ሙኽተሰር', 'fr': 'al-Mukhtasar', 'sw': 'al-Mukhtasar',
+    'ur': 'المختصر', 'tr': 'el-Muhtasar', 'id': 'al-Mukhtashar', 'bn': 'আল-মুখতাসার', 'ha': 'al-Mukhtasar',
+    'so': 'al-Mukhtasar', 'fa': 'المختصر', 'ms': 'al-Mukhtasar',
+  },
+  'st_mukhtasar_attr': {
+    'ar': 'المختصر في تفسير القرآن الكريم: لكل آية', 'en': 'al-Mukhtasar fi Tafsir al-Qur’an: ayah by ayah', 'am': 'አል-ሙኽተሰር ፊ ተፍሲር፦ ለእያንዳንዱ አንቀጽ', 'fr': 'al-Mukhtasar fî Tafsîr al-Qur’ân : verset par verset', 'sw': 'al-Mukhtasar fi Tafsir: aya kwa aya',
+    'ur': 'المختصر فی تفسیر القرآن: ہر آیت کی', 'tr': 'el-Muhtasar fî Tefsîri’l-Kur’ân: âyet âyet', 'id': 'al-Mukhtashar fi Tafsir: per ayat', 'bn': 'আল-মুখতাসার ফি তাফসির: প্রতি আয়াত', 'ha': 'al-Mukhtasar fi Tafsir: aya bayan aya',
+    'so': 'al-Mukhtasar fi Tafsir: aayad aayad', 'fa': 'المختصر فی تفسیر القرآن: آیه به آیه', 'ms': 'al-Mukhtasar fi Tafsir: ayat demi ayat',
+  },
+  'st_topic': {
+    'ar': 'موضوع', 'en': 'Topic', 'am': 'ርዕስ', 'fr': 'Thème', 'sw': 'Mada',
+    'ur': 'موضوع', 'tr': 'Konu', 'id': 'Topik', 'bn': 'বিষয়', 'ha': 'Jigo',
+    'so': 'Mawduuc', 'fa': 'موضوع', 'ms': 'Topik',
+  },
+  'st_topic_note': {
+    'ar': 'أكثر موضوعات فهرس Quranpedia تغطيةً لهذه الآيات، وليس عنوانًا من عندنا.', 'en': 'The Quranpedia index topic that covers most of these ayat, not a heading of ours.', 'am': 'እነዚህን አንቀጾች በብዛት የሚሸፍነው የQuranpedia ማውጫ ርዕስ፤ የእኛ ርዕስ አይደለም።', 'fr': 'Le thème de l’index Quranpedia qui couvre le plus ces versets, non un titre de notre part.', 'sw': 'Mada ya faharasa ya Quranpedia inayoenea aya hizi zaidi, si kichwa chetu.',
+    'ur': 'Quranpedia فہرست کا وہ موضوع جو ان آیات کا سب سے زیادہ احاطہ کرتا ہے، ہمارا عنوان نہیں۔', 'tr': 'Bu âyetleri en çok kapsayan Quranpedia dizini konusu; bizim başlığımız değil.', 'id': 'Topik indeks Quranpedia yang paling mencakup ayat-ayat ini, bukan judul buatan kami.', 'bn': 'Quranpedia সূচির যে বিষয় এই আয়াতগুলো সবচেয়ে বেশি আচ্ছাদন করে; আমাদের শিরোনাম নয়।', 'ha': 'Jigon fihirisar Quranpedia da ya fi rufe waɗannan ayoyi, ba taken mu ba.',
+    'so': 'Mawduuca tusmada Quranpedia ee ugu badan aayadahan, ma aha cinwaan aan samaynay.', 'fa': 'پرپوشش‌ترین موضوع فهرست Quranpedia برای این آیات، نه عنوانی از ما.', 'ms': 'Topik indeks Quranpedia yang paling meliputi ayat ini, bukan tajuk kami.',
+  },
+  'st_topics_here': {
+    'ar': 'موضوعات هذه الآيات', 'en': 'Topics of these ayat', 'am': 'የእነዚህ አንቀጾች ርዕሶች', 'fr': 'Thèmes de ces versets', 'sw': 'Mada za aya hizi',
+    'ur': 'ان آیات کے موضوعات', 'tr': 'Bu âyetlerin konuları', 'id': 'Topik ayat-ayat ini', 'bn': 'এই আয়াতগুলোর বিষয়', 'ha': 'Jigogin waɗannan ayoyi',
+    'so': 'Mawduucyada aayadahan', 'fa': 'موضوعات این آیات', 'ms': 'Topik ayat-ayat ini',
+  },
+  'st_about_surah': {
+    'ar': 'عن السورة', 'en': 'About the surah', 'am': 'ስለ ሱራው', 'fr': 'À propos de la sourate', 'sw': 'Kuhusu sura',
+    'ur': 'سورت کے بارے میں', 'tr': 'Sure hakkında', 'id': 'Tentang surah', 'bn': 'সূরা সম্পর্কে', 'ha': 'Game da surar',
+    'so': 'Ku saabsan suuradda', 'fa': 'دربارهٔ سوره', 'ms': 'Tentang surah',
+  },
+  'st_counts': {
+    'ar': '{a} آية · {r} ركوعًا · {g} مقطعًا عند السعدي', 'en': '{a} ayat · {r} ruku‘ · {g} sections in al-Sa‘di', 'am': '{a} አንቀጾች · {r} ሩኩዕ · {g} የአስ-ሰዕዲ ክፍሎች', 'fr': '{a} versets · {r} ruku‘ · {g} sections chez al-Sa‘dî', 'sw': 'Aya {a} · ruku‘ {r} · sehemu {g} kwa al-Sa‘di',
+    'ur': '{a} آیات · {r} رکوع · السعدی کے {g} حصے', 'tr': '{a} âyet · {r} rükû · es-Sa‘dî’de {g} bölüm', 'id': '{a} ayat · {r} ruku‘ · {g} bagian menurut as-Sa‘di', 'bn': '{a} আয়াত · {r} রুকু · আস-সাদিতে {g} অংশ', 'ha': 'Ayoyi {a} · ruku‘ {r} · sassa {g} a al-Sa‘di',
+    'so': '{a} aayadood · {r} ruku‘ · {g} qaybood al-Sa‘di', 'fa': '{a} آیه · {r} رکوع · {g} بخش نزد سعدی', 'ms': '{a} ayat · {r} ruku‘ · {g} bahagian menurut as-Sa‘di',
+  },
+  'st_study_ayah': {
+    'ar': 'ادرس هذه الآيات مفصّلةً', 'en': 'Study these ayat in depth', 'am': 'እነዚህን አንቀጾች በጥልቀት ያጥኑ', 'fr': 'Étudier ces versets en détail', 'sw': 'Soma aya hizi kwa kina',
+    'ur': 'ان آیات کا تفصیلی مطالعہ', 'tr': 'Bu âyetleri ayrıntılı incele', 'id': 'Pelajari ayat-ayat ini secara rinci', 'bn': 'এই আয়াতগুলো বিস্তারিত পড়ুন', 'ha': 'Yi nazarin waɗannan ayoyi dalla-dalla',
+    'so': 'Si faahfaahsan u baro aayadahan', 'fa': 'مطالعهٔ مفصل این آیات', 'ms': 'Kaji ayat ini secara terperinci',
+  },
+  // 2026-11-17: مقاصد السور من مصاعد النظر (surah_tree_screen.dart).
+  'st_maqsad': {
+    'ar': 'مقصود السورة', 'en': 'The surah’s purpose', 'am': 'የሱራው ዓላማ', 'fr': 'Le but de la sourate', 'sw': 'Lengo la sura',
+    'ur': 'سورت کا مقصود', 'tr': 'Surenin maksadı', 'id': 'Tujuan surah', 'bn': 'সূরার উদ্দেশ্য', 'ha': 'Manufar surar',
+    'so': 'Ujeedada suuradda', 'fa': 'مقصود سوره', 'ms': 'Tujuan surah',
+  },
+  'st_biqai': {
+    'ar': 'لبرهان الدين البقاعي (ت 885هـ)', 'en': 'by Burhan al-Din al-Biqa‘i (d. 885 AH)', 'am': 'በቡርሃኑዲን አል-ቢቃዒ (ሞ. 885 ሂ.)', 'fr': 'de Burhân al-Dîn al-Biqâ‘î (m. 885 H)', 'sw': 'ya Burhan al-Din al-Biqa‘i (af. 885 H)',
+    'ur': 'برہان الدین البقاعی (م 885ھ)', 'tr': 'Burhâneddin el-Bikâ‘î (ö. 885)', 'id': 'karya Burhanuddin al-Biqa‘i (w. 885 H)', 'bn': 'বুরহানুদ্দিন আল-বিকায়ি (মৃ. ৮৮৫ হি.)', 'ha': 'na Burhan al-Din al-Biqa‘i (r. 885 H)',
+    'so': 'ee Burhan al-Din al-Biqa‘i (d. 885 H)', 'fa': 'از برهان‌الدین بقاعی (د. ۸۸۵ ق)', 'ms': 'oleh Burhanuddin al-Biqa‘i (w. 885 H)',
+  },
+  'st_read_in_book': {
+    'ar': 'اقرأه في الكتاب', 'en': 'Read it in the book', 'am': 'በመጽሐፉ ውስጥ ያንብቡት', 'fr': 'Le lire dans le livre', 'sw': 'Isome katika kitabu',
+    'ur': 'کتاب میں پڑھیں', 'tr': 'Kitapta oku', 'id': 'Baca di dalam kitab', 'bn': 'বইয়ে পড়ুন', 'ha': 'Karanta a cikin littafin',
+    'so': 'Ka akhri kitaabka', 'fa': 'در کتاب بخوانید', 'ms': 'Baca dalam kitab',
+  },
+  // 2026-11-17: تناسب الآيات من نظم الدرر (surah_tree_screen.dart).
+  'st_munasaba': {
+    'ar': 'تناسب الآيات', 'en': 'How the ayat connect', 'am': 'የአንቀጾቹ ትስስር', 'fr': 'L’enchaînement des versets', 'sw': 'Muungano wa aya',
+    'ur': 'آیات کا باہمی ربط', 'tr': 'Ayetlerin birbirine bağlılığı', 'id': 'Keterkaitan ayat', 'bn': 'আয়াতসমূহের পারস্পরিক সম্পর্ক', 'ha': 'Dangantakar ayoyi',
+    'so': 'Isku-xirnaanta aayadaha', 'fa': 'تناسب آیات', 'ms': 'Keterkaitan ayat',
+  },
+  'st_at_ayah': {
+    'ar': 'عند الآية {n}', 'en': 'At ayah {n}', 'am': 'በአንቀጽ {n}', 'fr': 'Au verset {n}', 'sw': 'Kwenye aya {n}',
+    'ur': 'آیت {n} پر', 'tr': '{n}. ayette', 'id': 'Pada ayat {n}', 'bn': 'আয়াত {n}-এ', 'ha': 'A aya ta {n}',
+    'so': 'Aayadda {n}', 'fa': 'در آیه {n}', 'ms': 'Pada ayat {n}',
+  },
+  'st_nazm_no_opening': {
+    'ar': 'افتتاح البقاعي لهذا المقطع في الكتاب.', 'en': 'Al-Biqa‘i’s opening of this section is in the book.', 'am': 'የአል-ቢቃዒ የዚህ ክፍል መክፈቻ በመጽሐፉ ውስጥ ነው።', 'fr': 'L’ouverture de cette section par al-Biqâ‘î se trouve dans le livre.', 'sw': 'Ufunguzi wa al-Biqa‘i wa sehemu hii uko kitabuni.',
+    'ur': 'اس حصے کا بقاعی کا افتتاح کتاب میں ہے۔', 'tr': 'Bikâ‘î’nin bu bölüme girişi kitaptadır.', 'id': 'Pembuka al-Biqa‘i untuk bagian ini ada di kitab.', 'bn': 'এই অংশের আল-বিকায়ির সূচনা বইয়ে আছে।', 'ha': 'Buɗewar al-Biqa‘i ga wannan sashe tana cikin littafin.',
+    'so': 'Furitaanka al-Biqa‘i ee qaybtan wuxuu ku jiraa kitaabka.', 'fa': 'آغاز بقاعی برای این بخش در کتاب است.', 'ms': 'Pembukaan al-Biqa‘i bagi bahagian ini ada dalam kitab.',
+  },
+  // 2026-11-17: لوحة الكلمة الكاملة R8 (corpus_panels.dart / knowledge_surface.dart).
+  'wp_no_qiraat': {
+    'ar': 'لا خلاف في القراءات مسجَّل لهذه الكلمة فيما بين أيدينا من المصادر.', 'en': 'No variant reading is recorded for this word in our sources.', 'am': 'በምንጮቻችን ውስጥ ለዚህ ቃል የተመዘገበ የንባብ ልዩነት የለም።', 'fr': 'Aucune lecture divergente n’est enregistrée pour ce mot dans nos sources.', 'sw': 'Hakuna kisomo tofauti kilichorekodiwa kwa neno hili katika vyanzo vyetu.',
+    'ur': 'ہمارے مصادر میں اس لفظ کے لیے کوئی اختلافِ قراءت درج نہیں۔', 'tr': 'Kaynaklarımızda bu kelime için kayıtlı bir kıraat farkı yok.', 'id': 'Tidak ada perbedaan qiraat yang tercatat untuk kata ini dalam sumber kami.', 'bn': 'আমাদের উৎসে এই শব্দের কোনো কিরাআত-ভেদ লিপিবদ্ধ নেই।', 'ha': 'Babu bambancin karatu da aka rubuta don wannan kalma a cikin majiyoyinmu.',
+    'so': 'Ilaha kuma jirto akhris kala duwan oo loo diiwaangeliyey eraygan.', 'fa': 'در منابع ما برای این کلمه اختلاف قرائتی ثبت نشده است.', 'ms': 'Tiada perbezaan qiraat yang direkodkan bagi kata ini dalam sumber kami.',
+  },
+  'wp_corpus_meaning': {
+    'ar': 'معنى الكلمة في المدوّنة القرآنية (بالإنجليزية)', 'en': 'Word meaning in the Quranic Arabic Corpus', 'am': 'የቃሉ ትርጉም በቁርኣን ኮርፐስ (በእንግሊዝኛ)', 'fr': 'Sens du mot dans le Quranic Arabic Corpus (en anglais)', 'sw': 'Maana ya neno katika Quranic Arabic Corpus (kwa Kiingereza)',
+    'ur': 'قرآنی کارپس میں لفظ کا معنی (انگریزی میں)', 'tr': 'Quranic Arabic Corpus’taki anlamı (İngilizce)', 'id': 'Makna kata dalam Quranic Arabic Corpus (bahasa Inggris)', 'bn': 'কুরআনিক অ্যারাবিক কর্পাসে শব্দের অর্থ (ইংরেজিতে)', 'ha': 'Ma’anar kalmar a Quranic Arabic Corpus (da Turanci)',
+    'so': 'Macnaha erayga ee Quranic Arabic Corpus (Ingiriis)', 'fa': 'معنای کلمه در پیکره قرآنی (به انگلیسی)', 'ms': 'Makna kata dalam Quranic Arabic Corpus (bahasa Inggeris)',
+  },
+  'wp_root_count': {
+    'ar': 'ورد في {n} آية', 'en': 'in {n} ayat', 'am': 'በ{n} አንቀጾች', 'fr': 'dans {n} versets', 'sw': 'katika aya {n}',
+    'ur': '{n} آیات میں', 'tr': '{n} ayette', 'id': 'dalam {n} ayat', 'bn': '{n}টি আয়াতে', 'ha': 'a cikin ayoyi {n}',
+    'so': '{n} aayadood', 'fa': 'در {n} آیه', 'ms': 'dalam {n} ayat',
+  },
+  'wp_root_title': {
+    'ar': 'الجذر «{r}» في القرآن — {n} آية', 'en': 'The root «{r}» in the Quran — {n} ayat', 'am': 'ሥሩ «{r}» በቁርኣን — {n} አንቀጾች', 'fr': 'La racine «{r}» dans le Coran — {n} versets', 'sw': 'Mzizi «{r}» katika Qur’ani — aya {n}',
+    'ur': 'قرآن میں مادہ «{r}» — {n} آیات', 'tr': 'Kur’an’da «{r}» kökü — {n} ayet', 'id': 'Akar «{r}» dalam Al-Qur’an — {n} ayat', 'bn': 'কুরআনে «{r}» মূলধাতু — {n}টি আয়াত', 'ha': 'Tushen «{r}» a cikin Alƙur’ani — ayoyi {n}',
+    'so': 'Xididka «{r}» ee Quraanka — {n} aayadood', 'fa': 'ریشه «{r}» در قرآن — {n} آیه', 'ms': 'Akar «{r}» dalam al-Quran — {n} ayat',
+  },
+  // 2026-11-18: المشجَّرات T1 (tashjeer_library_screen.dart, tashjeer_screen.dart).
+  'tsj_library_title': {
+    'ar': 'المشجَّرات', 'en': 'Knowledge trees', 'am': 'የዕውቀት ዛፎች', 'fr': 'Arbres du savoir', 'sw': 'Miti ya elimu',
+    'ur': 'علمی شجرے', 'tr': 'İlim ağaçları', 'id': 'Pohon ilmu', 'bn': 'জ্ঞানের বৃক্ষ', 'ha': 'Bishiyoyin ilimi',
+    'so': 'Geedaha cilmiga', 'fa': 'درخت‌های دانش', 'ms': 'Pohon ilmu',
+  },
+  'feat_tashjeer': {
+    'ar': 'المشجَّرات', 'en': 'Knowledge trees', 'am': 'የዕውቀት ዛፎች', 'fr': 'Arbres du savoir', 'sw': 'Miti ya elimu',
+    'ur': 'علمی شجرے', 'tr': 'İlim ağaçları', 'id': 'Pohon ilmu', 'bn': 'জ্ঞানের বৃক্ষ', 'ha': 'Bishiyoyin ilimi',
+    'so': 'Geedaha cilmiga', 'fa': 'درخت‌های دانش', 'ms': 'Pohon ilmu',
+  },
+  'tsj_title': {
+    'ar': 'المشجَّر', 'en': 'Knowledge tree', 'am': 'የዕውቀት ዛፍ', 'fr': 'Arbre du savoir', 'sw': 'Mti wa elimu',
+    'ur': 'علمی شجرہ', 'tr': 'İlim ağacı', 'id': 'Pohon ilmu', 'bn': 'জ্ঞানের বৃক্ষ', 'ha': 'Bishiyar ilimi',
+    'so': 'Geedka cilmiga', 'fa': 'درخت دانش', 'ms': 'Pohon ilmu',
+  },
+  'tsj_intro': {
+    'ar': 'كل مشجَّر هنا هو تقسيم المتن نفسه: كل عقدة كلام المؤلف بحروفه مع رقم الصفحة، لا تلخيص ولا رسم مخترع.', 'en': 'Each tree is the text\'s own division: every node is the author\'s exact words with the page number — no summary, no invented chart.', 'am': 'እያንዳንዱ ዛፍ የመጽሐፉ የራሱ ክፍፍል ነው፤ እያንዳንዱ ነጥብ የደራሲው ትክክለኛ ቃል ከገጽ ቁጥሩ ጋር ነው።', 'fr': 'Chaque arbre suit la division du texte lui-même : chaque nœud reprend les mots exacts de l\'auteur avec la page — ni résumé ni schéma inventé.', 'sw': 'Kila mti ni mgawanyo wa matini yenyewe: kila nukta ni maneno halisi ya mwandishi pamoja na ukurasa — hakuna muhtasari wala mchoro wa kubuni.',
+    'ur': 'ہر شجرہ متن کی اپنی تقسیم ہے: ہر نکتہ مصنف کے اصل الفاظ صفحہ نمبر کے ساتھ — نہ خلاصہ، نہ گھڑا ہوا نقشہ۔', 'tr': 'Her ağaç metnin kendi bölümlemesidir: her düğüm yazarın sayfa numarasıyla birlikte aynen sözleridir — özet ya da uydurma şema yok.', 'id': 'Setiap pohon adalah pembagian matan itu sendiri: setiap simpul berisi kata-kata penulis apa adanya beserta nomor halamannya.', 'bn': 'প্রতিটি বৃক্ষ মূল গ্রন্থের নিজস্ব বিভাজন: প্রতিটি অংশে লেখকের হুবহু কথা ও পৃষ্ঠা নম্বর — কোনো সারাংশ বা বানানো চিত্র নয়।', 'ha': 'Kowace bishiya rabe-raben littafin ne da kansa: kowace aya kalmomin marubucin ne daidai tare da lambar shafi.',
+    'so': 'Geed kastaa waa qaybinta qoraalka laftiisa: barta kastaa waa erayada qoraaga oo sax ah iyo lambarka bogga.', 'fa': 'هر درخت تقسیم خودِ متن است: هر گره عین سخن مؤلف با شماره صفحه — نه خلاصه، نه نمودار ساختگی.', 'ms': 'Setiap pohon ialah pembahagian matan itu sendiri: setiap nod ialah kata-kata penulis sebenar berserta nombor halaman.',
+  },
+  'tsj_loading': {
+    'ar': 'جاري فتح المشجَّر…', 'en': 'Opening the tree…', 'am': 'ዛፉን በመክፈት ላይ…', 'fr': 'Ouverture de l\'arbre…', 'sw': 'Inafungua mti…',
+    'ur': 'شجرہ کھل رہا ہے…', 'tr': 'Ağaç açılıyor…', 'id': 'Membuka pohon…', 'bn': 'বৃক্ষ খোলা হচ্ছে…', 'ha': 'Ana buɗe bishiyar…',
+    'so': 'Geedka ayaa la furayaa…', 'fa': 'در حال باز کردن درخت…', 'ms': 'Membuka pohon…',
+  },
+  'tsj_load_error': {
+    'ar': 'تعذّر فتح هذا المشجَّر.', 'en': 'This tree could not be opened.', 'am': 'ይህ ዛፍ ሊከፈት አልቻለም።', 'fr': 'Impossible d\'ouvrir cet arbre.', 'sw': 'Mti huu haukuweza kufunguliwa.',
+    'ur': 'یہ شجرہ نہیں کھل سکا۔', 'tr': 'Bu ağaç açılamadı.', 'id': 'Pohon ini tidak dapat dibuka.', 'bn': 'এই বৃক্ষটি খোলা যায়নি।', 'ha': 'Ba a iya buɗe wannan bishiyar ba.',
+    'so': 'Geedkan lama furi karin.', 'fa': 'این درخت باز نشد.', 'ms': 'Pohon ini tidak dapat dibuka.',
+  },
+  'tsj_from_matn': {
+    'ar': 'من المتن', 'en': 'From the text', 'am': 'ከመጽሐፉ', 'fr': 'Du texte', 'sw': 'Kutoka kwenye matini',
+    'ur': 'متن سے', 'tr': 'Metinden', 'id': 'Dari matan', 'bn': 'মূল গ্রন্থ থেকে', 'ha': 'Daga littafin',
+    'so': 'Qoraalka laga soo xigtay', 'fa': 'از متن', 'ms': 'Daripada matan',
+  },
+  'tsj_open_branch': {
+    'ar': 'افتح هذا الفرع', 'en': 'Open this branch', 'am': 'ይህን ቅርንጫፍ ክፈት', 'fr': 'Ouvrir cette branche', 'sw': 'Fungua tawi hili',
+    'ur': 'یہ شاخ کھولیں', 'tr': 'Bu dalı aç', 'id': 'Buka cabang ini', 'bn': 'এই শাখা খুলুন', 'ha': 'Buɗe wannan reshe',
+    'so': 'Fur laantan', 'fa': 'این شاخه را باز کن', 'ms': 'Buka cabang ini',
+  },
+  'tsj_nodes': {
+    'ar': '{n} عقدة', 'en': '{n} nodes', 'am': '{n} ነጥቦች', 'fr': '{n} nœuds', 'sw': 'Nukta {n}',
+    'ur': '{n} نکات', 'tr': '{n} düğüm', 'id': '{n} simpul', 'bn': '{n}টি অংশ', 'ha': 'Aya {n}',
+    'so': '{n} bar', 'fa': '{n} گره', 'ms': '{n} nod',
+  },
+  'tsj_science_mustalah': {
+    'ar': 'مصطلح الحديث', 'en': 'Hadith terminology', 'am': 'የሐዲስ ቃላት', 'fr': 'Terminologie du hadith', 'sw': 'Istilahi za hadithi',
+    'ur': 'اصولِ حدیث', 'tr': 'Hadis usulü', 'id': 'Mustalah hadis', 'bn': 'হাদিসের পরিভাষা', 'ha': 'Ilimin kalmomin hadisi',
+    'so': 'Ereybixinta xadiiska', 'fa': 'مصطلح الحدیث', 'ms': 'Mustalah hadis',
+  },
+  'tsj_science_aqeedah': {
+    'ar': 'العقيدة', 'en': 'Creed', 'am': 'ዐቂዳ', 'fr': 'Croyance', 'sw': 'Itikadi',
+    'ur': 'عقیدہ', 'tr': 'Akide', 'id': 'Akidah', 'bn': 'আকিদা', 'ha': 'Aƙida',
+    'so': 'Caqiido', 'fa': 'عقیده', 'ms': 'Akidah',
+  },
+  'tsj_science_usul_fiqh': {
+    'ar': 'أصول الفقه', 'en': 'Principles of fiqh', 'am': 'የፊቅህ መሠረቶች', 'fr': 'Fondements du fiqh', 'sw': 'Misingi ya fiqhi',
+    'ur': 'اصولِ فقہ', 'tr': 'Fıkıh usulü', 'id': 'Ushul fikih', 'bn': 'উসুলুল ফিকহ', 'ha': 'Tushen fiƙihu',
+    'so': 'Usuul al-fiqi', 'fa': 'اصول فقه', 'ms': 'Usul fiqh',
+  },
+  'tsj_science_nahw': {
+    'ar': 'النحو', 'en': 'Arabic grammar', 'am': 'የዐረብኛ ሰዋስው', 'fr': 'Grammaire arabe', 'sw': 'Sarufi ya Kiarabu',
+    'ur': 'نحو', 'tr': 'Arapça nahiv', 'id': 'Nahwu', 'bn': 'নাহু (আরবি ব্যাকরণ)', 'ha': 'Nahawun Larabci',
+    'so': 'Naxwaha Carabiga', 'fa': 'نحو', 'ms': 'Nahu',
+  },
+  'tsj_science_jawami': {
+    'ar': 'جوامع الكلم', 'en': 'Comprehensive sayings', 'am': 'ጃዋሚዑል ከሊም', 'fr': 'Paroles concises (jawāmiʿ al-kalim)', 'sw': 'Maneno mafupi yenye maana pana',
+    'ur': 'جوامع الکلم', 'tr': 'Cevâmiu\'l-kelim', 'id': 'Jawami\'ul kalim', 'bn': 'জাওয়ামিউল কালিম', 'ha': 'Jawami\'ul kalim',
+    'so': 'Jawaamicul kalim', 'fa': 'جوامع الکلم', 'ms': 'Jawami\'ul kalim',
+  },
+  'tsj_kind_qism': {
+    'ar': 'قسمٌ ذكره', 'en': 'A division he states', 'am': 'የገለጸው ክፍል', 'fr': 'Une division qu\'il énonce', 'sw': 'Mgawanyo alioutaja',
+    'ur': 'ان کی بیان کردہ قسم', 'tr': 'Belirttiği bir kısım', 'id': 'Pembagian yang ia sebut', 'bn': 'তাঁর উল্লেখিত একটি ভাগ', 'ha': 'Rabon da ya ambata',
+    'so': 'Qayb uu sheegay', 'fa': 'قسمی که ذکر کرده', 'ms': 'Pembahagian yang disebutnya',
+  },
+  'tsj_kind_qawl': {
+    'ar': 'قولٌ منقول', 'en': 'A reported view', 'am': 'የተላለፈ አስተያየት', 'fr': 'Un avis rapporté', 'sw': 'Rai iliyonukuliwa',
+    'ur': 'منقول قول', 'tr': 'Nakledilen bir görüş', 'id': 'Pendapat yang dinukil', 'bn': 'বর্ণিত একটি মত', 'ha': 'Ra\'ayin da aka ruwaito',
+    'so': 'Aragti la soo xigtay', 'fa': 'قولی منقول', 'ms': 'Pendapat yang dinukil',
+  },
+  'tsj_kind_manzila': {
+    'ar': 'منزلته', 'en': 'Its standing', 'am': 'ደረጃው', 'fr': 'Son rang', 'sw': 'Hadhi yake',
+    'ur': 'اس کا مقام', 'tr': 'Değeri', 'id': 'Kedudukannya', 'bn': 'এর মর্যাদা', 'ha': 'Matsayinsa',
+    'so': 'Darajadiisa', 'fa': 'جایگاه آن', 'ms': 'Kedudukannya',
+  },
+  'tsj_kind_isnad': {
+    'ar': 'إسناده', 'en': 'Its chain', 'am': 'ሰንሰለቱ', 'fr': 'Sa chaîne', 'sw': 'Isnadi yake',
+    'ur': 'اس کی سند', 'tr': 'Senedi', 'id': 'Sanadnya', 'bn': 'এর সনদ', 'ha': 'Isnadinsa',
+    'so': 'Isnaadkiisa', 'fa': 'سند آن', 'ms': 'Sanadnya',
+  },
+  'tsj_from_sharh': {
+    'ar': 'من الشرح', 'en': 'From the commentary', 'am': 'ከማብራሪያው', 'fr': 'Du commentaire', 'sw': 'Kutoka kwenye sharh',
+    'ur': 'شرح سے', 'tr': 'Şerhten', 'id': 'Dari syarah', 'bn': 'ব্যাখ্যা থেকে', 'ha': 'Daga sharhin',
+    'so': 'Sharraxaadda laga soo xigtay', 'fa': 'از شرح', 'ms': 'Daripada syarah',
+  },
+  'tsj_open_hadith_tree': {
+    'ar': 'شجرة كل حديث', 'en': 'Each hadith\'s tree', 'am': 'የእያንዳንዱ ሐዲስ ዛፍ', 'fr': 'L\'arbre de chaque hadith', 'sw': 'Mti wa kila hadithi',
+    'ur': 'ہر حدیث کا شجرہ', 'tr': 'Her hadisin ağacı', 'id': 'Pohon tiap hadis', 'bn': 'প্রতিটি হাদিসের বৃক্ষ', 'ha': 'Bishiyar kowane hadisi',
+    'so': 'Geedka xadiis kasta', 'fa': 'درخت هر حدیث', 'ms': 'Pohon setiap hadis',
+  },
+  'tsj_hadith_tree': {
+    'ar': 'شجرة الحديث', 'en': 'Hadith tree', 'am': 'የሐዲሱ ዛፍ', 'fr': 'Arbre du hadith', 'sw': 'Mti wa hadithi',
+    'ur': 'حدیث کا شجرہ', 'tr': 'Hadis ağacı', 'id': 'Pohon hadis', 'bn': 'হাদিসের বৃক্ষ', 'ha': 'Bishiyar hadisi',
+    'so': 'Geedka xadiiska', 'fa': 'درخت حدیث', 'ms': 'Pohon hadis',
+  },
+  'tsj_science_fiqh': {
+    'ar': 'الفقه', 'en': 'Fiqh', 'am': 'ፊቅህ', 'fr': 'Fiqh', 'sw': 'Fiqhi',
+    'ur': 'فقہ', 'tr': 'Fıkıh', 'id': 'Fikih', 'bn': 'ফিকহ', 'ha': 'Fiƙihu',
+    'so': 'Fiqi', 'fa': 'فقه', 'ms': 'Fiqh',
+  },
+  'tsj_fiqh_subtitle': {
+    'ar': 'زاد المستقنع، بشرحه وأدلته', 'en': 'Zad al-Mustaqni\', with its commentary and evidence', 'am': 'ዛድ አል-ሙስተቅኒዕ ከማብራሪያውና ማስረጃዎቹ ጋር', 'fr': 'Zad al-Mustaqni\', avec son commentaire et ses preuves', 'sw': 'Zad al-Mustaqni\' pamoja na sharh na dalili zake',
+    'ur': 'زاد المستقنع، شرح اور دلائل کے ساتھ', 'tr': 'Zâdü\'l-Müstakni\', şerhi ve delilleriyle', 'id': 'Zad al-Mustaqni\' beserta syarah dan dalilnya', 'bn': 'যাদুল মুসতাকনি, ব্যাখ্যা ও দলিলসহ', 'ha': 'Zad al-Mustaqni\' tare da sharhi da dalilai',
+    'so': 'Zaad al-Mustaqnic oo sharraxaad iyo caddeyn leh', 'fa': 'زاد المستقنع با شرح و ادله', 'ms': 'Zad al-Mustaqni\' beserta syarah dan dalilnya',
+  },
+  // 2026-11-18: حجم الخط في قائمة المصحف (KHATM grain 7) + ترجمة أسماء الأحجام.
+  'ts_small': {
+    'ar': 'صغير', 'en': 'Small', 'am': 'ትንሽ', 'fr': 'Petit', 'sw': 'Ndogo',
+    'ur': 'چھوٹا', 'tr': 'Küçük', 'id': 'Kecil', 'bn': 'ছোট', 'ha': 'Ƙarami',
+    'so': 'Yar', 'fa': 'کوچک', 'ms': 'Kecil',
+  },
+  'ts_normal': {
+    'ar': 'عادي', 'en': 'Normal', 'am': 'መደበኛ', 'fr': 'Normal', 'sw': 'Kawaida',
+    'ur': 'عام', 'tr': 'Normal', 'id': 'Normal', 'bn': 'সাধারণ', 'ha': 'Na yau da kullum',
+    'so': 'Caadi', 'fa': 'معمولی', 'ms': 'Biasa',
+  },
+  'ts_large': {
+    'ar': 'كبير', 'en': 'Large', 'am': 'ትልቅ', 'fr': 'Grand', 'sw': 'Kubwa',
+    'ur': 'بڑا', 'tr': 'Büyük', 'id': 'Besar', 'bn': 'বড়', 'ha': 'Babba',
+    'so': 'Weyn', 'fa': 'بزرگ', 'ms': 'Besar',
+  },
+  'ts_larger': {
+    'ar': 'أكبر', 'en': 'Larger', 'am': 'በጣም ትልቅ', 'fr': 'Plus grand', 'sw': 'Kubwa zaidi',
+    'ur': 'زیادہ بڑا', 'tr': 'Daha büyük', 'id': 'Lebih besar', 'bn': 'আরও বড়', 'ha': 'Mafi girma',
+    'so': 'Ka weyn', 'fa': 'بزرگ‌تر', 'ms': 'Lebih besar',
+  },
+  'mushaf_font_size_hint': {
+    'ar': 'للتفسير والترجمة ولوحة الكلمة وكل نصوص التطبيق. صفحة المصحف تُكبَّر بإصبعين.', 'en': 'For tafsir, translations, the word panel and all app text. Pinch to enlarge the mushaf page.', 'am': 'ለተፍሲር፣ ለትርጉም፣ ለቃል ፓነል እና ለሁሉም የመተግበሪያ ጽሑፍ። የሙስሐፍ ገጹን ለማጉላት በሁለት ጣቶች ይዘርጉ።', 'fr': 'Pour le tafsir, les traductions, le panneau des mots et tout le texte de l\'application. Pincez pour agrandir la page du mushaf.', 'sw': 'Kwa tafsiri, tarjuma, paneli ya neno na maandishi yote ya programu. Bana kwa vidole viwili kukuza ukurasa wa msahafu.',
+    'ur': 'تفسیر، ترجمہ، لفظ کے پینل اور ایپ کی تمام عبارتوں کے لیے۔ مصحف کا صفحہ دو انگلیوں سے بڑا کریں۔', 'tr': 'Tefsir, meal, kelime paneli ve uygulamadaki tüm metinler için. Mushaf sayfasını iki parmakla büyütün.', 'id': 'Untuk tafsir, terjemahan, panel kata, dan semua teks aplikasi. Cubit dengan dua jari untuk memperbesar halaman mushaf.', 'bn': 'তাফসির, অনুবাদ, শব্দ প্যানেল ও অ্যাপের সব লেখার জন্য। মুসহাফের পৃষ্ঠা দুই আঙুলে বড় করুন।', 'ha': 'Don tafsiri, fassara, allon kalma da duk rubutun manhaja. Yi amfani da yatsu biyu don ƙara girman shafin Mushafi.',
+    'so': 'Tafsiirka, tarjumaadda, guddiga erayga iyo dhammaan qoraalka barnaamijka. Labo farood ku weyneey bogga Mushafka.', 'fa': 'برای تفسیر، ترجمه، پنل واژه و همه متن‌های برنامه. صفحه مصحف را با دو انگشت بزرگ کنید.', 'ms': 'Untuk tafsir, terjemahan, panel perkataan dan semua teks aplikasi. Cubit dengan dua jari untuk membesarkan halaman mushaf.',
+  },
+  // 2026-11-18: تحميل التلاوات R5c (recitation_downloads_screen.dart).
+  'rdl_title': {
+    'ar': 'تحميل التلاوات', 'en': 'Download recitations', 'am': 'ቅራኣቶችን አውርድ', 'fr': 'Télécharger les récitations', 'sw': 'Pakua visomo',
+    'ur': 'تلاوتیں ڈاؤن لوڈ کریں', 'tr': 'Tilavetleri indir', 'id': 'Unduh bacaan', 'bn': 'তিলাওয়াত ডাউনলোড', 'ha': 'Sauke karatu',
+    'so': 'Soo deji akhrisyada', 'fa': 'دانلود تلاوت‌ها', 'ms': 'Muat turun bacaan',
+  },
+  'feat_recitation_downloads': {
+    'ar': 'تحميل التلاوات', 'en': 'Download recitations', 'am': 'ቅራኣቶችን አውርድ', 'fr': 'Télécharger les récitations', 'sw': 'Pakua visomo',
+    'ur': 'تلاوتیں ڈاؤن لوڈ کریں', 'tr': 'Tilavetleri indir', 'id': 'Unduh bacaan', 'bn': 'তিলাওয়াত ডাউনলোড', 'ha': 'Sauke karatu',
+    'so': 'Soo deji akhrisyada', 'fa': 'دانلود تلاوت‌ها', 'ms': 'Muat turun bacaan',
+  },
+  'rdl_intro': {
+    'ar': 'حمّل تلاوة السور التي تختارها لتستمع إليها في المصحف دون إنترنت. تُحمَّل آيةً آية من EveryAyah، وهي الملفات نفسها التي يحفظها التطبيق حين تستمع.', 'en': 'Download the recitation of the surahs you choose to listen in the mushaf without internet. Files come ayah by ayah from EveryAyah — the same ones the app keeps when you listen.', 'am': 'የመረጧቸውን ሱራዎች ቅራኣት ያለ ኢንተርኔት በሙስሐፉ ለማዳመጥ ያውርዱ። ፋይሎቹ ከEveryAyah በአንቀጽ በአንቀጽ ይወርዳሉ — ሲያዳምጡ መተግበሪያው የሚያስቀምጣቸው ተመሳሳይ ፋይሎች ናቸው።', 'fr': 'Téléchargez la récitation des sourates choisies pour l’écouter dans le mushaf sans internet. Les fichiers viennent verset par verset d’EveryAyah — les mêmes que l’application garde quand vous écoutez.', 'sw': 'Pakua usomaji wa sura unazochagua ili usikilize katika Msahafu bila intaneti. Faili zinatoka aya kwa aya kutoka EveryAyah — zile zile ambazo programu huhifadhi unaposikiliza.',
+    'ur': 'اپنی منتخب سورتوں کی تلاوت ڈاؤن لوڈ کریں تاکہ مصحف میں بغیر انٹرنیٹ سن سکیں۔ فائلیں EveryAyah سے آیت بہ آیت آتی ہیں — وہی جو سنتے وقت ایپ محفوظ کرتی ہے۔', 'tr': 'Seçtiğin surelerin tilavetini indir, mushafta internetsiz dinle. Dosyalar EveryAyah’tan ayet ayet gelir — dinlerken uygulamanın sakladığı dosyaların aynısı.', 'id': 'Unduh bacaan surah pilihanmu untuk didengarkan di mushaf tanpa internet. Berkas diunduh ayat per ayat dari EveryAyah — sama dengan yang disimpan aplikasi saat kamu mendengarkan.', 'bn': 'পছন্দের সূরাগুলোর তিলাওয়াত ডাউনলোড করো, ইন্টারনেট ছাড়াই মুসহাফে শুনতে। ফাইলগুলো EveryAyah থেকে আয়াত-আয়াত আসে — শোনার সময় অ্যাপ যেগুলো রাখে সেগুলোই।', 'ha': 'Sauke karatun surorin da ka zaɓa don sauraro a cikin Mushaf ba tare da intanet ba. Fayilolin suna zuwa aya-aya daga EveryAyah — su ne dai manhajar ke ajiyewa idan kana sauraro.',
+    'so': 'Soo deji akhriska suuradaha aad doorato si aad ugu dhegaysato Mushafka internet la’aan. Faylashu waxay ka yimaadaan EveryAyah aayad aayad — kuwa uu barnaamijku kaydiyo marka aad dhegaysato.', 'fa': 'تلاوت سوره‌های دلخواه را دانلود کن تا در مصحف بدون اینترنت گوش دهی. فایل‌ها آیه‌به‌آیه از EveryAyah می‌آیند — همان‌هایی که برنامه هنگام گوش دادن نگه می‌دارد.', 'ms': 'Muat turun bacaan surah pilihan anda untuk didengar dalam mushaf tanpa internet. Fail dimuat turun ayat demi ayat dari EveryAyah — sama seperti yang disimpan aplikasi semasa anda mendengar.',
+  },
+  'rdl_reciter': {
+    'ar': 'القارئ', 'en': 'Reciter', 'am': 'ቃሪእ', 'fr': 'Récitateur', 'sw': 'Msomaji',
+    'ur': 'قاری', 'tr': 'Kâri', 'id': 'Qari', 'bn': 'কারী', 'ha': 'Mai karatu',
+    'so': 'Akhriste', 'fa': 'قاری', 'ms': 'Qari',
+  },
+  'rdl_from': {
+    'ar': 'من سورة', 'en': 'From surah', 'am': 'ከሱራ', 'fr': 'De la sourate', 'sw': 'Kutoka sura',
+    'ur': 'سورت سے', 'tr': 'Şu sureden', 'id': 'Dari surah', 'bn': 'সূরা থেকে', 'ha': 'Daga sura',
+    'so': 'Laga suurada', 'fa': 'از سوره', 'ms': 'Dari surah',
+  },
+  'rdl_to': {
+    'ar': 'إلى سورة', 'en': 'To surah', 'am': 'እስከ ሱራ', 'fr': 'À la sourate', 'sw': 'Hadi sura',
+    'ur': 'سورت تک', 'tr': 'Şu sureye', 'id': 'Sampai surah', 'bn': 'সূরা পর্যন্ত', 'ha': 'Zuwa sura',
+    'so': 'Ilaa suurada', 'fa': 'تا سوره', 'ms': 'Hingga surah',
+  },
+  'rdl_summary': {
+    'ar': '{n} آية في هذا النطاق · محمَّل منها {d}', 'en': '{n} ayat in this range · {d} already downloaded', 'am': 'በዚህ ክልል {n} አንቀጾች · {d} ወርደዋል', 'fr': '{n} versets dans cette plage · {d} déjà téléchargés', 'sw': 'Aya {n} katika safu hii · {d} zimeshapakuliwa',
+    'ur': 'اس حصے میں {n} آیات · {d} ڈاؤن لوڈ ہو چکیں', 'tr': 'Bu aralıkta {n} ayet · {d} indirilmiş', 'id': '{n} ayat dalam rentang ini · {d} sudah diunduh', 'bn': 'এই পরিসরে {n} আয়াত · {d}টি ডাউনলোড হয়েছে', 'ha': 'Aya {n} a wannan kewayon · an sauke {d}',
+    'so': '{n} aayadood qaybtan · {d} la soo dejiyay', 'fa': '{n} آیه در این بازه · {d} دانلود شده', 'ms': '{n} ayat dalam julat ini · {d} sudah dimuat turun',
+  },
+  'rdl_download': {
+    'ar': 'تحميل', 'en': 'Download', 'am': 'አውርድ', 'fr': 'Télécharger', 'sw': 'Pakua',
+    'ur': 'ڈاؤن لوڈ', 'tr': 'İndir', 'id': 'Unduh', 'bn': 'ডাউনলোড', 'ha': 'Sauke',
+    'so': 'Soo deji', 'fa': 'دانلود', 'ms': 'Muat turun',
+  },
+  'rdl_stop': {
+    'ar': 'إيقاف', 'en': 'Stop', 'am': 'አቁም', 'fr': 'Arrêter', 'sw': 'Simamisha',
+    'ur': 'روکیں', 'tr': 'Durdur', 'id': 'Hentikan', 'bn': 'থামাও', 'ha': 'Tsaya',
+    'so': 'Jooji', 'fa': 'توقف', 'ms': 'Hentikan',
+  },
+  'rdl_stopped': {
+    'ar': 'أُوقف التحميل — ما حُمِّل يبقى.', 'en': 'Download stopped — what was downloaded stays.', 'am': 'ማውረዱ ቆሟል — የወረደው ይቀራል።', 'fr': 'Téléchargement arrêté — ce qui a été téléchargé reste.', 'sw': 'Upakuaji umesimamishwa — kilichopakuliwa kinabaki.',
+    'ur': 'ڈاؤن لوڈ روک دیا گیا — جو ہو چکا وہ باقی ہے۔', 'tr': 'İndirme durduruldu — inenler kalır.', 'id': 'Unduhan dihentikan — yang sudah diunduh tetap ada.', 'bn': 'ডাউনলোড থেমেছে — যা নেমেছে তা থাকবে।', 'ha': 'An dakatar da saukewa — abin da aka sauke yana nan.',
+    'so': 'Soo dejintii waa la joojiyay — wixii la soo dejiyay way haraan.', 'fa': 'دانلود متوقف شد — آنچه دانلود شده می‌ماند.', 'ms': 'Muat turun dihentikan — yang sudah dimuat turun kekal.',
+  },
+  'rdl_progress': {
+    'ar': 'جارٍ التحميل: {d} من {n}', 'en': 'Downloading: {d} of {n}', 'am': 'በማውረድ ላይ፦ {d} ከ{n}', 'fr': 'Téléchargement : {d} sur {n}', 'sw': 'Inapakua: {d} kati ya {n}',
+    'ur': 'ڈاؤن لوڈ جاری: {n} میں سے {d}', 'tr': 'İndiriliyor: {d} / {n}', 'id': 'Mengunduh: {d} dari {n}', 'bn': 'ডাউনলোড হচ্ছে: {n}টির {d}টি', 'ha': 'Ana saukewa: {d} cikin {n}',
+    'so': 'Waa la soo dejinayaa: {d} ka mid ah {n}', 'fa': 'در حال دانلود: {d} از {n}', 'ms': 'Memuat turun: {d} daripada {n}',
+  },
+  'rdl_done': {
+    'ar': 'اكتمل التحميل — تستمع إليها الآن دون إنترنت.', 'en': 'Done — you can now listen without internet.', 'am': 'ተጠናቋል — አሁን ያለ ኢንተርኔት ማዳመጥ ይችላሉ።', 'fr': 'Terminé — vous pouvez écouter sans internet.', 'sw': 'Imekamilika — sasa unaweza kusikiliza bila intaneti.',
+    'ur': 'مکمل — اب بغیر انٹرنیٹ سن سکتے ہیں۔', 'tr': 'Tamamlandı — artık internetsiz dinleyebilirsin.', 'id': 'Selesai — sekarang bisa didengarkan tanpa internet.', 'bn': 'সম্পন্ন — এখন ইন্টারনেট ছাড়াই শুনতে পারো।', 'ha': 'An gama — yanzu za ka iya saurare ba tare da intanet ba.',
+    'so': 'Waa dhammaatay — hadda waad dhegaysan kartaa internet la’aan.', 'fa': 'تمام شد — اکنون بدون اینترنت گوش بده.', 'ms': 'Selesai — kini boleh didengar tanpa internet.',
+  },
+  'rdl_failed': {
+    'ar': 'تعذّر تحميل {n} آية — تحقّق من الاتصال وأعد المحاولة؛ ما حُمِّل يبقى.', 'en': '{n} ayat could not be downloaded — check the connection and try again; what was downloaded stays.', 'am': '{n} አንቀጾች ሊወርዱ አልቻሉም — ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ፤ የወረደው ይቀራል።', 'fr': '{n} versets n’ont pas pu être téléchargés — vérifiez la connexion et réessayez ; le reste est conservé.', 'sw': 'Aya {n} hazikuweza kupakuliwa — angalia muunganisho ujaribu tena; zilizopakuliwa zinabaki.',
+    'ur': '{n} آیات ڈاؤن لوڈ نہ ہو سکیں — کنکشن دیکھ کر دوبارہ کوشش کریں؛ جو ہو چکا وہ باقی ہے۔', 'tr': '{n} ayet indirilemedi — bağlantını kontrol edip yeniden dene; inenler kalır.', 'id': '{n} ayat gagal diunduh — periksa koneksi lalu coba lagi; yang sudah diunduh tetap ada.', 'bn': '{n}টি আয়াত ডাউনলোড হয়নি — সংযোগ দেখে আবার চেষ্টা করো; যা নেমেছে তা থাকবে।', 'ha': 'Ba a iya sauke aya {n} ba — duba haɗin intanet ka sake gwadawa; abin da aka sauke yana nan.',
+    'so': '{n} aayadood lama soo dejin karin — hubi xiriirka oo isku day mar kale; wixii la soo dejiyay way haraan.', 'fa': '{n} آیه دانلود نشد — اتصال را بررسی کن و دوباره تلاش کن؛ آنچه دانلود شده می‌ماند.', 'ms': '{n} ayat tidak dapat dimuat turun — semak sambungan dan cuba lagi; yang sudah dimuat turun kekal.',
+  },
+  'rdl_downloaded_title': {
+    'ar': 'المحمَّل لهذا القارئ', 'en': 'Downloaded for this reciter', 'am': 'ለዚህ ቃሪእ የወረደ', 'fr': 'Téléchargé pour ce récitateur', 'sw': 'Vilivyopakuliwa kwa msomaji huyu',
+    'ur': 'اس قاری کی ڈاؤن لوڈ شدہ', 'tr': 'Bu kâri için indirilenler', 'id': 'Terunduh untuk qari ini', 'bn': 'এই কারীর ডাউনলোড', 'ha': 'Abin da aka sauke na wannan mai karatu',
+    'so': 'Waxa loo soo dejiyay akhristahan', 'fa': 'دانلودشده برای این قاری', 'ms': 'Dimuat turun untuk qari ini',
+  },
+  'rdl_none': {
+    'ar': 'لا شيء محمَّل لهذا القارئ بعد.', 'en': 'Nothing downloaded for this reciter yet.', 'am': 'ለዚህ ቃሪእ እስካሁን የወረደ የለም።', 'fr': 'Rien de téléchargé pour ce récitateur.', 'sw': 'Bado hakuna kilichopakuliwa kwa msomaji huyu.',
+    'ur': 'اس قاری کا ابھی کچھ ڈاؤن لوڈ نہیں ہوا۔', 'tr': 'Bu kâri için henüz bir şey indirilmedi.', 'id': 'Belum ada yang diunduh untuk qari ini.', 'bn': 'এই কারীর এখনো কিছু ডাউনলোড হয়নি।', 'ha': 'Ba a sauke komai na wannan mai karatu ba tukuna.',
+    'so': 'Weli waxba looma soo dejin akhristahan.', 'fa': 'هنوز چیزی برای این قاری دانلود نشده.', 'ms': 'Belum ada yang dimuat turun untuk qari ini.',
+  },
+  'rdl_surah_row': {
+    'ar': '{d} من {n} آية · {size}', 'en': '{d} of {n} ayat · {size}', 'am': '{d} ከ{n} አንቀጾች · {size}', 'fr': '{d} sur {n} versets · {size}', 'sw': 'Aya {d} kati ya {n} · {size}',
+    'ur': '{n} میں سے {d} آیات · {size}', 'tr': '{d} / {n} ayet · {size}', 'id': '{d} dari {n} ayat · {size}', 'bn': '{n}টির {d}টি আয়াত · {size}', 'ha': 'Aya {d} cikin {n} · {size}',
+    'so': '{d} ka mid ah {n} aayadood · {size}', 'fa': '{d} از {n} آیه · {size}', 'ms': '{d} daripada {n} ayat · {size}',
+  },
+  'rdl_delete': {
+    'ar': 'حذف', 'en': 'Delete', 'am': 'ሰርዝ', 'fr': 'Supprimer', 'sw': 'Futa',
+    'ur': 'حذف کریں', 'tr': 'Sil', 'id': 'Hapus', 'bn': 'মুছো', 'ha': 'Goge',
+    'so': 'Tirtir', 'fa': 'حذف', 'ms': 'Padam',
+  },
+  'rdl_total': {
+    'ar': 'المجموع: {size}', 'en': 'Total: {size}', 'am': 'ጠቅላላ፦ {size}', 'fr': 'Total : {size}', 'sw': 'Jumla: {size}',
+    'ur': 'کل: {size}', 'tr': 'Toplam: {size}', 'id': 'Total: {size}', 'bn': 'মোট: {size}', 'ha': 'Jimilla: {size}',
+    'so': 'Wadarta: {size}', 'fa': 'مجموع: {size}', 'ms': 'Jumlah: {size}',
+  },
+  'rdl_stays_open': {
+    'ar': 'أبقِ هذه الشاشة مفتوحة حتى ينتهي التحميل.', 'en': 'Keep this screen open until the download finishes.', 'am': 'ማውረዱ እስኪጠናቀቅ ድረስ ይህን ገጽ ክፍት ያድርጉ።', 'fr': 'Gardez cet écran ouvert jusqu’à la fin du téléchargement.', 'sw': 'Acha skrini hii wazi hadi upakuaji ukamilike.',
+    'ur': 'ڈاؤن لوڈ مکمل ہونے تک یہ اسکرین کھلی رکھیں۔', 'tr': 'İndirme bitene kadar bu ekranı açık tut.', 'id': 'Biarkan layar ini terbuka sampai unduhan selesai.', 'bn': 'ডাউনলোড শেষ না হওয়া পর্যন্ত এই স্ক্রিন খোলা রাখো।', 'ha': 'Bar wannan allon a buɗe har saukewa ta ƙare.',
+    'so': 'Shaashaddan fur ilaa soo dejintu dhammaato.', 'fa': 'این صفحه را تا پایان دانلود باز نگه دار.', 'ms': 'Biarkan skrin ini terbuka sehingga muat turun selesai.',
+  },
+  // 2026-11-18: R5b mini player + reciter from the ayah menu.
+  'mushaf_listen_other_reciter': {
+    'ar': 'استمع بقارئ آخر', 'en': 'Listen with another reciter', 'am': 'በሌላ ቃሪእ ያዳምጡ', 'fr': 'Écouter avec un autre récitateur', 'sw': 'Sikiliza kwa msomaji mwingine',
+    'ur': 'کسی اور قاری سے سنیں', 'tr': 'Başka bir kâriden dinle', 'id': 'Dengarkan dengan qari lain', 'bn': 'অন্য কারীর কণ্ঠে শুনুন', 'ha': 'Saurara da wani mai karatu',
+    'so': 'Ku dhegayso akhriste kale', 'fa': 'با قاری دیگری گوش کن', 'ms': 'Dengar dengan qari lain',
+  },
+  'mushaf_audio_play_pause': {
+    'ar': 'تشغيل / إيقاف مؤقت', 'en': 'Play / pause', 'am': 'አጫውት / ለአፍታ አቁም', 'fr': 'Lecture / pause', 'sw': 'Cheza / simamisha kwa muda',
+    'ur': 'چلائیں / وقفہ', 'tr': 'Oynat / duraklat', 'id': 'Putar / jeda', 'bn': 'চালু / বিরতি', 'ha': 'Kunna / dakata',
+    'so': 'Daar / jooji', 'fa': 'پخش / مکث', 'ms': 'Main / jeda',
+  },
+  'mushaf_audio_stop': {
+    'ar': 'إيقاف التلاوة', 'en': 'Stop the recitation', 'am': 'ቅራኣቱን አቁም', 'fr': 'Arrêter la récitation', 'sw': 'Simamisha usomaji',
+    'ur': 'تلاوت بند کریں', 'tr': 'Tilaveti durdur', 'id': 'Hentikan bacaan', 'bn': 'তিলাওয়াত বন্ধ করুন', 'ha': 'Tsayar da karatun',
+    'so': 'Jooji akhriska', 'fa': 'توقف تلاوت', 'ms': 'Hentikan bacaan',
+  },
+  // 2026-11-17: أيام القراءة R7c (reading_days_screen.dart).
+  'rd_title': {
+    'ar': 'أيام القراءة', 'en': 'Reading days', 'am': 'የንባብ ቀናት', 'fr': 'Jours de lecture', 'sw': 'Siku za kusoma',
+    'ur': 'تلاوت کے دن', 'tr': 'Okuma günleri', 'id': 'Hari membaca', 'bn': 'পড়ার দিনগুলো', 'ha': 'Ranakun karatu',
+    'so': 'Maalmaha akhriska', 'fa': 'روزهای قرائت', 'ms': 'Hari membaca',
+  },
+  'feat_reading_days': {
+    'ar': 'أيام القراءة', 'en': 'Reading days', 'am': 'የንባብ ቀናት', 'fr': 'Jours de lecture', 'sw': 'Siku za kusoma',
+    'ur': 'تلاوت کے دن', 'tr': 'Okuma günleri', 'id': 'Hari membaca', 'bn': 'পড়ার দিনগুলো', 'ha': 'Ranakun karatu',
+    'so': 'Maalmaha akhriska', 'fa': 'روزهای قرائت', 'ms': 'Hari membaca',
+  },
+  'rd_days_read': {
+    'ar': 'يومًا قرأتَ فيه', 'en': 'days you read', 'am': 'ያነበቡባቸው ቀናት', 'fr': 'jours de lecture', 'sw': 'siku ulizosoma',
+    'ur': 'دن جن میں پڑھا', 'tr': 'okuduğun gün', 'id': 'hari kamu membaca', 'bn': 'যত দিন পড়েছ', 'ha': 'kwanakin da ka karanta',
+    'so': 'maalmood aad akhriday', 'fa': 'روزی که خواندی', 'ms': 'hari anda membaca',
+  },
+  'rd_pages': {
+    'ar': 'صفحة قرأتَها', 'en': 'pages read', 'am': 'የተነበቡ ገጾች', 'fr': 'pages lues', 'sw': 'kurasa ulizosoma',
+    'ur': 'صفحات پڑھے', 'tr': 'okunan sayfa', 'id': 'halaman dibaca', 'bn': 'পৃষ্ঠা পড়েছ', 'ha': 'shafukan da ka karanta',
+    'so': 'bog aad akhriday', 'fa': 'صفحه خوانده‌شده', 'ms': 'halaman dibaca',
+  },
+  'rd_current': {
+    'ar': 'أيامٌ متتالية الآن', 'en': 'days in a row now', 'am': 'አሁን ተከታታይ ቀናት', 'fr': 'jours d’affilée', 'sw': 'siku mfululizo sasa',
+    'ur': 'مسلسل دن ابھی', 'tr': 'gün üst üste', 'id': 'hari berturut-turut', 'bn': 'টানা দিন এখন', 'ha': 'kwanaki a jere yanzu',
+    'so': 'maalmood isku xiga hadda', 'fa': 'روز پیاپی اکنون', 'ms': 'hari berturut-turut',
+  },
+  'rd_longest': {
+    'ar': 'أطول سلسلة', 'en': 'longest run', 'am': 'ረጅሙ ተከታታይ', 'fr': 'plus longue série', 'sw': 'mfululizo mrefu zaidi',
+    'ur': 'سب سے لمبا سلسلہ', 'tr': 'en uzun seri', 'id': 'rangkaian terpanjang', 'bn': 'দীর্ঘতম ধারা', 'ha': 'mafi tsawon jeri',
+    'so': 'taxanaha ugu dheer', 'fa': 'طولانی‌ترین زنجیره', 'ms': 'rangkaian terpanjang',
+  },
+  'rd_empty': {
+    'ar': 'لم تُسجَّل قراءة بعد. اقرأ في المصحف، وسيظهر هنا كل يوم قرأت فيه.', 'en': 'No reading recorded yet. Read in the mushaf and every day you read will show here.', 'am': 'እስካሁን የተመዘገበ ንባብ የለም። በሙስሐፉ ያንብቡ፣ ያነበቡበት እያንዳንዱ ቀን እዚህ ይታያል።', 'fr': 'Aucune lecture enregistrée pour l’instant. Lisez dans le mushaf : chaque jour de lecture apparaîtra ici.', 'sw': 'Bado hakuna usomaji uliorekodiwa. Soma katika Msahafu na kila siku utakayosoma itaonekana hapa.',
+    'ur': 'ابھی کوئی تلاوت درج نہیں۔ مصحف میں پڑھیں، ہر دن جس میں پڑھیں گے یہاں نظر آئے گا۔', 'tr': 'Henüz kayıtlı okuma yok. Mushafta oku; okuduğun her gün burada görünecek.', 'id': 'Belum ada bacaan yang tercatat. Bacalah di mushaf, setiap hari kamu membaca akan tampil di sini.', 'bn': 'এখনো কোনো পড়া লিপিবদ্ধ হয়নি। মুসহাফে পড়ো, যে দিন পড়বে তা এখানে দেখা যাবে।', 'ha': 'Babu karatun da aka rubuta tukuna. Karanta a cikin Mushaf, kowace rana da ka karanta za ta bayyana a nan.',
+    'so': 'Weli akhris lama diiwaangelin. Ka akhri Mushafka, maalin kasta oo aad akhrido halkan ayay ka muuqan doontaa.', 'fa': 'هنوز قرائتی ثبت نشده. در مصحف بخوان؛ هر روزی که بخوانی اینجا نمایش داده می‌شود.', 'ms': 'Belum ada bacaan direkodkan. Bacalah dalam mushaf, setiap hari anda membaca akan dipaparkan di sini.',
+  },
+  'rd_fresh': {
+    'ar': 'كل يوم بداية جديدة — صفحة واحدة اليوم تكفي لتبدأ سلسلة.', 'en': 'Every day is a fresh start — one page today is enough to begin a run.', 'am': 'እያንዳንዱ ቀን አዲስ ጅምር ነው — ዛሬ አንድ ገጽ ተከታታይን ለመጀመር በቂ ነው።', 'fr': 'Chaque jour est un nouveau départ : une seule page aujourd’hui suffit pour lancer une série.', 'sw': 'Kila siku ni mwanzo mpya — ukurasa mmoja leo unatosha kuanza mfululizo.',
+    'ur': 'ہر دن نیا آغاز ہے — آج ایک صفحہ سلسلہ شروع کرنے کے لیے کافی ہے۔', 'tr': 'Her gün yeni bir başlangıç — bugün tek bir sayfa yeni bir seriye başlamaya yeter.', 'id': 'Setiap hari adalah awal baru — satu halaman hari ini cukup untuk memulai rangkaian.', 'bn': 'প্রতিটি দিন নতুন শুরু — আজ একটি পৃষ্ঠাই নতুন ধারা শুরু করতে যথেষ্ট।', 'ha': 'Kowace rana sabuwar farawa ce — shafi ɗaya a yau ya isa ka fara jeri.',
+    'so': 'Maalin kasta waa bilow cusub — hal bog maanta ayaa ku filan inaad bilowdo taxane.', 'fa': 'هر روز آغازی تازه است — امروز یک صفحه برای آغاز زنجیره کافی است.', 'ms': 'Setiap hari permulaan baharu — satu halaman hari ini cukup untuk memulakan rangkaian.',
+  },
+  'rd_how': {
+    'ar': 'تُحسب الصفحة مقروءة إذا بقيتَ عليها في المصحف 20 ثانية، وتُحسب مرة واحدة في اليوم. كل خانة يوم، ويشتدّ لونها بعدد الصفحات؛ المس الخانة لترى عددها.', 'en': 'A page counts as read when you stay on it in the mushaf for 20 seconds, once per day. Each cell is a day, darker with more pages; tap a cell to see its count.', 'am': 'በሙስሐፉ አንድ ገጽ ላይ 20 ሰከንድ ሲቆዩ ገጹ እንደተነበበ ይቆጠራል፤ በቀን አንድ ጊዜ። እያንዳንዱ ሕዋስ አንድ ቀን ነው፤ ብዙ ገጾች ሲሆኑ ይጠቁራል። ቁጥሩን ለማየት ሕዋሱን ይንኩ።', 'fr': 'Une page compte comme lue quand vous y restez 20 secondes dans le mushaf, une fois par jour. Chaque case est un jour, plus foncée avec plus de pages ; touchez-la pour voir le nombre.', 'sw': 'Ukurasa huhesabiwa umesomwa ukikaa juu yake sekunde 20 katika Msahafu, mara moja kwa siku. Kila kisanduku ni siku, hukolea zaidi kurasa zikiongezeka; kiguse kuona idadi.',
+    'ur': 'مصحف میں کسی صفحے پر 20 سیکنڈ رہنے سے وہ پڑھا ہوا شمار ہوتا ہے، دن میں ایک بار۔ ہر خانہ ایک دن ہے، صفحات زیادہ ہوں تو رنگ گہرا؛ تعداد دیکھنے کے لیے خانہ چھوئیں۔', 'tr': 'Mushafta bir sayfada 20 saniye kalınca sayfa okunmuş sayılır, günde bir kez. Her kutu bir gündür, sayfa arttıkça koyulaşır; sayıyı görmek için kutuya dokun.', 'id': 'Halaman dihitung terbaca bila kamu berada di sana 20 detik di mushaf, sekali per hari. Tiap kotak satu hari, makin gelap makin banyak halaman; ketuk untuk melihat jumlahnya.', 'bn': 'মুসহাফে কোনো পৃষ্ঠায় ২০ সেকেন্ড থাকলে তা পড়া হিসেবে গণ্য হয়, দিনে একবার। প্রতিটি ঘর একটি দিন, বেশি পৃষ্ঠায় গাঢ়; সংখ্যা দেখতে ঘরে চাপো।', 'ha': 'Ana ƙidaya shafi a matsayin wanda aka karanta idan ka zauna a kansa daƙiƙa 20 a cikin Mushaf, sau ɗaya a rana. Kowane akwati rana ce, yana duhu da yawan shafuka; taɓa shi don ganin adadi.',
+    'so': 'Bog waxaa loo tiriyaa la akhriyay marka aad 20 ilbiriqsi ku joogto Mushafka, hal mar maalintii. Sanduuq kastaa waa maalin, wuu madoobaadaa marka boggagu bataan; taabo si aad u aragto tirada.', 'fa': 'صفحه‌ای که ۲۰ ثانیه در مصحف روی آن بمانی خوانده‌شده حساب می‌شود، روزی یک بار. هر خانه یک روز است و با صفحات بیشتر پررنگ‌تر؛ برای دیدن تعداد آن را لمس کن.', 'ms': 'Halaman dikira dibaca apabila anda berada padanya 20 saat dalam mushaf, sekali sehari. Setiap petak satu hari, lebih gelap dengan lebih banyak halaman; sentuh untuk melihat bilangannya.',
+  },
+  'rd_cell': {
+    'ar': '{d}: {n} صفحة', 'en': '{d}: {n} pages', 'am': '{d}: {n} ገጾች', 'fr': '{d} : {n} pages', 'sw': '{d}: kurasa {n}',
+    'ur': '{d}: {n} صفحات', 'tr': '{d}: {n} sayfa', 'id': '{d}: {n} halaman', 'bn': '{d}: {n} পৃষ্ঠা', 'ha': '{d}: shafuka {n}',
+    'so': '{d}: {n} bog', 'fa': '{d}: {n} صفحه', 'ms': '{d}: {n} halaman',
+  },
   // 2026-11-13: القاعدة النورانية (lib/screens/qaida/).
   'feat_qaida': {
     'ar': 'القاعدة النورانية', 'en': 'Noorani Qaida', 'am': 'ኑራኒ ቃዒዳ', 'fr': 'Qaida Nourania', 'sw': 'Qaida Nuraniyya',
@@ -6485,6 +6949,35 @@ const Map<String, Map<String, String>> basicTranslations = {
   // ---- Tafsir/translation section headers (TAFSIR_UNIFIED_ARCHITECTURE, 2026-09-11)
   'ql_tafsir_section': {'ar': 'تفاسير', 'en': 'Tafsir (exegesis)', 'am': 'ተፍሲር (ማብራሪያ)', 'fr': 'Tafsir (exégèse)', 'sw': 'Tafsiri (ufafanuzi)', 'ur': 'تفاسیر (تشریح)', 'tr': 'Tefsir (yorum)', 'id': 'Tafsir (penjelasan)', 'bn': 'তাফসির (ব্যাখ্যা)', 'ha': 'Tafsiri (bayani)', 'so': 'Tafsiir (sharraxaad)', 'fa': 'تفسیر (شرح)', 'ms': 'Tafsir (penjelasan)'},
   'ql_translation_section': {'ar': 'ترجمات', 'en': 'Translations', 'am': 'ትርጉሞች', 'fr': 'Traductions', 'sw': 'Tafsiri za lugha', 'ur': 'تراجم', 'tr': 'Çeviriler', 'id': 'Terjemahan', 'bn': 'অনুবাদসমূহ', 'ha': 'Fassarori', 'so': 'Turjumaadaha', 'fa': 'ترجمه‌ها', 'ms': 'Terjemahan'},
+  // 2026-11-19: T4 ميزان الكلام (mizan_screen.dart, MIZAN_AL_KALAM_DESIGN.md).
+  'mzn_title': {'ar': 'ميزان الكلام', 'en': 'Weigh the words', 'am': 'ቃሉን መመዘን', 'fr': 'Peser la parole', 'sw': 'Pima maneno', 'ur': 'کلام کا میزان', 'tr': 'Sözü tart', 'id': 'Timbang ucapan', 'bn': 'কথা ওজন করুন', 'ha': 'Auna magana', 'so': 'Miisaanka hadalka', 'fa': 'ترازوی سخن', 'ms': 'Timbang kata-kata'},
+  'mzn_card_subtitle': {'ar': 'الصق كلامًا فيه آية أو حديث، فيُعرض كلام الأئمة بجانبه', 'en': 'Paste words that cite an ayah or hadith and see the scholars\' words beside them', 'am': 'አንቀጽ ወይም ሐዲስ የያዘ ንግግር ለጥፉ፤ የሊቃውንቱ ቃል ከጎኑ ይታያል', 'fr': 'Collez un propos citant un verset ou un hadith : les paroles des savants s\'affichent à côté', 'sw': 'Bandika maneno yenye aya au hadithi, uone maneno ya wanazuoni kando yake', 'ur': 'آیت یا حدیث والا کلام چسپاں کریں، ائمہ کا کلام ساتھ دکھایا جائے گا', 'tr': 'Ayet ya da hadis geçen bir sözü yapıştırın; âlimlerin sözleri yanında gösterilir', 'id': 'Tempel ucapan yang mengutip ayat atau hadis, lalu lihat perkataan para ulama di sampingnya', 'bn': 'আয়াত বা হাদিসযুক্ত কথা পেস্ট করুন, পাশে ইমামদের কথা দেখানো হবে', 'ha': 'Liƙa magana mai aya ko hadisi, a nuna maganar malamai a gefensa', 'so': 'Ku dheji hadal ay ku jirto aayad ama xadiis, waxaa ag dhigaya hadalka culimada', 'fa': 'سخنی را که آیه یا حدیثی در آن است بچسبانید تا سخن امامان کنارش نمایش داده شود', 'ms': 'Tampal kata-kata yang memetik ayat atau hadis, lihat kata-kata ulama di sebelahnya'},
+  'mzn_intro': {'ar': 'الصق كلامًا سمعته أو قرأته (خطبة، منشور، درس). يتعرّف التطبيق على الحديث أو الآية المستشهَد بها، ويضع كلام الأئمة بحروفه بجانبه، وأنت الذي تزن.', 'en': 'Paste words you heard or read (a sermon, a post, a lesson). The app recognises the cited hadith or ayah and places the scholars\' exact words beside it — you do the weighing.', 'am': 'የሰሙትን ወይም ያነበቡትን ንግግር ይለጥፉ። መተግበሪያው የተጠቀሰውን ሐዲስ ወይም አንቀጽ ለይቶ የሊቃውንቱን ትክክለኛ ቃል ከጎኑ ያስቀምጣል፤ መዛኙ እርስዎ ነዎት።', 'fr': 'Collez un propos entendu ou lu (sermon, publication, cours). L\'application reconnaît le hadith ou le verset cité et place à côté les mots exacts des savants — c\'est vous qui pesez.', 'sw': 'Bandika maneno uliyoyasikia au kuyasoma (hotuba, chapisho, darasa). Programu inatambua hadithi au aya iliyotajwa na kuweka maneno halisi ya wanazuoni kando yake — wewe ndiye unayepima.', 'ur': 'سنا یا پڑھا ہوا کلام چسپاں کریں (خطبہ، پوسٹ، درس)۔ ایپ حوالہ دی گئی حدیث یا آیت پہچان کر ائمہ کے اصل الفاظ ساتھ رکھتی ہے، تولنا آپ کا کام ہے۔', 'tr': 'Duyduğunuz ya da okuduğunuz bir sözü yapıştırın (hutbe, paylaşım, ders). Uygulama alıntılanan hadisi ya da ayeti tanır ve âlimlerin sözlerini aynen yanına koyar; tartan sizsiniz.', 'id': 'Tempel ucapan yang Anda dengar atau baca (khutbah, unggahan, kajian). Aplikasi mengenali hadis atau ayat yang dikutip dan menaruh kata-kata ulama apa adanya di sampingnya — Anda yang menimbang.', 'bn': 'শোনা বা পড়া কোনো কথা পেস্ট করুন (খুতবা, পোস্ট, দরস)। অ্যাপ উদ্ধৃত হাদিস বা আয়াত চিনে ইমামদের হুবহু কথা পাশে রাখে — ওজন করবেন আপনি।', 'ha': 'Liƙa maganar da ka ji ko ka karanta (huɗuba, rubutu, darasi). Manhajar tana gane hadisin ko ayar da aka kawo, ta sa maganar malamai daidai a gefensa — kai ne mai aunawa.', 'so': 'Ku dheji hadal aad maqashay ama akhriday (khudbad, qoraal, cashar). Barnaamijku wuxuu aqoonsadaa xadiiska ama aayadda la soo xigtay, wuxuuna ag dhigaa erayada culimada sidooda — adiga ayaa miisaamaya.', 'fa': 'سخنی را که شنیده یا خوانده‌اید بچسبانید (خطبه، پست، درس). برنامه حدیث یا آیهٔ استنادشده را می‌شناسد و عین سخن امامان را کنارش می‌گذارد؛ سنجش با شماست.', 'ms': 'Tampal kata-kata yang anda dengar atau baca (khutbah, hantaran, kuliah). Aplikasi mengenal pasti hadis atau ayat yang dipetik dan meletakkan kata-kata ulama yang tepat di sebelahnya — anda yang menimbang.'},
+  'mzn_hint': {'ar': 'الصق الكلام هنا', 'en': 'Paste the words here', 'am': 'ንግግሩን እዚህ ይለጥፉ', 'fr': 'Collez le propos ici', 'sw': 'Bandika maneno hapa', 'ur': 'کلام یہاں چسپاں کریں', 'tr': 'Sözü buraya yapıştırın', 'id': 'Tempel ucapannya di sini', 'bn': 'কথাটি এখানে পেস্ট করুন', 'ha': 'Liƙa maganar a nan', 'so': 'Halkan ku dheji hadalka', 'fa': 'سخن را اینجا بچسبانید', 'ms': 'Tampal kata-kata di sini'},
+  'mzn_weigh': {'ar': 'زِنْه', 'en': 'Weigh it', 'am': 'መዝነው', 'fr': 'Peser', 'sw': 'Pima', 'ur': 'تولیں', 'tr': 'Tart', 'id': 'Timbang', 'bn': 'ওজন করুন', 'ha': 'Auna', 'so': 'Miisaan', 'fa': 'بسنج', 'ms': 'Timbang'},
+  'mzn_no_verdict': {'ar': 'التطبيق لا يحكم على الكلام ولا على قائله؛ يضع كلام الأئمة بجانبه، وأنت تزن.', 'en': 'The app passes no verdict on the words or the speaker; it places the scholars\' words beside them, and you weigh.', 'am': 'መተግበሪያው በንግግሩም ሆነ በተናጋሪው ላይ አይፈርድም፤ የሊቃውንቱን ቃል ከጎኑ ያስቀምጣል፣ እርስዎ ይመዝናሉ።', 'fr': 'L\'application ne juge ni le propos ni son auteur ; elle place à côté les paroles des savants, et vous pesez.', 'sw': 'Programu haihukumu maneno wala msemaji wake; inaweka maneno ya wanazuoni kando yake, na wewe unapima.', 'ur': 'ایپ نہ کلام پر حکم لگاتی ہے نہ کہنے والے پر؛ ائمہ کا کلام ساتھ رکھتی ہے اور تولتے آپ ہیں۔', 'tr': 'Uygulama ne söz ne de söyleyen hakkında hüküm verir; âlimlerin sözlerini yanına koyar, tartan sizsiniz.', 'id': 'Aplikasi tidak menghakimi ucapan maupun pembicaranya; ia menaruh perkataan ulama di sampingnya, dan Anda yang menimbang.', 'bn': 'অ্যাপ কথা বা বক্তার ওপর কোনো রায় দেয় না; ইমামদের কথা পাশে রাখে, ওজন করেন আপনি।', 'ha': 'Manhajar ba ta yanke hukunci kan magana ko mai faɗinta; tana sa maganar malamai a gefe, kai kuma ka auna.', 'so': 'Barnaamijku xukun kuma rido hadalka iyo cidda tiri; wuxuu ag dhigaa hadalka culimada, adiguna waad miisaamaysaa.', 'fa': 'برنامه نه دربارهٔ سخن حکم می‌کند نه دربارهٔ گوینده؛ سخن امامان را کنارش می‌گذارد و شما می‌سنجید.', 'ms': 'Aplikasi tidak menghukum kata-kata mahupun penuturnya; ia meletakkan kata-kata ulama di sebelahnya, dan anda yang menimbang.'},
+  'mzn_too_long': {'ar': 'أُخذت أول 5000 حرف فقط.', 'en': 'Only the first 5,000 characters were weighed.', 'am': 'የመጀመሪያዎቹ 5000 ፊደላት ብቻ ተመዝነዋል።', 'fr': 'Seuls les 5 000 premiers caractères ont été pesés.', 'sw': 'Herufi 5,000 za kwanza pekee ndizo zilizopimwa.', 'ur': 'صرف پہلے 5000 حروف لیے گئے۔', 'tr': 'Yalnızca ilk 5.000 karakter tartıldı.', 'id': 'Hanya 5.000 karakter pertama yang ditimbang.', 'bn': 'শুধু প্রথম ৫০০০ অক্ষর নেওয়া হয়েছে।', 'ha': 'Harafi 5,000 na farko kawai aka auna.', 'so': 'Kaliya 5,000 xaraf ee ugu horreeya ayaa la miisaamay.', 'fa': 'فقط ۵۰۰۰ نویسهٔ نخست سنجیده شد.', 'ms': 'Hanya 5,000 aksara pertama ditimbang.'},
+  'mzn_cited_hadith': {'ar': 'يستشهد بالحديث {n} من الخمسين', 'en': 'Cites hadith {n} of the fifty', 'am': 'ከሃምሳዎቹ ሐዲስ {n}ን ይጠቅሳል', 'fr': 'Cite le hadith {n} des cinquante', 'sw': 'Inanukuu hadithi ya {n} kati ya hamsini', 'ur': 'پچاس میں سے حدیث {n} کا حوالہ', 'tr': 'Elli hadisten {n}. hadisi alıntılıyor', 'id': 'Mengutip hadis ke-{n} dari lima puluh', 'bn': 'পঞ্চাশটির {n} নম্বর হাদিস উদ্ধৃত করেছে', 'ha': 'Yana kawo hadisi na {n} cikin hamsin', 'so': 'Wuxuu soo xigtay xadiiska {n} ee konton', 'fa': 'به حدیث {n} از پنجاه استناد می‌کند', 'ms': 'Memetik hadis ke-{n} daripada lima puluh'},
+  'mzn_compared_with': {'ar': 'موازنة بالحديث {n}', 'en': 'Compared with hadith {n}', 'am': 'ከሐዲስ {n} ጋር ሲነጻጸር', 'fr': 'Comparé au hadith {n}', 'sw': 'Kulinganishwa na hadithi ya {n}', 'ur': 'حدیث {n} سے موازنہ', 'tr': '{n}. hadisle karşılaştırma', 'id': 'Dibandingkan dengan hadis ke-{n}', 'bn': '{n} নম্বর হাদিসের সাথে তুলনা', 'ha': 'An kwatanta da hadisi na {n}', 'so': 'Isbarbardhig xadiiska {n}', 'fa': 'سنجش با حدیث {n}', 'ms': 'Dibandingkan dengan hadis ke-{n}'},
+  'mzn_touched': {'ar': 'الفروع التي يمسّها كلامه', 'en': 'Branches the words touch', 'am': 'ንግግሩ የሚነካቸው ቅርንጫፎች', 'fr': 'Branches que touche le propos', 'sw': 'Matawi yanayoguswa na maneno', 'ur': 'وہ شاخیں جنہیں یہ کلام چھوتا ہے', 'tr': 'Sözün dokunduğu dallar', 'id': 'Cabang yang disentuh ucapan ini', 'bn': 'যে শাখাগুলো এই কথা স্পর্শ করে', 'ha': 'Rassan da maganar ta taɓa', 'so': 'Laamaha hadalku taabanayo', 'fa': 'شاخه‌هایی که این سخن به آن‌ها می‌رسد', 'ms': 'Cabang yang disentuh kata-kata ini'},
+  'mzn_shared': {'ar': 'كلمات مشتركة: {w}', 'en': 'Shared words: {w}', 'am': 'የጋራ ቃላት፦ {w}', 'fr': 'Mots communs : {w}', 'sw': 'Maneno yanayoshirikiana: {w}', 'ur': 'مشترک الفاظ: {w}', 'tr': 'Ortak kelimeler: {w}', 'id': 'Kata yang sama: {w}', 'bn': 'অভিন্ন শব্দ: {w}', 'ha': 'Kalmomin da suka yi tarayya: {w}', 'so': 'Erayada wadaagga ah: {w}', 'fa': 'واژه‌های مشترک: {w}', 'ms': 'Perkataan yang sama: {w}'},
+  'mzn_speaker_said': {'ar': 'قال المتحدث', 'en': 'The speaker said', 'am': 'ተናጋሪው እንዲህ አለ', 'fr': 'L\'orateur a dit', 'sw': 'Msemaji alisema', 'ur': 'کہنے والے نے کہا', 'tr': 'Konuşmacı dedi ki', 'id': 'Pembicara berkata', 'bn': 'বক্তা বলেছেন', 'ha': 'Mai magana ya ce', 'so': 'Hadlaha wuxuu yiri', 'fa': 'گوینده گفت', 'ms': 'Penutur berkata'},
+  'mzn_no_touch': {'ar': 'لم يشترك الكلام في ألفاظ بعينها مع فروع الشجرة. افتح الشجرة واقرأ حدود المعنى بنفسك.', 'en': 'The words share no distinctive terms with the tree\'s branches. Open the tree and read the limits of the meaning yourself.', 'am': 'ንግግሩ ከዛፉ ቅርንጫፎች ጋር የተለየ ቃል አይጋራም። ዛፉን ከፍተው የትርጉሙን ወሰን ራስዎ ያንብቡ።', 'fr': 'Le propos ne partage aucun terme distinctif avec les branches. Ouvrez l\'arbre et lisez vous-même les limites du sens.', 'sw': 'Maneno hayashirikiani na matawi kwa istilahi maalumu. Fungua mti usome mipaka ya maana mwenyewe.', 'ur': 'یہ کلام درخت کی شاخوں سے کوئی خاص لفظ مشترک نہیں رکھتا۔ درخت کھول کر معنی کی حدود خود پڑھیں۔', 'tr': 'Söz dallarla belirgin bir kelime paylaşmıyor. Ağacı açıp anlamın sınırlarını kendiniz okuyun.', 'id': 'Ucapan ini tidak berbagi istilah khusus dengan cabang-cabang pohon. Buka pohonnya dan baca sendiri batas maknanya.', 'bn': 'এই কথা বৃক্ষের শাখাগুলোর সাথে বিশেষ কোনো শব্দ ভাগ করে না। বৃক্ষ খুলে অর্থের সীমা নিজে পড়ুন।', 'ha': 'Maganar ba ta yi tarayya da rassan bishiyar a wasu kalmomi na musamman ba. Buɗe bishiyar ka karanta iyakokin ma\'ana da kanka.', 'so': 'Hadalku ma wadaago erayo gaar ah oo laamaha geedka ah. Fur geedka oo adigu akhri xadka macnaha.', 'fa': 'این سخن واژهٔ ویژه‌ای با شاخه‌های درخت ندارد. درخت را باز کنید و حدود معنا را خودتان بخوانید.', 'ms': 'Kata-kata ini tidak berkongsi istilah khusus dengan cabang pohon. Buka pohon dan baca sendiri batas maknanya.'},
+  'mzn_cited_ayah': {'ar': 'آية مستشهَد بها', 'en': 'Cited ayah', 'am': 'የተጠቀሰ አንቀጽ', 'fr': 'Verset cité', 'sw': 'Aya iliyonukuliwa', 'ur': 'حوالہ دی گئی آیت', 'tr': 'Alıntılanan ayet', 'id': 'Ayat yang dikutip', 'bn': 'উদ্ধৃত আয়াত', 'ha': 'Ayar da aka kawo', 'so': 'Aayadda la soo xigtay', 'fa': 'آیهٔ استنادشده', 'ms': 'Ayat yang dipetik'},
+  'mzn_not_in_50': {'ar': 'نُسب في هذا الكلام شيء إلى النبي ﷺ ليس من الأحاديث الخمسين التي في التطبيق، فلا نعرض حدود معناه ولا نحكم عليه.', 'en': 'Something here is attributed to the Prophet ﷺ that is not among the fifty hadiths in the app, so we show neither its limits of meaning nor any ruling on it.', 'am': 'እዚህ ለነቢዩ ﷺ የተነገረ ነገር አለ፤ በመተግበሪያው ካሉት ሃምሳ ሐዲሶች ውስጥ ስለሌለ የትርጉሙን ወሰንም ፍርድም አናሳይም።', 'fr': 'Une parole est attribuée ici au Prophète ﷺ qui ne fait pas partie des cinquante hadiths de l\'application : nous n\'en montrons ni les limites du sens ni aucun jugement.', 'sw': 'Kuna kitu hapa kinachonasibishwa kwa Mtume ﷺ ambacho si katika hadithi hamsini zilizomo kwenye programu, kwa hiyo hatuonyeshi mipaka ya maana yake wala hukumu yake.', 'ur': 'یہاں نبی ﷺ کی طرف کچھ منسوب ہے جو ایپ کی پچاس احادیث میں نہیں، اس لیے نہ اس کے معنی کی حدود دکھاتے ہیں نہ اس پر حکم لگاتے ہیں۔', 'tr': 'Burada Peygamber\'e ﷺ nispet edilen ve uygulamadaki elli hadis arasında olmayan bir söz var; anlam sınırlarını göstermiyor, hakkında hüküm de vermiyoruz.', 'id': 'Ada sesuatu di sini yang disandarkan kepada Nabi ﷺ yang bukan termasuk lima puluh hadis dalam aplikasi, jadi kami tidak menampilkan batas maknanya maupun hukum atasnya.', 'bn': 'এখানে নবী ﷺ-এর দিকে এমন কিছু সম্পৃক্ত করা হয়েছে যা অ্যাপের পঞ্চাশ হাদিসের মধ্যে নেই, তাই এর অর্থের সীমা বা এর ওপর কোনো রায় দেখাই না।', 'ha': 'Akwai abin da aka jingina wa Annabi ﷺ a nan wanda ba ya cikin hadisai hamsin na manhajar, don haka ba mu nuna iyakokin ma\'anarsa ko hukunci a kansa ba.', 'so': 'Halkan waxaa jira wax loo nisbeeyay Nabiga ﷺ oo aan ka mid ahayn kontonka xadiis ee barnaamijka, sidaas darteed ma muujinno xadka macnihiisa iyo xukun midna.', 'fa': 'در اینجا چیزی به پیامبر ﷺ نسبت داده شده که جزو پنجاه حدیث برنامه نیست؛ پس نه حدود معنایش را نشان می‌دهیم نه حکمی دربارهٔ آن.', 'ms': 'Ada sesuatu di sini yang disandarkan kepada Nabi ﷺ yang bukan antara lima puluh hadis dalam aplikasi, maka kami tidak memaparkan batas maknanya mahupun sebarang hukum ke atasnya.'},
+  'mzn_nothing': {'ar': 'لم نجد في هذا الكلام آية ولا حديثًا من الخمسين.', 'en': 'We found no ayah and none of the fifty hadiths in these words.', 'am': 'በዚህ ንግግር ውስጥ አንቀጽም ከሃምሳዎቹ ሐዲስም አላገኘንም።', 'fr': 'Nous n\'avons trouvé ni verset ni aucun des cinquante hadiths dans ce propos.', 'sw': 'Hatukupata aya wala hadithi yoyote kati ya hamsini katika maneno haya.', 'ur': 'اس کلام میں نہ کوئی آیت ملی نہ پچاس میں سے کوئی حدیث۔', 'tr': 'Bu sözde ne bir ayet ne de elli hadisten biri bulundu.', 'id': 'Kami tidak menemukan ayat maupun salah satu dari lima puluh hadis dalam ucapan ini.', 'bn': 'এই কথায় কোনো আয়াত বা পঞ্চাশ হাদিসের কোনোটি পাওয়া যায়নি।', 'ha': 'Ba mu sami aya ko ɗaya daga cikin hadisai hamsin a wannan maganar ba.', 'so': 'Kuma aanan helin aayad iyo xadiis ka mid ah kontonka hadalkan.', 'fa': 'در این سخن نه آیه‌ای یافتیم نه یکی از پنجاه حدیث.', 'ms': 'Kami tidak menemui ayat mahupun mana-mana daripada lima puluh hadis dalam kata-kata ini.'},
+  'mzn_nukhba_title': {'ar': 'قبل أن تقبل النسبة إلى النبي ﷺ', 'en': 'Before accepting an attribution to the Prophet ﷺ', 'am': 'ለነቢዩ ﷺ የተሰጠን ንግግር ከመቀበልዎ በፊት', 'fr': 'Avant d\'accepter une attribution au Prophète ﷺ', 'sw': 'Kabla ya kukubali kunasibisha kwa Mtume ﷺ', 'ur': 'نبی ﷺ کی طرف نسبت قبول کرنے سے پہلے', 'tr': 'Peygamber\'e ﷺ nispeti kabul etmeden önce', 'id': 'Sebelum menerima penyandaran kepada Nabi ﷺ', 'bn': 'নবী ﷺ-এর দিকে সম্পৃক্ততা গ্রহণের আগে', 'ha': 'Kafin ka karɓi jingina wa Annabi ﷺ', 'so': 'Ka hor intaadan aqbalin nisbaynta Nabiga ﷺ', 'fa': 'پیش از پذیرفتن نسبت به پیامبر ﷺ', 'ms': 'Sebelum menerima penyandaran kepada Nabi ﷺ'},
+  'mzn_nukhba_intro': {'ar': 'هذه شروط الصحيح كما عرّفه ابن حجر في «نخبة الفكر»: أسئلة يلزم جوابها، لا حكم. كل سؤال يفتح كلامه بحروفه.', 'en': 'These are the conditions of a sound report as Ibn Hajar defines it in «Nukhbat al-Fikar»: questions to be answered, not a verdict. Each opens his exact words.', 'am': 'እነዚህ ኢብኑ ሐጀር በ«ኑኽበቱል ፊከር» ያስቀመጣቸው የሰሒሕ ሐዲስ መስፈርቶች ናቸው፤ መመለስ ያለባቸው ጥያቄዎች እንጂ ፍርድ አይደሉም።', 'fr': 'Voici les conditions du hadith authentique selon la définition d\'Ibn Hajar dans «Nukhbat al-Fikar» : des questions à résoudre, non un verdict. Chacune ouvre ses mots exacts.', 'sw': 'Haya ni masharti ya hadithi sahihi kama alivyoyaeleza Ibn Hajar katika «Nukhbat al-Fikar»: maswali ya kujibiwa, si hukumu. Kila swali linafungua maneno yake halisi.', 'ur': 'یہ صحیح حدیث کی شرائط ہیں جیسا کہ ابن حجر نے «نخبۃ الفکر» میں تعریف کی: جواب طلب سوالات، حکم نہیں۔ ہر سوال ان کے اصل الفاظ کھولتا ہے۔', 'tr': 'Bunlar İbn Hacer\'in «Nuhbetü\'l-Fiker»de tanımladığı sahih hadisin şartlarıdır: cevaplanması gereken sorular, hüküm değil. Her soru onun sözlerini aynen açar.', 'id': 'Inilah syarat hadis sahih sebagaimana didefinisikan Ibnu Hajar dalam «Nukhbatul Fikar»: pertanyaan yang harus dijawab, bukan vonis. Setiap pertanyaan membuka kata-katanya apa adanya.', 'bn': 'এগুলো ইবনে হাজার «নুখবাতুল ফিকার»-এ যেভাবে সহিহ হাদিসের সংজ্ঞা দিয়েছেন তার শর্ত: উত্তরযোগ্য প্রশ্ন, রায় নয়। প্রতিটি প্রশ্ন তাঁর হুবহু কথা খোলে।', 'ha': 'Waɗannan sharuɗɗan ingantaccen hadisi ne kamar yadda Ibn Hajar ya fayyace a «Nukhbat al-Fikar»: tambayoyin da ake bukatar amsa, ba hukunci ba. Kowace tana buɗe kalmominsa daidai.', 'so': 'Kuwani waa shuruudaha xadiiska saxiixa ah sida Ibnu Xajar ku qeexay «Nukhbatul Fikar»: su\'aalo u baahan jawaab, ma aha xukun. Su\'aal kastaa waxay furaysaa erayadiisa sidooda.', 'fa': 'این‌ها شرایط حدیث صحیح است چنان‌که ابن حجر در «نخبة الفکر» تعریف کرده: پرسش‌هایی که باید پاسخ داد، نه حکم. هر پرسش عین سخن او را باز می‌کند.', 'ms': 'Ini syarat hadis sahih sebagaimana ditakrifkan Ibnu Hajar dalam «Nukhbatul Fikar»: soalan yang perlu dijawab, bukan hukuman. Setiap soalan membuka kata-katanya yang tepat.'},
+  'mzn_q_adala': {'ar': 'هل رواته عدول؟', 'en': 'Are its narrators upright (ʿadl)?', 'am': 'ተራኪዎቹ ቀጥተኞች (ዐድል) ናቸው?', 'fr': 'Ses rapporteurs sont-ils intègres (ʿadl) ?', 'sw': 'Je, wapokezi wake ni waadilifu?', 'ur': 'کیا اس کے راوی عادل ہیں؟', 'tr': 'Ravileri adil mi?', 'id': 'Apakah para perawinya adil?', 'bn': 'এর বর্ণনাকারীরা কি আদিল (ন্যায়পরায়ণ)?', 'ha': 'Shin masu riwayarsa adilai ne?', 'so': 'Weriyayaashiisu ma cadaalad baa?', 'fa': 'آیا راویانش عادل‌اند؟', 'ms': 'Adakah perawinya adil?'},
+  'mzn_q_dabt': {'ar': 'هل هم تامّو الضبط؟', 'en': 'Is their retention precise (ḍabṭ)?', 'am': 'ትክክለኛ አስታዋሾች (ደብጥ) ናቸው?', 'fr': 'Leur mémorisation est-elle précise (ḍabṭ) ?', 'sw': 'Je, wana uhifadhi kamili?', 'ur': 'کیا وہ ضبط میں کامل ہیں؟', 'tr': 'Zabtları tam mı?', 'id': 'Apakah hafalan mereka sempurna (dhabth)?', 'bn': 'তারা কি পূর্ণ সংরক্ষণক্ষম (দাবত)?', 'ha': 'Shin cikakkun masu riƙewa ne?', 'so': 'Xifdigoodu ma dhammaystiran yahay?', 'fa': 'آیا ضبطشان کامل است؟', 'ms': 'Adakah hafalan mereka sempurna (dhabt)?'},
+  'mzn_q_ittisal': {'ar': 'هل سنده متصل؟', 'en': 'Is its chain unbroken?', 'am': 'ሰንሰለቱ ያልተቋረጠ ነው?', 'fr': 'Sa chaîne est-elle ininterrompue ?', 'sw': 'Je, mnyororo wake umeungana?', 'ur': 'کیا اس کی سند متصل ہے؟', 'tr': 'Senedi muttasıl mı?', 'id': 'Apakah sanadnya bersambung?', 'bn': 'এর সনদ কি অবিচ্ছিন্ন?', 'ha': 'Shin isnadinsa a haɗe yake?', 'so': 'Silsiladiisu ma isku xiran tahay?', 'fa': 'آیا سندش متصل است؟', 'ms': 'Adakah sanadnya bersambung?'},
+  'mzn_q_illa': {'ar': 'هل هو سالم من علّة خفيّة؟', 'en': 'Is it free of a hidden defect (ʿilla)?', 'am': 'ከተደበቀ ጉድለት (ዒላ) ነጻ ነው?', 'fr': 'Est-il exempt de défaut caché (ʿilla) ?', 'sw': 'Je, halina kasoro iliyojificha?', 'ur': 'کیا یہ مخفی علت سے پاک ہے؟', 'tr': 'Gizli bir illetten salim mi?', 'id': 'Apakah bebas dari cacat tersembunyi (\'illah)?', 'bn': 'এটি কি গোপন ত্রুটি (ইল্লাত) থেকে মুক্ত?', 'ha': 'Shin ba shi da wata ɓoyayyiyar illa?', 'so': 'Miyuu ka nabadqabaa cillad qarsoon?', 'fa': 'آیا از علت پنهان سالم است؟', 'ms': 'Adakah bebas daripada kecacatan tersembunyi (\'illah)?'},
+  'mzn_q_shadh': {'ar': 'هل هو سالم من الشذوذ؟', 'en': 'Is it free of contradicting more reliable narrators (shudhūdh)?', 'am': 'ከላቁ ተራኪዎች ጋር ከመቃረን (ሹዙዝ) ነጻ ነው?', 'fr': 'Est-il exempt de contradiction avec plus fiable (shudhūdh) ?', 'sw': 'Je, halipingani na wapokezi wenye kuaminika zaidi?', 'ur': 'کیا یہ شذوذ سے پاک ہے؟', 'tr': 'Şaz olmaktan salim mi?', 'id': 'Apakah bebas dari syudzudz?', 'bn': 'এটি কি শুযুয (অধিক নির্ভরযোগ্যের বিরোধিতা) থেকে মুক্ত?', 'ha': 'Shin ba ya saɓa wa waɗanda suka fi aminci?', 'so': 'Miyuu ka nabadqabaa ka hor imaanshaha kuwa ka kalsooni badan?', 'fa': 'آیا از شذوذ سالم است؟', 'ms': 'Adakah bebas daripada syuzuz?'},
+  'mzn_weigh_this': {'ar': 'زِن كلامًا عن هذا الحديث', 'en': 'Weigh words about this hadith', 'am': 'ስለዚህ ሐዲስ ንግግር ይመዝኑ', 'fr': 'Peser un propos sur ce hadith', 'sw': 'Pima maneno kuhusu hadithi hii', 'ur': 'اس حدیث کے بارے میں کلام تولیں', 'tr': 'Bu hadis hakkındaki bir sözü tart', 'id': 'Timbang ucapan tentang hadis ini', 'bn': 'এই হাদিস সম্পর্কে কথা ওজন করুন', 'ha': 'Auna magana game da wannan hadisi', 'so': 'Miisaan hadal ku saabsan xadiiskan', 'fa': 'سخنی دربارهٔ این حدیث را بسنج', 'ms': 'Timbang kata-kata tentang hadis ini'},
+  'mzn_note_hint': {'ar': 'أضف ما فهمته أو ما تريد أن تسأل عنه…', 'en': 'Add what you understood, or what you want to ask about…', 'am': 'የተረዱትን ወይም ሊጠይቁት የሚፈልጉትን ይጨምሩ…', 'fr': 'Ajoutez ce que vous avez compris, ou ce que vous voulez demander…', 'sw': 'Ongeza ulichoelewa, au unachotaka kuuliza…', 'ur': 'جو سمجھا یا جو پوچھنا چاہتے ہیں، لکھیں…', 'tr': 'Anladığınızı ya da sormak istediğinizi ekleyin…', 'id': 'Tambahkan apa yang Anda pahami atau ingin tanyakan…', 'bn': 'যা বুঝেছেন বা যা জিজ্ঞেস করতে চান, যোগ করুন…', 'ha': 'Ƙara abin da ka fahimta ko abin da kake son tambaya…', 'so': 'Ku dar waxaad fahantay ama waxaad doonayso inaad weydiiso…', 'fa': 'آنچه فهمیدید یا می‌خواهید بپرسید بیفزایید…', 'ms': 'Tambah apa yang anda faham atau ingin tanya…'},
+  'mzn_saved': {'ar': 'حُفظ في دفتر الدراسة عند موضعه من «جامع العلوم والحكم».', 'en': 'Saved to your study notebook at its place in «Jāmiʿ al-ʿUlūm wa al-Ḥikam».', 'am': 'በ«ጃሚዑል ዑሉም ወል ሒከም» ቦታው ላይ ወደ ጥናት ማስታወሻዎ ተቀምጧል።', 'fr': 'Enregistré dans votre carnet d\'étude, à sa place dans «Jāmiʿ al-ʿUlūm wa al-Ḥikam».', 'sw': 'Imehifadhiwa kwenye daftari lako la masomo mahali pake katika «Jāmiʿ al-ʿUlūm wa al-Ḥikam».', 'ur': 'مطالعے کی نوٹ بک میں «جامع العلوم والحکم» کے متعلقہ مقام پر محفوظ ہو گیا۔', 'tr': 'Çalışma defterinize, «Câmiu\'l-Ulûm ve\'l-Hikem»deki yerine kaydedildi.', 'id': 'Disimpan di buku catatan belajar Anda pada tempatnya dalam «Jāmiʿ al-ʿUlūm wa al-Ḥikam».', 'bn': 'অধ্যয়ন নোটবুকে «জামিউল উলুম ওয়াল হিকাম»-এর যথাস্থানে সংরক্ষিত হয়েছে।', 'ha': 'An adana a littafin karatunka a wurinsa cikin «Jāmiʿ al-ʿUlūm wa al-Ḥikam».', 'so': 'Waxaa lagu kaydiyay buuggaaga waxbarashada meeshiisa «Jaamicul Culuum wal Xikam».', 'fa': 'در دفتر مطالعه، در جای خودش از «جامع العلوم والحکم» ذخیره شد.', 'ms': 'Disimpan dalam buku nota pengajian anda di tempatnya dalam «Jāmiʿ al-ʿUlūm wa al-Ḥikam».'},
+  'mzn_open_notebook': {'ar': 'افتح الدفتر', 'en': 'Open notebook', 'am': 'ማስታወሻውን ክፈት', 'fr': 'Ouvrir le carnet', 'sw': 'Fungua daftari', 'ur': 'نوٹ بک کھولیں', 'tr': 'Defteri aç', 'id': 'Buka catatan', 'bn': 'নোটবুক খুলুন', 'ha': 'Buɗe littafin', 'so': 'Fur buugga', 'fa': 'باز کردن دفتر', 'ms': 'Buka buku nota'},
+  'mushaf_bookmark_removed': {'ar': 'أُزيلت العلامة', 'en': 'Bookmark removed', 'am': 'ዕልባቱ ተወግዷል', 'fr': 'Marque-page retiré', 'sw': 'Alama imeondolewa', 'ur': 'نشان ہٹا دیا گیا', 'tr': 'Yer imi kaldırıldı', 'id': 'Penanda dihapus', 'bn': 'বুকমার্ক সরানো হয়েছে', 'ha': 'An cire alamar', 'so': 'Calaamadda waa la saaray', 'fa': 'نشانک حذف شد', 'ms': 'Penanda dibuang'},
 };
 
 /// Looks up [key] in the student's current language, falling back to

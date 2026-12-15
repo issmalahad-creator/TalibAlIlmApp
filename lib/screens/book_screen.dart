@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
+import '../widgets/feedback/talib_play_button.dart';
 import '../l10n/basic_translations.dart';
 import '../models/book_content.dart';
 import '../models/book_of_month.dart';
@@ -634,6 +635,7 @@ class _VoicePlayButton extends StatefulWidget {
 class _VoicePlayButtonState extends State<_VoicePlayButton> {
   final _player = AudioPlayer();
   bool _playing = false;
+  bool _loading = false;
   StreamSubscription<void>? _completeSub;
 
   @override
@@ -650,9 +652,17 @@ class _VoicePlayButtonState extends State<_VoicePlayButton> {
       if (!mounted) return;
       setState(() => _playing = false);
     } else {
-      await _player.play(UrlSource(widget.url));
-      if (!mounted) return;
-      setState(() => _playing = true);
+      // ◌ at once: streaming the note can take a moment.
+      setState(() => _loading = true);
+      try {
+        await _player.play(UrlSource(widget.url));
+        if (!mounted) return;
+        setState(() => _playing = true);
+      } catch (_) {
+        // Could not start — back to ▶ rather than a ring that never ends.
+      } finally {
+        if (mounted) setState(() => _loading = false);
+      }
     }
   }
 
@@ -665,9 +675,12 @@ class _VoicePlayButtonState extends State<_VoicePlayButton> {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      icon: Icon(_playing ? Icons.pause_circle_filled_rounded : Icons.play_circle_fill_rounded,
-          color: AppColors.primary, size: 32),
+    return TalibPlayButton(
+      state: _loading
+          ? TalibPlayState.loading
+          : _playing
+              ? TalibPlayState.playing
+              : TalibPlayState.idle,
       onPressed: _toggle,
     );
   }

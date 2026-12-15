@@ -106,6 +106,7 @@ const Set<String> kUserOwnedTables = {
   'med_courses', 'med_doses', // «علاجاتي»
   'activities', 'goals', // «الأنشطة» / «الأهداف» tabs
   'reading_progress', 'quiz_results', // book reading position + quiz scores
+  'quran_reading_days', // «أيام القراءة» (v75)
 };
 
 /// Content seeded from bundled assets, or caches. A restore re-seeds these

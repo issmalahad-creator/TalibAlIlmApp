@@ -10,8 +10,8 @@ import 'package:talib_alilm_app/db/database_helper.dart';
 /// (`v1 → onUpgrade → schemaVersion`).
 ///
 /// `lib/db/database_helper.dart` is one 2,200-LOC file with ~60 tables and a
-/// 74-step migration ladder. `onCreate` runs `_createV1..V74`; `onUpgrade`
-/// runs `_createV2..V74` plus a few data-only steps. If any migration step
+/// 75-step migration ladder. `onCreate` runs `_createV1..V75`; `onUpgrade`
+/// runs `_createV2..V75` plus a few data-only steps. If any migration step
 /// ever forgets to mirror what `onCreate` builds — or `onCreate` drifts from
 /// the ladder — this test fails, in CI, instead of a user's device hitting a
 /// missing column. Every DB-version bump must keep this green.
@@ -85,7 +85,7 @@ void main() {
   }
 
   test('schemaVersion matches the openDatabase(version:) constant', () {
-    expect(DatabaseHelper.schemaVersion, 74);
+    expect(DatabaseHelper.schemaVersion, 75);
   });
 
   test('fresh onCreate schema == v1 -> onUpgrade -> schemaVersion', () async {

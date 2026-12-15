@@ -91,14 +91,16 @@ class _CompanionCardState extends State<CompanionCard> {
                 Expanded(
                   child: FilledButton(
                     onPressed: _onStart,
-                    child: Text(basicText('companion_start_now', lang)),
+                    // one line even at large text sizes (small phone @130% overflowed 1.2px)
+                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(basicText('companion_start_now', lang), maxLines: 1)),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton(
                     onPressed: _onChat,
-                    child: Text(basicText('companion_chat_with_him', lang)),
+                    // one line even at large text sizes (small phone @130% overflowed 1.2px)
+                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(basicText('companion_chat_with_him', lang), maxLines: 1)),
                   ),
                 ),
               ],
