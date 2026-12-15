@@ -69,7 +69,7 @@ SECTIONS = [
          'refs': [h('muslim', 2199, 'من استطاع منكم أن ينفع أخاه فليفعل')],
          'text': ('من استطاع منكم', 'فليفعل')},
         {'id': 'nafth', 'kind': 'hadith', 'title': 'النفث في الرقية ومسح المريض',
-         'refs': [h('bukhari', 5735, 'كنت أنفث عليه بهن'), h('muslim', 2192, 'وأمسح بيده')],
+         'refs': [h('bukhari', 5735, 'كنت أنفث عليه بهن')],
          'text': ('كان ينفث على نفسه', 'لبركتها')},
     ]},
     {'id': 'quran', 'title': 'ruqya_sec_quran', 'items': [
@@ -256,7 +256,7 @@ SECTIONS = [
     ]},
     {'id': 'ahkam', 'title': 'ruqya_sec_ahkam', 'items': [
         {'id': 'tawakkul', 'kind': 'hadith', 'title': 'الذين لا يسترقون وعلى ربهم يتوكلون',
-         'refs': [h('bukhari', 5705, 'لا يسترقون'), h('muslim', 220, 'لا يسترقون')],
+         'refs': [h('bukhari', 5705, 'لا يسترقون'), h('muslim', 218, 'لا يسترقون')],
          'text': ('هم الذين لا يسترقون', 'يتوكلون')},
         {'id': 'tamaim', 'kind': 'hadith', 'title': 'الرقى الشركية والتمائم والتولة',
          'refs': [h('abudawud', 3883, 'والتمائم والتولة شرك')],

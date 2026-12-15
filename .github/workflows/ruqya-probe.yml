@@ -1,0 +1,20 @@
+# Prints Turath pages listed in tool/ruqya/probe_queries.txt (read the job log).
+name: ruqya-probe
+on:
+  push:
+    branches-ignore: [master]
+    paths: ['tool/ruqya/probe_queries.txt']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        with:
+          path: tool/.cache/turath
+          key: turath-${{ github.run_id }}
+          restore-keys: turath-
+      - run: python tool/ruqya/probe.py
