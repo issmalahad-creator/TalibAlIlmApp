@@ -52,12 +52,18 @@ class _RuqyaScreenState extends State<RuqyaScreen> {
               ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(_t('ruqya_load_error'), textAlign: TextAlign.center)))
               : data == null
                   ? AppLoadingView(icon: Icons.healing_outlined, message: _t('ruqya_loading'))
-                  : ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-                      children: [
-                        _IntroCard(itemCount: data.itemCount),
-                        for (final s in data.sections) _SectionBlock(section: s),
-                      ],
+                  // A wide desktop window keeps lines readable (same 920 px as the reader).
+                  : Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 920),
+                        child: ListView(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+                          children: [
+                            _IntroCard(itemCount: data.itemCount),
+                            for (final s in data.sections) _SectionBlock(section: s),
+                          ],
+                        ),
+                      ),
                     ),
         );
       },
