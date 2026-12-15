@@ -28,6 +28,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      # tool/ builders: shared helpers (tool/lib) are unit-tested offline;
+      # the ruqya asset is re-proven against Turath itself (live, on purpose).
+      - name: Python tool tests
+        run: |
+          pip install pytest
+          python -m pytest tool/tests -q
+
+      - name: Re-check ruqya citations against their sources
+        run: python tool/check_citations.py ruqya
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.44.9'
