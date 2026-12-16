@@ -83,7 +83,9 @@ AYAT = {
 
 # Sunnah name (folded) → where its hadith is proven.
 #   ('c', collection, number, anchor, grade_anchor)  hadith `number` must hold `anchor`;
-#        grade_anchor: al-Albani's grade in صحيح الجامع (outside al-Bukhari and Muslim).
+#        grade_anchor: al-Albani's grade in صحيح الجامع (outside al-Bukhari and Muslim);
+#        a tuple tries each in turn. An optional sixth item (start, end) cuts a
+#        longer passage than the «…» quotation that holds the anchor.
 #   ('jami', anchor)  the entry of «الجامع الصغير وزيادته» that holds `anchor`, with
 #        al-Albani's grade printed under it (for a hadith outside our six collections).
 # The anchor is only how the hadith is found: its text is cut from the page.
@@ -92,19 +94,19 @@ HADITH = {
     'الجواد': ('jami', 'جواد يحب الجود'),
     'الحكم': ('c', 'abudawud', 4955, 'إن الله هو الحكم', 'إن الله هو الحكم'),
     'الحيي': ('c', 'abudawud', 1488, 'حيي كريم', 'إن ربكم حيي كريم'),
-    'الرب': ('c', 'muslim', 479, 'فعظموا فيه الرب', None),
+    'الرب': ('c', 'muslim', 479, 'فعظموا فيه الرب', None, ('فأما الركوع', 'فعظموا فيه الرب')),
     'الرفيق': ('c', 'bukhari', 6927, 'إن الله رفيق يحب الرفق', None),
     'السبوح': ('c', 'muslim', 487, 'سبوح قدوس', None),
     'السيد': ('c', 'abudawud', 4806, 'السيد الله', 'السيد الله'),
     'الشافي': ('c', 'bukhari', 5675, 'اشف وأنت الشافي', None),
     'الطيب': ('c', 'muslim', 1015, 'إن الله طيب لا يقبل إلا طيبا', None),
-    'القابض': ('c', 'abudawud', 3451, 'المسعر القابض الباسط', 'إن الله هو المسعر القابض'),
-    'الباسط': ('c', 'abudawud', 3451, 'المسعر القابض الباسط', 'إن الله هو المسعر القابض'),
+    'القابض': ('c', 'abudawud', 3451, 'المسعر القابض الباسط', ('المسعر القابض الباسط', 'القابض الباسط الرازق')),
+    'الباسط': ('c', 'abudawud', 3451, 'المسعر القابض الباسط', ('المسعر القابض الباسط', 'القابض الباسط الرازق')),
     'المقدم': ('c', 'bukhari', 1120, 'أنت المقدم وأنت المؤخر', None),
     'المؤخر': ('c', 'bukhari', 1120, 'أنت المقدم وأنت المؤخر', None),
     'المحسن': ('jami', 'محسن يحب الإحسان'),
     'المعطي': ('c', 'bukhari', 3116, 'والله المعطي وأنا القاسم', None),
-    'المنان': ('c', 'abudawud', 1495, 'المنان بديع السماوات', 'المنان بديع'),
+    'المنان': ('c', 'abudawud', 1495, 'لا إله إلا أنت المنان', ('أنت المنان', 'دعا الله باسمه العظيم')),
     'الوتر': ('c', 'bukhari', 6410, 'وتر يحب الوتر', None),
 }
 
@@ -192,7 +194,7 @@ def _clean(t: str) -> str:
 def sunnah_hadith(name: str, log: list[str]) -> dict:
     """Prove the hadith for one Sunnah name (needs Turath)."""
     from build_ruqya import COLLECTIONS, SAHIHAYN  # noqa: PLC0415
-    from turath_check import find_hadith, quote_around  # noqa: PLC0415
+    from turath_check import CheckError, find_hadith, quote_around  # noqa: PLC0415
     spec = {fold(k): v for k, v in HADITH.items()}[fold(name)]
     if spec[0] == 'jami':
         got = _jami_entry(spec[1])
@@ -203,10 +205,17 @@ def sunnah_hadith(name: str, log: list[str]) -> dict:
         return {'text': _clean(entry), 'book': 'الجامع الصغير وزيادته', 'turath': 21659,
                 'page_id': got['page_id'], 'vol': str(m.get('vol', '')), 'page': m.get('page'),
                 'grade': got['grade']}
-    _, c, n, anchor, grade_anchor = spec
+    _, c, n, anchor, grade_anchor, *span_cut = spec
     book, book_name, edition = COLLECTIONS[c]
     found = find_hadith(book, n, anchor, muslim=c == 'muslim')
-    text = _clean(quote_around(found['text'], found['span']))
+    if span_cut:
+        from turath_check import extract  # noqa: PLC0415
+        try:
+            text = _clean(extract(found['text'], *span_cut[0]))
+        except CheckError:
+            text = _clean(extract(found['with_prev'], *span_cut[0]))
+    else:
+        text = _clean(quote_around(found['text'], found['span']))
     if len(text) <= len(anchor) + 2:
         raise CheckError(f'{name}: no «…» quotation around «{anchor}» in {c} {n}')
     m = found['meta']
@@ -216,7 +225,21 @@ def sunnah_hadith(name: str, log: list[str]) -> dict:
         if not grade_anchor:
             raise CheckError(f'{name}: {c} needs a grade')
         from turath_check import albani_grade  # noqa: PLC0415
-        out['grade'] = albani_grade(grade_anchor)
+        tries = grade_anchor if isinstance(grade_anchor, tuple) else (grade_anchor,)
+        misses = []
+        for ga in tries:
+            try:
+                out['grade'] = albani_grade(ga)
+                break
+            except CheckError as e:
+                if 'left out' in str(e):
+                    raise
+                misses.append(str(e))
+        else:
+            after = found['text'][found['span'][1]:found['span'][1] + 1500]
+            k = after.find('الألباني')
+            hint = f" (the page says: {after[max(0, k - 40):k + 120]!r})" if k >= 0 else ''
+            raise CheckError('; '.join(misses) + hint)
     g = out.get('grade')
     log.append(f"  ✓ {name}: {c} {n} p{found['page_id']}"
                f"{' — ' + g['grade'] + ' (صحيح الجامع ' + str(g['number']) + ')' if g else ''}: {text[:160]}")
