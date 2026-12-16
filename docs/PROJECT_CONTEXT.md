@@ -88,13 +88,11 @@ the old local branches.
   restore, medicine reminders, Ruqya…). Ruqya (60 items since #8) is in
   `master` for both the phone and Windows; neither has been opened on a real
   device yet.
-- **Missing books (TODO stage د1):** Asma al-Husna has no data at all. The
-  enumerated list of 99 names (Tirmidhi 3507) is graded weak by most hadith
-  scholars, so a sourced version needs his choice of a named scholar's list
-  drawn from the Quran and sahih hadith (e.g. Ibn Uthaymeen, al-Qawa'id
-  al-Muthla), with Turath pages. `nawawi40.json` has no clear sharh source.
-  The D2 OpenITI importer can't run from the cloud (Zenodo blocked) and the
-  BOOK_MAPS.md trees live on the PC.
+- **Missing books (TODO stage د1):** Asma al-Husna is done (#10, Ibn
+  Uthaymeen's 99 names from al-Qawa'id al-Muthla, his choice of 2026-12-16);
+  the hadith text for its 18 Sunnah names is still to add. `nawawi40.json` has
+  no clear sharh source. The D2 OpenITI importer can't run from the cloud
+  (Zenodo blocked) and the BOOK_MAPS.md trees live on the PC.
 - **Decisions:** what the Home screen's goals are; which task system stays;
   one morning notification instead of several.
 - **Desktop:** D4, D5 and W1 wait for his go-ahead (`docs/WINDOWS_DESKTOP_PLAN.md`). D3 still has: the BOOK_MAPS.md trees, a tree from the
@@ -137,6 +135,10 @@ the old local branches.
 ## 8. Session log (newest first, one entry per session that changed something)
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
+
+- 2026-12-16 · cloud · Names of Allah screen (Knowledge, phone and Windows):
+  Ibn Uthaymeen's 99 names, 81 with a proven ayah and 18 with his sources,
+  built on Actions by `asma-build` · #10 · hadith text for the Sunnah names.
 
 - 2026-12-16 · cloud · Ruqya widened to all kinds: sorcery, jinn, stings and
   rulings, 60 items proven on Turath through a new `ruqya-build` Actions
