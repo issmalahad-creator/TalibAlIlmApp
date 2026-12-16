@@ -34,6 +34,8 @@ import '../widgets/completion_goal_list_view.dart';
 import '../widgets/mushaf/mushaf_ayah_menu.dart';
 import '../widgets/mushaf/mushaf_chrome_style.dart';
 import '../widgets/mushaf/mushaf_go_to_sheet.dart';
+import '../widgets/reading_keys.dart';
+import '../services/platform/platform_capabilities.dart';
 import '../widgets/mushaf/pinch_zoom.dart';
 import '../widgets/mushaf_page_view.dart';
 import '../theme/app_theme.dart';
@@ -2413,13 +2415,25 @@ class _MushafSemanticReaderScreenState
                         ),
                       ),
                     )
-                  : PinchZoomListener(
-                      onStart: _onPinchStart,
-                      onUpdate: _onPinchUpdate,
-                      onPinchActive: _onPinchActive,
-                      child: _vertical
-                          ? _continuousView(lang)
-                          : _readerPageView(lang),
+                  // D1: ←/→ and PgDn/PgUp turn pages, Ctrl+G opens «اذهب إلى
+                  // صفحة»; the wheel turns pages in the horizontal view only
+                  // (the vertical view already scrolls with it). Inert on a phone.
+                  : ReadingKeys(
+                      onNextPage: () => _jumpToPage(_current + 1),
+                      onPreviousPage: () => _jumpToPage(_current - 1),
+                      onGoToPage: () => _promptGoToPage(lang),
+                      textSizeKeys: false,
+                      wheelTurnsPages: !_vertical,
+                      child: _desktopPageWidth(
+                        PinchZoomListener(
+                          onStart: _onPinchStart,
+                          onUpdate: _onPinchUpdate,
+                          onPinchActive: _onPinchActive,
+                          child: _vertical
+                              ? _continuousView(lang)
+                              : _readerPageView(lang),
+                        ),
+                      ),
                     ),
             ),
             if (_chromeVisible)
@@ -2787,6 +2801,21 @@ class _MushafSemanticReaderScreenState
   /// fixed-height box, so page ↔ offset is exact (jumps, the current page,
   /// the pinch anchor). Pinched in, pages widen and the list also scrolls
   /// sideways — reading carries on down the pages at that size.
+  /// A desktop window is wider than it is tall; stretched to its width the
+  /// page grows a giant surah banner and long, thin lines (D0 finding). On
+  /// desktop the page keeps a printed mushaf's proportions, centred. A phone
+  /// is unchanged.
+  static const _desktopPageAspect = 0.72; // width / height
+
+  Widget _desktopPageWidth(Widget child) {
+    if (!PlatformCapabilities.current.isDesktop) return child;
+    return LayoutBuilder(builder: (context, c) {
+      final maxW = c.maxHeight * _desktopPageAspect;
+      if (!c.maxHeight.isFinite || c.maxWidth <= maxW) return child;
+      return Center(child: SizedBox(width: maxW, child: child));
+    });
+  }
+
   Widget _continuousView(String lang) {
     const freeze = NeverScrollableScrollPhysics();
     return LayoutBuilder(

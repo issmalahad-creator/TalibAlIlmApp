@@ -56,6 +56,8 @@ LITE_STRIP = (
     Path("assets/quran/tafsir_packs"),
     # Karim's voice model — a one-time download in lite (S7, Ismail 2026-09-29).
     Path("assets/tts/packs"),
+    # Phase D2 full books (madarij, zad, bidaya: ~19.6 MB gz) — packs `book.*`.
+    Path("assets/books/packs"),
 )
 
 MB = 1024 * 1024

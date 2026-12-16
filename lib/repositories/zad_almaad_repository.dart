@@ -10,6 +10,10 @@ class ZadAlMaadChapter {
   final String text;
   final bool hasUthaymeenCommentary;
   final bool readDone;
+
+  /// Position within its volume (1-based): links the chapter to its page in
+  /// the full book (D2, `books_catalog.json` excerpt anchors; vol. 1 only).
+  final int order;
   ZadAlMaadChapter({
     required this.id,
     required this.volume,
@@ -17,6 +21,7 @@ class ZadAlMaadChapter {
     required this.text,
     required this.hasUthaymeenCommentary,
     required this.readDone,
+    this.order = 0,
   });
 }
 
@@ -28,7 +33,7 @@ class ZadAlMaadRepository {
   Future<List<ZadAlMaadChapter>> all() async {
     final db = await DatabaseHelper.instance.database;
     final rows = await db.rawQuery('''
-      SELECT c.id, c.volume, c.chapter_title, c.chapter_text, c.has_uthaymeen_commentary,
+      SELECT c.id, c.volume, c.chapter_order, c.chapter_title, c.chapter_text, c.has_uthaymeen_commentary,
              COALESCE(p.read_done, 0) AS read_done
       FROM zad_almaad_chapters c
       LEFT JOIN zad_almaad_progress p ON p.chapter_id = c.id
@@ -42,6 +47,7 @@ class ZadAlMaadRepository {
               text: r['chapter_text'] as String,
               hasUthaymeenCommentary: (r['has_uthaymeen_commentary'] as int) == 1,
               readDone: (r['read_done'] as int) == 1,
+              order: r['chapter_order'] as int? ?? 0,
             ))
         .toList();
   }

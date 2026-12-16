@@ -12,6 +12,7 @@ import '../repositories/prayer_times_repository.dart';
 import '../services/language_preference_service.dart';
 import '../services/location_service.dart';
 import '../services/magnetic_declination.dart';
+import '../services/platform/platform_capabilities.dart';
 import '../services/solar_position.dart';
 import '../theme/app_theme.dart';
 import 'qibla_ar_view.dart';
@@ -61,7 +62,9 @@ class _QiblaScreenState extends State<QiblaScreen> {
   double? _heading;
   double? _headingAccuracy;
   double? _fusedHeading;
-  _QiblaMethod _method = _QiblaMethod.compass;
+  /// Desktop (D0) has no compass and no camera: open on the map, which
+  /// shows the bearing from the city with no sensor at all.
+  _QiblaMethod _method = PlatformCapabilities.current.hasCompass ? _QiblaMethod.compass : _QiblaMethod.map;
 
   /// The heading actually used for every bearing calculation on this screen
   /// — Ismail's 2026-08-16 "قوّي البوصلة للأجهزة القديمة" request. Prefers
@@ -105,6 +108,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
   void initState() {
     super.initState();
     _load();
+    if (!PlatformCapabilities.current.hasCompass) return;
     _compassSub = FlutterCompass.events?.listen((event) {
       if (!mounted) return;
       setState(() {
@@ -117,6 +121,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
   }
 
   void _initFusedHeading() {
+    if (!PlatformCapabilities.current.hasRotationSensor) return;
     try {
       RotationSensor.samplingPeriod = SensorInterval.gameInterval;
       _fusedSub = RotationSensor.orientationStream.listen(
@@ -297,10 +302,16 @@ class _MethodTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final caps = PlatformCapabilities.current;
+    final tabs = _tabs.where((t) => switch (t.$1) {
+          _QiblaMethod.compass => caps.hasCompass,
+          _QiblaMethod.ar => caps.hasCamera && caps.hasCompass,
+          _ => true,
+        });
     return Container(
       color: AppColors.primaryDark,
       child: Row(
-        children: _tabs.map((t) {
+        children: tabs.map((t) {
           final (method, labelKey, icon) = t;
           final label = basicText(labelKey, lang);
           final selected = method == current;

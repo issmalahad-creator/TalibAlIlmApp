@@ -6,6 +6,8 @@ import '../repositories/audio_library_repository.dart';
 import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
 import 'audio_player_screen.dart';
+import '../services/platform/platform_capabilities.dart';
+import '../utils/open_link.dart';
 import '../widgets/loading_view.dart';
 
 /// "كتب صوتية من اليوتيوب" (Phase 13, Ismail's request 2026-08-16) —
@@ -111,6 +113,16 @@ class _AudioLibraryScreenState extends State<AudioLibraryScreen> {
     _load();
   }
 
+  /// The embedded player needs a mobile webview. On desktop (D0) the
+  /// series opens in the browser instead (docs/WINDOWS_DESKTOP_PLAN.md).
+  void _openSeries(BuildContext context, AudioPlayerScreen screen) {
+    if (PlatformCapabilities.current.hasEmbeddedYoutube) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+    } else {
+      openLink(context, screen.youtubeUrl);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<String>(
@@ -137,10 +149,9 @@ class _AudioLibraryScreenState extends State<AudioLibraryScreen> {
                       subtitleAr: '${s.authorAr}  –  ${s.categoryAr}',
                       videoId: s.firstVideoId,
                       descriptionAr: s.descriptionAr,
-                      onTap: () => Navigator.push(
+                      onTap: () => _openSeries(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) => AudioPlayerScreen(
+                        AudioPlayerScreen(
                             seriesId: s.id,
                             titleAr: s.titleAr,
                             authorAr: s.authorAr,
@@ -148,7 +159,6 @@ class _AudioLibraryScreenState extends State<AudioLibraryScreen> {
                             videoId: s.firstVideoId,
                             youtubeUrl: s.youtubePlaylistUrl,
                           ),
-                        ),
                       ),
                     )),
                 if (_custom.isNotEmpty) ...[
@@ -160,10 +170,9 @@ class _AudioLibraryScreenState extends State<AudioLibraryScreen> {
                         subtitleAr: c.playlistId != null ? basicText('playlist_subtitle_label', lang) : basicText('single_video_subtitle_label', lang),
                         descriptionAr: null,
                         videoId: c.videoId,
-                        onTap: () => Navigator.push(
+                        onTap: () => _openSeries(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => AudioPlayerScreen(
+                          AudioPlayerScreen(
                               seriesId: 'custom_${c.id}',
                               titleAr: c.titleAr,
                               playlistId: c.playlistId,
@@ -172,7 +181,6 @@ class _AudioLibraryScreenState extends State<AudioLibraryScreen> {
                                   ? 'https://www.youtube.com/playlist?list=${c.playlistId}'
                                   : 'https://www.youtube.com/watch?v=${c.videoId}',
                             ),
-                          ),
                         ),
                         onDelete: () => _deleteCustomSeries(c),
                       )),

@@ -70,6 +70,9 @@ CORPUS = {
                {"ar": "فتاوى العلماء المرتبطة بالآيات", "en": "Scholars’ fatwas linked to verses"}),
 }
 
+BOOK_EN = {"madarij": "Madarij al-Salikin (Ibn al-Qayyim)", "zad": "Zad al-Ma'ad (Ibn al-Qayyim)",
+           "bidaya": "Al-Bidaya wa al-Nihaya (Ibn Kathir)"}
+
 # Tafsir editions that stay bundled in every build (the essentials).
 CORE_TAFSIR = {"muyassar", "saadi", "almukhtasar"}
 
@@ -117,6 +120,15 @@ def candidates() -> list[dict]:
                 "title": {"ar": "التشكيل الآلي للقراءة الصوتية", "en": "Diacritization for the reading voice"},
                 "summary": {"ar": "يضع الحركات على نص الكتاب قبل أن يقرأه الصوت، فيقرأ أصحّ (ترخيص MIT)",
                             "en": "Adds vowel marks to book text before the voice reads it, so it reads correctly (MIT licence)"}})
+    # Phase D2 full books (tool/build_book_packs.py): gzipped SQLite + FTS5,
+    # text only (no editors' footnotes), from al-Maktaba al-Shamela's export.
+    catalog = json.loads((ROOT / "assets/books/books_catalog.json").read_text(encoding="utf-8"))
+    for b in catalog["books"]:
+        out.append({"id": b["pack"], "kind": "book", "src": ROOT / b["asset"], "ext": "sqlite.gz",
+                    "installer": "book_pack",
+                    "title": {"ar": b["title"], "en": BOOK_EN.get(b["key"], b["title"])},
+                    "summary": {"ar": f"{b['author']} — الكتاب كاملًا ({b['volumes']} مجلدات) للقراءة والبحث بلا إنترنت",
+                                "en": f"The full book ({b['volumes']} volumes), to read and search offline"}})
     titles = tafsir_titles()
     for path, key, lang in tafsir_editions():
         if key in CORE_TAFSIR:

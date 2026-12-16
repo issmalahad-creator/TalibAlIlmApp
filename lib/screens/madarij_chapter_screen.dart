@@ -5,6 +5,7 @@ import '../services/language_preference_service.dart';
 
 import '../repositories/madarij_repository.dart';
 import '../theme/app_theme.dart';
+import '../widgets/books/full_book_link.dart';
 
 /// This screen's strings — `basicText` in the current app language.
 String _t(String key) => basicText(key, LanguagePreferenceService.currentLanguage);
@@ -43,6 +44,7 @@ class _MadarijChapterScreenState extends State<MadarijChapterScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(s.text, textAlign: TextAlign.right, style: const TextStyle(fontSize: 15, height: 1.9)),
+          FullBookLink(bookKey: 'madarij', sectionOrder: s.order),
           const SizedBox(height: 20),
           if (!_readDone)
             FilledButton.icon(onPressed: _markRead, icon: const Icon(Icons.check), label: Text(_t('x_read_it')))

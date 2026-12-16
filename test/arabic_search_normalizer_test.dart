@@ -1,0 +1,32 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:talib_alilm_app/services/books/arabic_search_normalizer.dart';
+
+/// D2: the Dart normalizer must equal tool/build_book_packs.py's
+/// search_normalize(), which built the packs' FTS5 index.
+void main() {
+  test('matches the Python builder on its fixture', () {
+    final cases = jsonDecode(File('test/fixtures/arabic_normalize_cases.json').readAsStringSync()) as List;
+    expect(cases, isNotEmpty);
+    for (final c in cases) {
+      expect(arabicSearchNormalize(c['in'] as String), c['out'], reason: c['in'] as String);
+    }
+  });
+
+  test('unifies alef, yaa, taa marbuta, hamza seats; drops tashkeel and tatweel', () {
+    expect(arabicSearchNormalize('إِيَّاكَ'), 'اياك');
+    expect(arabicSearchNormalize('هُدًى'), 'هدي');
+    expect(arabicSearchNormalize('التـــوبة'), 'التوبه');
+    expect(arabicSearchNormalize('مسؤول ومسئول'), 'مسوول ومسيول');
+  });
+
+  test('findNormalized maps a match back to the raw text', () {
+    const raw = 'قَالَ: «التَّوْبَةُ النَّصُوحُ» هِيَ';
+    final at = findNormalized(raw, 'التوبه النصوح');
+    expect(at, isNotNull);
+    expect(raw.substring(at!.$1, at.$2), 'التَّوْبَةُ النَّصُوحُ');
+    expect(findNormalized(raw, 'غائب'), isNull);
+  });
+}

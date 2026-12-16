@@ -27,7 +27,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   int _used = 0;
   bool _loading = true;
 
-  static const _groups = ['tafsir', 'translation', 'corpus', 'voice'];
+  static const _groups = ['tafsir', 'translation', 'corpus', 'book', 'voice'];
 
   @override
   void initState() {
