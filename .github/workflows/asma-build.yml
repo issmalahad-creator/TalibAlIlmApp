@@ -1,0 +1,63 @@
+# Rebuilds assets/asma/asma_husna.json on GitHub, where turath.io can be reached
+# (cloud sessions cannot reach it). Runs when the asma builder changes on a
+# branch other than master: every name is proven against its source; if all
+# pass and the asset differs, the new asset is committed back to the branch.
+# If any name fails, nothing is committed and the failures show as an error
+# annotation on this run (readable through the checks API).
+name: asma-build
+
+on:
+  push:
+    branches-ignore: [master]
+    paths:
+      - 'tool/asma/**'
+      - 'tool/lib/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: asma-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Turath pages are cached between runs (a rebuild only fetches new pages).
+      - uses: actions/cache@v4
+        with:
+          path: tool/.cache/turath
+          key: turath-${{ github.run_id }}
+          restore-keys: turath-
+
+      - name: Build and prove every name
+        run: |
+          set -o pipefail
+          python tool/asma/build_asma.py 2>&1 | tee build.log || {
+            msg=$(grep -E '✗|could not' build.log | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=asma names not proven::${msg}"
+            exit 1
+          }
+          echo "::notice title=asma built::$(tail -1 build.log)"
+
+      - name: Commit the asset if it changed
+        run: |
+          if [ -z "$(git status --porcelain -- assets/asma)" ]; then
+            echo "asset unchanged"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          mkdir -p assets/asma && git add assets/asma/asma_husna.json
+          git commit -m "asma: rebuild asset from tool/asma/build_asma.py (Actions)"
+          git push

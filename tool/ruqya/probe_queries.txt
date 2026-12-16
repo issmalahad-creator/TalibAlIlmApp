@@ -1,5 +1,1 @@
-# Asma al-Husna: Ibn Uthaymeen's list in al-Qawa'id al-Muthla (Turath 8874).
-pagefn 8874 18
-pagefn 8874 19
-pagefn 8874 20
-pagefn 8874 21
+# Probe queries: one per line (see probe.py). Empty now.
