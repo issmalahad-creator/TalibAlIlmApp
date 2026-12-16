@@ -17,9 +17,16 @@ class FiqhMasala {
     this.sharh,
     this.ayat = const [],
     this.hadith = const [],
+    this.page,
+    this.rawdPage,
   });
   final String id;
   final String text;
+
+  /// D3: the Turath page id where this ruling starts in Zad al-Mustaqni',
+  /// and where al-Rawd explains it — so it opens both side by side.
+  final int? page;
+  final int? rawdPage;
 
   /// The matn's own ruling words found in this line (يُكره، يُسنّ، يجب…),
   /// shown as highlights — never a ruling the matn didn't state.
@@ -42,6 +49,8 @@ class FiqhMasala {
         sharh: j['sharh'] as String?,
         ayat: [for (final a in (j['ayat'] as List? ?? const [])) ((a as List)[0] as int, a[1] as int)],
         hadith: [for (final h in (j['hadith'] as List? ?? const [])) BulughHadith.fromJson(h as Map<String, dynamic>)],
+        page: (j['page'] as num?)?.toInt(),
+        rawdPage: (j['rawd_page'] as num?)?.toInt(),
       );
 }
 
@@ -93,11 +102,15 @@ class FiqhChapter {
     required this.evidenceChapter,
     this.ayat = const [],
     this.more = const [],
+    this.zadPage,
   });
 
   final String id;
   final String title;
   final List<FiqhMasala> masail;
+
+  /// D3: the Turath page id where this chapter starts in Zad al-Mustaqni'.
+  final int? zadPage;
 
   /// The opening of al-Rawd's explanation of this chapter (public domain);
   /// the full text opens in the Turath reader at [sharhPage].
@@ -134,6 +147,7 @@ class FiqhTree {
 
   List<BulughHadith> evidenceFor(FiqhChapter c) => hadithByChapter[c.evidenceChapter] ?? const [];
   int get turathRawdId => (sources['rawd']?['turath_id'] as num).toInt();
+  int get turathZadId => (sources['zad']?['turath_id'] as num).toInt();
 
   static const zadTaharah = 'assets/knowledge_trees/zad_taharah.json';
   static const indexAsset = 'assets/knowledge_trees/index.json';
@@ -180,6 +194,7 @@ class FiqhTree {
               evidenceChapter: (c['evidence'] as Map)['chapter'] as String,
               ayat: [for (final a in (c['ayat'] as List? ?? const [])) ((a as List)[0] as int, a[1] as int)],
               more: [for (final m in (c['more'] as List? ?? const [])) FiqhCommentaryLink.fromJson(m as Map<String, dynamic>)],
+              zadPage: (c['zad_page'] as num?)?.toInt(),
             ),
         ],
       );

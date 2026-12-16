@@ -165,6 +165,14 @@ class TashjeerTree {
 class TashjeerView implements KnowledgeTreeNode {
   TashjeerView._(this.node, this.depth, this.children, this.hidden);
 
+  /// Two levels below the trunk, unless that would draw more than [most]
+  /// nodes (a volume of al-Bidaya under the book's root): then one, and each
+  /// branch opens on its own.
+  static int levelsFor(TashjeerNode focus, {int most = 160}) {
+    final two = focus.children.fold<int>(0, (s, c) => s + 1 + c.children.length);
+    return two <= most ? 2 : 1;
+  }
+
   factory TashjeerView.of(TashjeerNode focus, {int levels = 2}) {
     TashjeerView build(TashjeerNode n, int d) {
       if (d >= levels) return TashjeerView._(n, d, const [], n.descendants);

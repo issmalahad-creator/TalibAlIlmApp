@@ -118,6 +118,13 @@ All platform checks go through one small `PlatformCapabilities` service, so scre
 - Build your own tree from highlights; export the tree as an image or PDF.
 - **Done when:** clicking a Taharah ruling opens the passage in Zad and al-Rawd, side by side.
 
+- **First slice built 2026-12-14** (Ismail: «Start»). The «done when» is met for all six Zad trees.
+  - **Book trees:** `BookTree.fromToc` (`lib/services/books/book_tree.dart`) turns a pack's `toc` into a `TashjeerTree` (root = book, volume nodes only when level-0 headings outnumber volumes, headings nested by level, locator «ج X ص Y»). It opens in the existing `TashjeerScreen`; a leaf opens the reader at its page, a branch shows «اقرأ في الكتاب». Big trunks show one level (`TashjeerView.levelsFor`, cap 160). Entry points: «شجرة الكتاب» on each offline book card and in the reader's ⋮ menu (focus on the part holding the current page). No new tree engine.
+  - **Page → tree links:** `tool/knowledge/build_page_links.py` builds `assets/knowledge_trees/page_links.json` (158 KB; 1,169 pages, 2,199 links) from the shipped trees, with `--check` and a pytest. The reader shows «مذكورة في التشجيرات» chips above the page; a chip opens the mushajjar at that node or the fiqh tree at that chapter/ruling.
+  - **Zad rulings → pages:** `build_zad_tree.py --pages-only` (run on GitHub Actions, `zad-pages.yml`, since turath.io is out of reach here) finds each ruling's page in Zad al-Mustaqni' (`page`) and in al-Rawd (`rawd_page`) and each chapter's `zad_page`; text unchanged. 353/353 rulings have a Zad page; every ruling with a sharh has a Rawd page; pages rise in book order (test). The ruling sheet's «جنبًا إلى جنب» opens `ParallelReadersScreen`: Zad and al-Rawd at those pages, side by side on wide screens, stacked on phones, with a draggable divider.
+  - **Lightweight gate:** nothing at startup; trees built from the pack when their screen opens and dropped when it closes; page_links.json parsed once on the first reader page and cached; no new DB tables; Home untouched; full and lite identical (lite downloads the packs as before).
+  - **Not yet:** the curated `BOOK_MAPS.md` trees (Madarij's منازل, Zad's subjects, al-Bidaya's eras) need that file from the PC; build-your-own tree from highlights; export as image or PDF.
+
 ### D4: Beyond Shamela (2–3 weeks)
 - Root/morphology search (reuse QAC morphology; extend with an Arabic stemmer for prose).
 - Meaning search: local embeddings via Ollama (a multilingual embedding model) built offline into a vector table; always shown next to exact-text results, never instead of them.

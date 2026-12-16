@@ -23,6 +23,10 @@ import 'desktop/desktop_library_screen.dart';
 import '../services/books/offline_book_store.dart';
 import 'turath_book_search_screen.dart';
 import '../utils/digits.dart';
+import '../repositories/page_links_repository.dart';
+import '../services/books/book_tree.dart';
+import 'knowledge/fiqh_tree_screen.dart';
+import 'knowledge/tashjeer_screen.dart';
 
 /// This screen's strings — `basicText` in the current app language.
 String _t(String key) => basicText(key, LanguagePreferenceService.currentLanguage);
@@ -106,6 +110,9 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
   /// page ids may have gaps; a Shamela link per page).
   OfflineBook? _offline;
 
+  /// D3: the tree nodes that cite this page («في التشجيرات»).
+  List<PageLink> _treeLinks = const [];
+
   /// Desktop shell (D1): names the tab after this book while it is open.
   DesktopTabScope? _tabScope;
   Object? _tabTitleToken;
@@ -149,7 +156,41 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
       _status = _PageStatus.success;
     });
     unawaited(_repo.saveLastRead(widget.bookId, widget.bookName, _pageNumber));
+    _loadTreeLinks();
     _loadPageExtras();
+  }
+
+  Future<void> _loadTreeLinks() async {
+    final pg = _pageNumber;
+    try {
+      final links = await PageLinksRepository().at(widget.bookId, pg);
+      if (mounted && pg == _pageNumber) setState(() => _treeLinks = links);
+    } catch (_) {
+      if (mounted) setState(() => _treeLinks = const []);
+    }
+  }
+
+  void _openTreeLink(PageLink l) {
+    final Widget screen = switch (l.kind) {
+      PageLinkKind.tashjeer => TashjeerScreen(asset: l.asset, focusId: l.open),
+      PageLinkKind.fiqhChapter => FiqhTreeScreen(asset: l.asset, openChapterId: l.nodeId),
+      PageLinkKind.fiqhMasala => FiqhTreeScreen(asset: l.asset, openChapterId: l.open, openMasalaId: l.nodeId),
+    };
+    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+  }
+
+  /// D3: the offline book's own contents as a tree, opened at the branch
+  /// that holds this page.
+  Future<void> _openBookTree() async {
+    final book = _offline;
+    if (book == null) return;
+    final tree = await BookTree.load(book);
+    if (tree == null || !mounted) return;
+    final here = tree.root.children.lastWhere((n) => (n.pg ?? 0) <= _pageNumber, orElse: () => tree.root);
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => TashjeerScreen(asset: tree.id, tree: tree, focusId: here.children.isEmpty ? null : here.id)),
+    );
   }
 
   Future<void> _loadPageExtras() async {
@@ -732,6 +773,17 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
                 ),
                 if (_offline != null) ...[
                   PopupMenuItem(
+                    key: const ValueKey('bk_book_tree'),
+                    onTap: _openBookTree,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.account_tree_outlined),
+                        const SizedBox(width: 12),
+                        Text(basicText('bk_book_tree', lang)),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem(
                     onTap: () => _copyCitation(lang),
                     child: Row(
                       children: [
@@ -877,6 +929,8 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
                     onColor: _setPenColor,
                     onClose: () => setState(() => _penMode = false),
                   ),
+                if (_treeLinks.isNotEmpty)
+                  _TreeLinksBar(links: _treeLinks, label: basicText('pl_cited_in_trees', lang), onTap: _openTreeLink),
                 PageMarksBar(marks: _pageMarks(lang), onTap: (id) => _openAnnotationSheet(id, lang)),
                 if (_penMode)
                   PenPageText(
@@ -1179,6 +1233,71 @@ class _PenBar extends StatelessWidget {
         ]),
         Text(hint, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
       ]),
+    );
+  }
+}
+
+/// D3: «في التشجيرات» — the tree nodes that cite this page, each opening its
+/// tree at that node.
+class _TreeLinksBar extends StatelessWidget {
+  const _TreeLinksBar({required this.links, required this.label, required this.onTap});
+  final List<PageLink> links;
+  final String label;
+  final void Function(PageLink) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      key: const ValueKey('tree_links_bar'),
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(label, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.textMuted)),
+          for (final l in links.take(6))
+            ActionChip(
+              visualDensity: VisualDensity.compact,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              avatar: const Icon(Icons.account_tree_outlined, size: 15, color: AppColors.primary),
+              label: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 260),
+                child: Text(
+                  '${l.treeTitle} › ${l.label}',
+                  textDirection: TextDirection.rtl,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 11),
+                ),
+              ),
+              onPressed: () => onTap(l),
+            ),
+          if (links.length > 6)
+            ActionChip(
+              visualDensity: VisualDensity.compact,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              label: Text('+${links.length - 6}', style: const TextStyle(fontSize: 11)),
+              onPressed: () => showModalBottomSheet<void>(
+                context: context,
+                showDragHandle: true,
+                builder: (ctx) => ListView(
+                  children: [
+                    for (final l in links)
+                      ListTile(
+                        leading: const Icon(Icons.account_tree_outlined),
+                        title: Text(l.label, textDirection: TextDirection.rtl),
+                        subtitle: Text(l.treeTitle, textDirection: TextDirection.rtl),
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          onTap(l);
+                        },
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

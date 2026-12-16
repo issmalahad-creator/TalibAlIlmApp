@@ -10,6 +10,8 @@ import '../services/packs/pack_manifest.dart';
 import '../theme/app_theme.dart';
 import '../widgets/books/offline_hit_list.dart';
 import '../widgets/packs/pack_ui.dart';
+import '../services/books/book_tree.dart';
+import 'knowledge/tashjeer_screen.dart';
 import 'turath_book_screen.dart';
 import 'turath_reader_screen.dart';
 
@@ -118,6 +120,13 @@ class _OfflineBooksScreenState extends State<OfflineBooksScreen> {
 
   void _openBook(OfflineBook b) {
     Navigator.push(context, MaterialPageRoute(builder: (_) => TurathBookScreen(bookId: b.bookId, bookName: b.shortTitle)));
+  }
+
+  /// D3: the book's own contents as a tree, each heading opening its page.
+  Future<void> _openTree(OfflineBook b) async {
+    final tree = await BookTree.load(b, store: _store);
+    if (tree == null || !mounted) return;
+    Navigator.push(context, MaterialPageRoute(builder: (_) => TashjeerScreen(asset: tree.id, tree: tree)));
   }
 
   @override
@@ -231,14 +240,25 @@ class _OfflineBooksScreenState extends State<OfflineBooksScreen> {
                   Text(b.edition, textDirection: TextDirection.rtl, style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
                   const SizedBox(height: 10),
                   if (_available[b.key] ?? false)
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: FilledButton.icon(
-                        style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-                        onPressed: () => _openBook(b),
-                        icon: const Icon(Icons.menu_book_rounded),
-                        label: Text(basicText('bk_open_book', lang)),
-                      ),
+                    Wrap(
+                      alignment: WrapAlignment.end,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          key: ValueKey('bk_tree_${b.key}'),
+                          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
+                          onPressed: () => _openTree(b),
+                          icon: const Icon(Icons.account_tree_outlined),
+                          label: Text(basicText('bk_book_tree', lang)),
+                        ),
+                        FilledButton.icon(
+                          style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
+                          onPressed: () => _openBook(b),
+                          icon: const Icon(Icons.menu_book_rounded),
+                          label: Text(basicText('bk_open_book', lang)),
+                        ),
+                      ],
                     )
                   else if (_packs[b.key] != null)
                     PackStatusView(pack: _packs[b.key]!, compact: true)

@@ -37,6 +37,8 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text(basicText('ft_matn', 'ar')), findsOneWidget);
     expect(find.text(basicText('ft_sharh', 'ar')), findsOneWidget);
+    // D3: the ruling opens Zad and al-Rawd side by side
+    expect(find.byKey(const ValueKey('ft_side_by_side')), findsOneWidget);
     await t.dragUntilVisible(find.text(basicText('ft_evidence', 'ar')), find.byType(ListView).last, const Offset(0, -300));
     await t.pumpAndSettle();
     expect(find.text(basicText('ft_evidence', 'ar')), findsOneWidget);
