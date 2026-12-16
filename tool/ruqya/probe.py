@@ -4,7 +4,7 @@ source (cloud sessions can't reach turath.io; this runs on Actions).
 
 Lines of tool/ruqya/probe_queries.txt:
     search <book> <words…>   → page ids whose text holds the words, with context
-    page <book> <page_id>    → the whole page text
+    page <book> <page_id>    → the whole page text (pagefn: with footnotes)
     global <words…>          → hits across the whole library (book ids and names)
 """
 from __future__ import annotations
@@ -33,8 +33,8 @@ for line in Q.read_text(encoding='utf-8').splitlines():
                 m = json.loads(r['meta']) if isinstance(r.get('meta'), str) else r.get('meta')
                 print('--', {k: v for k, v in r.items() if k not in ('meta', 'snip', 'text')},
                       m, (r.get('snip') or r.get('text') or '')[:200].replace('\n', ' '))
-        elif parts[0] == 'page':
-            text, meta = page(int(parts[1]), int(parts[2]))
+        elif parts[0] in ('page', 'pagefn'):
+            text, meta = page(int(parts[1]), int(parts[2]), footnotes=parts[0] == 'pagefn')
             print(f"[vol {meta.get('vol')} page {meta.get('page')}]")
             print(text)
         else:

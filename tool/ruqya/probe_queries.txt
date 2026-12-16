@@ -1,4 +1,5 @@
-# Asma al-Husna: find Ibn Uthaymeen's al-Qawa'id al-Muthla and its list of names.
-global فمن كتاب الله تعالى الله الأحد الأعلى الأكرم
-global ومن سنة رسول الله الجميل الجواد الحكم الحيي
-global القواعد المثلى في صفات الله وأسمائه الحسنى
+# Asma al-Husna: Ibn Uthaymeen's list in al-Qawa'id al-Muthla (Turath 8874).
+pagefn 8874 18
+pagefn 8874 19
+pagefn 8874 20
+pagefn 8874 21
