@@ -90,8 +90,9 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
   `master` for both the phone and Windows; neither has been opened on a real
   device yet.
 - **Missing books (TODO stage د1):** Asma al-Husna is done (#10, Ibn
-  Uthaymeen's 99 names from al-Qawa'id al-Muthla, his choice of 2026-12-16);
-  the hadith text for its 18 Sunnah names is still to add. `nawawi40.json` has
+  Uthaymeen's 99 names from al-Qawa'id al-Muthla, his choice of 2026-12-16),
+  and each of the 18 Sunnah names now shows a hadith that holds it, proven on
+  Turath with al-Albani's grade outside the two Sahihs. `nawawi40.json` has
   no clear sharh source. The D2 OpenITI importer can't run from the cloud
   (Zenodo blocked) and the BOOK_MAPS.md trees live on the PC.
 - **Decisions:** what the Home screen's goals are; which task system stays;
@@ -137,6 +138,10 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2026-12-16 · cloud · Names of Allah: hadith text for the 18 Sunnah names
+  (`HADITH` in `tool/asma/build_asma.py`, proven by `asma-build`; al-Jawad and
+  al-Muhsin from al-Jami' with al-Albani's grade) · see TODO · phone and
+  Windows check at 9 PM.
 - 2026-12-16 · cloud · PC task list for 9 PM (`docs/PC_TASKS_9PM.md`): phone and
   Windows checks of Ruqya and Names of Allah, Dec 14 leftovers, signed release
   on his word, BOOK_MAPS.md, Zenodo, mushaf p92 · this PR · PC session at 9 PM.

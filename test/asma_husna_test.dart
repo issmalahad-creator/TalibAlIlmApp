@@ -7,7 +7,7 @@ import 'package:talib_alilm_app/models/asma_husna.dart';
 
 /// «أسماء الله الحسنى» — guards what tool/asma/build_asma.py promised:
 /// Ibn Uthaymeen's 81 + 18 names, every ayah exactly the app's mushaf text,
-/// every Sunnah name with the source he gives.
+/// every Sunnah name with the source he gives and a hadith that holds it.
 void main() {
   final data = AsmaHusnaData.fromJson(
       jsonDecode(File(AsmaHusnaData.assetPath).readAsStringSync()) as Map<String, dynamic>);
@@ -39,13 +39,29 @@ void main() {
       expect(n.source!.trim(), isNotEmpty, reason: n.name);
     }
     expect(data.turathBook, 8874);
+  });
+
+  test('every Sunnah name has a hadith that holds it; outside the two Sahihs, al-Albani\'s grade', () {
+    const sahihayn = {'صحيح البخاري', 'صحيح مسلم'};
+    for (final n in data.fromSunnah) {
+      final h = n.hadith;
+      expect(h, isNotNull, reason: n.name);
+      expect(h!.text.length, greaterThan(8), reason: n.name);
+      if (!sahihayn.contains(h.book)) {
+        expect(h.grade, isNotNull, reason: n.name);
+        expect(h.grade!.grade, anyOf(startsWith('صحيح'), startsWith('حسن')), reason: n.name);
+      }
+    }
+  });
+
+  test('the notes are his words', () {
     expect(data.noteWeak, contains('ضعيف'));
     expect(data.noteCount, contains('الحفي'));
   });
 
   test('screen strings are in all 13 languages', () {
     const langs = ['ar', 'en', 'am', 'fr', 'sw', 'ur', 'tr', 'id', 'bn', 'ha', 'so', 'fa', 'ms'];
-    for (final k in ['feat_asma_husna', 'asma_loading', 'asma_load_error', 'asma_intro_title', 'asma_from_quran', 'asma_from_sunnah', 'asma_source_label']) {
+    for (final k in ['feat_asma_husna', 'asma_loading', 'asma_load_error', 'asma_intro_title', 'asma_from_quran', 'asma_from_sunnah', 'asma_source_label', 'asma_albani_grade']) {
       for (final l in langs) {
         expect(basicText(k, l), isNot(k), reason: '$k/$l');
       }
