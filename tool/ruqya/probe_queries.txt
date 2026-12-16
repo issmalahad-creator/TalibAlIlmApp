@@ -1,2 +1,4 @@
-# search <turath book id> <words…>   or   page <turath book id> <page_id>
-# Push a change here and read the ruqya-probe job log.
+# Asma al-Husna: find Ibn Uthaymeen's al-Qawa'id al-Muthla and its list of names.
+global فمن كتاب الله تعالى الله الأحد الأعلى الأكرم
+global ومن سنة رسول الله الجميل الجواد الحكم الحيي
+global القواعد المثلى في صفات الله وأسمائه الحسنى
