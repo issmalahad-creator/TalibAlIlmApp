@@ -6,7 +6,9 @@ import 'package:flutter/services.dart' show rootBundle;
 /// «القواعد المثلى» (81 from the Quran, 18 from the Sunnah), on Ismail's choice
 /// of 2026-12-16. Built by `tool/asma/build_asma.py`: the list and his notes are
 /// read from the Turath page, every ayah is the app's own `quran-uthmani.txt`
-/// text, and each Sunnah name keeps the source Ibn Uthaymeen gives for it.
+/// text, and each Sunnah name keeps the source Ibn Uthaymeen gives for it,
+/// with the text of one hadith that holds the name, found by its number in
+/// its Turath edition (al-Albani's grade outside al-Bukhari and Muslim).
 class AsmaHusnaData {
   final String book;
   final String author;
@@ -33,7 +35,7 @@ class AsmaHusnaData {
   static const assetPath = 'assets/asma/asma_husna.json';
   static AsmaHusnaData? _cache;
 
-  /// ~25 KB, parsed on first open of the screen (never at startup).
+  /// ~40 KB, parsed on first open of the screen (never at startup).
   static Future<AsmaHusnaData> load() async {
     final cached = _cache;
     if (cached != null) return cached;
@@ -69,14 +71,66 @@ class AsmaName {
   /// For a Sunnah name: the source Ibn Uthaymeen gives in his footnote.
   final String? source;
 
-  const AsmaName({required this.number, required this.name, this.ayah, this.source});
+  /// For a Sunnah name: one hadith that holds it, as printed in its edition.
+  final AsmaHadith? hadith;
+
+  const AsmaName({required this.number, required this.name, this.ayah, this.source, this.hadith});
 
   factory AsmaName.fromJson(Map<String, dynamic> j) => AsmaName(
         number: j['n'] as int,
         name: j['name'] as String,
         ayah: j['ayah'] == null ? null : AsmaAyah.fromJson(j['ayah'] as Map<String, dynamic>),
         source: j['source'] as String?,
+        hadith: j['hadith'] == null ? null : AsmaHadith.fromJson(j['hadith'] as Map<String, dynamic>),
       );
+}
+
+class AsmaHadith {
+  final String text;
+
+  /// «صحيح مسلم», «سنن أبي داود», or «الجامع الصغير وزيادته».
+  final String book;
+
+  /// Its number in that edition (none for an entry of al-Jami').
+  final int? number;
+  final int turathBook;
+  final int pageId;
+  final AsmaGrade? grade;
+
+  const AsmaHadith({
+    required this.text,
+    required this.book,
+    this.number,
+    required this.turathBook,
+    required this.pageId,
+    this.grade,
+  });
+
+  factory AsmaHadith.fromJson(Map<String, dynamic> j) => AsmaHadith(
+        text: j['text'] as String,
+        book: j['book'] as String,
+        number: j['n'] as int?,
+        turathBook: j['turath'] as int,
+        pageId: j['page_id'] as int,
+        grade: j['grade'] == null ? null : AsmaGrade.fromJson(j['grade'] as Map<String, dynamic>),
+      );
+
+  /// «صحيح مسلم (٩١)»
+  String citation(String Function(int) digits) =>
+      number == null ? book : '$book (${digits(number!)})';
+}
+
+/// al-Albani's verdict: «صحيح» or «حسن» (anything weaker is left out).
+class AsmaGrade {
+  final String grade;
+
+  /// «صحيح الجامع», or the edition that prints it under the hadith.
+  final String work;
+  final int number;
+  const AsmaGrade(this.grade, this.work, this.number);
+
+  factory AsmaGrade.fromJson(Map<String, dynamic> j) =>
+      AsmaGrade(j['grade'] as String, j['work'] as String, j['number'] as int);
 }
 
 class AsmaAyah {

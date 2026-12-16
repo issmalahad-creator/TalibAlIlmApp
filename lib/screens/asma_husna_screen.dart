@@ -145,6 +145,12 @@ class _Group extends StatelessWidget {
   }
 }
 
+/// «حكم الألباني: صحيح (صحيح الجامع ١٨٠٠)»
+String _gradeLine(AsmaGrade g) => _t('asma_albani_grade')
+    .replaceAll('{grade}', g.grade)
+    .replaceAll('{work}', g.work)
+    .replaceAll('{n}', arabicDigits(g.number));
+
 class _NameTile extends StatelessWidget {
   final AsmaName name;
   final AsmaHusnaData data;
@@ -152,9 +158,12 @@ class _NameTile extends StatelessWidget {
 
   String get _shareText {
     final a = name.ayah;
+    final h = name.hadith;
     final where = a != null
         ? '${a.text} [${_surah(a.surah)} ${arabicDigits(a.ayah)}]'
-        : '${name.source}';
+        : h != null
+            ? '«${h.text}» [${h.citation(arabicDigits)}${h.grade == null ? '' : '، ${_gradeLine(h.grade!)}'}]'
+            : '${name.source}';
     return '${name.name}\n$where\n— ${data.sourceLine(arabicDigits)}';
   }
 
@@ -199,10 +208,23 @@ class _NameTile extends StatelessWidget {
               Text('[${_surah(a.surah)} ${arabicDigits(a.ayah)}]',
                   textDirection: TextDirection.rtl,
                   style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, fontWeight: FontWeight.w600)),
-            ] else
+            ] else ...[
+              if (name.hadith != null) ...[
+                Text('«${name.hadith!.text}»',
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.justify,
+                    style: const TextStyle(fontFamily: 'Amiri', fontSize: 17.5, height: 1.9)),
+                Text(
+                    '[${name.hadith!.citation(arabicDigits)}]'
+                    '${name.hadith!.grade == null ? '' : ' · ${_gradeLine(name.hadith!.grade!)}'}',
+                    textDirection: TextDirection.rtl,
+                    style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, fontWeight: FontWeight.w600)),
+                const SizedBox(height: 8),
+              ],
               Text('${_t('asma_source_label')}: ${name.source}',
                   textDirection: TextDirection.rtl,
                   style: const TextStyle(fontSize: 13, height: 1.6)),
+            ],
           ],
         ),
       ),
