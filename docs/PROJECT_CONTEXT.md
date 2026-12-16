@@ -53,34 +53,36 @@ To keep the PC sessions light:
 - Nothing from any other project goes into this repo, and nothing from this
   repo goes into another project's repo.
 
-## 4. Branches and pull requests (as of 2026-12-14)
+## 4. Branches and pull requests (as of 2026-12-16)
 
-GitHub `master` is at `02896ae` (2026-11, tafsir tree research). It is
-**behind**: the PC's local `master` had 52 more commits (up to `6cdc737`,
-J5 complete), and they reached GitHub only inside PR #3.
+On 2026-12-15/16 Ismail gave a standing yes to merge, release and fix
+TalibAlIlmApp without asking first, as long as checks pass. Still ask before
+deleting branches, data or anything that can't be undone.
+
+GitHub `master` now holds everything that was on the PC and in the cloud:
 
 | PR | Branch → base | What it holds | State |
 |---|---|---|---|
-| #3 | `claude/cool-rubin-7d644c` → `master` | The 52 PC commits (J5 jawami trees, ش7, ش4, reader R5b/R5c…), the Ruqya section (45 verified items), `tool/lib` + citation checker + Python tests in CI | Draft, CI green |
-| #5 | `claude/tashjeer-data-split` → #3's branch | Tree data moved out of `build_tashjeer.py`, `--check` rebuild, `rebuild-check` workflow, probe scripts archived | Draft, CI green |
-| #4 | `claude/zealous-blackburn-656505` → `master` | Windows desktop D0–D2: runs on Windows, library shell, offline books with FTS5 search | Draft, CI green |
-| #6 | `claude/d3-library-trees` → #4's branch | D3 first slice: every Zad ruling opens at its page in Zad and al-Rawd, side by side | Draft, CI green |
-| #7 | `claude/project-context` → `master` | This file, the `project-context` skill, the CLAUDE.md rule | Draft, docs only |
-| #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` or #3 by hash; similar work exists in #3 under other hashes. Ask Ismail before merging or closing it |
+| #3 | `claude/cool-rubin-7d644c` → `master` | The 52 PC commits (J5 jawami trees, ش7, ش4, reader R5b/R5c…), the Ruqya section (45 verified items), `tool/lib` + citation checker + Python tests in CI | Merged 2026-12-15 (fe655f3) |
+| #5 | `claude/tashjeer-data-split` → `master` | Tree data moved out of `build_tashjeer.py`, `--check` rebuild, `rebuild-check` workflow, probe scripts archived | Merged 2026-12-15 (5df01d1) |
+| #4 | `claude/zealous-blackburn-656505` → `master` | Windows desktop D0–D2: runs on Windows, library shell, offline books with FTS5 search | Merged 2026-12-16 (d7dd998) |
+| #6 | `claude/d3-library-trees` → `master` | D3 first slice: every Zad ruling opens at its page in Zad and al-Rawd, side by side | Merged 2026-12-16 (a7880b7) |
+| #7 | `claude/project-context` → `master` | This file, the `project-context` skill, the CLAUDE.md rule | Merged with this update |
+| #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
 
-**Merge order when Ismail decides:** #3, then #5; #4, then #6. A stacked PR
-shows only its own change; after its base merges, retarget it to `master`.
+**PC sessions:** the merged branches are now part of `master`. Before new
+work on the PC: `git fetch origin` and start from `origin/master`, not from
+the old local branches.
 
 ## 5. Waiting on Ismail
 
 - **Phone checks (⏳ in `TODO.md`):** about ten built-and-tested features never
   confirmed on his phone (reader R2, tafsir recitation, hifz schedule, backup
-  restore, medicine reminders, Ruqya…). The Windows build of Ruqya needs #4
-  merged too.
+  restore, medicine reminders, Ruqya…). Ruqya on Windows is now in `master`
+  with #4 and can be checked there.
 - **Decisions:** what the Home screen's goals are; which task system stays;
   one morning notification instead of several.
-- **Desktop:** D4, D5 and W1 wait for his go-ahead (`docs/WINDOWS_DESKTOP_PLAN.md`
-  on #4's branch). D3 still has: the BOOK_MAPS.md trees, a tree from the
+- **Desktop:** D4, D5 and W1 wait for his go-ahead (`docs/WINDOWS_DESKTOP_PLAN.md`). D3 still has: the BOOK_MAPS.md trees, a tree from the
   reader's highlights, image/PDF export.
 - **Knowledge tree:** ش5 waits on the «زاد وبلوغ» lesson list; ش6 and the rest
   of ش7 (المعاملات onward) after it.
@@ -121,6 +123,10 @@ shows only its own change; after its base merges, retarget it to `master`.
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2026-12-16 · cloud · Merged #3, #5 (2026-12-15), #4, #6 and #7 into
+  `master` on Ismail's standing yes; every merge had green checks, and stacked
+  PRs were brought up to date with `master` and re-checked first · `master` ·
+  PC sessions fetch and start from `origin/master`.
 - 2026-12-14 · cloud · Wrote this file, the `project-context` skill and the
   CLAUDE.md rule to keep it current · #7 · each session
   updates §4, §5 and this log when it finishes.
