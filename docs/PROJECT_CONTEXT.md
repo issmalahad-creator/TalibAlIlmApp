@@ -67,8 +67,15 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #5 | `claude/tashjeer-data-split` → `master` | Tree data moved out of `build_tashjeer.py`, `--check` rebuild, `rebuild-check` workflow, probe scripts archived | Merged 2026-12-15 (5df01d1) |
 | #4 | `claude/zealous-blackburn-656505` → `master` | Windows desktop D0–D2: runs on Windows, library shell, offline books with FTS5 search | Merged 2026-12-16 (d7dd998) |
 | #6 | `claude/d3-library-trees` → `master` | D3 first slice: every Zad ruling opens at its page in Zad and al-Rawd, side by side | Merged 2026-12-16 (a7880b7) |
+| #8 | `claude/ruqya-all-kinds` → `master` | Ruqya of all kinds: 60 items in 12 sections (adds sorcery, jinn, stings, rulings on amulets and fortune-tellers), built and proven on Turath by the `ruqya-build` Actions workflow | Merged 2026-12-16 (7337aff) |
 | #7 | `claude/project-context` → `master` | This file, the `project-context` skill, the CLAUDE.md rule | Merged with this update |
 | #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
+
+**Cloud builds that need Turath:** turath.io is blocked from the cloud
+sandbox but reachable from GitHub Actions. `ruqya-build.yml` rebuilds and
+proves `assets/ruqya/ruqya.json` on any non-master push that touches
+`tool/ruqya/**`; `ruqya-probe.yml` prints Turath search hits into the job log.
+See `docs/RUQYA.md`.
 
 **PC sessions:** the merged branches are now part of `master`. Before new
 work on the PC: `git fetch origin` and start from `origin/master`, not from
@@ -78,8 +85,16 @@ the old local branches.
 
 - **Phone checks (⏳ in `TODO.md`):** about ten built-and-tested features never
   confirmed on his phone (reader R2, tafsir recitation, hifz schedule, backup
-  restore, medicine reminders, Ruqya…). Ruqya on Windows is now in `master`
-  with #4 and can be checked there.
+  restore, medicine reminders, Ruqya…). Ruqya (60 items since #8) is in
+  `master` for both the phone and Windows; neither has been opened on a real
+  device yet.
+- **Missing books (TODO stage د1):** Asma al-Husna has no data at all. The
+  enumerated list of 99 names (Tirmidhi 3507) is graded weak by most hadith
+  scholars, so a sourced version needs his choice of a named scholar's list
+  drawn from the Quran and sahih hadith (e.g. Ibn Uthaymeen, al-Qawa'id
+  al-Muthla), with Turath pages. `nawawi40.json` has no clear sharh source.
+  The D2 OpenITI importer can't run from the cloud (Zenodo blocked) and the
+  BOOK_MAPS.md trees live on the PC.
 - **Decisions:** what the Home screen's goals are; which task system stays;
   one morning notification instead of several.
 - **Desktop:** D4, D5 and W1 wait for his go-ahead (`docs/WINDOWS_DESKTOP_PLAN.md`). D3 still has: the BOOK_MAPS.md trees, a tree from the
@@ -122,6 +137,12 @@ the old local branches.
 ## 8. Session log (newest first, one entry per session that changed something)
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
+
+- 2026-12-16 · cloud · Ruqya widened to all kinds: sorcery, jinn, stings and
+  rulings, 60 items proven on Turath through a new `ruqya-build` Actions
+  workflow; three items with no al-Albani grade left out; the list stays
+  readable on wide desktop windows · #8 merged · phone and Windows check;
+  Asma al-Husna source choice (§5).
 
 - 2026-12-16 · cloud · Merged #3, #5 (2026-12-15), #4, #6 and #7 into
   `master` on Ismail's standing yes; every merge had green checks, and stacked
