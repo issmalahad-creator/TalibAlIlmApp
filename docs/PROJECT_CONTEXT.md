@@ -1,0 +1,151 @@
+# PROJECT_CONTEXT.md — where TalibAlIlmApp stands right now
+
+This file lets any Claude session, on the PC or in the cloud, pick up the work
+without re-reading old conversations. It is **kept current by every session**:
+see "How to update this file" at the end, and the `project-context` skill.
+
+- `CLAUDE.md` = the rules and the map (stable).
+- `TODO.md` = the phase tracker (authoritative for "what is done").
+- **This file** = the live state: branches, open pull requests, what waits on
+  Ismail, how the machines share the work, and a short log of recent sessions.
+
+If this file and `TODO.md` disagree about whether something is done, `TODO.md`
+and the code win. Fix this file.
+
+---
+
+## 1. Who and where
+
+- **Owner:** Ismail. All decisions are his. Sessions ask before any push,
+  merge, delete, or anything that leaves the machine, unless he has said yes
+  to that kind of step (see §3).
+- **Repo:** `issmalahad-creator/TalibAlIlmApp` on GitHub, **public** (Ismail,
+  2026-12-14: "public no problem"). Default branch `master`.
+- **PC:** Windows, `DESKTOP-BHF79SN`, checkout at `F:\TalibAlIlmApp`
+  (worktrees under `.claude/worktrees/`). Android device testing and Windows
+  desktop runs happen here. Toolchain: see `CLAUDE.md` → Running / building.
+- **Cloud:** Claude Code cloud sessions clone from GitHub. They can build,
+  run `flutter analyze` / `flutter test` / Python tests, and push draft PRs.
+  They cannot reach Ismail's phone, and Turath (turath.io) may be unreachable
+  from there (the `rebuild-check` workflow runs it on GitHub instead).
+
+## 2. Read order for a new session
+
+1. `CLAUDE.md` (rules, flavors, lightweight gate, one phase at a time).
+2. This file, §4 and §5 (current branches and what waits on Ismail).
+3. `TODO.md`, the section «الخطة الرئيسية حتى نهاية المشروع».
+4. The skill for the area you touch (`.claude/skills/`): `quran-engineering`,
+   `app-translations`, `lightweight-feature-rules`, `content-packs`,
+   `database-migrations`, `turath-study-annotations`, and so on.
+
+## 3. How the work is split (Ismail, 2026-12-14)
+
+To keep the PC sessions light:
+
+- **Cloud sessions do the heavy work:** build the feature, run the tests, push
+  a **draft PR** on a new `claude/...` branch. Never push to `master`, never
+  merge. Ismail said yes to this (push test branches and draft PRs) on
+  2026-12-14.
+- **PC sessions only put things in place:** `git fetch`, check out the PR
+  branch, run it on the phone / Windows, report what they see. They do not
+  rebuild work the cloud already did.
+- **Merging is Ismail's decision**, one PR at a time, in the order in §4.
+- Nothing from any other project goes into this repo, and nothing from this
+  repo goes into another project's repo.
+
+## 4. Branches and pull requests (as of 2026-12-16)
+
+On 2026-12-15/16 Ismail gave a standing yes to merge, release and fix
+TalibAlIlmApp without asking first, as long as checks pass. Still ask before
+deleting branches, data or anything that can't be undone.
+
+GitHub `master` now holds everything that was on the PC and in the cloud:
+
+| PR | Branch → base | What it holds | State |
+|---|---|---|---|
+| #3 | `claude/cool-rubin-7d644c` → `master` | The 52 PC commits (J5 jawami trees, ش7, ش4, reader R5b/R5c…), the Ruqya section (45 verified items), `tool/lib` + citation checker + Python tests in CI | Merged 2026-12-15 (fe655f3) |
+| #5 | `claude/tashjeer-data-split` → `master` | Tree data moved out of `build_tashjeer.py`, `--check` rebuild, `rebuild-check` workflow, probe scripts archived | Merged 2026-12-15 (5df01d1) |
+| #4 | `claude/zealous-blackburn-656505` → `master` | Windows desktop D0–D2: runs on Windows, library shell, offline books with FTS5 search | Merged 2026-12-16 (d7dd998) |
+| #6 | `claude/d3-library-trees` → `master` | D3 first slice: every Zad ruling opens at its page in Zad and al-Rawd, side by side | Merged 2026-12-16 (a7880b7) |
+| #7 | `claude/project-context` → `master` | This file, the `project-context` skill, the CLAUDE.md rule | Merged with this update |
+| #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
+
+**PC sessions:** the merged branches are now part of `master`. Before new
+work on the PC: `git fetch origin` and start from `origin/master`, not from
+the old local branches.
+
+## 5. Waiting on Ismail
+
+- **Phone checks (⏳ in `TODO.md`):** about ten built-and-tested features never
+  confirmed on his phone (reader R2, tafsir recitation, hifz schedule, backup
+  restore, medicine reminders, Ruqya…). Ruqya on Windows is now in `master`
+  with #4 and can be checked there.
+- **Decisions:** what the Home screen's goals are; which task system stays;
+  one morning notification instead of several.
+- **Desktop:** D4, D5 and W1 wait for his go-ahead (`docs/WINDOWS_DESKTOP_PLAN.md`). D3 still has: the BOOK_MAPS.md trees, a tree from the
+  reader's highlights, image/PDF export.
+- **Knowledge tree:** ش5 waits on the «زاد وبلوغ» lesson list; ش6 and the rest
+  of ش7 (المعاملات onward) after it.
+- **Mushaf:** one word on page 92 («مَا», an-Nisa 91) waits on a look at the
+  printed mushaf.
+- **Blocked on him:** Supabase QC5b/QC6 (rotate the leaked database password
+  first). All mosque («مساجدنا») work is paused by his decision of 2026-11-12.
+
+## 6. Rules that are easy to break
+
+- Religious text is **verbatim and sourced**: Quran from
+  `assets/quran/quran-uthmani.txt`, hadith and scholars from their edition
+  (Turath book id + page), checked by a build tool. Never typed from memory,
+  never paraphrased. Leave out what has no authentic source.
+- New UI text goes through `basicText()` in all 13 languages from the first
+  line (`app-translations` skill).
+- Every new feature answers the 10-question gate of
+  `lightweight-feature-rules` in its plan, and ships in both `full` and `lite`.
+- `lib/config/app_config.dart`, keystores, `key.properties` and `.env` files
+  never get committed or printed.
+- `flutter build` / `flutter run` always need `--flavor full|lite`; release
+  APKs come from `tool/build_apk.py`.
+
+## 7. Known traps
+
+- Turath rate-limits: use `tool/lib` (cached client with backoff), not a new
+  fetcher.
+- Honorific ligatures U+FD40–FD4F have no NFKC decomposition; `tool/lib/arabic`
+  expands them. Without it, quote checks report false misses.
+- On Windows, don't run `flutter test` while a Windows build runs: both lock
+  `build/native_assets/windows/sqlite3.dll`.
+- A worktree can lack untracked files the tests need (TTS assets); copy them
+  from the main checkout, don't commit them.
+
+---
+
+## 8. Session log (newest first, one entry per session that changed something)
+
+Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
+
+- 2026-12-16 · cloud · Merged #3, #5 (2026-12-15), #4, #6 and #7 into
+  `master` on Ismail's standing yes; every merge had green checks, and stacked
+  PRs were brought up to date with `master` and re-checked first · `master` ·
+  PC sessions fetch and start from `origin/master`.
+- 2026-12-14 · cloud · Wrote this file, the `project-context` skill and the
+  CLAUDE.md rule to keep it current · #7 · each session
+  updates §4, §5 and this log when it finishes.
+- 2026-12-14 · cloud · D3 first slice: Zad rulings open at their page in Zad
+  and al-Rawd · #6 · rest of D3 in §5.
+- 2026-12-14 · cloud · Tree data split out of `build_tashjeer.py`, rebuild
+  check, probes archived · #5.
+- 2026-12-14 · PC "Project completion and fixes" · Ruqya section (`4fc6a5c`),
+  `tool/lib` + citation checker (`d7f521c`): 1,302 tree quotes and 137 Ruqya
+  citations all found on their pages · pushed as #3 and #4 · phone check of
+  Ruqya.
+
+## How to update this file
+
+At the end of any session that changed code, data, branches or decisions:
+
+1. Update §4 (branches/PRs) and §5 (what waits on Ismail) to match reality.
+   Remove what is finished; don't let lists grow stale.
+2. Add one line at the top of §8. Keep §8 to the last ~15 entries; older
+   history lives in `TODO.md` and git.
+3. Commit this file **with the work it describes**, in the same branch.
+4. Write in plain words. No secrets, tokens, passwords or private data.

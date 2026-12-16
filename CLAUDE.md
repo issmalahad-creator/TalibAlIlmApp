@@ -2,6 +2,10 @@
 
 Single reference for this project. Read this before touching any code — same discipline as the sibling `DawahReportApp` and `Ethiopian_HMIS` projects.
 
+## Keep the project context current (every session, PC or cloud)
+
+**`docs/PROJECT_CONTEXT.md` is the live state of the project**: branches and open PRs, what waits on Ismail, how the PC and cloud sessions share the work, and a short session log. Read it at the start of every session (after this file). **Before finishing any session that changed code, data, branches or decisions, update it** (§4, §5 and one line in §8) and commit it in the same branch as the work. The `project-context` skill has the exact steps.
+
 ## What this app is becoming
 
 This started as a near-clone of `DawahReportApp` (same architecture, forked early). As of 2026-08-15 it is being rebuilt into a Quran memorization/understanding/application companion — full product spec, database schema, algorithms, and phased build order live in **[`QURAN_COMPANION_ROADMAP.md`](QURAN_COMPANION_ROADMAP.md)**. Read that file in full before writing any feature code. Don't re-derive the plan from scratch or from memory — the roadmap is long and was built deliberately (including real web research for every scholar/text named in it); trust it over improvisation.
