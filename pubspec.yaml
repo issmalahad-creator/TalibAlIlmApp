@@ -142,6 +142,7 @@ flutter:
     - assets/aqeedah/madarij_part1.json
     - assets/adhkar/hisn_almuslim.json
     - assets/ruqya/ruqya.json
+    - assets/asma/asma_husna.json
     # Tesseract OCR (tessdata_fast، tesseract-ocr/tessdata_fast) — كتب
     # "مكتبتي" المصوَّرة بلا طبقة نص، انظر lib/services/ocr/tesseract_ocr.dart.
     - assets/tessdata/ara.traineddata

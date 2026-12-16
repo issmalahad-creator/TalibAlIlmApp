@@ -144,7 +144,7 @@ def main() -> None:
 
     s_page, s_meta = page(BOOK, PG_SUNNAH, footnotes=True)
     main_text, _, notes = s_page.partition('_________')
-    line = main_text.split('ومن سنة رسول الله ﷺ:', 1)[1].split('\n', 1)[0]
+    line = main_text.split('ومن سنة رسول الله ﷺ:', 1)[1].lstrip().split('\n', 1)[0]
     pairs = re.findall(rf'(\S+?)([{AR_DIGITS}]+)', line)
     printed_s = [w for w, _ in pairs]
     if [fold(w) for w in printed_s] != [fold(n) for n in NAMES_SUNNAH]:
