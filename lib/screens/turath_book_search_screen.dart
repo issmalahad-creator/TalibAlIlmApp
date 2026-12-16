@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../l10n/basic_translations.dart';
 import '../models/turath_models.dart';
+import '../services/books/offline_book_store.dart';
+import '../widgets/books/offline_hit_list.dart';
 import '../repositories/turath_repository.dart';
 import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
@@ -31,6 +33,10 @@ class _TurathBookSearchScreenState extends State<TurathBookSearchScreen> {
   _Status _status = _Status.idle;
   List<TurathSearchResult> _results = [];
 
+  /// D2: when this book is an offline pack here, the search runs on its own
+  /// FTS5 index (no network, instant) and these replace [_results].
+  List<OfflineSearchHit>? _offlineHits;
+
   @override
   void dispose() {
     _debounce?.cancel();
@@ -51,6 +57,15 @@ class _TurathBookSearchScreenState extends State<TurathBookSearchScreen> {
   Future<void> _runSearch(String query) async {
     setState(() => _status = _Status.loading);
     try {
+      if (await OfflineBookStore.instance.isAvailable(widget.bookId)) {
+        final hits = await OfflineBookStore.instance.search(query, bookIds: [widget.bookId], limit: 200);
+        if (!mounted || _controller.text.trim() != query) return;
+        setState(() {
+          _offlineHits = hits;
+          _status = hits.isEmpty ? _Status.empty : _Status.success;
+        });
+        return;
+      }
       final results = await _repo.search(query, bookId: widget.bookId);
       if (!mounted) return;
       setState(() {
@@ -81,6 +96,16 @@ class _TurathBookSearchScreenState extends State<TurathBookSearchScreen> {
                 autofocus: true,
                 textDirection: TextDirection.rtl,
                 onChanged: _onQueryChanged,
+                // Keyboard (D1): Enter opens the first result; Tab walks the list.
+                onSubmitted: (_) {
+                  if (_status != _Status.success) return;
+                  final offline = _offlineHits;
+                  if (offline != null && offline.isNotEmpty) {
+                    _openResult(offline.first.pg);
+                  } else if (_results.isNotEmpty) {
+                    _openResult(_results.first.page);
+                  }
+                },
                 decoration: InputDecoration(
                   hintText: basicText('turath_search_in_book_action', lang),
                   prefixIcon: const Icon(Icons.search_rounded),
@@ -95,6 +120,10 @@ class _TurathBookSearchScreenState extends State<TurathBookSearchScreen> {
         ),
       ),
     );
+  }
+
+  void _openResult(int page) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => TurathReaderScreen(bookId: widget.bookId, bookName: widget.bookName, pageNumber: page)));
   }
 
   Widget _buildBody(String lang) {
@@ -117,6 +146,10 @@ class _TurathBookSearchScreenState extends State<TurathBookSearchScreen> {
           ),
         );
       case _Status.success:
+        final offline = _offlineHits;
+        if (offline != null) {
+          return OfflineHitList(hits: offline, lang: lang, showBook: false, onOpen: (h) => _openResult(h.pg));
+        }
         return ListView.builder(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           itemCount: _results.length,
@@ -133,7 +166,7 @@ class _TurathBookSearchScreenState extends State<TurathBookSearchScreen> {
                   style: const TextStyle(fontFamily: 'Amiri', fontSize: 13.5, height: 1.7),
                 ),
                 subtitle: Text('ص ${r.page}', textDirection: TextDirection.rtl, style: const TextStyle(color: AppColors.primary, fontSize: 11, fontWeight: FontWeight.w700)),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TurathReaderScreen(bookId: widget.bookId, bookName: widget.bookName, pageNumber: r.page))),
+                onTap: () => _openResult(r.page),
               ),
             );
           },

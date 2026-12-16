@@ -8,7 +8,11 @@ class MadarijSection {
   final String title;
   final String text;
   final bool readDone;
-  MadarijSection({required this.id, required this.title, required this.text, required this.readDone});
+
+  /// Position in part 1 (1-based): links the section to its page in the
+  /// full book (D2, `books_catalog.json` excerpt anchors).
+  final int order;
+  MadarijSection({required this.id, required this.title, required this.text, required this.readDone, this.order = 0});
 }
 
 /// Madarij As-Salikin — Phase 5ح of QURAN_COMPANION_ROADMAP.md. **Advanced
@@ -20,7 +24,7 @@ class MadarijRepository {
   Future<List<MadarijSection>> all() async {
     final db = await DatabaseHelper.instance.database;
     final rows = await db.rawQuery('''
-      SELECT s.id, s.section_title, s.text_excerpt, COALESCE(p.read_done, 0) AS read_done
+      SELECT s.id, s.section_order, s.section_title, s.text_excerpt, COALESCE(p.read_done, 0) AS read_done
       FROM madarij_sections s
       LEFT JOIN madarij_progress p ON p.section_id = s.id
       ORDER BY s.section_order
@@ -31,6 +35,7 @@ class MadarijRepository {
               title: r['section_title'] as String,
               text: r['text_excerpt'] as String,
               readDone: (r['read_done'] as int) == 1,
+              order: r['section_order'] as int? ?? 0,
             ))
         .toList();
   }

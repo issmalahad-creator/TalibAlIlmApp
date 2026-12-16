@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import '../../repositories/quran_corpus_sync.dart';
+import '../books/offline_book_store.dart';
 import '../quran_import_service.dart';
 import '../tts/tts_engine.dart' show kTashkeelModelAsset, tashkeelModelFile, ttsAssetBundled, ttsVoiceDir;
 import '../tts/tts_voice_registry.dart';
@@ -117,10 +118,42 @@ class TashkeelModelInstaller implements PackInstaller {
   }
 }
 
+/// `book.<key>` packs (Phase D2): a full book as a gzipped SQLite file with
+/// its FTS5 index. Unpacked to exactly the file the bundled asset is unpacked
+/// to in `full`, so the Turath reader and the search read it unchanged.
+class BookPackInstaller implements PackInstaller {
+  final OfflineBookStore _store;
+  BookPackInstaller([OfflineBookStore? store]) : _store = store ?? OfflineBookStore.instance;
+
+  Future<OfflineBook?> _book(PackInfo p) => _store.byKey(p.id.substring('book.'.length));
+
+  @override
+  Future<bool> isBundled(PackInfo pack) async {
+    final b = await _book(pack);
+    return b != null && await _store.isBundled(b);
+  }
+
+  @override
+  Future<void> install(PackInfo pack, List<File> files) async {
+    final b = await _book(pack);
+    if (b == null) throw StateError('no catalog entry for ${pack.id}');
+    await _store.reset(b.bookId);
+    await OfflineBookStore.installFromGzip(files.single, await OfflineBookStore.fileFor(b));
+    await files.single.delete();
+  }
+
+  @override
+  Future<void> uninstall(PackInfo pack) async {
+    final b = await _book(pack);
+    if (b != null) await _store.remove(b);
+  }
+}
+
 void registerPackInstallers([ContentPackEngine? engine]) {
   (engine ?? ContentPackEngine.instance)
     ..registerInstaller('corpus_table', CorpusTableInstaller())
     ..registerInstaller('legacy_tafsir', LegacyTafsirInstaller())
     ..registerInstaller('voice_model', VoiceModelInstaller())
-    ..registerInstaller('tashkeel_model', TashkeelModelInstaller());
+    ..registerInstaller('tashkeel_model', TashkeelModelInstaller())
+    ..registerInstaller('book_pack', BookPackInstaller());
 }

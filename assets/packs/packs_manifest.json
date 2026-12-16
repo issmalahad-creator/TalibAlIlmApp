@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-13",
+ "generated": "2026-12-12",
  "base": "https://github.com/issmalahad-creator/TalibAlIlmApp/releases/download/packs-v1/",
  "packs": [
   {
@@ -168,6 +168,69 @@
    "summary": {
     "ar": "يضع الحركات على نص الكتاب قبل أن يقرأه الصوت، فيقرأ أصحّ (ترخيص MIT)",
     "en": "Adds vowel marks to book text before the voice reads it, so it reads correctly (MIT licence)"
+   }
+  },
+  {
+   "id": "book.madarij",
+   "kind": "book",
+   "version": 1,
+   "title": {
+    "ar": "مدارج السالكين بين منازل إياك نعبد وإياك نستعين",
+    "en": "Madarij al-Salikin (Ibn al-Qayyim)"
+   },
+   "files": [
+    {
+     "name": "book.madarij.v1.sqlite.gz",
+     "bytes": 2482668,
+     "sha256": "3facedf9c3e3d91fae8a75bf52989b205754eb1b2b23fe876f3910ed5ae77290"
+    }
+   ],
+   "installer": "book_pack",
+   "summary": {
+    "ar": "ابن قيم الجوزية — الكتاب كاملًا (3 مجلدات) للقراءة والبحث بلا إنترنت",
+    "en": "The full book (3 volumes), to read and search offline"
+   }
+  },
+  {
+   "id": "book.zad",
+   "kind": "book",
+   "version": 1,
+   "title": {
+    "ar": "زاد المعاد في هدي خير العباد",
+    "en": "Zad al-Ma'ad (Ibn al-Qayyim)"
+   },
+   "files": [
+    {
+     "name": "book.zad.v1.sqlite.gz",
+     "bytes": 3468176,
+     "sha256": "b6167a5e5b216f94064382874f6280ce088f47fa8758f209241f32e16e4008f2"
+    }
+   ],
+   "installer": "book_pack",
+   "summary": {
+    "ar": "ابن قيم الجوزية — الكتاب كاملًا (5 مجلدات) للقراءة والبحث بلا إنترنت",
+    "en": "The full book (5 volumes), to read and search offline"
+   }
+  },
+  {
+   "id": "book.bidaya",
+   "kind": "book",
+   "version": 1,
+   "title": {
+    "ar": "البداية والنهاية",
+    "en": "Al-Bidaya wa al-Nihaya (Ibn Kathir)"
+   },
+   "files": [
+    {
+     "name": "book.bidaya.v1.sqlite.gz",
+     "bytes": 13551996,
+     "sha256": "4f78a1502c314187041c00395568ad966e17efa1426f8f2fe12c7f756b21a07d"
+    }
+   ],
+   "installer": "book_pack",
+   "summary": {
+    "ar": "ابن كثير — الكتاب كاملًا (20 مجلدات) للقراءة والبحث بلا إنترنت",
+    "en": "The full book (20 volumes), to read and search offline"
    }
   },
   {

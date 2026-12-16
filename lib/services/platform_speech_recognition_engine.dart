@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:speech_to_text/speech_to_text.dart';
 
+import 'platform/platform_capabilities.dart';
 import 'speech_recognition_engine.dart';
 
 /// Real Android `SpeechRecognizer` error codes that are routine and
@@ -60,6 +61,9 @@ class PlatformSpeechRecognitionEngine implements SpeechRecognitionEngine {
 
   @override
   Future<RecognizerReadiness> prepare() async {
+    // No OS recogniser on desktop (D0): say so instead of asking for a
+    // microphone permission the plugin can't use.
+    if (!PlatformCapabilities.current.hasPlatformSpeech) return RecognizerReadiness.noRecognizer;
     if (await initialize()) return RecognizerReadiness.ready;
     // initialize() is false both when the permission is refused and when no
     // recognition service exists (needs the <queries> entry for
@@ -70,6 +74,7 @@ class PlatformSpeechRecognitionEngine implements SpeechRecognitionEngine {
 
   @override
   Future<bool> initialize() async {
+    if (!PlatformCapabilities.current.hasPlatformSpeech) return false;
     if (_initialized && _speech.isAvailable) return true;
     _initialized = await _speech.initialize(onError: (e) => _handleError(e.errorMsg));
     return _initialized;

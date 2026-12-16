@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'desktop/desktop_library_screen.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 
 import '../data/quran_surahs.dart';
@@ -48,7 +49,6 @@ import 'prayer_times_screen.dart';
 import 'mosque/mosque_profile_screen.dart';
 import 'mosque/mosques_screen.dart';
 import 'tasbih_screen.dart';
-import 'turath_library_screen.dart';
 import 'profile_screen.dart';
 import 'qibla_screen.dart';
 import 'salah_tracker_screen.dart';
@@ -314,7 +314,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       icon: Icons.local_library_outlined,
                       label: basicText('turath_library_title', lang),
                       color: NavColors.brown,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TurathLibraryScreen())),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => turathLibraryEntry())),
                     ),
                     NavTileData(
                       icon: Icons.mosque_outlined,

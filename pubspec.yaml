@@ -38,6 +38,9 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   sqflite: ^2.4.1
+  # Windows/Linux desktop: SQLite through FFI. The factory is set once in
+  # main() (lib/services/platform/desktop_database.dart), docs/WINDOWS_DESKTOP_PLAN.md D0.
+  sqflite_common_ffi: ^2.3.4+4
   path: ^1.9.0
   path_provider: ^2.1.4
   http: ^1.2.2
@@ -74,6 +77,12 @@ dependencies:
   # family, which conflicted with the existing excel dependency).
   pdfrx: ^2.4.5
 
+  # Desktop window (D1, docs/WINDOWS_DESKTOP_PLAN.md): translated title, minimum
+  # size, size/position remembered. No Android/iOS side; only called when
+  # PlatformCapabilities.isDesktop (lib/services/platform/desktop_window.dart).
+  window_manager: ^0.5.2
+  screen_retriever: ^0.2.2 # already transitive via window_manager: keeps a saved window on a connected screen
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -85,7 +94,6 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
-  sqflite_common_ffi: ^2.3.4+4
 
 flutter_launcher_icons:
   android: true
@@ -114,6 +122,11 @@ flutter:
     - assets/brand/daily_benefits.json
     # Content-packs manifest snapshot (22 KB) — sizes/titles offline (CONTENT_PACKS_ARCHITECTURE.md §3.2).
     - assets/packs/packs_manifest.json
+    # Phase D2 full books: the catalog (titles, provenance, excerpt anchors, 3 KB)
+    # is in every build; the books themselves are content packs (full bundles
+    # them, lite downloads them) — tool/build_book_packs.py.
+    - assets/books/books_catalog.json
+    - assets/books/packs/
     - assets/quran/quran-uthmani.txt
     - assets/quran/quran-data.js
     # Non-core tafsir editions — content packs (tafsir.<key> on GitHub packs-v1);

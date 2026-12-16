@@ -24,6 +24,7 @@ STRIP_DIRS=(
   "assets/quran/corpus/packs"
   "assets/quran/tafsir_packs"
   "assets/tts/packs"
+  "assets/books/packs"
 )
 BACKUP_DIR=".lite_build_backup"
 
