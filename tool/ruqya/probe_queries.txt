@@ -1,9 +1,2 @@
-search 1727 الزهراوين
-search 1727 البطلة
-search 1681 دخل الخلاء
-search 1681 من الخبث
-search 1726 التولة
-search 1726 الرقى والتمائم
-search 25794 فصدقه بما يقول
-search 21659 اخرج عدو الله
-search 21659 الرقى والتمائم
+# search <turath book id> <words…>   or   page <turath book id> <page_id>
+# Push a change here and read the ruqya-probe job log.
