@@ -79,7 +79,8 @@ See `docs/RUQYA.md`.
 
 **PC sessions:** the merged branches are now part of `master`. Before new
 work on the PC: `git fetch origin` and start from `origin/master`, not from
-the old local branches.
+the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
+`docs/PC_TASKS_9PM.md`.
 
 ## 5. Waiting on Ismail
 
@@ -136,6 +137,9 @@ the old local branches.
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2026-12-16 · cloud · PC task list for 9 PM (`docs/PC_TASKS_9PM.md`): phone and
+  Windows checks of Ruqya and Names of Allah, Dec 14 leftovers, signed release
+  on his word, BOOK_MAPS.md, Zenodo, mushaf p92 · this PR · PC session at 9 PM.
 - 2026-12-16 · cloud · Names of Allah screen (Knowledge, phone and Windows):
   Ibn Uthaymeen's 99 names, 81 with a proven ayah and 18 with his sources,
   built on Actions by `asma-build` · #10 · hadith text for the Sunnah names.
