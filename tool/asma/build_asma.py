@@ -84,7 +84,8 @@ AYAT = {
 # Sunnah name (folded) → where its hadith is proven.
 #   ('c', collection, number, anchor, grade_anchor)  hadith `number` must hold `anchor`;
 #        grade_anchor: al-Albani's grade in صحيح الجامع (outside al-Bukhari and Muslim);
-#        a tuple tries each in turn. An optional sixth item (start, end) cuts a
+#        a tuple tries each in turn; failing that, the grade the edition prints
+#        under the hadith itself. An optional sixth item (start, end) cuts a
 #        longer passage than the «…» quotation that holds the anchor.
 #   ('jami', anchor)  the entry of «الجامع الصغير وزيادته» that holds `anchor`, with
 #        al-Albani's grade printed under it (for a hadith outside our six collections).
@@ -236,13 +237,20 @@ def sunnah_hadith(name: str, log: list[str]) -> dict:
                     raise
                 misses.append(str(e))
         else:
-            after = found['text'][found['span'][1]:found['span'][1] + 1500]
-            k = after.find('الألباني')
-            hint = f" (the page says: {after[max(0, k - 40):k + 120]!r})" if k >= 0 else ''
-            raise CheckError('; '.join(misses) + hint)
+            # Not in al-Jami': this edition prints al-Albani's grade under each
+            # hadith («[حكم الألباني]: صحيح»); the first one after the anchor is
+            # this hadith's own.
+            g = re.search(r'\[حكم الألباني\]\s*:?\s*([^\n\[]+)', found['text'][found['span'][1]:])
+            if not g:
+                raise CheckError('; '.join(misses) + ', and none printed under the hadith')
+            grade = g.group(1).strip()
+            if not grade.startswith(('صحيح', 'حسن')):
+                raise CheckError(f'al-Albani grades {c} {n} {grade}: left out')
+            out['grade'] = {'grade': grade, 'by': 'الألباني', 'work': book_name, 'number': n,
+                            'under_hadith': True}
     g = out.get('grade')
     log.append(f"  ✓ {name}: {c} {n} p{found['page_id']}"
-               f"{' — ' + g['grade'] + ' (صحيح الجامع ' + str(g['number']) + ')' if g else ''}: {text[:160]}")
+               f"{' — ' + g['grade'] + ' (' + g['work'] + ' ' + str(g['number']) + ')' if g else ''}: {text[:160]}")
     return out
 
 
