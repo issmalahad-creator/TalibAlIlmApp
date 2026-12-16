@@ -1,0 +1,63 @@
+# Rebuilds assets/ruqya/ruqya.json on GitHub, where turath.io can be reached
+# (cloud sessions cannot reach it). Runs when the ruqya builder changes on a
+# branch other than master: every item is proven against its source; if all
+# pass and the asset differs, the new asset is committed back to the branch.
+# If any item fails, nothing is committed and the failures show as an error
+# annotation on this run (readable through the checks API).
+name: ruqya-build
+
+on:
+  push:
+    branches-ignore: [master]
+    paths:
+      - 'tool/ruqya/**'
+      - 'tool/lib/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ruqya-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Turath pages are cached between runs (a rebuild only fetches new pages).
+      - uses: actions/cache@v4
+        with:
+          path: tool/.cache/turath
+          key: turath-${{ github.run_id }}
+          restore-keys: turath-
+
+      - name: Build and prove every item
+        run: |
+          set -o pipefail
+          python tool/ruqya/build_ruqya.py 2>&1 | tee build.log || {
+            msg=$(grep -E '✗|could not' build.log | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=ruqya items not proven::${msg}"
+            exit 1
+          }
+          echo "::notice title=ruqya built::$(tail -1 build.log)"
+
+      - name: Commit the asset if it changed
+        run: |
+          if git diff --quiet -- assets/ruqya/ruqya.json; then
+            echo "asset unchanged"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add assets/ruqya/ruqya.json
+          git commit -m "ruqya: rebuild asset from tool/ruqya/build_ruqya.py (Actions)"
+          git push
