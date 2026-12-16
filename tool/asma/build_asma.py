@@ -11,7 +11,13 @@ Nothing is typed from memory:
   builder proves the ayah holds the name's word (AYAT below only chooses which
   ayah; the text is the mushaf's);
 - his notes (the hadith that lists 99 names is weak; his hesitation over الحفي
-  and المحسن) are cut from the page as printed.
+  and المحسن) are cut from the page as printed;
+- each Sunnah name gets the text of one hadith that holds it (HADITH below),
+  found by number in its Turath edition, with al-Albani's grade from «صحيح
+  الجامع» for anything outside al-Bukhari and Muslim. Where none of the six
+  collections we hold carries it, the entry is taken as printed in «الجامع
+  الصغير وزيادته» with al-Albani's grade under it. A weak grade leaves the
+  hadith out; the name and Ibn Uthaymeen's source line stay.
 
 Turath is reachable from GitHub Actions, not from cloud sessions: the
 `asma-build` workflow runs this and commits the asset.
@@ -24,6 +30,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ruqya'))
 from lib.arabic import AR_DIGITS, fold, locate, to_int  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -74,6 +81,33 @@ AYAT = {
     'الوكيل': (3, 173, 'الوكيل'), 'الولي': (42, 9, 'الولي'), 'الوهاب': (38, 9, 'الوهاب'),
 }
 
+# Sunnah name (folded) → where its hadith is proven.
+#   ('c', collection, number, anchor, grade_anchor)  hadith `number` must hold `anchor`;
+#        grade_anchor: al-Albani's grade in صحيح الجامع (outside al-Bukhari and Muslim).
+#   ('jami', anchor)  the entry of «الجامع الصغير وزيادته» that holds `anchor`, with
+#        al-Albani's grade printed under it (for a hadith outside our six collections).
+# The anchor is only how the hadith is found: its text is cut from the page.
+HADITH = {
+    'الجميل': ('c', 'muslim', 91, 'إن الله جميل يحب الجمال', None),
+    'الجواد': ('jami', 'جواد يحب الجود'),
+    'الحكم': ('c', 'abudawud', 4955, 'إن الله هو الحكم', 'إن الله هو الحكم'),
+    'الحيي': ('c', 'abudawud', 1488, 'حيي كريم', 'إن ربكم حيي كريم'),
+    'الرب': ('c', 'muslim', 479, 'فعظموا فيه الرب', None),
+    'الرفيق': ('c', 'bukhari', 6927, 'إن الله رفيق يحب الرفق', None),
+    'السبوح': ('c', 'muslim', 487, 'سبوح قدوس', None),
+    'السيد': ('c', 'abudawud', 4806, 'السيد الله', 'السيد الله'),
+    'الشافي': ('c', 'bukhari', 5675, 'اشف وأنت الشافي', None),
+    'الطيب': ('c', 'muslim', 1015, 'إن الله طيب لا يقبل إلا طيبا', None),
+    'القابض': ('c', 'abudawud', 3451, 'المسعر القابض الباسط', 'إن الله هو المسعر القابض'),
+    'الباسط': ('c', 'abudawud', 3451, 'المسعر القابض الباسط', 'إن الله هو المسعر القابض'),
+    'المقدم': ('c', 'bukhari', 1120, 'أنت المقدم وأنت المؤخر', None),
+    'المؤخر': ('c', 'bukhari', 1120, 'أنت المقدم وأنت المؤخر', None),
+    'المحسن': ('jami', 'محسن يحب الإحسان'),
+    'المعطي': ('c', 'bukhari', 3116, 'والله المعطي وأنا القاسم', None),
+    'المنان': ('c', 'abudawud', 1495, 'المنان بديع السماوات', 'المنان بديع'),
+    'الوتر': ('c', 'bukhari', 6410, 'وتر يحب الوتر', None),
+}
+
 NOTE_WEAK = 'ولم يصح عن النبي ﷺ تعيين هذه الأسماء، والحديث المروي عنه تعيينها ضعيف.'
 NOTE_COUNT_START, NOTE_COUNT_END = 'هذا ما اخترناه بالتتبع', 'وقد ذكره شيخ الإسلام من الأسماء.'
 
@@ -107,6 +141,7 @@ def check_quran_only() -> dict:
     """The part that needs no network: every ayah proven. Run with --quran."""
     quran = load_quran()
     assert len(NAMES_QURAN) == 81 and len(NAMES_SUNNAH) == 18
+    assert {fold(n) for n in NAMES_SUNNAH} == {fold(k) for k in HADITH}, 'HADITH must cover the 18 Sunnah names'
     missing = set(NAMES_QURAN) - set(AYAT)
     if missing:
         raise SystemExit(f'✗ no ayah chosen for {sorted(missing)}')
@@ -119,6 +154,73 @@ def cut(text: str, start: str, end: str) -> str:
     if not a or not b:
         raise SystemExit(f'✗ could not find «{start}…{end}» on the page')
     return text[a[0]:b[1]].strip()
+
+
+def _jami_entry(anchor: str) -> dict:
+    """The entry of al-Jami' that holds `anchor`, as printed, with al-Albani's
+    grade that stands right under it (not just any grade on the page)."""
+    from turath_check import _GRADE, JAMI, CheckError, _search_variants  # noqa: PLC0415
+    from lib.turath import page, search  # noqa: PLC0415
+    for q in _search_variants(anchor):
+        for pid in search(q, JAMI):
+            text, meta = page(JAMI, pid)
+            span = locate(text, anchor)
+            if not span:
+                continue
+            g = _GRADE.search(text, span[1])
+            if not g:
+                continue
+            prev = text.rfind('[حكم الألباني]', 0, span[0])
+            prev = text.find('\n', prev) + 1 if prev >= 0 else 0
+            entry = text[prev:g.start()].strip()
+            grade, num, where = g.group(1).strip(), to_int(g.group(2)), g.group(3)
+            if where != 'صحيح الجامع' or not grade.startswith(('صحيح', 'حسن')):
+                raise CheckError(f'al-Albani grades «{anchor}» {grade} ({where} {num}): left out')
+            return {'entry': entry, 'page_id': pid, 'meta': meta,
+                    'grade': {'grade': grade, 'by': 'الألباني', 'work': 'صحيح الجامع',
+                              'number': num, 'jami_page_id': pid}}
+    raise CheckError(f'«{anchor}» not found with a grade in al-Jami\'')
+
+
+def _clean(t: str) -> str:
+    t = re.sub(r'⦗[^⦘]*⦘', '', t)
+    t = re.sub(r'\(\^?[٠-٩0-9]+\)', '', t)
+    t = t.replace('«', '').replace('»', '').replace('"', '')
+    return re.sub(r'\s+', ' ', t).strip(' ،,.:')
+
+
+def sunnah_hadith(name: str, log: list[str]) -> dict:
+    """Prove the hadith for one Sunnah name (needs Turath)."""
+    from build_ruqya import COLLECTIONS, SAHIHAYN  # noqa: PLC0415
+    from turath_check import find_hadith, quote_around  # noqa: PLC0415
+    spec = {fold(k): v for k, v in HADITH.items()}[fold(name)]
+    if spec[0] == 'jami':
+        got = _jami_entry(spec[1])
+        entry = re.sub(rf'^[{AR_DIGITS}]+\s*-\s*', '', got['entry'])
+        log.append(f"  ✓ {name}: al-Jami' p{got['page_id']} — {got['grade']['grade']} "
+                   f"(صحيح الجامع {got['grade']['number']}): {entry[:160]}")
+        m = got['meta']
+        return {'text': _clean(entry), 'book': 'الجامع الصغير وزيادته', 'turath': 21659,
+                'page_id': got['page_id'], 'vol': str(m.get('vol', '')), 'page': m.get('page'),
+                'grade': got['grade']}
+    _, c, n, anchor, grade_anchor = spec
+    book, book_name, edition = COLLECTIONS[c]
+    found = find_hadith(book, n, anchor, muslim=c == 'muslim')
+    text = _clean(quote_around(found['text'], found['span']))
+    if len(text) <= len(anchor) + 2:
+        raise CheckError(f'{name}: no «…» quotation around «{anchor}» in {c} {n}')
+    m = found['meta']
+    out = {'text': text, 'book': book_name, 'edition': edition, 'n': n, 'turath': book,
+           'page_id': found['page_id'], 'vol': str(m.get('vol', '')), 'page': m.get('page')}
+    if c not in SAHIHAYN:
+        if not grade_anchor:
+            raise CheckError(f'{name}: {c} needs a grade')
+        from turath_check import albani_grade  # noqa: PLC0415
+        out['grade'] = albani_grade(grade_anchor)
+    g = out.get('grade')
+    log.append(f"  ✓ {name}: {c} {n} p{found['page_id']}"
+               f"{' — ' + g['grade'] + ' (صحيح الجامع ' + str(g['number']) + ')' if g else ''}: {text[:160]}")
+    return out
 
 
 def main() -> None:
@@ -153,6 +255,17 @@ def main() -> None:
                  for m in re.finditer(rf'(?m)^\s*([{AR_DIGITS}]+)\s+(.+)$', notes)}
     note_count = cut(main_text, NOTE_COUNT_START, NOTE_COUNT_END)
 
+    from turath_check import CheckError  # noqa: PLC0415
+    hadith, log, errors = {}, [], []
+    for w in printed_s:
+        try:
+            hadith[w] = sunnah_hadith(w, log)
+        except CheckError as e:
+            errors.append(f'✗ {w}: {e}')
+    print('\n'.join(log))
+    if errors:
+        raise SystemExit('\n'.join(errors))
+
     names = []
     for i, w in enumerate(printed_q):
         names.append({'n': i + 1, 'name': w, 'from': 'quran', **{'ayah': ayat[NAMES_QURAN[i]]}})
@@ -160,7 +273,7 @@ def main() -> None:
         src = footnotes.get(to_int(d))
         if not src:
             raise SystemExit(f'✗ no footnote {d} for {w}')
-        names.append({'n': 82 + i, 'name': w, 'from': 'sunnah', 'source': src})
+        names.append({'n': 82 + i, 'name': w, 'from': 'sunnah', 'source': src, 'hadith': hadith[w]})
 
     data = {
         'book': 'القواعد المثلى في صفات الله وأسمائه الحسنى',
