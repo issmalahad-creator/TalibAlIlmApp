@@ -130,7 +130,19 @@ class _KnowledgeTree3DState extends State<KnowledgeTree3D> with SingleTickerProv
     final rowH = widget.rowHeight;
     final placed = <_Placed>[];
     var nextRow = 0.0;
-    final width = colW.fold<double>(0, (s, w) => s + w) + _gapX * (colW.length - 1) + _pad * 2;
+    // One column per level actually present — a deeper branch (U7: the
+    // kinds of the Israelite reports) gets its own column, sized like the
+    // last listed one, instead of running off the map.
+    var maxDepth = 0;
+    void deepest(KnowledgeTreeNode n) {
+      if (n.depth > maxDepth) maxDepth = n.depth;
+      n.children.forEach(deepest);
+    }
+
+    deepest(widget.root);
+    final cols = math.max(colW.length, maxDepth + 1);
+    double colAt(int d) => colW[math.min(d, colW.length - 1)];
+    final width = [for (var d = 0; d < cols; d++) colAt(d)].fold<double>(0, (s, w) => s + w) + _gapX * (cols - 1) + _pad * 2;
     double xFor(int depth) {
       var right = width - _pad;
       for (var d = 0; d < depth; d++) {

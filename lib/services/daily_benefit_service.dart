@@ -70,8 +70,13 @@ class DailyBenefitService {
   }
 
   /// A new item, different from recent ones and from the previous kind.
-  Future<DailyBenefit> next() async {
-    final pool = await _load();
+  ///
+  /// [maxChars] keeps only items that short — for a small space (the
+  /// waiting companion) a long hadith is skipped, never cut.
+  Future<DailyBenefit> next({int? maxChars}) async {
+    final all = await _load();
+    final short = maxChars == null ? all : all.where((b) => b.text.length <= maxChars).toList();
+    final pool = short.isEmpty ? all : short;
     final prefs = await SharedPreferences.getInstance();
     final recent = prefs.getStringList(_recentKey) ?? const <String>[];
     final recentSet = recent.toSet();

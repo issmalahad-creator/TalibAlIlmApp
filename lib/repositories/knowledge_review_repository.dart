@@ -112,6 +112,8 @@ class KnowledgeReviewRepository {
       'adhkar': await dueToday('adhkar'),
       // «أعد بناء الشجرة» cards (USUL_TAFSIR_TREE.md U6).
       'usul_tree': await dueToday('usul_tree'),
+      // «أعد بناء الشجرة» for the mushajjarat (TASHJEER_LIBRARY.md).
+      'tashjeer': await dueToday('tashjeer'),
     };
   }
 

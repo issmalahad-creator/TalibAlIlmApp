@@ -51,6 +51,10 @@ logic leaks down; no rendering choice leaks into the schema.
 - Params: `selectedWord`, `selectedAyah`, `onWordTap`, `onAyaMarkTap`,
   `onWordLongPress`, `onAyahLongPress(surah, ayah, globalRect)`, `artInk`,
   `textColor`, `debugBoxes`. (No `onAyahTap`, no `highlightColor` — removed.)
+  **Long-press exception (2026-11-18)**: a hold of `kMushafLongPress` (400 ms,
+  `RawGestureDetector`) resolves through `wordForLongPress` — the word under the
+  finger, else the closest word on the SAME line band within 40 viewBox units
+  (gaps between words, past a line end). Taps keep strict containment.
   `onAyahLongPress` (2026-10-10): long-press on a word body OR a medallion →
   the whole ayah + the global rect of its boxes on this page (the reader
   anchors its ayah menu there); wins over `onWordLongPress`.

@@ -17,8 +17,16 @@ import '../theme/app_theme.dart';
 import '../utils/study_annotation_anchor.dart';
 import '../widgets/annotated_page_text.dart';
 import '../widgets/audio_reader_view.dart';
+import '../widgets/reading_keys.dart';
+import '../utils/open_link.dart';
+import 'desktop/desktop_library_screen.dart';
+import '../services/books/offline_book_store.dart';
 import 'turath_book_search_screen.dart';
 import '../utils/digits.dart';
+import '../repositories/page_links_repository.dart';
+import '../services/books/book_tree.dart';
+import 'knowledge/fiqh_tree_screen.dart';
+import 'knowledge/tashjeer_screen.dart';
 
 /// This screen's strings — `basicText` in the current app language.
 String _t(String key) => basicText(key, LanguagePreferenceService.currentLanguage);
@@ -93,10 +101,35 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
       if (c != null && StudyAnnotationColors.all.contains(c) && mounted) setState(() => _penColor = c);
     }).catchError((Object _) {});
     _load();
+    _repo.offlineBook(widget.bookId).then((b) {
+      if (mounted && b != null) setState(() => _offline = b);
+    });
+  }
+
+  /// D2: set when this book is an offline pack on this device (no network;
+  /// page ids may have gaps; a Shamela link per page).
+  OfflineBook? _offline;
+
+  /// D3: the tree nodes that cite this page («في التشجيرات»).
+  List<PageLink> _treeLinks = const [];
+
+  /// Desktop shell (D1): names the tab after this book while it is open.
+  DesktopTabScope? _tabScope;
+  Object? _tabTitleToken;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_tabTitleToken == null) {
+      _tabScope = DesktopTabScope.maybeOf(context);
+      _tabTitleToken = _tabScope?.push(widget.bookName);
+    }
   }
 
   @override
   void dispose() {
+    final token = _tabTitleToken;
+    if (token != null) _tabScope?.remove(token);
     ScreenAwake.release();
     _scrollController.dispose();
     super.dispose();
@@ -123,7 +156,41 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
       _status = _PageStatus.success;
     });
     unawaited(_repo.saveLastRead(widget.bookId, widget.bookName, _pageNumber));
+    _loadTreeLinks();
     _loadPageExtras();
+  }
+
+  Future<void> _loadTreeLinks() async {
+    final pg = _pageNumber;
+    try {
+      final links = await PageLinksRepository().at(widget.bookId, pg);
+      if (mounted && pg == _pageNumber) setState(() => _treeLinks = links);
+    } catch (_) {
+      if (mounted) setState(() => _treeLinks = const []);
+    }
+  }
+
+  void _openTreeLink(PageLink l) {
+    final Widget screen = switch (l.kind) {
+      PageLinkKind.tashjeer => TashjeerScreen(asset: l.asset, focusId: l.open),
+      PageLinkKind.fiqhChapter => FiqhTreeScreen(asset: l.asset, openChapterId: l.nodeId),
+      PageLinkKind.fiqhMasala => FiqhTreeScreen(asset: l.asset, openChapterId: l.open, openMasalaId: l.nodeId),
+    };
+    Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+  }
+
+  /// D3: the offline book's own contents as a tree, opened at the branch
+  /// that holds this page.
+  Future<void> _openBookTree() async {
+    final book = _offline;
+    if (book == null) return;
+    final tree = await BookTree.load(book);
+    if (tree == null || !mounted) return;
+    final here = tree.root.children.lastWhere((n) => (n.pg ?? 0) <= _pageNumber, orElse: () => tree.root);
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => TashjeerScreen(asset: tree.id, tree: tree, focusId: here.children.isEmpty ? null : here.id)),
+    );
   }
 
   Future<void> _loadPageExtras() async {
@@ -184,6 +251,16 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
     await _repo.toggleFavoritePage(widget.bookId, widget.bookName, _pageNumber);
     if (!mounted) return;
     setState(() => _isFavoritePage = !_isFavoritePage);
+  }
+
+  void _openBookSearch() {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => TurathBookSearchScreen(bookId: widget.bookId, bookName: widget.bookName)));
+  }
+
+  /// Next/previous page: offline books skip the ids their edition lacks.
+  Future<void> _step(int step) async {
+    final target = await _repo.adjacentPage(widget.bookId, _pageNumber, step);
+    if (target != null && mounted) _goToPage(target);
   }
 
   void _goToPage(int page) {
@@ -650,7 +727,7 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
             // فرعية بعرض ثابت صغير لا يفيض أبدًا.
             IconButton(
               icon: const Icon(Icons.search_rounded),
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TurathBookSearchScreen(bookId: widget.bookId, bookName: widget.bookName))),
+              onPressed: _openBookSearch,
             ),
             if (_status == _PageStatus.success)
               IconButton(
@@ -694,6 +771,49 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
                     ],
                   ),
                 ),
+                if (_offline != null) ...[
+                  PopupMenuItem(
+                    key: const ValueKey('bk_book_tree'),
+                    onTap: _openBookTree,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.account_tree_outlined),
+                        const SizedBox(width: 12),
+                        Text(basicText('bk_book_tree', lang)),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem(
+                    onTap: () => _copyCitation(lang),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.format_quote_rounded),
+                        const SizedBox(width: 12),
+                        Text(basicText('bk_copy_citation', lang)),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem(
+                    onTap: () => openLink(context, _offline!.shamelaUrl(_pageNumber)),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.open_in_new_rounded),
+                        const SizedBox(width: 12),
+                        Text(basicText('bk_open_in_shamela', lang)),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem(
+                    onTap: () => _showProvenance(lang),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.verified_outlined),
+                        const SizedBox(width: 12),
+                        Text(basicText('bk_about_edition', lang)),
+                      ],
+                    ),
+                  ),
+                ],
                 PopupMenuItem(
                   onTap: _pickFontSize,
                   child: Row(
@@ -708,7 +828,22 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
             ),
           ],
         ),
-        body: _buildBody(lang),
+        // D1: keyboard (← next, → previous, PgDn/PgUp, Ctrl+F search,
+        // Ctrl+G page, Ctrl+=/-) and wheel-at-the-edge page turns. Inert on
+        // a phone. Lines stop at a readable width in a wide window.
+        body: ReadingKeys(
+          scrollController: _scrollController,
+          onNextPage: _status == _PageStatus.success ? () => _step(1) : null,
+          onPreviousPage: _status == _PageStatus.success && _pageNumber > 1 ? () => _step(-1) : null,
+          onSearch: _openBookSearch,
+          onGoToPage: _status == _PageStatus.success ? () => _pickPage(lang) : null,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 920),
+              child: _buildBody(lang),
+            ),
+          ),
+        ),
         // «قلم التظليل» — one tap in, then a stroke = a highlight.
         floatingActionButton: _status == _PageStatus.success && !_penMode && _editRangeId == null
             ? FloatingActionButton.small(
@@ -794,6 +929,8 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
                     onColor: _setPenColor,
                     onClose: () => setState(() => _penMode = false),
                   ),
+                if (_treeLinks.isNotEmpty)
+                  _TreeLinksBar(links: _treeLinks, label: basicText('pl_cited_in_trees', lang), onTap: _openTreeLink),
                 PageMarksBar(marks: _pageMarks(lang), onTap: (id) => _openAnnotationSheet(id, lang)),
                 if (_penMode)
                   PenPageText(
@@ -897,22 +1034,63 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             TextButton.icon(
-              onPressed: _pageNumber > 1 ? () => _goToPage(_pageNumber - 1) : null,
+              onPressed: _pageNumber > 1 ? () => _step(-1) : null,
               icon: const Icon(Icons.arrow_forward_rounded, size: 18),
               label: Text(basicText('previous_page_action', lang)),
             ),
             GestureDetector(
               onTap: () => _pickPage(lang),
-              child: Text('$_pageNumber', style: TextStyle(fontWeight: FontWeight.w800, color: _nightMode ? Colors.white : AppColors.textDark)),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('$_pageNumber', style: TextStyle(fontWeight: FontWeight.w800, color: _nightMode ? Colors.white : AppColors.textDark)),
+                  // The printed volume/page, for citing (D2): never derived from the page id.
+                  if ((_page?.volume ?? '').isNotEmpty && (_page?.pageNumber ?? 0) > 0)
+                    Text(
+                      '${basicText('bk_vol_short', lang)} ${_page!.volume} · ${basicText('bk_page_short', lang)} ${_page!.pageNumber}',
+                      style: TextStyle(fontSize: 11, color: _nightMode ? Colors.white70 : AppColors.textMuted),
+                    ),
+                ],
+              ),
             ),
             TextButton.icon(
-              onPressed: () => _goToPage(_pageNumber + 1),
+              onPressed: () => _step(1),
               icon: const Icon(Icons.arrow_back_rounded, size: 18),
               label: Text(basicText('next_page_action', lang)),
               iconAlignment: IconAlignment.end,
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// «الكتاب، المؤلف، ج/ص» from the printed volume/page (D2), never the id.
+  Future<void> _copyCitation(String lang) async {
+    final b = _offline, page = _page;
+    if (b == null || page == null) return;
+    final ref = [
+      if (page.volume.isNotEmpty) '${basicText('bk_vol_short', lang)}${page.volume}',
+      if (page.pageNumber > 0) '${basicText('bk_page_short', lang)}${page.pageNumber}',
+    ].join('/');
+    await Clipboard.setData(ClipboardData(text: '${b.title}، ${b.author}، ${b.edition}، $ref'));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(basicText('bk_citation_copied', lang))));
+  }
+
+  void _showProvenance(String lang) {
+    final b = _offline;
+    if (b == null) return;
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(b.title, textDirection: TextDirection.rtl),
+        content: Text(
+          '${b.author}${b.deathHijri == null ? '' : ' (ت ${b.deathHijri}هـ)'}\n\n${b.provenance}\n\n${basicText('bk_offline_note', lang)}',
+          textDirection: TextDirection.rtl,
+          style: const TextStyle(height: 1.7),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(basicText('dl_close', lang)))],
       ),
     );
   }
@@ -928,7 +1106,7 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
             children: TextScalePreferenceService.presets.map((scale) {
               final selected = TextScalePreferenceService.scaleNotifier.value == scale;
               return ChoiceChip(
-                label: Text(TextScalePreferenceService.presetLabels[scale] ?? '$scale'),
+                label: Text(TextScalePreferenceService.label(scale)),
                 selected: selected,
                 onSelected: (_) {
                   TextScalePreferenceService.setScale(scale);
@@ -1055,6 +1233,71 @@ class _PenBar extends StatelessWidget {
         ]),
         Text(hint, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
       ]),
+    );
+  }
+}
+
+/// D3: «في التشجيرات» — the tree nodes that cite this page, each opening its
+/// tree at that node.
+class _TreeLinksBar extends StatelessWidget {
+  const _TreeLinksBar({required this.links, required this.label, required this.onTap});
+  final List<PageLink> links;
+  final String label;
+  final void Function(PageLink) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      key: const ValueKey('tree_links_bar'),
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(label, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.textMuted)),
+          for (final l in links.take(6))
+            ActionChip(
+              visualDensity: VisualDensity.compact,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              avatar: const Icon(Icons.account_tree_outlined, size: 15, color: AppColors.primary),
+              label: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 260),
+                child: Text(
+                  '${l.treeTitle} › ${l.label}',
+                  textDirection: TextDirection.rtl,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 11),
+                ),
+              ),
+              onPressed: () => onTap(l),
+            ),
+          if (links.length > 6)
+            ActionChip(
+              visualDensity: VisualDensity.compact,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              label: Text('+${links.length - 6}', style: const TextStyle(fontSize: 11)),
+              onPressed: () => showModalBottomSheet<void>(
+                context: context,
+                showDragHandle: true,
+                builder: (ctx) => ListView(
+                  children: [
+                    for (final l in links)
+                      ListTile(
+                        leading: const Icon(Icons.account_tree_outlined),
+                        title: Text(l.label, textDirection: TextDirection.rtl),
+                        subtitle: Text(l.treeTitle, textDirection: TextDirection.rtl),
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          onTap(l);
+                        },
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

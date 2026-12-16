@@ -21,19 +21,45 @@ const _gold = Color(0xFFD9A441);
 /// children hidden; the student recalls them, uncovers them, and rates
 /// their own recall. The card then follows the shared station engine and
 /// comes back in «مراجعتك اليوم». No score, no choices to pick from.
-class UsulRebuildScreen extends StatefulWidget {
+class UsulRebuildScreen extends StatelessWidget {
   const UsulRebuildScreen({super.key, this.onlyItemIds});
 
   /// The cards due today (from «مراجعتك اليوم»); null = the whole tree.
   final Set<int>? onlyItemIds;
 
   @override
-  State<UsulRebuildScreen> createState() => _UsulRebuildScreenState();
+  Widget build(BuildContext context) => TreeRebuildScreen(
+    reviewType: usulReviewType,
+    onlyItemIds: onlyItemIds,
+    load: () async {
+      final root = await UsulTreeRepository().tree();
+      return root == null ? const <TreeRecallGroup>[] : usulRebuildGroups(root);
+    },
+  );
 }
 
-class _UsulRebuildScreenState extends State<UsulRebuildScreen> {
+/// The same recall session for any knowledge tree (the usul tree, every
+/// mushajjar): [load] gives its cards, [reviewType] files them in the
+/// shared station engine.
+class TreeRebuildScreen extends StatefulWidget {
+  const TreeRebuildScreen({super.key, required this.reviewType, required this.load, this.onlyItemIds, this.subtitle});
+
+  final String reviewType;
+  final Future<List<TreeRecallGroup>> Function() load;
+
+  /// The cards due today (from «مراجعتك اليوم»); null = the whole tree.
+  final Set<int>? onlyItemIds;
+
+  /// Which tree (shown under the title) — e.g. «نخبة الفكر».
+  final String? subtitle;
+
+  @override
+  State<TreeRebuildScreen> createState() => _TreeRebuildScreenState();
+}
+
+class _TreeRebuildScreenState extends State<TreeRebuildScreen> {
   final _review = KnowledgeReviewRepository();
-  List<UsulRebuildGroup> _groups = const [];
+  List<TreeRecallGroup> _groups = const [];
   int _i = 0;
   final _revealed = <String>{};
   bool _loading = true;
@@ -48,8 +74,7 @@ class _UsulRebuildScreenState extends State<UsulRebuildScreen> {
   }
 
   Future<void> _load() async {
-    final root = await UsulTreeRepository().tree();
-    final all = root == null ? const <UsulRebuildGroup>[] : usulRebuildGroups(root);
+    final all = await widget.load();
     final only = widget.onlyItemIds;
     if (!mounted) return;
     setState(() {
@@ -59,7 +84,7 @@ class _UsulRebuildScreenState extends State<UsulRebuildScreen> {
   }
 
   bool get _done => _i >= _groups.length;
-  UsulRebuildGroup get _group => _groups[_i];
+  TreeRecallGroup get _group => _groups[_i];
   bool get _allRevealed => _group.children.every((c) => _revealed.contains(c.id));
 
   Future<void> _rate(ReviewQuality q) async {
@@ -67,10 +92,10 @@ class _UsulRebuildScreenState extends State<UsulRebuildScreen> {
     final id = _group.itemId;
     // First time: enrol at station 1 (back tomorrow). Afterwards the rating
     // moves it along the stations like every other reviewed item.
-    if (await _review.isUnderReview(usulReviewType, id)) {
-      await _review.recordReview(usulReviewType, id, q);
+    if (await _review.isUnderReview(widget.reviewType, id)) {
+      await _review.recordReview(widget.reviewType, id, q);
     } else {
-      await _review.startReviewing(usulReviewType, id);
+      await _review.startReviewing(widget.reviewType, id);
     }
     if (!mounted) return;
     setState(() {
@@ -92,6 +117,8 @@ class _UsulRebuildScreenState extends State<UsulRebuildScreen> {
               basicText('usul_rebuild_title', _lang),
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
             ),
+            if (widget.subtitle != null)
+              Text(widget.subtitle!, style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
             if (!_loading && !_done)
               Text(
                 '\u2066${_i + 1} / ${_groups.length}\u2069',
@@ -164,7 +191,7 @@ class _UsulRebuildScreenState extends State<UsulRebuildScreen> {
     );
   }
 
-  Widget _revealAll(UsulRebuildGroup g) => SizedBox(
+  Widget _revealAll(TreeRecallGroup g) => SizedBox(
     width: double.infinity,
     child: OutlinedButton.icon(
       onPressed: () => setState(() => _revealed.addAll(g.children.map((c) => c.id))),

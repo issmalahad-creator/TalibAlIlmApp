@@ -5,6 +5,7 @@ import 'package:sqflite/sqflite.dart';
 import '../data/turath_categories.dart';
 import '../db/database_helper.dart';
 import '../models/turath_models.dart';
+import '../services/books/offline_book_store.dart';
 import '../services/boot/boot_scheduler.dart';
 import '../services/turath_api_client.dart';
 import '../utils/month.dart';
@@ -18,7 +19,10 @@ import '../utils/study_annotation_anchor.dart';
 /// -- so screens only ever depend on this one repository.
 class TurathRepository {
   final TurathApiClient _client;
-  TurathRepository({TurathApiClient? client}) : _client = client ?? TurathApiClient();
+  final OfflineBookStore _offline;
+  TurathRepository({TurathApiClient? client, OfflineBookStore? offline})
+      : _client = client ?? TurathApiClient(),
+        _offline = offline ?? OfflineBookStore.instance;
 
   Future<TurathSearchResults> search(String query, {int? categoryId, int? bookId, int? authorId, int? page}) =>
       _client.search(query, categoryId: categoryId, bookId: bookId, authorId: authorId, page: page);
@@ -688,6 +692,9 @@ class TurathRepository {
   /// itself fails -- e.g. no connection -- and only for a book/page this
   /// student has actually visited before, never the whole library.
   Future<TurathBook> getBookInfo(int bookId) async {
+    // Phase D2: a book with an offline pack on this device needs no network.
+    final offline = await _offline.bookInfo(bookId);
+    if (offline != null) return offline;
     try {
       final book = await _client.getBookInfo(bookId);
       await _cacheBook(book);
@@ -700,6 +707,8 @@ class TurathRepository {
   }
 
   Future<TurathPage> getPage(int bookId, int pageNumber) async {
+    final offline = await _offline.page(bookId, pageNumber);
+    if (offline != null) return offline;
     try {
       final page = await _client.getPage(bookId, pageNumber);
       await _cachePage(page);
@@ -751,6 +760,19 @@ class TurathRepository {
       'cached_at': todayDate(),
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
+
+  /// The page id after (step > 0) or before [pageNumber]. Offline books have
+  /// gaps in their ids (pages Shamela inserts that the edition lacks), so
+  /// they answer from the pack; online books step by one.
+  Future<int?> adjacentPage(int bookId, int pageNumber, int step) async {
+    if (await _offline.isAvailable(bookId)) return _offline.adjacent(bookId, pageNumber, step);
+    final next = pageNumber + step;
+    return next < 1 ? null : next;
+  }
+
+  /// The offline book behind [bookId], if this device can read it offline.
+  Future<OfflineBook?> offlineBook(int bookId) async =>
+      await _offline.isAvailable(bookId) ? _offline.byId(bookId) : null;
 
   Future<TurathPage?> _cachedPage(int bookId, int pageNumber) async {
     final db = await DatabaseHelper.instance.database;

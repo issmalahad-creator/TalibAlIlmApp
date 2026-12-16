@@ -1,0 +1,550 @@
+{
+ "version": 1,
+ "trees": [
+  {
+   "id": "nukhba",
+   "title": "نخبة الفكر",
+   "science": "mustalah",
+   "asset": "assets/knowledge_trees/tashjeer_nukhba.json",
+   "nodes": 71,
+   "source": "نخبة الفكر في مصطلح أهل الأثر",
+   "author": "الحافظ أحمد بن علي بن حجر العسقلاني (ت 852هـ)"
+  },
+  {
+   "id": "wasitiyya",
+   "title": "العقيدة الواسطية",
+   "science": "aqeedah",
+   "asset": "assets/knowledge_trees/tashjeer_wasitiyya.json",
+   "nodes": 41,
+   "source": "العقيدة الواسطية",
+   "author": "شيخ الإسلام أحمد بن عبد الحليم ابن تيمية (ت 728هـ)"
+  },
+  {
+   "id": "waraqat",
+   "title": "الورقات",
+   "science": "usul_fiqh",
+   "asset": "assets/knowledge_trees/tashjeer_waraqat.json",
+   "nodes": 70,
+   "source": "الورقات في أصول الفقه",
+   "author": "إمام الحرمين أبو المعالي عبد الملك بن عبد الله الجويني (ت 478هـ)"
+  },
+  {
+   "id": "ajurrumiyya",
+   "title": "الآجرومية",
+   "science": "nahw",
+   "asset": "assets/knowledge_trees/tashjeer_ajurrumiyya.json",
+   "nodes": 62,
+   "source": "متن الآجرومية",
+   "author": "أبو عبد الله محمد بن محمد بن داود الصنهاجي، ابن آجُرُّوم (ت 723هـ)"
+  },
+  {
+   "id": "jawami_madar",
+   "title": "ما يدور عليه الدين",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_jawami_madar.json",
+   "nodes": 6,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)"
+  },
+  {
+   "id": "hadith_niyyat",
+   "title": "إنما الأعمال بالنيات",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_niyyat.json",
+   "nodes": 26,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 1
+  },
+  {
+   "id": "hadith_jibril",
+   "title": "حديث جبريل: الإسلام والإيمان والإحسان",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_jibril.json",
+   "nodes": 23,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 2
+  },
+  {
+   "id": "hadith_arkan",
+   "title": "بني الإسلام على خمس",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_arkan.json",
+   "nodes": 15,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 3
+  },
+  {
+   "id": "hadith_khalq",
+   "title": "إن أحدكم يجمع خلقه في بطن أمه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_khalq.json",
+   "nodes": 22,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 4
+  },
+  {
+   "id": "hadith_ihdath",
+   "title": "من أحدث في أمرنا هذا ما ليس منه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ihdath.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 5
+  },
+  {
+   "id": "hadith_halal",
+   "title": "الحلال بيّن والحرام بيّن",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_halal.json",
+   "nodes": 20,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 6
+  },
+  {
+   "id": "hadith_nasiha",
+   "title": "الدين النصيحة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_nasiha.json",
+   "nodes": 26,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 7
+  },
+  {
+   "id": "hadith_qital",
+   "title": "أمرت أن أقاتل الناس",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_qital.json",
+   "nodes": 23,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 8
+  },
+  {
+   "id": "hadith_nahy",
+   "title": "ما نهيتكم عنه فاجتنبوه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_nahy.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 9
+  },
+  {
+   "id": "hadith_tayyib",
+   "title": "إن الله طيب لا يقبل إلا طيبًا",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_tayyib.json",
+   "nodes": 27,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 10
+  },
+  {
+   "id": "hadith_raib",
+   "title": "دع ما يريبك إلى ما لا يريبك",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_raib.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 11
+  },
+  {
+   "id": "hadith_ma_la_yanih",
+   "title": "من حسن إسلام المرء تركه ما لا يعنيه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ma_la_yanih.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 12
+  },
+  {
+   "id": "hadith_yuhibb",
+   "title": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_yuhibb.json",
+   "nodes": 25,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 13
+  },
+  {
+   "id": "hadith_dam",
+   "title": "لا يحل دم امرئ مسلم إلا بإحدى ثلاث",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_dam.json",
+   "nodes": 26,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 14
+  },
+  {
+   "id": "hadith_khayr",
+   "title": "من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_khayr.json",
+   "nodes": 25,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 15
+  },
+  {
+   "id": "hadith_ghadab",
+   "title": "لا تغضب",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ghadab.json",
+   "nodes": 23,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 16
+  },
+  {
+   "id": "hadith_ihsan",
+   "title": "إن الله كتب الإحسان على كل شيء",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ihsan.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 17
+  },
+  {
+   "id": "hadith_taqwa",
+   "title": "اتق الله حيثما كنت",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_taqwa.json",
+   "nodes": 26,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 18
+  },
+  {
+   "id": "hadith_ihfaz",
+   "title": "احفظ الله يحفظك",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ihfaz.json",
+   "nodes": 26,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 19
+  },
+  {
+   "id": "hadith_haya",
+   "title": "إذا لم تستح فاصنع ما شئت",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_haya.json",
+   "nodes": 22,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 20
+  },
+  {
+   "id": "hadith_istiqama",
+   "title": "قل آمنت بالله ثم استقم",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_istiqama.json",
+   "nodes": 16,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 21
+  },
+  {
+   "id": "hadith_jannah",
+   "title": "أرأيت إذا صليت المكتوبات",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_jannah.json",
+   "nodes": 19,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 22
+  },
+  {
+   "id": "hadith_tuhur",
+   "title": "الطهور شطر الإيمان",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_tuhur.json",
+   "nodes": 23,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 23
+  },
+  {
+   "id": "hadith_zulm",
+   "title": "يا عبادي إني حرمت الظلم على نفسي",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_zulm.json",
+   "nodes": 23,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 24
+  },
+  {
+   "id": "hadith_dathur",
+   "title": "ذهب أهل الدثور بالأجور",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_dathur.json",
+   "nodes": 16,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 25
+  },
+  {
+   "id": "hadith_sulama",
+   "title": "كل سلامى من الناس عليه صدقة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_sulama.json",
+   "nodes": 22,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 26
+  },
+  {
+   "id": "hadith_birr",
+   "title": "البر حسن الخلق",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_birr.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 27
+  },
+  {
+   "id": "hadith_sunna",
+   "title": "عليكم بسنتي وسنة الخلفاء الراشدين",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_sunna.json",
+   "nodes": 25,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 28
+  },
+  {
+   "id": "hadith_ras_amr",
+   "title": "رأس الأمر الإسلام وعموده الصلاة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_ras_amr.json",
+   "nodes": 23,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 29
+  },
+  {
+   "id": "hadith_faraid",
+   "title": "إن الله فرض فرائض فلا تضيعوها",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_faraid.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 30
+  },
+  {
+   "id": "hadith_zuhd",
+   "title": "ازهد في الدنيا يحبك الله",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_zuhd.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 31
+  },
+  {
+   "id": "hadith_darar",
+   "title": "لا ضرر ولا ضرار",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_darar.json",
+   "nodes": 23,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 32
+  },
+  {
+   "id": "hadith_bayyina",
+   "title": "البينة على المدعي واليمين على من أنكر",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_bayyina.json",
+   "nodes": 21,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 33
+  },
+  {
+   "id": "hadith_munkar",
+   "title": "من رأى منكم منكرًا فليغيره",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_munkar.json",
+   "nodes": 21,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 34
+  },
+  {
+   "id": "hadith_tahasud",
+   "title": "لا تحاسدوا ولا تناجشوا",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_tahasud.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 35
+  },
+  {
+   "id": "hadith_kurba",
+   "title": "من نفس عن مؤمن كربة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_kurba.json",
+   "nodes": 23,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 36
+  },
+  {
+   "id": "hadith_hasanat",
+   "title": "إن الله كتب الحسنات والسيئات",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_hasanat.json",
+   "nodes": 25,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 37
+  },
+  {
+   "id": "hadith_wali",
+   "title": "من عادى لي وليًّا",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_wali.json",
+   "nodes": 23,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 38
+  },
+  {
+   "id": "hadith_khata",
+   "title": "إن الله تجاوز لي عن أمتي الخطأ والنسيان",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_khata.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 39
+  },
+  {
+   "id": "hadith_gharib",
+   "title": "كن في الدنيا كأنك غريب",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_gharib.json",
+   "nodes": 19,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 40
+  },
+  {
+   "id": "hadith_hawa",
+   "title": "لا يؤمن أحدكم حتى يكون هواه تبعًا لما جئت به",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_hawa.json",
+   "nodes": 15,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 41
+  },
+  {
+   "id": "hadith_maghfira",
+   "title": "يا ابن آدم إنك ما دعوتني ورجوتني",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_maghfira.json",
+   "nodes": 25,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 42
+  },
+  {
+   "id": "hadith_faraid_ilhaq",
+   "title": "ألحقوا الفرائض بأهلها",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_faraid_ilhaq.json",
+   "nodes": 24,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 43
+  },
+  {
+   "id": "hadith_rada",
+   "title": "الرضاعة تحرم ما تحرم الولادة",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_rada.json",
+   "nodes": 17,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 44
+  },
+  {
+   "id": "hadith_bay_khamr",
+   "title": "إن الله ورسوله حرم بيع الخمر",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_bay_khamr.json",
+   "nodes": 18,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 45
+  },
+  {
+   "id": "hadith_muskir",
+   "title": "كل مسكر حرام",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_muskir.json",
+   "nodes": 17,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 46
+  },
+  {
+   "id": "hadith_batn",
+   "title": "ما ملأ ابن آدم وعاء شرًّا من بطن",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_batn.json",
+   "nodes": 16,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 47
+  },
+  {
+   "id": "hadith_nifaq",
+   "title": "أربع من كن فيه كان منافقًا",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_nifaq.json",
+   "nodes": 19,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 48
+  },
+  {
+   "id": "hadith_tawakkul",
+   "title": "لو أنكم توكلون على الله حق توكله",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_tawakkul.json",
+   "nodes": 20,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 49
+  },
+  {
+   "id": "hadith_dhikr",
+   "title": "لا يزال لسانك رطبًا من ذكر الله",
+   "science": "jawami",
+   "asset": "assets/knowledge_trees/tashjeer_hadith_dhikr.json",
+   "nodes": 18,
+   "source": "جامع العلوم والحكم في شرح خمسين حديثًا من جوامع الكلم",
+   "author": "الحافظ زين الدين عبد الرحمن بن أحمد ابن رجب الحنبلي (ت 795هـ)",
+   "hadith": 50
+  }
+ ]
+}

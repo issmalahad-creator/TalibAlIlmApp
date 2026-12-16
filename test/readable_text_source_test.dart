@@ -188,4 +188,35 @@ void main() {
       expect(result, ['- أ -،']);
     });
   });
+
+  group('Arabic PDF text («مكتبتي» listening)', () {
+    test('presentation forms become base letters', () {
+      // «العلم» as a PDF stores it: initial alef, lam, medial ain, lam, final meem.
+      const pdf = 'ﺍﻟﻌﻠﻢ';
+      expect(normalizeArabicPresentationForms(pdf), 'العلم');
+      expect(normalizeArabicPresentationForms('ﻻ'), 'لا'); // lam-alef ligature
+      expect(normalizeArabicPresentationForms('العلم'), 'العلم'); // untouched
+    });
+
+    test('a line stored in visual order is put back, digits kept', () {
+      const mirrored = 'ملعلا بلط يف باتكلا 12 ةحفص';
+      expect(fixVisualOrderArabic(mirrored), 'صفحة 12 الكتاب في طلب العلم');
+      // Ordinary text is left alone.
+      const normal = 'العلم قبل القول والعمل';
+      expect(fixVisualOrderArabic(normal), normal);
+    });
+
+    test('allow-list: nothing outside letters, digits and pause marks reaches the engine', () {
+      final out = splitIntoPlayableParagraphs('قال ★ العلم ☼ نور ¶ § ™ والجهل ظلام').join();
+      expect(out, isNot(matches(RegExp(r'[★☼¶§™]'))));
+      expect(out, contains('العلم'));
+      expect(out, contains('نور'));
+    });
+
+    test('a whole PDF line in presentation forms comes out readable', () {
+      const pdf = 'ﺍﻟﻌﻠﻢ ﻧﻮﺭ';
+      expect(splitIntoPlayableParagraphs(pdf), ['العلم نور،']);
+    });
+  });
 }
+

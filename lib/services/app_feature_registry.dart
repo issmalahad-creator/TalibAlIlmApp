@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../screens/offline_books_screen.dart';
+import '../screens/desktop/desktop_library_screen.dart';
+import '../screens/knowledge/tashjeer_library_screen.dart';
 import '../screens/activities_screen.dart';
 import '../screens/adab_screen.dart';
 import '../screens/adhkar_screen.dart';
+import '../screens/ruqya_screen.dart';
 import '../screens/akhlaq/akhlaq_home_screen.dart';
 import '../screens/application_screen.dart';
 import '../screens/arabic_curriculum_screen.dart';
@@ -47,12 +51,14 @@ import '../screens/support_screen.dart';
 import '../screens/tajweed_screen.dart';
 import '../screens/tasbih_screen.dart';
 import '../screens/time_awareness_screen.dart';
-import '../screens/turath_library_screen.dart';
 import '../screens/understanding_screen.dart';
 import '../screens/wasitiyyah_screen.dart';
 import '../screens/wird_screen.dart';
 import '../screens/worship_coach_screen.dart';
 import '../screens/knowledge/fiqh_tree_screen.dart';
+import '../screens/knowledge/surah_tree_screen.dart';
+import '../screens/reading_days_screen.dart';
+import '../screens/recitation_downloads_screen.dart';
 import '../screens/qaida/qaida_home_screen.dart';
 import '../screens/zad_almaad_screen.dart';
 
@@ -91,7 +97,7 @@ final appFeatures = <AppFeature>[
   AppFeature('understanding', AppFeatureGroup.quran, Icons.lightbulb_outline_rounded, const ['الفهم', 'فهم القران', 'التفسير', 'understanding', 'tafsir'], (_) => const UnderstandingScreen()),
   AppFeature('application', AppFeatureGroup.quran, Icons.volunteer_activism_outlined, const ['التطبيق العملي', 'العمل بالقران', 'application', 'apply'], (_) => const ApplicationScreen()),
   AppFeature('quran_notebook', AppFeatureGroup.quran, Icons.edit_note_rounded, const ['دفتر الايات', 'دفتري', 'ملاحظاتي', 'notebook', 'my notes'], (_) => const QuranNotebookHomeScreen()),
-  AppFeature('topics', AppFeatureGroup.quran, Icons.account_tree_outlined, const ['موضوعات القران', 'الموضوعات', 'فهرس المعرفة', 'topics', 'knowledge index'], (_) => const TopicIndexScreen()),
+  AppFeature('topics', AppFeatureGroup.quran, Icons.label_outline_rounded, const ['موضوعات القران', 'الموضوعات', 'فهرس المعرفة', 'topics', 'knowledge index'], (_) => const TopicIndexScreen()),
   AppFeature('journey', AppFeatureGroup.quran, Icons.route_outlined, const ['رحلتي', 'الرحلة', 'خطة الرحلة', 'journey', 'my journey'], (_) => const JourneyScreen()),
   AppFeature('daily_session', AppFeatureGroup.quran, Icons.wb_sunny_outlined, const ['جلسة اليوم', 'الجلسة اليومية', 'daily session', 'today session'], (_) => const DailySessionScreen()),
   AppFeature('mushaf_stats', AppFeatureGroup.quran, Icons.analytics_outlined, const ['احصاءات المصحف', 'احصائيات القران', 'عدد الايات', 'عدد الكلمات', 'عدد الحروف', 'علامات الوقف', 'السكتات', 'mushaf statistics', 'quran stats'], (_) => const MushafStatsScreen()),
@@ -100,6 +106,7 @@ final appFeatures = <AppFeature>[
   AppFeature('prayer_times', AppFeatureGroup.worship, Icons.access_time_outlined, const ['مواقيت الصلاة', 'مواعيد الصلاة', 'اوقات الصلاة', 'الاذان', 'prayer times', 'adhan'], (_) => const PrayerTimesScreen()),
   AppFeature('qibla', AppFeatureGroup.worship, Icons.explore_outlined, const ['القبلة', 'اتجاه القبلة', 'qibla', 'qiblah'], (_) => const QiblaScreen()),
   AppFeature('adhkar', AppFeatureGroup.worship, Icons.nights_stay_outlined, const ['الاذكار', 'اذكار الصباح', 'اذكار المساء', 'حصن المسلم', 'adhkar', 'azkar'], (_) => const AdhkarScreen()),
+  AppFeature('ruqya', AppFeatureGroup.worship, Icons.healing_outlined, const ['الرقية', 'الرقية الشرعية', 'رقية', 'العين', 'الحسد', 'السحر', 'ruqya', 'ruqyah', 'roqya'], (_) => const RuqyaScreen()),
   AppFeature('tasbih', AppFeatureGroup.worship, Icons.touch_app_outlined, const ['التسبيح', 'عداد التسبيح', 'المسبحة', 'tasbih', 'dhikr counter'], (_) => const TasbihScreen()),
   AppFeature('salah', AppFeatureGroup.worship, Icons.mosque_outlined, const ['رفيق الصلاة', 'متابعة الصلاة', 'صلاتي', 'salah tracker', 'my prayers'], (_) => const SalahTrackerScreen()),
   AppFeature('worship_coach', AppFeatureGroup.worship, Icons.self_improvement_rounded, const ['مدرب العبادة', 'العبادة', 'worship coach'], (_) => const WorshipCoachScreen()),
@@ -108,12 +115,17 @@ final appFeatures = <AppFeature>[
   AppFeature('medications', AppFeatureGroup.health, Icons.medication_outlined, const ['علاجاتي', 'العلاج', 'الدواء', 'ادويتي', 'منبه الادوية', 'المضاد الحيوي', 'medicine', 'medications', 'pills'], (_) => const MedicationsScreen()),
   // ---- العلم والمكتبة
   AppFeature('hadith', AppFeatureGroup.knowledge, Icons.format_quote_rounded, const ['الاحاديث', 'الحديث', 'الاربعين النووية', 'hadith', 'nawawi'], (_) => const HadithScreen()),
-  AppFeature('turath_library', AppFeatureGroup.knowledge, Icons.local_library_outlined, const ['مكتبة التراث', 'التراث', 'الكتب', 'turath', 'books library'], (_) => const TurathLibraryScreen()),
+  AppFeature('offline_books', AppFeatureGroup.knowledge, Icons.offline_pin_outlined, const ['الكتب الكاملة', 'مدارج السالكين', 'زاد المعاد', 'البداية والنهاية', 'بحث في الكتب', 'offline books'], (_) => const OfflineBooksScreen()),
+  AppFeature('turath_library', AppFeatureGroup.knowledge, Icons.local_library_outlined, const ['مكتبة التراث', 'التراث', 'الكتب', 'turath', 'books library'], (_) => turathLibraryEntry()),
   AppFeature('personal_library', AppFeatureGroup.knowledge, Icons.collections_bookmark_outlined, const ['مكتبتي', 'كتبي', 'my library', 'my books'], (_) => const PersonalLibraryScreen()),
   AppFeature('audio_library', AppFeatureGroup.knowledge, Icons.podcasts_outlined, const ['المكتبة الصوتية', 'الدروس الصوتية', 'المحاضرات', 'audio library', 'lectures'], (_) => const AudioLibraryScreen()),
   AppFeature('curriculum_map', AppFeatureGroup.knowledge, Icons.map_rounded, const ['خريطة المنهج', 'المنهج', 'curriculum', 'curriculum map'], (_) => const CurriculumMapScreen()),
   AppFeature('arabic', AppFeatureGroup.knowledge, Icons.translate_rounded, const ['العربية', 'تعلم العربية', 'النحو', 'arabic', 'learn arabic'], (_) => const ArabicCurriculumScreen()),
   AppFeature('qaida', AppFeatureGroup.knowledge, Icons.abc_rounded, const ['القاعدة النورانية', 'النورانية', 'القاعدة', 'تعلم القراءة', 'qaida', 'noorani', 'learn to read'], (_) => const QaidaHomeScreen()),
+  AppFeature('reading_days', AppFeatureGroup.quran, Icons.calendar_month_outlined, const ['أيام القراءة', 'تقويم القراءة', 'سلسلة القراءة', 'كم قرأت', 'reading days', 'reading streak'], (_) => const ReadingDaysScreen()),
+  AppFeature('recitation_downloads', AppFeatureGroup.quran, Icons.cloud_download_outlined, const ['تحميل التلاوات', 'تحميل القراء', 'التلاوة بدون انترنت', 'download recitation', 'offline audio'], (_) => const RecitationDownloadsScreen()),
+  AppFeature('surah_tree', AppFeatureGroup.quran, Icons.account_tree_outlined, const ['تشجير السور', 'تشجير التفسير', 'شجرة السورة', 'مقاطع السورة', 'surah tree', 'tafsir tree'], (_) => const SurahTreeScreen()),
+  AppFeature('tashjeer', AppFeatureGroup.knowledge, Icons.account_tree_outlined, const ['المشجرات', 'المشجَّرات', 'التشجير', 'نخبة الفكر', 'مصطلح الحديث', 'شجرة العلم', 'tashjeer', 'knowledge trees', 'nukhba'], (_) => const TashjeerLibraryScreen()),
   AppFeature('fiqh_tree', AppFeatureGroup.knowledge, Icons.account_tree_rounded, const ['شجرة الفقه', 'زاد المستقنع', 'بلوغ المرام', 'الروض المربع', 'التشجير', 'fiqh tree', 'zad'], (_) => const FiqhTreeScreen()),
   AppFeature('wasitiyyah', AppFeatureGroup.knowledge, Icons.shield_moon_outlined, const ['العقيدة الواسطية', 'الواسطية', 'العقيدة', 'aqeedah', 'wasitiyyah'], (_) => const WasitiyyahScreen()),
   AppFeature('zad_almaad', AppFeatureGroup.knowledge, Icons.history_edu_outlined, const ['زاد المعاد', 'السيرة', 'zad al maad', 'seerah'], (_) => const ZadAlMaadScreen()),

@@ -51,4 +51,7 @@ class TurathTextSource implements ReadableTextSource {
   static List<String> _splitParagraphs(String rawText) {
     return splitIntoPlayableParagraphs(normalizePageText(rawText));
   }
+
+  @override
+  Future<void> close() async {}
 }

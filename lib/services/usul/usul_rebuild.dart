@@ -1,3 +1,4 @@
+import '../../models/knowledge_tree_node.dart';
 import '../../repositories/usul_tree_repository.dart';
 
 /// U6 of docs/quran/USUL_TAFSIR_TREE.md — «أعد بناء الشجرة»: each parent
@@ -6,32 +7,41 @@ import '../../repositories/usul_tree_repository.dart';
 /// uncovers them, and rates themself; the card then lives in the existing
 /// `KnowledgeReviewRepository` station engine — no third review engine,
 /// no score, no multiple choice.
-class UsulRebuildGroup {
-  const UsulRebuildGroup({required this.parent, required this.prompt, required this.itemId});
+class TreeRecallGroup {
+  const TreeRecallGroup({required this.parent, required this.prompt, required this.itemId});
 
-  final UsulTreeNode parent;
+  final KnowledgeTreeNode parent;
 
   /// «أقسام أصول التفسير» — the science's own word for the edge + the parent.
   final String prompt;
 
-  /// Stable id in `knowledge_review_progress` (item_type [usulReviewType]).
+  /// Stable id in `knowledge_review_progress` (under the tree's review type).
   final int itemId;
 
-  List<UsulTreeNode> get children => parent.children;
+  List<KnowledgeTreeNode> get children => parent.children;
 }
+
+/// The usul tree's cards (U6) — the same model every tree uses.
+typedef UsulRebuildGroup = TreeRecallGroup;
 
 const usulReviewType = 'usul_tree';
 
-/// Every recall card, in the tree's reading order (root first).
-List<UsulRebuildGroup> usulRebuildGroups(UsulTreeNode root) {
-  final out = <UsulRebuildGroup>[];
-  void visit(UsulTreeNode n) {
+/// Every recall card of any knowledge tree, in reading order (root first):
+/// one per node that has children. [relOf] gives the edge word (أقسامه،
+/// أنواعه…) that heads the prompt; [itemIdOf] the stable review id.
+List<TreeRecallGroup> treeRecallGroups(
+  KnowledgeTreeNode root, {
+  required String? Function(KnowledgeTreeNode node) relOf,
+  required int Function(KnowledgeTreeNode node) itemIdOf,
+}) {
+  final out = <TreeRecallGroup>[];
+  void visit(KnowledgeTreeNode n) {
     if (n.children.isNotEmpty) {
       out.add(
-        UsulRebuildGroup(
+        TreeRecallGroup(
           parent: n,
-          prompt: '${relNoun(n.children.first.rel)} ${n.title}'.trim(),
-          itemId: usulItemId(n.id),
+          prompt: '${relNoun(relOf(n.children.first))} ${n.title}'.trim(),
+          itemId: itemIdOf(n),
         ),
       );
     }
@@ -41,6 +51,10 @@ List<UsulRebuildGroup> usulRebuildGroups(UsulTreeNode root) {
   visit(root);
   return out;
 }
+
+/// Every usul recall card, in the tree's reading order (root first).
+List<UsulRebuildGroup> usulRebuildGroups(UsulTreeNode root) =>
+    treeRecallGroups(root, relOf: (n) => (n as UsulTreeNode).rel, itemIdOf: (n) => usulItemId(n.id));
 
 /// «أقسامه» → «أقسام»: the edge word without its pronoun, so it can head
 /// the parent's name.

@@ -106,6 +106,7 @@ class _QaidaLessonScreenState extends State<QaidaLessonScreen> {
   Future<void> _togglePlayAll() async {
     if (_playingAll) {
       await _player?.stop();
+      if (!mounted) return;
       setState(() {
         _playingAll = false;
         _current = null;

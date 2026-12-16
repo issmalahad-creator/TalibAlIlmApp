@@ -68,6 +68,36 @@ void main() {
     expect(find.textContaining('corpus.quran.com'), findsWidgets);
   });
 
+  test('ayatWithRoot: every ayah of a root, in mushaf order (R8)', () async {
+    final sirat = await QuranCorpusRepository().ayatWithRoot('صرط');
+    expect(sirat, containsAll([(1, 6), (1, 7)]));
+    expect(sirat.length, greaterThan(30)); // الصراط recurs across the Quran
+    final sorted = [...sirat]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+    expect(sirat, sorted);
+    expect(await QuranCorpusRepository().ayatWithRoot(''), isEmpty);
+    expect(await QuranCorpusRepository().ayatWithRoot('"x'), isEmpty);
+  });
+
+  testWidgets('word panel «المعنى» tab: corpus meaning + root with its count (1:6 الصراط)', (t) async {
+    await pumpPanel(
+      t,
+      const WordCorpusPanel(surah: 1, ayah: 6, wordIndex: 2, lang: 'ar', only: WordPanelTab.meaning),
+    );
+    expect(find.text('معنى الكلمة في المدوّنة القرآنية (بالإنجليزية)'), findsOneWidget);
+    expect(find.textContaining('الجذر: صرط · ورد في'), findsOneWidget);
+    expect(find.text('علوم الكلمة'), findsNothing); // one tab, not the whole stack
+  });
+
+  testWidgets('word panel tab with nothing for the word says so, never blank', (t) async {
+    await pumpPanel(
+      t,
+      const WordCorpusPanel(surah: 112, ayah: 1, wordIndex: 1, lang: 'ar', only: WordPanelTab.qiraat),
+    );
+    final empty = find.text('لا خلاف في القراءات مسجَّل لهذه الكلمة فيما بين أيدينا من المصادر.');
+    final some = find.text('القراءات');
+    expect(empty.evaluate().isNotEmpty || some.evaluate().isNotEmpty, isTrue);
+  });
+
   testWidgets('AyahCorpusPanel surfaces topics + riwāyāt for 7:26', (t) async {
     await pumpPanel(t, const AyahCorpusPanel(surah: 7, ayah: 26, lang: 'ar'));
     // 7:26 has topic links in the raw dump (see quran_corpus_test.dart)

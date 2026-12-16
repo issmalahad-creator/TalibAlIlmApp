@@ -15,7 +15,16 @@ import 'quran_audio/quran_audio_provider_registry.dart';
 /// the filesystem directly can never drift out of sync with itself, same
 /// philosophy as `CurriculumRepository`'s "no separate progress table."
 class QuranAudioDownloadService {
+  /// Where downloads live — overridable in tests (no path_provider there).
+  static Future<Directory> Function()? rootOverride;
+
   Future<Directory> _dir(String reciterId) async {
+    final root = rootOverride;
+    if (root != null) {
+      final d = Directory('${(await root()).path}/quran_audio/$reciterId');
+      if (!await d.exists()) await d.create(recursive: true);
+      return d;
+    }
     final docs = await getApplicationDocumentsDirectory();
     final dir = Directory('${docs.path}/quran_audio/$reciterId');
     if (!await dir.exists()) await dir.create(recursive: true);
@@ -61,21 +70,54 @@ class QuranAudioDownloadService {
   /// time — crosses surah boundaries when `surahTo != surahFrom` (Mushaf
   /// pages don't always align to surah boundaries, same reason
   /// `MemorizationUnit` tracks `surahStart`/`surahEnd` separately).
-  Future<void> downloadRange({
+  /// Returns how many ayat could not be downloaded (0 = all there).
+  Future<int> downloadRange({
     required String reciterId,
     required int surahFrom,
     required int ayahFrom,
     required int surahTo,
     required int ayahTo,
     void Function(int done, int total)? onProgress,
+    bool Function()? cancelled,
+    int workers = 4,
   }) async {
     final pairs = _ayahsInRange(surahFrom, ayahFrom, surahTo, ayahTo);
-    var done = 0;
-    for (final pair in pairs) {
-      await ensureAyahDownloaded(reciterId, pair.$1, pair.$2);
-      done++;
-      onProgress?.call(done, pairs.length);
+    var next = 0, done = 0, failed = 0;
+    // A few downloads at once — one at a time makes a long surah crawl.
+    Future<void> worker() async {
+      while (next < pairs.length && !(cancelled?.call() ?? false)) {
+        final pair = pairs[next++];
+        if (await ensureAyahDownloaded(reciterId, pair.$1, pair.$2) == null) failed++;
+        done++;
+        onProgress?.call(done, pairs.length);
+      }
     }
+
+    await Future.wait([for (var i = 0; i < workers; i++) worker()]);
+    return failed;
+  }
+
+  /// What is on the device for this reciter, per surah: (ayat, bytes) —
+  /// read from one directory listing, never a per-ayah probe.
+  Future<Map<int, (int, int)>> downloadedBySurah(String reciterId) async {
+    final dir = await _dir(reciterId);
+    final out = <int, (int, int)>{};
+    await for (final e in dir.list()) {
+      if (e is! File) continue;
+      final name = e.uri.pathSegments.last;
+      final m = RegExp(r'^(\d{3})(\d{3})\.mp3$').firstMatch(name);
+      if (m == null) continue;
+      final surah = int.parse(m.group(1)!);
+      final len = await e.length();
+      final prev = out[surah] ?? (0, 0);
+      out[surah] = (prev.$1 + 1, prev.$2 + len);
+    }
+    return out;
+  }
+
+  Future<void> deleteSurah(String reciterId, int surah) async {
+    final n = quranSurahs.firstWhere((x) => x.number == surah).ayahCount;
+    await deleteRange(reciterId: reciterId, surahFrom: surah, ayahFrom: 1, surahTo: surah, ayahTo: n);
   }
 
   Future<int> downloadedAyahCount({required String reciterId, required int surahFrom, required int ayahFrom, required int surahTo, required int ayahTo}) async {

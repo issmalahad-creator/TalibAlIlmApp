@@ -292,7 +292,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         spacing: 8,
                         children: TextScalePreferenceService.presets
                             .map((scale) => ChoiceChip(
-                                  label: Text(TextScalePreferenceService.presetLabels[scale]!),
+                                  label: Text(TextScalePreferenceService.label(scale, _lang)),
                                   selected: _textScale == scale,
                                   onSelected: (_) async {
                                     await TextScalePreferenceService.setScale(scale);

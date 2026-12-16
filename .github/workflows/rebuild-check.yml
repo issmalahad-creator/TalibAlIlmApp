@@ -1,0 +1,27 @@
+# Rebuilds every content asset whose builder reads Turath and compares it with
+# the shipped file, writing nothing. Run by hand (Actions → rebuild-check → Run
+# workflow) after a builder or tree-data change: it fetches every page the
+# builders use (no cache on the runner), so it takes a while and is not run on
+# every push. A difference means a builder change altered the output, or the
+# shipped file was edited by hand.
+name: rebuild-check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Knowledge trees (التشجيرات) — rebuild and compare
+        run: python tool/knowledge/build_tashjeer.py --check
+
+      - name: Ruqya — rebuild and compare
+        run: python tool/ruqya/build_ruqya.py --check

@@ -36,7 +36,7 @@ class DatabaseHelper {
 
   /// The schema version `openDatabase` opens at — also written into every
   /// backup so a file from a newer app is refused instead of half-restored.
-  static const schemaVersion = 74;
+  static const schemaVersion = 75;
 
   Future<Database> get database {
     return _dbFuture ??= _init();
@@ -179,6 +179,7 @@ class DatabaseHelper {
     await _createV72Tables(db);
     await _createV73Tables(db);
     await _createV74Tables(db);
+    await _createV75Tables(db);
   }
 
   /// Every migration step strictly greater than [oldVersion], in order (was
@@ -268,6 +269,7 @@ class DatabaseHelper {
     if (oldVersion < 72) await _createV72Tables(db);
     if (oldVersion < 73) await _createV73Tables(db);
     if (oldVersion < 74) await _createV74Tables(db);
+    if (oldVersion < 75) await _createV75Tables(db);
   }
 
   @visibleForTesting
@@ -2721,6 +2723,20 @@ class DatabaseHelper {
   /// fills `quran_ayat` later, already with the right pages).
   Future<void> _createV74Tables(Database db) async {
     await realignPageNumbers(db);
+  }
+
+  /// «أيام القراءة» (READER_WORK_MAP R7c): one row per muṣḥaf page read on a
+  /// day (Gregorian `yyyy-MM-dd`), written when the reader stays on a page.
+  /// Distinct pages per day, so re-reading a page doesn't inflate the count.
+  Future<void> _createV75Tables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS quran_reading_days (
+        day TEXT NOT NULL,
+        page INTEGER NOT NULL,
+        read_at INTEGER NOT NULL,
+        PRIMARY KEY (day, page)
+      )
+    ''');
   }
 
   static Future<void> realignPageNumbers(DatabaseExecutor db) async {

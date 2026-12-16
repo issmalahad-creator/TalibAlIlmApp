@@ -13,6 +13,7 @@ import 'turath_categories_screen.dart';
 import 'turath_my_library_screen.dart';
 import 'turath_quotes_screen.dart';
 import 'turath_reader_screen.dart';
+import 'offline_books_screen.dart';
 import 'turath_study_notebook_screen.dart';
 import '../widgets/library/book_3d.dart';
 
@@ -21,7 +22,11 @@ import '../widgets/library/book_3d.dart';
 /// subjects, 2026-08-29) reached via the tile below -- not crammed into
 /// this screen as a horizontal chip row that hid most of them.
 class TurathLibraryScreen extends StatefulWidget {
-  const TurathLibraryScreen({super.key});
+  /// Desktop shell (D1): a new tab puts the cursor in the search box, so
+  /// Ctrl+T then typing searches the library with the keyboard only.
+  final bool autofocusSearch;
+
+  const TurathLibraryScreen({super.key, this.autofocusSearch = false});
 
   @override
   State<TurathLibraryScreen> createState() => _TurathLibraryScreenState();
@@ -99,6 +104,7 @@ class _TurathLibraryScreenState extends State<TurathLibraryScreen> {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
               child: TextField(
                 controller: _controller,
+                autofocus: widget.autofocusSearch,
                 textDirection: TextDirection.rtl,
                 onChanged: _onQueryChanged,
                 decoration: InputDecoration(
@@ -111,6 +117,21 @@ class _TurathLibraryScreenState extends State<TurathLibraryScreen> {
               ),
             ),
             if (_status == _SearchStatus.idle) ...[
+              // D2: the full books that read and search with no network.
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Card(
+                  margin: EdgeInsets.zero,
+                  color: AppColors.primaryLight,
+                  child: ListTile(
+                    leading: const Icon(Icons.offline_pin_outlined, color: AppColors.primary),
+                    title: Text(basicText('bk_offline_title', lang), style: const TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: Text(basicText('bk_offline_tile_sub', lang), style: const TextStyle(fontSize: 11.5)),
+                    trailing: const Icon(Icons.chevron_left_rounded),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OfflineBooksScreen())),
+                  ),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                 child: Card(

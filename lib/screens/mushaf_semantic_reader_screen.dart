@@ -16,7 +16,12 @@ import '../models/quran_selection.dart';
 import '../models/tajweed_span.dart';
 import '../repositories/completion_goal_repository.dart';
 import '../repositories/mushaf_layout_repository.dart';
+import '../repositories/mushaf_layout_sync.dart';
+import '../repositories/reading_days_repository.dart';
+import 'reading_days_screen.dart';
+import 'recitation_downloads_screen.dart';
 import '../repositories/quran_corpus_repository.dart';
+import '../services/text_scale_preference_service.dart';
 import '../services/screen_awake.dart';
 import '../services/boot/boot_scheduler.dart';
 import '../services/mushaf/tajweed_svg.dart';
@@ -29,6 +34,8 @@ import '../widgets/completion_goal_list_view.dart';
 import '../widgets/mushaf/mushaf_ayah_menu.dart';
 import '../widgets/mushaf/mushaf_chrome_style.dart';
 import '../widgets/mushaf/mushaf_go_to_sheet.dart';
+import '../widgets/reading_keys.dart';
+import '../services/platform/platform_capabilities.dart';
 import '../widgets/mushaf/pinch_zoom.dart';
 import '../widgets/mushaf_page_view.dart';
 import '../theme/app_theme.dart';
@@ -47,6 +54,7 @@ import 'recitation_mistakes_screen.dart';
 import 'tahfeez_session_setup_screen.dart';
 import 'quran_learning/knowledge_surface.dart';
 import 'quran_learning/sources_screen.dart';
+import 'knowledge/surah_tree_screen.dart';
 import 'quran_learning/topic_index_screen.dart';
 
 /// This screen's strings — `basicText` in the current app language.
@@ -84,6 +92,14 @@ class MushafSemanticReaderScreen extends StatefulWidget {
   State<MushafSemanticReaderScreen> createState() =>
       _MushafSemanticReaderScreenState();
 }
+
+/// The page last read in ANY open reader (Ismail 2026-12-10: «القرآن عند
+/// إغلاق التطبيق لا يعود من حيث توقفت»). The main shell keeps one reader
+/// alive as Home while the home card / wird / companion push a second one;
+/// both used to save `mushaf_last_page`, and the stale one, back on top,
+/// saved its old page over the one just read. Every reader now follows
+/// this, so there is one «where I stopped» for the whole app.
+final ValueNotifier<int?> mushafLastPage = ValueNotifier<int?>(null);
 
 class _MushafSemanticReaderScreenState
     extends State<MushafSemanticReaderScreen>
@@ -197,6 +213,18 @@ class _MushafSemanticReaderScreenState
 
   // ── timed reading session ──────────────────────────────────────────
   final _sessionRepo = QuranReadingSessionRepository();
+
+  /// «أيام القراءة»: a page counts once the reader stays on it
+  /// [kReadingDwell] — flipping through to find a surah doesn't.
+  final _readingDays = ReadingDaysRepository();
+  Timer? _dwell;
+  void _armDwell() {
+    _dwell?.cancel();
+    final page = _current;
+    _dwell = Timer(kReadingDwell, () {
+      if (mounted && _current == page) _readingDays.markPage(page).catchError((_) {});
+    });
+  }
   Timer? _sessionTimer;
   int _sessionRemaining = 0;
 
@@ -211,9 +239,18 @@ class _MushafSemanticReaderScreenState
         _chromeVisible = !_chromeVisible;
       });
 
+  /// Another reader moved on — follow it (offstage or not), so this one is
+  /// never the stale copy that saves an old page.
+  void _followLastPage() {
+    final p = mushafLastPage.value;
+    if (p == null || p == _current || !mounted) return;
+    _jumpToPage(p);
+  }
+
   @override
   void initState() {
     super.initState();
+    mushafLastPage.addListener(_followLastPage);
     // As the start screen, this is Home: release the after-Home boot tasks
     // (notification scheduling…) once the first frame is up.
     if (widget.asHome) {
@@ -221,14 +258,10 @@ class _MushafSemanticReaderScreenState
     }
     _current = (widget.initialPage ?? 1).clamp(1, _pageCount);
     _controller = PageController(initialPage: _current - 1);
+    _armDwell();
     // The layout may still be seeding on a first launch — jump it to the
     // front of the boot queue instead of reporting "not ready".
-    BootScheduler.instance
-        .ensure(BootTasks.mushafLayout)
-        .then((_) => _repo.isReady())
-        .then((r) {
-      if (mounted) setState(() => _ready = r);
-    });
+    _checkReady();
     // The tajwīd renderer asks this for a page's path→hue map; we memoise.
     MushafPageCache.instance.tajweedPaintResolver = _tajweedPaintFor;
     _loadKhatm();
@@ -244,7 +277,7 @@ class _MushafSemanticReaderScreenState
       if (tj == true && mounted) setState(() => _tajweedMode = true);
       final vert = p.getBool(_verticalPrefKey) ?? true;
       final z = (p.getDouble(_zoomPrefKey) ?? 1).clamp(1.0, _maxZoom);
-      final last = widget.initialPage == null ? p.getInt(_lastPagePrefKey) : null;
+      final last = widget.initialPage == null ? (mushafLastPage.value ?? p.getInt(_lastPagePrefKey)) : null;
       final resume = last != null && last > 1 && last <= _pageCount && last != _current;
       Map<int, int> marks = {};
       try {
@@ -320,6 +353,8 @@ class _MushafSemanticReaderScreenState
 
   @override
   void dispose() {
+    mushafLastPage.removeListener(_followLastPage);
+    _dwell?.cancel();
     ScreenAwake.release();
     _sessionTimer?.cancel();
     _audio.stop();
@@ -377,8 +412,12 @@ class _MushafSemanticReaderScreenState
   /// so «next/previous ayah» never leaves two recitation loops running.
   int _playGen = 0;
 
+  /// Recites from [start] on this page and — like a muṣḥaf player should —
+  /// turns the page and carries on with the next one (R5b), until the end
+  /// of the Quran, ✕, or the student picks another ayah.
   Future<void> _playFrom(int start) async {
-    final ayat = _pageAyat;
+    var page = _current;
+    var ayat = _pageAyat;
     if (ayat.isEmpty) return;
     final gen = ++_playGen;
     setState(() {
@@ -386,38 +425,51 @@ class _MushafSemanticReaderScreenState
       _paused = false;
       _audioIdx = start.clamp(0, ayat.length - 1);
     });
-    for (var i = _audioIdx; i < ayat.length; i++) {
-      if (!mounted || !_playing || gen != _playGen) return;
-      while (_paused) {
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-        if (!mounted || !_playing || gen != _playGen) return;
-      }
-      setState(() {
-        _audioIdx = i;
-        _playingAyah = ayat[i];
-      });
-      for (var r = 0; _repeat == 0 || r < _repeat; r++) {
+    var from = _audioIdx;
+    while (true) {
+      for (var i = from; i < ayat.length; i++) {
         if (!mounted || !_playing || gen != _playGen) return;
         while (_paused) {
           await Future<void>.delayed(const Duration(milliseconds: 200));
           if (!mounted || !_playing || gen != _playGen) return;
         }
-        if (i + 1 < ayat.length) _audio.prefetch(_reciterId, ayat[i + 1].surah, ayat[i + 1].ayah);
-        final ok = await _audio.playAyah(_reciterId, ayat[i].surah, ayat[i].ayah);
-        if (!ok) {
-          // Offline and not downloaded: say so and stop, don't spin forever.
-          if (mounted && gen == _playGen) {
-            setState(() {
-              _playing = false;
-              _playingAyah = null;
-            });
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text(basicText('mushaf_audio_offline', LanguagePreferenceService.currentLanguage)),
-            ));
+        setState(() {
+          _audioIdx = i;
+          _playingAyah = ayat[i];
+        });
+        for (var r = 0; _repeat == 0 || r < _repeat; r++) {
+          if (!mounted || !_playing || gen != _playGen) return;
+          while (_paused) {
+            await Future<void>.delayed(const Duration(milliseconds: 200));
+            if (!mounted || !_playing || gen != _playGen) return;
           }
-          return;
+          if (i + 1 < ayat.length) _audio.prefetch(_reciterId, ayat[i + 1].surah, ayat[i + 1].ayah);
+          final ok = await _audio.playAyah(_reciterId, ayat[i].surah, ayat[i].ayah);
+          if (!ok) {
+            // Offline and not downloaded: say so and stop, don't spin forever.
+            if (mounted && gen == _playGen) {
+              setState(() {
+                _playing = false;
+                _playingAyah = null;
+              });
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                content: Text(basicText('mushaf_audio_offline', LanguagePreferenceService.currentLanguage)),
+              ));
+            }
+            return;
+          }
         }
       }
+      // The page is done: the next page follows on, the reader turns to it.
+      if (!mounted || !_playing || gen != _playGen || page >= _pageCount) break;
+      final next = await _layout(page + 1);
+      if (!mounted || !_playing || gen != _playGen) return;
+      if (next == null || next.ayat.isEmpty) break;
+      page++;
+      _jumpToPage(page);
+      // An ayah carried over the page break is not recited twice.
+      from = next.ayat.first == ayat.last ? 1 : 0;
+      ayat = next.ayat;
     }
     if (mounted && gen == _playGen) {
       setState(() {
@@ -446,7 +498,7 @@ class _MushafSemanticReaderScreenState
     if (next >= 0 && next < _pageAyat.length) _playFrom(next);
   }
 
-  Future<void> _pickReciter(String lang) async {
+  Future<bool> _pickReciter(String lang) async {
     final reciters = QuranAudioProviderRegistry.reciters();
     final picked = await showModalBottomSheet<String>(
       context: context,
@@ -467,7 +519,7 @@ class _MushafSemanticReaderScreenState
         ),
       ),
     );
-    if (picked == null || !mounted) return;
+    if (picked == null || !mounted) return false;
     _audio.stop();
     setState(() {
       _reciterId = picked;
@@ -476,6 +528,7 @@ class _MushafSemanticReaderScreenState
       _playingAyah = null;
     });
     (await SharedPreferences.getInstance()).setString(_reciterPrefKey, picked);
+    return true;
   }
 
   // ── timed reading session ────────────────────────────────────────
@@ -572,6 +625,30 @@ class _MushafSemanticReaderScreenState
       }
       setState(() => _sessionRemaining--);
     });
+  }
+
+  /// First launch on a slow phone: the layout may still be seeding when the
+  /// reader opens (Ismail's phone 2026-11-17 showed «لم تُجهَّز» for good).
+  /// Wait for the boot task, run the sync once more ourselves if still empty,
+  /// then keep re-checking a while — never leave a dead message on screen.
+  Future<void> _checkReady({bool forceSync = false}) async {
+    if (mounted && _ready == false) setState(() => _ready = null);
+    try {
+      await BootScheduler.instance.ensure(BootTasks.mushafLayout);
+      var r = await _repo.isReady();
+      if (!r || forceSync) {
+        await MushafLayoutSync().sync();
+        r = await _repo.isReady();
+      }
+      for (var i = 0; !r && i < 20 && mounted; i++) {
+        await Future<void>.delayed(const Duration(seconds: 3));
+        r = await _repo.isReady();
+      }
+      if (r) _cache.removeWhere((_, l) => l == null); // pages drawn before the seed landed
+      if (mounted) setState(() => _ready = r);
+    } catch (_) {
+      if (mounted) setState(() => _ready = false);
+    }
   }
 
   Future<MushafPageLayout?> _layout(int page) async {
@@ -725,6 +802,8 @@ class _MushafSemanticReaderScreenState
       _selMark = null;
     });
     MushafPageCache.instance.preloadAround(_current);
+    _armDwell();
+    mushafLastPage.value = page;
     SharedPreferences.getInstance().then((p) => p.setInt(_lastPagePrefKey, page));
   }
 
@@ -740,60 +819,142 @@ class _MushafSemanticReaderScreenState
         _bookmarksPrefKey, jsonEncode({for (final e in _bookmarks.entries) '${e.key}': e.value}));
   }
 
-  /// The ribbon button: pick a colour for this page, or remove its mark.
+  /// The ribbon button (Ismail 2026-12-10: «المختصر فوق يفتح لي جميع
+  /// العلامات المرجعية»): one sheet — this page's colour (or remove) on top,
+  /// and every bookmark below, each opened by a tap or removed by ✕. No more
+  /// hunting for the bookmarks list in the «⋮» menu.
   Future<void> _bookmarkSheet(String lang) async {
     final page = _current;
-    final had = _bookmarks[page];
-    final picked = await showModalBottomSheet<int>(
+    final pages = _bookmarks.keys.toList()..sort();
+    final names = <int, String>{};
+    for (final pg in pages) {
+      final b = await _repo.ayahBoundsForPage(pg);
+      if (b != null) names[pg] = _surahName(b.firstSurah);
+    }
+    if (!mounted) return;
+    // (kind, value): ('color', i) · ('remove', page) · ('jump', page)
+    final result = await showModalBottomSheet<(String, int)>(
       context: context,
       backgroundColor: _night ? AppColors.surfaceNight : MushafChrome.paper,
       showDragHandle: true,
+      isScrollControlled: true,
       builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text('${basicText('mushaf_bookmark_page', lang)} · ${mushafDigits(page, lang)}',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: MushafChrome.fg(_night))),
-            const SizedBox(height: 16),
-            Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-              for (var i = 0; i < _bookmarkColors.length; i++)
-                GestureDetector(
-                  onTap: () => Navigator.pop(ctx, i),
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: _bookmarkColors[i],
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                          color: had == i ? MushafChrome.fg(_night) : Colors.white, width: had == i ? 3 : 2),
-                      boxShadow: DepthShadows.soft(_bookmarkColors[i]),
+        child: StatefulBuilder(builder: (ctx, setSheet) {
+          final had = _bookmarks[page];
+          final all = _bookmarks.keys.toList()..sort();
+          return ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.75),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text('${basicText('mushaf_bookmark_page', lang)} (${mushafDigits(page, lang)})',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: MushafChrome.fg(_night))),
+                const SizedBox(height: 14),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                  for (var i = 0; i < _bookmarkColors.length; i++)
+                    GestureDetector(
+                      key: ValueKey('bm_color_$i'),
+                      onTap: () => Navigator.pop(ctx, ('color', i)),
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: _bookmarkColors[i],
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: had == i ? MushafChrome.fg(_night) : Colors.white, width: had == i ? 3 : 2),
+                          boxShadow: DepthShadows.soft(_bookmarkColors[i]),
+                        ),
+                        child: had == i ? const Icon(Icons.check_rounded, color: Colors.white) : null,
+                      ),
                     ),
-                    child: had == i ? const Icon(Icons.check_rounded, color: Colors.white) : null,
+                ]),
+                if (had != null) ...[
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    key: const ValueKey('bm_remove_here'),
+                    onPressed: () => Navigator.pop(ctx, ('remove', page)),
+                    icon: const Icon(Icons.bookmark_remove_outlined),
+                    label: Text(basicText('mushaf_bookmark_remove', lang)),
                   ),
-                ),
-            ]),
-            if (had != null) ...[
-              const SizedBox(height: 12),
-              TextButton.icon(
-                onPressed: () => Navigator.pop(ctx, -1),
-                icon: const Icon(Icons.bookmark_remove_outlined),
-                label: Text(basicText('mushaf_bookmark_remove', lang)),
-              ),
-            ],
-          ]),
-        ),
+                ],
+                const Divider(height: 24),
+                Text('${basicText('mushaf_bookmarks', lang)} (${mushafDigits(all.length, lang)})',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: MushafChrome.fg(_night))),
+                if (all.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(basicText('mushaf_no_bookmarks', lang),
+                        textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
+                  )
+                else
+                  Flexible(
+                    child: ListView(shrinkWrap: true, children: [
+                      for (final pg in all)
+                        ListTile(
+                          key: ValueKey('bm_row_$pg'),
+                          contentPadding: EdgeInsets.zero,
+                          leading: Icon(Icons.bookmark_rounded,
+                              color: _bookmarkColors[_bookmarks[pg]!.clamp(0, _bookmarkColors.length - 1)]),
+                          title: Text('${basicText('page_label', lang)} ${mushafDigits(pg, lang)}',
+                              style: TextStyle(fontWeight: FontWeight.w700, color: MushafChrome.fg(_night))),
+                          subtitle: names[pg] == null ? null : Text('${basicText('surah_word', lang)} ${names[pg]}'),
+                          trailing: IconButton(
+                            key: ValueKey('bm_delete_$pg'),
+                            tooltip: basicText('mushaf_bookmark_remove', lang),
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: () {
+                              setState(() => _bookmarks.remove(pg));
+                              _saveBookmarks();
+                              setSheet(() {});
+                            },
+                          ),
+                          onTap: () => Navigator.pop(ctx, ('jump', pg)),
+                        ),
+                    ]),
+                  ),
+              ]),
+            ),
+          );
+        }),
       ),
     );
-    if (picked == null || !mounted) return;
-    setState(() {
-      if (picked < 0) {
-        _bookmarks.remove(page);
-      } else {
-        _bookmarks[page] = picked;
-      }
-    });
+    if (result == null || !mounted) return;
+    switch (result) {
+      case ('jump', final pg):
+        _jumpToPage(pg);
+      case ('remove', final pg):
+        _removeBookmark(pg, lang);
+      case ('color', final i):
+        setState(() => _bookmarks[page] = i);
+        _saveBookmarks();
+      default:
+        break;
+    }
+  }
+
+  /// Removes a page's mark — from the sheet, or by tapping the ribbon on the
+  /// page itself — with «تراجع» for a mistaken tap.
+  void _removeBookmark(int page, String lang) {
+    final was = _bookmarks[page];
+    if (was == null) return;
+    setState(() => _bookmarks.remove(page));
     _saveBookmarks();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        duration: const Duration(seconds: 4),
+        content: Text('${basicText('mushaf_bookmark_removed', lang)} · ${basicText('page_label', lang)} ${mushafDigits(page, lang)}'),
+        action: SnackBarAction(
+          label: basicText('undo_action', lang),
+          onPressed: () {
+            if (!mounted) return;
+            setState(() => _bookmarks[page] = was);
+            _saveBookmarks();
+          },
+        ),
+      ));
   }
 
   Future<void> _openBookmarks(String lang) async {
@@ -1052,6 +1213,11 @@ class _MushafSemanticReaderScreenState
           basicText('listen_ayah_action', lang),
         ),
         MushafAyahMenuItem(
+          'reciter',
+          Icons.record_voice_over_rounded,
+          basicText('mushaf_listen_other_reciter', lang),
+        ),
+        MushafAyahMenuItem(
           'fav',
           fav ? Icons.bookmark_remove_rounded : Icons.bookmark_rounded,
           basicText(
@@ -1089,6 +1255,12 @@ class _MushafSemanticReaderScreenState
         );
       case 'listen':
         _listenFrom(page, surah, ayah);
+      case 'reciter':
+        // Open the bar first: it loads the saved reciter, which would
+        // otherwise overwrite this pick.
+        if (!_audioBar) await _toggleAudioBar();
+        if (!mounted) return;
+        if (await _pickReciter(lang) && mounted) _listenFrom(page, surah, ayah);
       case 'fav':
         if (fav) {
           await quran.removeFavorite(surah, ayah);
@@ -1351,6 +1523,12 @@ class _MushafSemanticReaderScreenState
                   ),
                   div,
                   tile(
+                    Icons.calendar_month_outlined,
+                    basicText('rd_title', lang),
+                    () => go(const ReadingDaysScreen()),
+                  ),
+                  div,
+                  tile(
                     Icons.timer_outlined,
                     basicText('mushaf_timed_session', lang),
                     () => then(() => _openSessionSheet(lang)),
@@ -1384,6 +1562,12 @@ class _MushafSemanticReaderScreenState
                     Icons.headphones_outlined,
                     basicText('listen_ayah_action', lang),
                     () => then(_toggleAudioBar),
+                  ),
+                  div,
+                  tile(
+                    Icons.cloud_download_outlined,
+                    basicText('rdl_title', lang),
+                    () => go(const RecitationDownloadsScreen()),
                   ),
                   div,
                   toggle(
@@ -1457,10 +1641,70 @@ class _MushafSemanticReaderScreenState
                     ]),
                   ),
                   div,
+                  // «حجم الخط» — the app-wide text size (tafsir, translations,
+                  // the word panel); the page itself is pinch-zoomed.
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+                    child: Row(
+                      children: [
+                        Icon(Icons.format_size_rounded, size: 22, color: iconC),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Text(
+                            basicText('font_size_label', lang),
+                            style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: fg),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 6, 20, 4),
+                    child: Row(
+                      key: const ValueKey('mushaf_font_size'),
+                      children: [
+                        for (final sc in TextScalePreferenceService.presets)
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 3),
+                              child: _sizePill(
+                                TextScalePreferenceService.label(sc, lang),
+                                sc,
+                                TextScalePreferenceService.scaleNotifier.value == sc,
+                                fg,
+                                () async {
+                                  await TextScalePreferenceService.setScale(sc);
+                                  setSheet(() {});
+                                },
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                    child: Text(
+                      basicText('mushaf_font_size_hint', lang),
+                      style: TextStyle(fontSize: 12, height: 1.5, color: fg.withValues(alpha: 0.6)),
+                    ),
+                  ),
+                  div,
                   tile(
                     Icons.travel_explore_rounded,
                     basicText('ql_topic_index_title', lang),
                     () => go(const TopicIndexScreen()),
+                  ),
+                  div,
+                  tile(
+                    Icons.account_tree_outlined,
+                    basicText('feat_surah_tree', lang),
+                    () => then(() async {
+                      final b = await _repo.ayahBoundsForPage(_current);
+                      if (!mounted) return;
+                      Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => SurahTreeScreen(surah: b?.firstSurah ?? 1)));
+                    }),
                   ),
                   div,
                   tile(
@@ -2002,6 +2246,116 @@ class _MushafSemanticReaderScreenState
     );
   }
 
+  /// One «حجم الخط» choice: the label drawn at its own size, so the
+  /// difference shows before it is chosen.
+  Widget _sizePill(String label, double scale, bool selected, Color fg, VoidCallback onTap) => InkWell(
+    borderRadius: BorderRadius.circular(12),
+    onTap: onTap,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: selected ? MushafChrome.brown.withValues(alpha: 0.12) : null,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: selected ? MushafChrome.brown : MushafChrome.line(false), width: selected ? 2 : 1),
+      ),
+      child: SizedBox(
+        height: 44,
+        child: Center(
+          child: MediaQuery.withNoTextScaling(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 13 * scale,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                    color: fg,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  /// The slim player shown while the chrome is hidden (R5b): play/pause,
+  /// the ayah being recited, how far into this page, ✕.
+  Widget _miniPlayer(String lang, Color bg, Color onBg) {
+    final ayat = _pageAyat;
+    final idx = ayat.isEmpty ? 0 : _audioIdx.clamp(0, ayat.length - 1);
+    final at = _playingAyah ?? (ayat.isEmpty ? null : ayat[idx]);
+    final progress = ayat.isEmpty ? 0.0 : (idx + 1) / ayat.length;
+    return Material(
+      key: const ValueKey('mushaf_mini_player'),
+      color: bg.withValues(alpha: 0.95),
+      shape: StadiumBorder(side: BorderSide(color: MushafChrome.gold.withValues(alpha: 0.55))),
+      elevation: 3,
+      clipBehavior: Clip.antiAlias,
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 2, 4, 0),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            ValueListenableBuilder<bool>(
+              valueListenable: _audio.loading,
+              builder: (context, loading, _) => loading
+                  ? const SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: Padding(
+                        padding: EdgeInsets.all(11),
+                        child: CircularProgressIndicator(strokeWidth: 2.4, color: AppColors.primary),
+                      ),
+                    )
+                  : IconButton(
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon((_playing && !_paused) ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                          color: AppColors.primary),
+                      tooltip: basicText('mushaf_audio_play_pause', lang),
+                      onPressed: ayat.isEmpty ? null : _playPause,
+                    ),
+            ),
+            if (at != null)
+              Flexible(
+                child: Text(
+                  '${_surahName(at.surah)} — ${mushafDigits(at.ayah, lang)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: onBg),
+                ),
+              ),
+            if (_repeat != 1)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 6),
+                child: Text(_repeat == 0 ? '∞' : '×$_repeat',
+                    textDirection: TextDirection.ltr,
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: onBg)),
+              ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              icon: Icon(Icons.close_rounded, size: 20, color: onBg),
+              tooltip: basicText('mushaf_audio_stop', lang),
+              onPressed: _toggleAudioBar,
+            ),
+          ]),
+        ),
+        SizedBox(
+          width: 150,
+          child: LinearProgressIndicator(
+            value: progress,
+            minHeight: 2.5,
+            backgroundColor: MushafChrome.gold.withValues(alpha: 0.18),
+            color: MushafChrome.gold,
+          ),
+        ),
+        const SizedBox(height: 5),
+      ]),
+    );
+  }
+
   String _surahName(int n) {
     for (final s in quranSurahs) {
       if (s.number == n) return s.name;
@@ -2045,18 +2399,41 @@ class _MushafSemanticReaderScreenState
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(32),
-                        child: Text(basicText('mushaf_not_ready', lang),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: AppColors.textMuted)),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(basicText('mushaf_not_ready', lang),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(color: AppColors.textMuted)),
+                            const SizedBox(height: 12),
+                            OutlinedButton.icon(
+                              onPressed: () => _checkReady(forceSync: true),
+                              icon: const Icon(Icons.refresh_rounded),
+                              label: Text(basicText('mushaf_retry', lang)),
+                            ),
+                          ],
+                        ),
                       ),
                     )
-                  : PinchZoomListener(
-                      onStart: _onPinchStart,
-                      onUpdate: _onPinchUpdate,
-                      onPinchActive: _onPinchActive,
-                      child: _vertical
-                          ? _continuousView(lang)
-                          : _readerPageView(lang),
+                  // D1: ←/→ and PgDn/PgUp turn pages, Ctrl+G opens «اذهب إلى
+                  // صفحة»; the wheel turns pages in the horizontal view only
+                  // (the vertical view already scrolls with it). Inert on a phone.
+                  : ReadingKeys(
+                      onNextPage: () => _jumpToPage(_current + 1),
+                      onPreviousPage: () => _jumpToPage(_current - 1),
+                      onGoToPage: () => _promptGoToPage(lang),
+                      textSizeKeys: false,
+                      wheelTurnsPages: !_vertical,
+                      child: _desktopPageWidth(
+                        PinchZoomListener(
+                          onStart: _onPinchStart,
+                          onUpdate: _onPinchUpdate,
+                          onPinchActive: _onPinchActive,
+                          child: _vertical
+                              ? _continuousView(lang)
+                              : _readerPageView(lang),
+                        ),
+                      ),
                     ),
             ),
             if (_chromeVisible)
@@ -2171,6 +2548,15 @@ class _MushafSemanticReaderScreenState
                     if (_audioBar) _buildAudioBar(lang),
                   ]),
                 ),
+              ),
+            // R5b: the chrome is hidden but the recitation goes on — a slim
+            // player stays so it can be paused or closed without the bars.
+            if (!_chromeVisible && _audioBar)
+              Positioned(
+                bottom: 14,
+                left: 64,
+                right: 64,
+                child: SafeArea(top: false, child: Center(child: _miniPlayer(lang, bg, onBg))),
               ),
             // The active reading khatma, with a one-tap «record up to here».
             if (_chromeVisible &&
@@ -2348,10 +2734,17 @@ class _MushafSemanticReaderScreenState
         top: 0,
         left: 0,
         right: 0,
-        child: IgnorePointer(
-          child: Center(
-            child: Icon(Icons.bookmark_rounded,
-                size: 30, color: _bookmarkColors[mark.clamp(0, _bookmarkColors.length - 1)]),
+        // tap the ribbon itself to take the mark off this page
+        child: Center(
+          child: GestureDetector(
+            key: ValueKey('bm_ribbon_$page'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _removeBookmark(page, lang),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Icon(Icons.bookmark_rounded,
+                  size: 30, color: _bookmarkColors[mark.clamp(0, _bookmarkColors.length - 1)]),
+            ),
           ),
         ),
       ),
@@ -2408,6 +2801,21 @@ class _MushafSemanticReaderScreenState
   /// fixed-height box, so page ↔ offset is exact (jumps, the current page,
   /// the pinch anchor). Pinched in, pages widen and the list also scrolls
   /// sideways — reading carries on down the pages at that size.
+  /// A desktop window is wider than it is tall; stretched to its width the
+  /// page grows a giant surah banner and long, thin lines (D0 finding). On
+  /// desktop the page keeps a printed mushaf's proportions, centred. A phone
+  /// is unchanged.
+  static const _desktopPageAspect = 0.72; // width / height
+
+  Widget _desktopPageWidth(Widget child) {
+    if (!PlatformCapabilities.current.isDesktop) return child;
+    return LayoutBuilder(builder: (context, c) {
+      final maxW = c.maxHeight * _desktopPageAspect;
+      if (!c.maxHeight.isFinite || c.maxWidth <= maxW) return child;
+      return Center(child: SizedBox(width: maxW, child: child));
+    });
+  }
+
   Widget _continuousView(String lang) {
     const freeze = NeverScrollableScrollPhysics();
     return LayoutBuilder(

@@ -121,6 +121,25 @@ class QuranCorpusRepository {
     return null;
   }
 
+  /// Every ayah where a word of [root] occurs (QAC morphology, «الجذر»), in
+  /// mushaf order. Read on demand from the per-ayah JSON already on the
+  /// phone (`jsonEncode` → `"root":"…"`) — no index table, nothing at boot.
+  /// Empty when the corpus isn't seeded yet (lite before download).
+  Future<List<(int, int)>> ayatWithRoot(String root) async {
+    final r = root.trim();
+    if (r.isEmpty || r.contains('"')) return const [];
+    try {
+      final db = await _db;
+      final rows = await db.rawQuery(
+        'SELECT surah, ayah FROM quran_morphology WHERE data LIKE ? ORDER BY surah, ayah',
+        ['%"root":"$r"%'],
+      );
+      return [for (final x in rows) ((x['surah'] as num).toInt(), (x['ayah'] as num).toInt())];
+    } catch (_) {
+      return const [];
+    }
+  }
+
   /// iʿrāb dependency (The Quranic Treebank) for the ayah, or null.
   Future<Object?> syntax(int surah, int ayah) =>
       _json('quran_syntax', surah, ayah);
