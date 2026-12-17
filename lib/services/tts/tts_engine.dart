@@ -17,7 +17,6 @@ library;
 import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
-import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' show RootIsolateToken;
 
@@ -28,6 +27,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
 
 import 'arabic_diacritizer.dart';
+import 'tts_audio_shaping.dart';
 import 'tts_voice_registry.dart';
 
 class TtsEngine {
@@ -136,6 +136,9 @@ class TtsEngine {
         voiceId: voiceId,
         voiceDir: voiceDir,
         speed: speed,
+        lengthScale: voice.lengthScale,
+        noiseScale: voice.noiseScale,
+        noiseScaleW: voice.noiseScaleW,
         replyPort: replyPort.sendPort,
         tashkeelModelPath: tashkeel?.$1,
         tashkeelConfig: tashkeel?.$2,
@@ -194,6 +197,9 @@ class _SynthesizeRequest {
     required this.voiceDir,
     required this.speed,
     required this.replyPort,
+    this.lengthScale = 1.0,
+    this.noiseScale = 0.667,
+    this.noiseScaleW = 0.8,
     this.tashkeelModelPath,
     this.tashkeelConfig,
   });
@@ -205,6 +211,9 @@ class _SynthesizeRequest {
   final String voiceId;
   final String voiceDir;
   final double speed;
+  final double lengthScale;
+  final double noiseScale;
+  final double noiseScaleW;
   final SendPort replyPort;
 }
 
@@ -277,6 +286,9 @@ void _ttsIsolateEntry(_TtsIsolateStart start) async {
               model: p.join(voiceDir, 'model.onnx'),
               tokens: p.join(voiceDir, 'tokens.txt'),
               dataDir: p.join(voiceDir, 'espeak-ng-data'),
+              lengthScale: message.lengthScale,
+              noiseScale: message.noiseScale,
+              noiseScaleW: message.noiseScaleW,
             ),
             // **خلل حقيقي وُجِد على جهاز حقيقي (2026-09-18)**: تعطّل أصلي
             // SIGSEGV متكرّر (fault addr صغير جدًا — إشارة نموذجية لمؤشّر
@@ -323,7 +335,11 @@ void _ttsIsolateEntry(_TtsIsolateStart start) async {
       debugPrint('[TTS] استدعاء generate()...');
       final audio = tts.generate(text: text, speed: message.speed);
       debugPrint('[TTS] generate() انتهى: samples=${audio.samples.length} sampleRate=${audio.sampleRate}');
-      final trimmed = _trimSilence(audio.samples, sampleRate: audio.sampleRate);
+      final trimmed = shapeChunkAudio(
+        audio.samples,
+        sampleRate: audio.sampleRate,
+        pauseMs: trailingPauseMs(message.text),
+      );
       final wav = _encodeWav(trimmed, audio.sampleRate);
       message.replyPort.send(wav);
       debugPrint('[TTS] نجح، أُرسِلت ${wav.length} بايت');
@@ -421,6 +437,7 @@ class TtsVoiceNotDownloaded implements Exception {
 }
 
 Future<String> _ensureVoiceExtracted(TtsVoiceOption voice) async {
+  if (voice.isImported) return _ensureImportedVoiceReady(voice);
   final voiceDir = await ttsVoiceDir(voice);
   final espeakDir = Directory(p.join(voiceDir.path, 'espeak-ng-data'));
 
@@ -486,57 +503,26 @@ Future<String> _ensureVoiceExtracted(TtsVoiceOption voice) async {
   return voiceDir.path;
 }
 
-/// يُشذِّب الصمت الزائد من بداية/نهاية العيّنات فقط (لا وسط الصوت — لا يمسّ
-/// أي وقفة طبيعية داخل الكلام نفسه) مع إبقاء حافة صغيرة (~80 مللي ثانية)
-/// بدل قصّ حاد قد يبتر أول/آخر صوت مسموع. الفائدة: تشغيل متتابع للفقرات
-/// (auto-advance) بلا فجوات صامتة طويلة غير ضرورية بين فقرة وأخرى — النموذج
-/// عادة يُنتِج صمتًا زائدًا في الطرفين، هذا يزيله بلا التأثير على المحتوى
-/// المسموع فعليًا.
-///
-/// **تحسين حقيقي (2026-09-18)، مبني على بحث فعلي**: الإصدار السابق كان
-/// يفحص **عيّنة واحدة مفردة** لتحديد بداية/نهاية الصمت — هذا يخاطر بقصّ
-/// داخل بداية حرف ساكن هادئ فعليًا (كـ"ه"، "ح") إن صادف أن عيّنته الأولى
-/// وحدها تحت الحد، رغم أن الحرف نفسه بدأ فعلًا. الممارسة الموثَّقة (مصدر:
-/// `AudioProcessor` في مكتبة Coqui TTS، ونتائج بحث مستقلّة عن قصّ صمت TTS)
-/// هي استخدام **متوسط طاقة RMS على نافذة قصيرة (20-30ms)** بدل عيّنة مفردة
-/// — يميّز الصمت الحقيقي عن بداية صوت هادئ لكنه فعلي بثبات أكبر.
-Float32List _trimSilence(Float32List samples, {double threshold = 0.01, int keepMs = 80, int sampleRate = 22050}) {
-  if (samples.isEmpty) return samples;
-
-  const windowMs = 20;
-  final windowSize = (windowMs / 1000 * sampleRate).round().clamp(1, samples.length);
-
-  double windowRms(int windowStart) {
-    final windowEnd = (windowStart + windowSize).clamp(0, samples.length);
-    if (windowEnd <= windowStart) return 0;
-    var sumSquares = 0.0;
-    for (var i = windowStart; i < windowEnd; i++) {
-      sumSquares += samples[i] * samples[i];
-    }
-    return math.sqrt(sumSquares / (windowEnd - windowStart));
+/// A voice added from files (`TtsVoiceImporter`): its folder already holds
+/// `model.onnx` + `tokens.txt`. Only the Arabic espeak data is copied in from
+/// the app's assets, once (the same files Kareem uses).
+Future<String> _ensureImportedVoiceReady(TtsVoiceOption voice) async {
+  final dir = Directory(voice.localDir!);
+  if (!await File(p.join(dir.path, 'model.onnx')).exists() || !await File(p.join(dir.path, 'tokens.txt')).exists()) {
+    throw StateError('voice files missing: ${dir.path}');
   }
-
-  var start = 0;
-  while (start < samples.length && windowRms(start) < threshold) {
-    start += windowSize;
+  final espeakDir = Directory(p.join(dir.path, 'espeak-ng-data'));
+  final marker = File(p.join(dir.path, '.espeak_version'));
+  final want = TtsVoiceRegistry.defaultVoice.assetVersion;
+  if (await marker.exists() && await marker.readAsString() == want) return dir.path;
+  for (final fileName in voice.espeakDataFiles) {
+    final data = await rootBundle.load('${voice.espeakDataAssetDir}/$fileName');
+    final dest = File(p.join(espeakDir.path, fileName));
+    await dest.parent.create(recursive: true);
+    await dest.writeAsBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
   }
-  start = start.clamp(0, samples.length);
-
-  var end = samples.length;
-  while (end > start && windowRms((end - windowSize).clamp(0, samples.length)) < threshold) {
-    end -= windowSize;
-  }
-  end = end.clamp(start, samples.length);
-
-  final keepSamples = (keepMs / 1000 * sampleRate).round();
-  final trimmedStart = (start - keepSamples).clamp(0, samples.length);
-  final trimmedEnd = (end + keepSamples).clamp(0, samples.length);
-
-  // الصوت صامت بالكامل (نادر، فقرة فارغة فعليًا بعد التشكيل) — أرجعه كما هو
-  // بدل قائمة فارغة قد تُربِك تشغيل الملف.
-  if (trimmedStart >= trimmedEnd) return samples;
-
-  return Float32List.sublistView(samples, trimmedStart, trimmedEnd);
+  await marker.writeAsString(want, flush: true);
+  return dir.path;
 }
 
 /// Float32 PCM (نطاق [-1, 1]) → WAV أحادي 16-bit — ترميز بسيط قياسي، لا

@@ -7,7 +7,6 @@ import '../repositories/book_repository.dart';
 import '../services/language_preference_service.dart';
 import '../services/notification_service.dart';
 import '../services/tts/text_sources/personal_library_text_source.dart';
-import '../services/tts/tts_voice_registry.dart';
 import '../theme/app_theme.dart';
 import '../utils/month.dart';
 import '../widgets/audio_reader_view.dart';
@@ -121,7 +120,6 @@ class _BookViewerScreenState extends State<BookViewerScreen> {
                 localFilePath: widget.filePath,
                 repository: _bookRepo,
               ),
-              voiceId: TtsVoiceRegistry.defaultVoice.voiceId,
             ),
           ),
           if (_totalPages > 0)

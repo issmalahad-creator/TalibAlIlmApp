@@ -8,6 +8,9 @@
 /// إسماعيل الحقيقي (شاشة أضيق من المحاكي الذي اختُبِر عليه أولًا).
 library;
 
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/basic_translations.dart';
@@ -19,6 +22,8 @@ import '../theme/app_theme.dart';
 import '../services/packs/content_pack_engine.dart';
 import 'feedback/talib_play_button.dart';
 import 'packs/pack_ui.dart';
+import '../services/tts/tts_engine.dart';
+import '../services/tts/tts_voice_importer.dart';
 import '../services/tts/tts_voice_registry.dart';
 
 /// This screen's strings — `basicText` in the current app language.
@@ -31,7 +36,11 @@ class AudioReaderView extends StatefulWidget {
   final ReadableTextSource source;
   final String voiceId;
 
-  static Future<void> open(BuildContext context, {required ReadableTextSource source, required String voiceId}) async {
+  /// Opens the reader. With no [voiceId] it reads with the voice picked last
+  /// in the reader's voice menu (the default voice until one is picked).
+  static Future<void> open(BuildContext context, {required ReadableTextSource source, String? voiceId}) async {
+    voiceId ??= (await TtsVoiceRegistry.preferredVoice()).voiceId;
+    if (!context.mounted) return;
     // Lite (S7): the voice model is a one-time download — offer it (size,
     // network) instead of opening a reader whose first paragraph would fail.
     final packId = TtsVoiceRegistry.byId(voiceId).packId;
@@ -46,7 +55,7 @@ class AudioReaderView extends StatefulWidget {
       isScrollControlled: true,
       backgroundColor: AppColors.surfaceCard,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => AudioReaderView(source: source, voiceId: voiceId),
+      builder: (_) => AudioReaderView(source: source, voiceId: voiceId!),
     );
   }
 
@@ -55,14 +64,34 @@ class AudioReaderView extends StatefulWidget {
 }
 
 class _AudioReaderViewState extends State<AudioReaderView> {
-  late final AudioReaderController _controller;
+  late AudioReaderController _controller;
+  late String _voiceId;
 
   @override
   void initState() {
     super.initState();
-    _controller = AudioReaderController(source: widget.source, voiceId: widget.voiceId);
+    _voiceId = widget.voiceId;
+    _startController();
+  }
+
+  void _startController() {
+    _controller = AudioReaderController(source: widget.source, voiceId: _voiceId);
     _controller.addListener(_onControllerChanged);
     _controller.start();
+  }
+
+  /// Reads on with another voice: the reader starts again from the page it
+  /// is on (the paragraphs already made with the old voice stay cached).
+  Future<void> _switchVoice(String voiceId) async {
+    await TtsVoiceRegistry.setPreferredVoice(voiceId);
+    if (!mounted || voiceId == _voiceId) return;
+    final old = _controller;
+    old.removeListener(_onControllerChanged);
+    old.dispose();
+    setState(() {
+      _voiceId = voiceId;
+      _startController();
+    });
   }
 
   void _onControllerChanged() {
@@ -98,6 +127,7 @@ class _AudioReaderViewState extends State<AudioReaderView> {
                     textAlign: TextAlign.right,
                   ),
                 ),
+                _buildVoiceButton(),
                 _buildAutoAdvanceButton(),
                 _buildSleepTimerButton(),
                 _buildClearCacheButton(),
@@ -195,6 +225,155 @@ class _AudioReaderViewState extends State<AudioReaderView> {
         PopupMenuItem(value: null, child: Text(_t('ar_timer_off'))),
       ],
     );
+  }
+
+  /// Voice menu (2026-12-17): the voices built into the app, voices added
+  /// from files on this device (a Piper voice — later Ismail's own), and
+  /// "add a voice". Works the same on Windows and Android: every voice runs
+  /// through the same offline engine (sherpa_onnx) on both.
+  Widget _buildVoiceButton() {
+    return IconButton(
+      icon: const Icon(Icons.record_voice_over_outlined),
+      tooltip: _t('ar_voice'),
+      onPressed: _showVoiceSheet,
+    );
+  }
+
+  Future<void> _showVoiceSheet() async {
+    await TtsVoiceRegistry.loadImported();
+    if (!mounted) return;
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppColors.surfaceCard,
+      builder: (sheetContext) => SafeArea(
+        child: StatefulBuilder(
+          builder: (sheetContext, setSheet) => ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(
+                  _t('ar_voice'),
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.textDark),
+                ),
+              ),
+              for (final voice in TtsVoiceRegistry.availableVoices)
+                ListTile(
+                  leading: Icon(
+                    voice.voiceId == _voiceId ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                    color: AppColors.primary,
+                  ),
+                  title: Text(voice.displayName),
+                  subtitle: Text(
+                    [
+                      voice.qualityNote,
+                      voice.isImported ? _t('ar_voice_yours') : voice.licence,
+                    ].where((s) => s.isNotEmpty).join(' · '),
+                  ),
+                  trailing: voice.isImported
+                      ? IconButton(
+                          icon: const Icon(Icons.delete_outline),
+                          tooltip: _t('ar_voice_remove'),
+                          onPressed: () async {
+                            final removed = await _removeVoice(voice);
+                            if (removed) setSheet(() {});
+                          },
+                        )
+                      : null,
+                  onTap: () => Navigator.of(sheetContext).pop(voice.voiceId),
+                ),
+              const Divider(),
+              ListTile(
+                leading: const Icon(Icons.add),
+                title: Text(_t('ar_voice_add')),
+                subtitle: Text(_t('ar_voice_add_hint')),
+                onTap: () => Navigator.of(sheetContext).pop(_addVoiceChoice),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted || picked == null) return;
+    if (picked == _addVoiceChoice) {
+      await _addVoiceFromFiles();
+      return;
+    }
+    await _openWithVoice(picked);
+  }
+
+  static const _addVoiceChoice = '__add_voice__';
+
+  /// A voice that comes as a download pack (none today besides the built-in
+  /// one) is offered for download first, as [AudioReaderView.open] does.
+  Future<void> _openWithVoice(String voiceId) async {
+    final packId = TtsVoiceRegistry.byId(voiceId).packId;
+    if (packId != null && !await ContentPackEngine.instance.isUsable(packId)) {
+      final pack = (await ContentPackEngine.instance.manifest())?.byId(packId);
+      if (pack != null && mounted) await showPackDownloadSheet(context, pack);
+      return;
+    }
+    await _switchVoice(voiceId);
+  }
+
+  Future<bool> _removeVoice(TtsVoiceOption voice) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(_t('ar_voice_remove')),
+        content: Text(voice.displayName),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(_t('cancel_action'))),
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(true), child: Text(_t('ar_voice_remove'))),
+        ],
+      ),
+    );
+    if (confirmed != true) return false;
+    await TtsVoiceRegistry.removeImported(voice.voiceId);
+    if (voice.localDir != null) await TtsVoiceImporter.discard(voice.localDir!);
+    if (voice.voiceId == _voiceId) await _switchVoice(TtsVoiceRegistry.defaultVoice.voiceId);
+    return true;
+  }
+
+  /// Adds a Piper voice from two files the user picks (model `.onnx` and its
+  /// `.onnx.json`), tries it on a short sentence, and reads on with it. A
+  /// voice that fails the try is taken off again, so the list only ever
+  /// shows voices that speak.
+  Future<void> _addVoiceFromFiles() async {
+    final result = await FilePicker.platform.pickFiles(type: FileType.any, allowMultiple: true);
+    if (result == null || !mounted) return;
+    final paths = [for (final f in result.files) if (f.path != null) f.path!];
+    final json = paths.where((p) => p.toLowerCase().endsWith('.json')).firstOrNull;
+    final model = paths.where((p) => p.toLowerCase().endsWith('.onnx')).firstOrNull;
+    final messenger = ScaffoldMessenger.of(context);
+    if (json == null || model == null) {
+      messenger.showSnackBar(SnackBar(content: Text(_t('ar_voice_add_hint'))));
+      return;
+    }
+    messenger.showSnackBar(SnackBar(content: Text(_t('ar_voice_testing')), duration: const Duration(seconds: 30)));
+    TtsVoiceOption? voice;
+    try {
+      voice = await TtsVoiceImporter.prepare(model: File(model), config: File(json));
+      // The engine finds a voice by id in the registry, so register it before
+      // the try, and take it off again if the try fails.
+      await TtsVoiceRegistry.addImported(voice);
+      await TtsEngine.instance.synthesize('بسم الله الرحمن الرحيم.', voiceId: voice.voiceId);
+    } catch (e) {
+      debugPrint('[AudioReader] voice import failed: $e');
+      if (voice != null) {
+        await TtsVoiceRegistry.removeImported(voice.voiceId);
+        if (voice.localDir != null) await TtsVoiceImporter.discard(voice.localDir!);
+      }
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(_t('ar_voice_failed'))));
+      return;
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(_t('ar_voice_added'))));
+    await _switchVoice(voice.voiceId);
   }
 
   /// زر "حذف التراكم" (طلب إسماعيل 2026-09-18) — يعرض حجم الكاش الصوتي
