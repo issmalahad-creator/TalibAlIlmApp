@@ -37,6 +37,23 @@ class UnderstandingRepository {
     return rows.map((r) => r['unit_id'] as int).toList();
   }
 
+  /// The [source] tafsir of exactly the ayat on memorized page [unitId], in
+  /// mushaf order. A page can end in a later surah than it starts in, and one
+  /// tafsir entry can cover several ayat, so an entry counts when it overlaps
+  /// the page.
+  Future<List<Map<String, Object?>>> tafsirForUnit(int unitId, String source) async {
+    final db = await DatabaseHelper.instance.database;
+    return db.rawQuery('''
+      SELECT DISTINCT t.surah, t.ayah_from, t.ayah_to, t.text FROM tafsir_entries t
+      JOIN memorization_units u ON u.id = ?
+      WHERE t.source = ?
+        AND t.surah BETWEEN u.surah_start AND u.surah_end
+        AND (t.surah > u.surah_start OR t.ayah_to >= u.ayah_start)
+        AND (t.surah < u.surah_end OR t.ayah_from <= u.ayah_end)
+      ORDER BY t.surah, t.ayah_from
+    ''', [unitId, source]);
+  }
+
   Future<bool> hasUnderstoodToday() async {
     final db = await DatabaseHelper.instance.database;
     final count = Sqflite.firstIntValue(
