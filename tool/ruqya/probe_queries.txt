@@ -1,1 +1,6 @@
-# Probe queries: one per line (see probe.py). Empty now.
+# sharh books: which Turath ids hold Fath al-Bari and an-Nawawi's Sharh Muslim
+global قوله تربة أرضنا بريقة بعضنا
+global وما يدريك أنها رقية قوله
+global فتح الباري شرح صحيح البخاري
+global المنهاج شرح صحيح مسلم بن الحجاج
+global يأخذ من ريق نفسه على أصبعه السبابة ثم يضعها على التراب
