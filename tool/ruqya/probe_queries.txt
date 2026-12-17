@@ -1,20 +1,6 @@
-# sharh pages for the ruqya chapters: an-Nawawi (Kitab al-Salam) and Fath al-Bari (Kitab al-Tibb)
-fetch 1711 3196 3224
-fetch 1711 3036 3041
-fetch 1711 3833 3836
-fetch 1673 5940 6010
-fetch 1673 2774 2779
-fetch 1673 5150 5153
-# new ruqya candidates
-search 1726 ثلاثة أيام غدوة وعشية
-search 1726 ينكأ لك عدوا
-search 1726 تكفيك من كل شيء
-search 1726 اكشف الباس رب الناس
-search 1726 رقية النملة
-search 1681 لا بأس طهور إن شاء الله
-search 1198 اخرج عدو الله
-search 1198 ماء زمزم لما شرب له
-search 1681 صدق الله وكذب بطن أخيك
-search 1681 الحبة السوداء شفاء من كل داء
-search 1681 التلبينة مجمة لفؤاد المريض
-search 1681 الشفاء في ثلاثة
+fetch 1726 4728 4731
+fetch 1726 4270 4273
+fetch 1726 5393 5396
+fetch 1198 4901 4904
+fetch 1681 8505 8508
+fetch 1673 2745 2748

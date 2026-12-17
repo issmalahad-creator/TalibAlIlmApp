@@ -234,11 +234,14 @@ SHARH = {
 }
 
 
-def sharh_quote(book: int, start: str, end: str, query: str | None = None) -> dict:
-    """The commentator's words from `start` through `end`, on one page."""
+def sharh_quote(book: int, start: str, end: str, query: str | None = None,
+                page_id: int | None = None) -> dict:
+    """The commentator's words from `start` through `end`, on one page
+    (the given page_id, or the first search hit that holds `start`)."""
     seen = []
-    for q in ([fold(query)] if query else []) + _search_variants(start):
-        for pid in search(q, book):
+    queries = [None] if page_id else ([fold(query)] if query else []) + _search_variants(start)
+    for q in queries:
+        for pid in ([page_id] if page_id else search(q, book)):
             text, meta = page(book, pid)
             if not locate(text, start):
                 seen.append(pid)
