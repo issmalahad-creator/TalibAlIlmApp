@@ -28,14 +28,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from turath_check import (CheckError, albani_grade, albani_grade_kalim, extract,  # noqa: E402
-                          find_hadith, scholar_quote)
+from turath_check import (SHARH, CheckError, albani_grade, albani_grade_kalim,  # noqa: E402
+                          extract, find_hadith, full_hadith, scholar_quote, sharh_quote)
 
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets/ruqya/ruqya.json'
 QURAN = ROOT / 'assets/quran/quran-uthmani.txt'
-VERSION = 1
+VERSION = 2
 
 # Turath editions (numbering as printed in them).
 COLLECTIONS = {
@@ -62,6 +62,9 @@ def h(c, n, a):
 SECTIONS = [
     {'id': 'usul', 'title': 'ruqya_sec_usul', 'items': [
         {'id': 'shifa', 'kind': 'quran', 'title': 'القرآن شفاء', 'ayat': [(17, 82, 82)]},
+        {'id': 'asal', 'kind': 'hadith', 'title': 'العسل شفاء: صدق الله وكذب بطن أخيك', 'ayat': [(16, 69, 69)],
+         'refs': [h('bukhari', 5684, 'صدق الله وكذب بطن أخيك')],
+         'text': ('أخي يشتكي بطنه', 'فبرأ')},
         {'id': 'la_basa', 'kind': 'hadith', 'title': 'لا بأس بالرقى ما لم تكن شركًا',
          'refs': [h('muslim', 2200, 'اعرضوا علي رقاكم')],
          'text': ('اعرضوا علي رقاكم', 'فيه شرك')},
@@ -118,6 +121,10 @@ SECTIONS = [
         {'id': 'yubrik', 'kind': 'hadith', 'title': 'بسم الله يبريك',
          'refs': [h('muslim', 2185, 'يبريك')],
          'text': ('باسم الله يبريك', 'ذي عين')},
+        {'id': 'yunka', 'kind': 'hadith', 'title': 'اللهم اشف عبدك ينكأ لك عدوا',
+         'refs': [h('abudawud', 3107, 'ينكأ لك عدوا')],
+         'text': ('اللهم اشف عبدك', 'إلى جنازة'), 'how': ('إذا جاء الرجل يعود مريضا', 'فليقل'),
+         'grade': ('under',)},
         {'id': 'pain', 'kind': 'hadith', 'title': 'ضع يدك على موضع الألم',
          'refs': [h('muslim', 2203, 'وقدرته من شر ما أجد وأحاذر')],
          'text': ('ضع يدك', 'وأحاذر')},
@@ -186,6 +193,14 @@ SECTIONS = [
         {'id': 'hirz', 'kind': 'hadith', 'title': 'حرز من الشيطان يومه ذلك',
          'refs': [h('bukhari', 3293, 'حرزا من الشيطان'), h('muslim', 2691, 'حرزا من الشيطان')],
          'text': ('لا إله إلا الله وحده لا شريك له', 'حتى يمسي')},
+        {'id': 'majnun', 'kind': 'hadith', 'title': 'الرقية بالفاتحة على المعتوه (المجنون)',
+         'refs': [h('abudawud', 3420, 'جمع بزاقه')],
+         'text': ('فرقاه بأم القرآن', 'برقية حق'), 'how': ('ثلاثة أيام غدوة وعشية', 'ثم تفل'),
+         'grade': ('under',)},
+        {'id': 'ukhruj', 'kind': 'hadith', 'title': '«اخرج عدو الله»: الرقية لمن يعرض له الشيطان',
+         'refs': [h('ibnmajah', 3548, 'اخرج عدو الله')],
+         'text': ('ذاك الشيطان ادنه', 'ثلاث مرات'), 'how': ('فضرب صدري بيده', 'ثلاث مرات'),
+         'grade': ('under',)},
         {'id': 'bayt', 'kind': 'hadith', 'title': 'ذكر الله عند دخول البيت والطعام',
          'refs': [h('muslim', 2018, 'لا مبيت لكم ولا عشاء')],
          'text': ('إذا دخل الرجل بيته', 'والعشاء')},
@@ -206,6 +221,9 @@ SECTIONS = [
         {'id': 'namla', 'kind': 'hadith', 'title': 'الرقية من العين والحمة والنملة',
          'refs': [h('muslim', 2196, 'والحمة والنملة')],
          'text': ('رخص رسول الله', 'والنملة')},
+        {'id': 'namla_teach', 'kind': 'hadith', 'title': 'تعليم رقية النملة (الشفاء بنت عبد الله)',
+         'refs': [h('abudawud', 3887, 'رقية النملة')],
+         'text': ('ألا تعلمين', 'الكتابة'), 'grade': ('under',)},
     ]},
     {'id': 'hamm', 'title': 'ruqya_sec_hamm', 'items': [
         {'id': 'karb', 'kind': 'hadith', 'title': 'دعاء الكرب',
@@ -333,6 +351,44 @@ def ayat(quran, ranges):
     return out
 
 
+# ------------------------------------------------- how it is done (sharh)
+# The commentators' own words, cut from the page named here (start … end):
+# 1711 = an-Nawawi, «شرح صحيح مسلم»; 1673 = Ibn Hajar, «فتح الباري».
+
+
+def s(book, page, start, end):
+    return {'book': book, 'page': page, 'start': start, 'end': end}
+
+
+NAWAWI, FATH = 1711, 1673
+SHARH_FOR = {
+    'la_basa': [s(NAWAWI, 3200, 'وقد نقلوا بالإجماع على جواز الرقى', 'لجواز أن يكون فيه كفر')],
+    'nafth': [s(NAWAWI, 3213, 'والنفث نفخ لطيف', 'فجعل يجمع بزاقه ويتفل'),
+              s(FATH, 5970, 'في هذه الترجمة إشارة إلى الرد على من كره النفث', 'أن فيه ريقا خفيفا')],
+    'fatiha': [s(FATH, 2747, 'قوله: (وما يدريك أنها رقية) قال الداودي', 'وهو لائق هنا'),
+               s(FATH, 5971, 'ووقع في هذه الرواية: فجعل يتفل ويقرأ', 'جاز النفث بطريق الأولى'),
+               s(FATH, 5959, 'وقال ابن القيم: إذا ثبت أن لبعض الكلام', 'أن يستشفى بها من كل داء')],
+    'kursi': [s(FATH, 2779, 'وفي الحديث من الفوائد غير ما تقدم أن الشيطان قد يعلم', 'فتمكن رؤيته')],
+    'muawwidhat': [s(FATH, 5958, 'قال ابن بطال: في المعوذات جوامع من الدعاء', 'يكتفي بها')],
+    'adhhib': [s(FATH, 5968, 'قوله: (يمسح بيده اليمنى) أي على الوجع', 'لزوال ذلك الوجع')],
+    'jibril': [s(NAWAWI, 3201, 'هذا تصريح بالرقى بأسماء الله تعالى', 'شكا من الراوي في لفظه')],
+    'turba': [s(NAWAWI, 3215, 'قال جمهور العلماء المراد بأرضنا', 'في حال المسح'),
+              s(FATH, 5969, 'قوله: (تربة أرضنا) خبر مبتدأ محذوف', 'يدل على استحباب ذلك عند الرقية')],
+    'ayn_haqq': [s(NAWAWI, 3203, 'وصفة وضوء العائن عند العلماء', 'صبه من خلفه على رأسه')],
+    'nazra': [s(NAWAWI, 3216, 'أما السفعة', 'وقيل أخذة من الشيطان')],
+    'baraka': [s(FATH, 5966, 'وفي الحديث من الفوائد أيضا أن العائن إذا عرف', 'ويكون ذلك رقية منه')],
+    'sihr_nabi': [s(FATH, 5989, 'قال النووي: فيه استحباب الدعاء عند حصول الأمور المكروهات',
+                    'وكل من المقامين غاية في الكمال')],
+    'ajwa': [s(NAWAWI, 3040, 'وفي هذه الأحاديث فضيلة تمر المدينة', 'فيجب الإيمان بها واعتقاد فضلها')],
+    'hima': [s(NAWAWI, 3200, 'أما قوله في الحديث الآخر لا رقية إلا من عين أو حمة فقال العلماء',
+               'لشدة الضرر فيهما')],
+    'namla': [s(NAWAWI, 3215, 'وأما النملة فبفتح النون', 'تخرج فى الجنب'),
+              s(NAWAWI, 3216, 'ليس معناه تخصيص جوازها بهذه الثلاثة', 'في غير هذه الثلاثة')],
+    'khinzab': [s(NAWAWI, 3221, 'وفي هذا الحديث استحباب التعوذ من الشيطان', 'التفل عن اليسار ثلاثا')],
+    'tawakkul': [s(NAWAWI, 3200, 'بل المدح في ترك الرقى المراد بها', 'بل هو سنة')],
+}
+
+
 def clean(t: str) -> str:
     t = re.sub(r'⦗[^⦘]*⦘', '', t)          # printed-page markers inside the text
     t = re.sub(r'\(\^?[٠-٩0-9]+\)', '', t)  # footnote calls
@@ -352,6 +408,19 @@ def cite(found, ref):
     return out
 
 
+def grade_under(found, ref):
+    """al-Albani's grade as the edition prints it right under the hadith
+    («[حكم الألباني]: صحيح») — for a hadith that al-Jami' does not hold."""
+    g = re.search(r'\[حكم الألباني\]\s*:?\s*([^\n\[]+)', found['text'][found['span'][1]:])
+    if not g:
+        raise CheckError(f"{ref['c']} {ref['n']}: no grade printed under the hadith")
+    grade = g.group(1).strip()
+    if not grade.startswith(('صحيح', 'حسن')):
+        raise CheckError(f"al-Albani grades {ref['c']} {ref['n']} {grade}: left out")
+    return {'grade': grade, 'by': 'الألباني', 'work': COLLECTIONS[ref['c']][1], 'number': ref['n'],
+            'under_hadith': True}
+
+
 def build_item(item, quran, log):
     out = {'id': item['id'], 'kind': item['kind'], 'title': item['title']}
     if item.get('ayat'):
@@ -359,12 +428,16 @@ def build_item(item, quran, log):
         out['ranges'] = [list(r) for r in item['ayat']]
     if item.get('ayat_note'):
         out['ayat_note'] = item['ayat_note']
-    refs, first = [], None
+    refs, first, first_ref = [], None, None
     for ref in item.get('refs', []):
         book = COLLECTIONS[ref['c']][0]
         found = find_hadith(book, ref['n'], ref['a'], muslim=ref['c'] == 'muslim')
-        refs.append(cite(found, ref))
+        r = cite(found, ref)
+        # the whole hadith: its story and the words around the dua
+        r['full'] = clean(full_hadith(book, ref['n'], found, muslim=ref['c'] == 'muslim'))
+        refs.append(r)
         first = first or found
+        first_ref = first_ref or ref
         log.append(f"  ✓ {item['id']}: {ref['c']} {ref['n']} (Turath {book}, page {found['page_id']})")
     if refs:
         out['refs'] = refs
@@ -385,9 +458,24 @@ def build_item(item, quran, log):
         if not item.get('grade'):
             raise CheckError(f"{item['id']}: {primary} needs a grade")
         g = item['grade']
-        # ('kalim', anchor): the grade is in «تخريج الكلم الطيب» instead of al-Jami'
-        out['grade'] = albani_grade_kalim(g[1]) if isinstance(g, tuple) else albani_grade(g)
-        log.append(f"  ✓ {item['id']}: al-Albani {out['grade']['grade']} (صحيح الجامع {out['grade']['number']})")
+        if isinstance(g, tuple) and g[0] == 'kalim':
+            # the grade is in «تخريج الكلم الطيب» instead of al-Jami'
+            out['grade'] = albani_grade_kalim(g[1])
+        elif isinstance(g, tuple) and g[0] == 'under':
+            out['grade'] = grade_under(first, first_ref)
+        else:
+            out['grade'] = albani_grade(g)
+        log.append(f"  ✓ {item['id']}: al-Albani {out['grade']['grade']} ({out['grade']['work']} {out['grade']['number']})")
+    if item.get('sharh') or SHARH_FOR.get(item['id']):
+        sh = []
+        for q in item.get('sharh') or SHARH_FOR[item['id']]:
+            got = sharh_quote(q['book'], q['start'], q['end'], q.get('q'), q.get('page'))
+            m = got['meta']
+            name, author = SHARH[q['book']]
+            sh.append({'name': name, 'author': author, 'turath': q['book'], 'page_id': got['page_id'],
+                       'vol': str(m.get('vol', '')), 'page': m.get('page'), 'text': clean(got['text'])})
+            log.append(f"  ✓ {item['id']}: {author} {m.get('vol')}/{m.get('page')}: {clean(got['text'])[:90]}")
+        out['sharh'] = sh
     if item.get('quotes'):
         qs = []
         for q in item['quotes']:

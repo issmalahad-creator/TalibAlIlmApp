@@ -1,1 +1,6 @@
-# Probe queries: one per line (see probe.py). Empty now.
+fetch 1726 4728 4731
+fetch 1726 4270 4273
+fetch 1726 5393 5396
+fetch 1198 4901 4904
+fetch 1681 8505 8508
+fetch 1673 2745 2748

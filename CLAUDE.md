@@ -64,6 +64,8 @@ This project already has the cross-drive Kotlin/Gradle fixes DawahReportApp need
 
 **Windows desktop (Phase D0, 2026-12-12, `docs/WINDOWS_DESKTOP_PLAN.md`):** same Dart code. Run with `python tool/build_windows.py --flavor full --mode debug --run`; build with `--flavor full|lite` (no `--run`). Desktop has no Gradle flavors: the tool strips `LITE_STRIP` like `build_apk.py`, and `--dart-define=FLAVOR` is only a build label, which Dart never reads. Platform differences go through `PlatformCapabilities` (`lib/services/platform/`), never `Platform.isWindows` in a screen. Don't run `flutter test` while a Windows build runs: both lock `build/native_assets/windows/sqlite3.dll`.
 
+**Windows is the main build target; every feature or fix added for Windows must be ported to Android in the same change, keeping both apps in sync** (Ismail, 2026-12-17: «add whatever we add in the Windows application to the app application»). Shared Dart code serves both; anything platform-specific gets its Android side in the same PR, and the PR says it was checked for both.
+
 ## Architecture
 
 Original DawahReportApp-clone structure (`lib/models`, `repositories`, `services`, `screens`, `db/database_helper.dart` sqflite) — being extended, not replaced, per the roadmap. See the roadmap's own architecture/schema sections rather than duplicating them here; this file stays a pointer + discipline doc, not a second copy of the plan.
