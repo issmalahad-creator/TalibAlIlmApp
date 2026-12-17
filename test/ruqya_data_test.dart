@@ -98,7 +98,8 @@ void main() {
     }
     // the Fatiha story («وما يدريك أنها رقية») and how turba is done
     final fatiha = items.firstWhere((i) => i.id == 'fatiha');
-    expect(fatiha.refs.first.full, contains('رقية'));
+    final bare = fatiha.refs.first.full!.replaceAll(RegExp('[\u064B-\u0652\u0670]'), '');
+    expect(bare, contains('وما يدريك أنها رقية'));
     expect(fatiha.sharh, isNotEmpty);
     expect(items.firstWhere((i) => i.id == 'turba').sharh, isNotEmpty);
   });
