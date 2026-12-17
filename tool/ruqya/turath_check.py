@@ -171,3 +171,67 @@ def albani_grade_kalim(anchor: str) -> dict:
             return {'grade': grade, 'by': 'الألباني', 'work': 'تخريج الكلم الطيب', 'number': num,
                     'kalim_page_id': pid}
     raise CheckError(f'no grade by al-Albani in تخريج الكلم الطيب for «{anchor}»')
+
+
+# ------------------------------------------------------ the whole hadith
+
+# Lines that end a hadith in these editions: the next chapter title, al-Albani's
+# grade (Abu Dawud, Ibn Majah), or Muhammad Fu'ad Abd al-Baqi's glossary notes
+# under a Muslim hadith («(سليم) أي لديغ»).
+_STOP = re.compile(r'(?m)^\s*(?:\(?\s*بَ?ا?بُ?\s|باب\s|كتاب\s|كِتَابُ\s|\[حكم الألباني\]|\((?![٠-٩]+\))[^)\n]{1,40}\)\s)')
+
+
+def full_hadith(book: int, number: int, found: dict, muslim: bool = False) -> str:
+    """The whole hadith `number` (its story, from its own number to the next
+    one), read across the page before and the two after the anchor's page."""
+    pid = found['page_id']
+    parts = [page(book, p)[0] for p in (pid - 1, pid, pid + 1, pid + 2)]
+    joined = '\n'.join(parts)
+    at = len(parts[0]) + 1 + found['span'][0]
+    ms = markers(joined, muslim)
+    starts = [m for m in ms if m[0] <= at and m[1] == number]
+    if not starts:
+        raise CheckError(f'book {book}: no start of hadith {number} before the anchor')
+    start = starts[-1][0]
+    if muslim and starts[-1][2] is None:  # a «(٢٢٠١)» continuation: its first line is earlier
+        first = [m for m in ms if m[0] <= start and m[1] == number and m[2] is not None]
+        start = first[-1][0] if first else start
+    nxt = [m[0] for m in ms if m[0] > start]
+    if muslim:  # stop at the next chain, even of the same number
+        nxt = [p for p in nxt if p > at] or nxt
+    end = nxt[0] if nxt else len(joined)
+    body = joined[start:end]
+    first_nl = body.find('\n')
+    stop = _STOP.search(body, first_nl if first_nl > 0 else 0)
+    if stop:
+        body = body[:stop.start()]
+    body = re.sub(r'(?m)^\s*\[الحديث[^\]]*\]\s*$', '', body)
+    if not locate(body, joined[at:found['span'][1] + len(parts[0]) + 1]):
+        raise CheckError(f'book {book}: hadith {number} cut before its anchor')
+    if len(body) > 7000:
+        raise CheckError(f'book {book}: hadith {number} runs {len(body)} chars (end not found)')
+    return body.strip()
+
+
+# -------------------------------------- a commentary passage (sharh) by words
+
+SHARH = {
+    1711: ('شرح النووي على صحيح مسلم', 'النووي'),
+    1673: ('فتح الباري شرح صحيح البخاري', 'ابن حجر العسقلاني'),
+}
+
+
+def sharh_quote(book: int, start: str, end: str, query: str | None = None) -> dict:
+    """The commentator's words from `start` through `end`, on one page."""
+    seen = []
+    for q in ([fold(query)] if query else []) + _search_variants(start):
+        for pid in search(q, book):
+            text, meta = page(book, pid)
+            if not locate(text, start):
+                seen.append(pid)
+                continue
+            quote = extract(text, start, end)
+            if len(quote) > 2200:
+                raise CheckError(f'sharh {book} page {pid}: «{start[:30]}…» runs {len(quote)} chars')
+            return {'page_id': pid, 'meta': meta, 'text': quote}
+    raise CheckError(f'sharh {book}: «{start[:40]}» not found (pages tried {seen[:8]})')

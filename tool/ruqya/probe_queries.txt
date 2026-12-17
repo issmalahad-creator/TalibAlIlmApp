@@ -1,26 +1,10 @@
-# layout of a whole hadith (Bukhari 5749, Muslim 2201)
-page 1681 8601
-page 1727 5665
-# Fath al-Bari: Shamela/Turath 1673?
-search 1673 وما يدريك أنها رقية
-search 1673 تربة أرضنا
-search 1673 لن يزال عليك من الله حافظ
-search 1673 كان إذا اشتكى يقرأ على نفسه بالمعوذات
-# an-Nawawi on Muslim (1711)
-page 1711 3215
-search 1711 وما يدريك أنها رقية
-search 1711 النفث نفخ لطيف
-search 1711 يعوذ بعض أهله
-search 1711 أعوذ بعزة الله وقدرته
-search 1711 وإذا استغسلتم فاغسلوا
-search 1711 أرقيك من كل شيء يؤذيك
-search 1711 تمرات عجوة
-search 1711 والحمة والنملة
-search 1711 خنزب
-search 1711 اعرضوا علي رقاكم
-search 1711 لا يسترقون
-search 1711 فإن بها النظرة
-search 1711 لبيد بن الأعصم
+# sharh pages for the ruqya chapters: an-Nawawi (Kitab al-Salam) and Fath al-Bari (Kitab al-Tibb)
+fetch 1711 3196 3224
+fetch 1711 3036 3041
+fetch 1711 3833 3836
+fetch 1673 5940 6010
+fetch 1673 2774 2779
+fetch 1673 5150 5153
 # new ruqya candidates
 search 1726 ثلاثة أيام غدوة وعشية
 search 1726 ينكأ لك عدوا

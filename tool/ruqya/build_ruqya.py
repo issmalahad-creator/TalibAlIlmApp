@@ -28,14 +28,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from turath_check import (CheckError, albani_grade, albani_grade_kalim, extract,  # noqa: E402
-                          find_hadith, scholar_quote)
+from turath_check import (SHARH, CheckError, albani_grade, albani_grade_kalim,  # noqa: E402
+                          extract, find_hadith, full_hadith, scholar_quote, sharh_quote)
 
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets/ruqya/ruqya.json'
 QURAN = ROOT / 'assets/quran/quran-uthmani.txt'
-VERSION = 1
+VERSION = 2
 
 # Turath editions (numbering as printed in them).
 COLLECTIONS = {
@@ -352,6 +352,19 @@ def cite(found, ref):
     return out
 
 
+def grade_under(found, ref):
+    """al-Albani's grade as the edition prints it right under the hadith
+    («[حكم الألباني]: صحيح») — for a hadith that al-Jami' does not hold."""
+    g = re.search(r'\[حكم الألباني\]\s*:?\s*([^\n\[]+)', found['text'][found['span'][1]:])
+    if not g:
+        raise CheckError(f"{ref['c']} {ref['n']}: no grade printed under the hadith")
+    grade = g.group(1).strip()
+    if not grade.startswith(('صحيح', 'حسن')):
+        raise CheckError(f"al-Albani grades {ref['c']} {ref['n']} {grade}: left out")
+    return {'grade': grade, 'by': 'الألباني', 'work': COLLECTIONS[ref['c']][1], 'number': ref['n'],
+            'under_hadith': True}
+
+
 def build_item(item, quran, log):
     out = {'id': item['id'], 'kind': item['kind'], 'title': item['title']}
     if item.get('ayat'):
@@ -359,12 +372,16 @@ def build_item(item, quran, log):
         out['ranges'] = [list(r) for r in item['ayat']]
     if item.get('ayat_note'):
         out['ayat_note'] = item['ayat_note']
-    refs, first = [], None
+    refs, first, first_ref = [], None, None
     for ref in item.get('refs', []):
         book = COLLECTIONS[ref['c']][0]
         found = find_hadith(book, ref['n'], ref['a'], muslim=ref['c'] == 'muslim')
-        refs.append(cite(found, ref))
+        r = cite(found, ref)
+        # the whole hadith: its story and the words around the dua
+        r['full'] = clean(full_hadith(book, ref['n'], found, muslim=ref['c'] == 'muslim'))
+        refs.append(r)
         first = first or found
+        first_ref = first_ref or ref
         log.append(f"  ✓ {item['id']}: {ref['c']} {ref['n']} (Turath {book}, page {found['page_id']})")
     if refs:
         out['refs'] = refs
@@ -385,9 +402,24 @@ def build_item(item, quran, log):
         if not item.get('grade'):
             raise CheckError(f"{item['id']}: {primary} needs a grade")
         g = item['grade']
-        # ('kalim', anchor): the grade is in «تخريج الكلم الطيب» instead of al-Jami'
-        out['grade'] = albani_grade_kalim(g[1]) if isinstance(g, tuple) else albani_grade(g)
-        log.append(f"  ✓ {item['id']}: al-Albani {out['grade']['grade']} (صحيح الجامع {out['grade']['number']})")
+        if isinstance(g, tuple) and g[0] == 'kalim':
+            # the grade is in «تخريج الكلم الطيب» instead of al-Jami'
+            out['grade'] = albani_grade_kalim(g[1])
+        elif isinstance(g, tuple) and g[0] == 'under':
+            out['grade'] = grade_under(first, first_ref)
+        else:
+            out['grade'] = albani_grade(g)
+        log.append(f"  ✓ {item['id']}: al-Albani {out['grade']['grade']} ({out['grade']['work']} {out['grade']['number']})")
+    if item.get('sharh'):
+        sh = []
+        for q in item['sharh']:
+            got = sharh_quote(q['book'], q['start'], q['end'], q.get('q'))
+            m = got['meta']
+            name, author = SHARH[q['book']]
+            sh.append({'name': name, 'author': author, 'turath': q['book'], 'page_id': got['page_id'],
+                       'vol': str(m.get('vol', '')), 'page': m.get('page'), 'text': clean(got['text'])})
+            log.append(f"  ✓ {item['id']}: {author} {m.get('vol')}/{m.get('page')}: {clean(got['text'])[:90]}")
+        out['sharh'] = sh
     if item.get('quotes'):
         qs = []
         for q in item['quotes']:

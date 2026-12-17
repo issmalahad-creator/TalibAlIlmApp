@@ -1,4 +1,7 @@
 # Prints Turath pages listed in tool/ruqya/probe_queries.txt (read the job log).
+# Then tries a ruqya build and prints the Turath cache (gzip+base64, one line
+# per file, «CACHE <name> <data>») so a cloud session that can't reach
+# turath.io can rebuild it from the log and work offline.
 name: ruqya-probe
 on:
   push:
@@ -7,7 +10,7 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,3 +21,11 @@ jobs:
           key: turath-${{ github.run_id }}
           restore-keys: turath-
       - run: python tool/ruqya/probe.py
+      - run: python tool/ruqya/build_ruqya.py --check || true
+      - name: print the cache
+        run: |
+          python - <<'PY'
+          import base64, gzip, pathlib
+          for f in sorted(pathlib.Path('tool/.cache/turath').glob('*.json')):
+              print('CACHE', f.name, base64.b64encode(gzip.compress(f.read_bytes())).decode())
+          PY
