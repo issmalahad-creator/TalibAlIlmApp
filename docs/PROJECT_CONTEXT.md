@@ -69,7 +69,7 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #6 | `claude/d3-library-trees` → `master` | D3 first slice: every Zad ruling opens at its page in Zad and al-Rawd, side by side | Merged 2026-12-16 (a7880b7) |
 | #8 | `claude/ruqya-all-kinds` → `master` | Ruqya of all kinds: 60 items in 12 sections (adds sorcery, jinn, stings, rulings on amulets and fortune-tellers), built and proven on Turath by the `ruqya-build` Actions workflow | Merged 2026-12-16 (7337aff) |
 | #7 | `claude/project-context` → `master` | This file, the `project-context` skill, the CLAUDE.md rule | Merged with this update |
-| (new) | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Draft, opened 2026-12-17 |
+| #14 | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Draft, opened 2026-12-17 |
 | #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
 
 **Cloud builds that need Turath:** turath.io is blocked from the cloud
@@ -96,7 +96,7 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
   Turath with al-Albani's grade outside the two Sahihs. `nawawi40.json` has
   no clear sharh source. The D2 OpenITI importer can't run from the cloud
   (Zenodo blocked) and the BOOK_MAPS.md trees live on the PC.
-- **Reader voice and Hifz (2026-12-17, draft PR `claude/hifz-and-smooth-reader`):**
+- **Reader voice and Hifz (2026-12-17, draft PR #14):**
   listening test of the smoother reader on Windows and the phone, adding a
   Piper voice from files on both, the new Hifz session controls on both,
   full builds. All on the Lenovo. His own voice: keep recording
@@ -149,7 +149,7 @@ Format: `date · where (PC session title / cloud) · what changed · branch or P
   voice menu + add a Piper voice from files, `docs/audio-reader/VOICES.md`;
   Hifz page session: repeat ×1/×3/×5, echo pause, weak ayat, tap to hear,
   hide levels with word-by-word reveal; Windows and Android alike · draft PR
-  `claude/hifz-and-smooth-reader` · Lenovo listening test and builds.
+  #14 · Lenovo listening test and builds.
 - 2026-12-16 · cloud · Names of Allah: hadith text for the 18 Sunnah names
   (`HADITH` in `tool/asma/build_asma.py`, proven by `asma-build`; al-Jawad and
   al-Muhsin from al-Jami' with al-Albani's grade) · see TODO · phone and
