@@ -1,6 +1,36 @@
-# sharh books: which Turath ids hold Fath al-Bari and an-Nawawi's Sharh Muslim
-global قوله تربة أرضنا بريقة بعضنا
-global وما يدريك أنها رقية قوله
-global فتح الباري شرح صحيح البخاري
-global المنهاج شرح صحيح مسلم بن الحجاج
-global يأخذ من ريق نفسه على أصبعه السبابة ثم يضعها على التراب
+# layout of a whole hadith (Bukhari 5749, Muslim 2201)
+page 1681 8601
+page 1727 5665
+# Fath al-Bari: Shamela/Turath 1673?
+search 1673 وما يدريك أنها رقية
+search 1673 تربة أرضنا
+search 1673 لن يزال عليك من الله حافظ
+search 1673 كان إذا اشتكى يقرأ على نفسه بالمعوذات
+# an-Nawawi on Muslim (1711)
+page 1711 3215
+search 1711 وما يدريك أنها رقية
+search 1711 النفث نفخ لطيف
+search 1711 يعوذ بعض أهله
+search 1711 أعوذ بعزة الله وقدرته
+search 1711 وإذا استغسلتم فاغسلوا
+search 1711 أرقيك من كل شيء يؤذيك
+search 1711 تمرات عجوة
+search 1711 والحمة والنملة
+search 1711 خنزب
+search 1711 اعرضوا علي رقاكم
+search 1711 لا يسترقون
+search 1711 فإن بها النظرة
+search 1711 لبيد بن الأعصم
+# new ruqya candidates
+search 1726 ثلاثة أيام غدوة وعشية
+search 1726 ينكأ لك عدوا
+search 1726 تكفيك من كل شيء
+search 1726 اكشف الباس رب الناس
+search 1726 رقية النملة
+search 1681 لا بأس طهور إن شاء الله
+search 1198 اخرج عدو الله
+search 1198 ماء زمزم لما شرب له
+search 1681 صدق الله وكذب بطن أخيك
+search 1681 الحبة السوداء شفاء من كل داء
+search 1681 التلبينة مجمة لفؤاد المريض
+search 1681 الشفاء في ثلاثة
