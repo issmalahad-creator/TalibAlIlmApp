@@ -178,15 +178,23 @@ def albani_grade_kalim(anchor: str) -> dict:
 # Lines that end a hadith in these editions: the next chapter title, al-Albani's
 # grade (Abu Dawud, Ibn Majah), or Muhammad Fu'ad Abd al-Baqi's glossary notes
 # under a Muslim hadith («(سليم) أي لديغ»).
-_STOP = re.compile(r'(?m)^\s*(?:\(?\s*بَ?ا?بُ?\s|باب\s|كتاب\s|كِتَابُ\s|\[حكم الألباني\]|\((?![٠-٩]+\))[^)\n]{1,40}\)\s)')
+_STOP_LINE = re.compile(r'^\s*(?:\[حكم الألباني\]|\[تعليق|\((?![٠-٩]+\))[^)\n]{1,40}\)\s|[٠-٩]+\s*-?\s*م\s*-)')
+
+
+def _past(lines, i, at):
+    """True once line i lies after the anchor (a blank line before it may be a page break)."""
+    return sum(len(x) + 1 for x in lines[:i]) > at
 
 
 def full_hadith(book: int, number: int, found: dict, muslim: bool = False) -> str:
     """The whole hadith `number` (its story, from its own number to the next
     one), read across the page before and the two after the anchor's page."""
     pid = found['page_id']
-    parts = [page(book, p)[0] for p in (pid - 1, pid, pid + 1, pid + 2)]
+    parts = [page(book, p)[0].rstrip() for p in (pid - 1, pid, pid + 1, pid + 2)]
     joined = '\n'.join(parts)
+    # printed-page markers («⦗٢٠٨١⦘» with blank lines around) become spaces of
+    # the same length, so they neither end the hadith nor move the anchor
+    joined = re.sub(r'\s*⦗[^⦘]*⦘\s*', lambda m: ' ' * len(m.group(0)), joined)
     at = len(parts[0]) + 1 + found['span'][0]
     ms = markers(joined, muslim)
     starts = [m for m in ms if m[0] <= at and m[1] == number]
@@ -200,16 +208,21 @@ def full_hadith(book: int, number: int, found: dict, muslim: bool = False) -> st
     if muslim:  # stop at the next chain, even of the same number
         nxt = [p for p in nxt if p > at] or nxt
     end = nxt[0] if nxt else len(joined)
-    body = joined[start:end]
-    first_nl = body.find('\n')
-    stop = _STOP.search(body, first_nl if first_nl > 0 else 0)
-    if stop:
-        body = body[:stop.start()]
+    lines = joined[start:end].split('\n')
+    keep = [lines[0]]
+    for i, line in enumerate(lines[1:], 1):
+        f = fold(line)
+        if (f.startswith(('باب', 'كتاب')) or _STOP_LINE.match(line)
+                or (muslim and not line.strip() and keep[-1].strip() and _past(lines, i, at - start))):
+            break
+        keep.append(line)
+    body = '\n'.join(keep)
     body = re.sub(r'(?m)^\s*\[الحديث[^\]]*\]\s*$', '', body)
     if not locate(body, joined[at:found['span'][1] + len(parts[0]) + 1]):
         raise CheckError(f'book {book}: hadith {number} cut before its anchor')
     if len(body) > 7000:
         raise CheckError(f'book {book}: hadith {number} runs {len(body)} chars (end not found)')
+    body = re.sub(r'^\s*[٠-٩]+\s*-\s*(?:\([٠-٩]+\)\s*)?', '', body)  # its own number
     return body.strip()
 
 
