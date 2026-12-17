@@ -275,7 +275,7 @@ class NotificationService {
   /// to Windows: changing either orphans reminders that are already queued.
   static const _windowsInit = WindowsInitializationSettings(
     appName: 'طالب العلم',
-    appUserModelId: 'SunnahInstitute.TalibAlIlm',
+    appUserModelId: 'SunnahInstitute.TalibAlIlm.Desktop',
     guid: '7d0c1a5e-3b52-4f0e-9a64-2c8f5e1b7d93',
   );
 
@@ -283,6 +283,21 @@ class NotificationService {
   /// there and the toast would show once. [dailyOccurrences] queues the coming
   /// days instead, all under one id; every launch renews them.
   static bool get _repeatsNatively => !PlatformCapabilities.current.isDesktop;
+
+  static const _windowsRegisteredKey = 'notif_windows_registered';
+
+  /// Windows accepts scheduled reminders from an app that has never shown a
+  /// notification, then silently drops every one when its time comes (event
+  /// 2417, "Element not found"; measured on Windows 11, 2026-12-17). Showing
+  /// one directly registers the app, so the first run on a PC shows a single
+  /// «هكذا ستصلك التذكيرات ✓». Never repeated, never on Android.
+  Future<void> _registerWithWindows() async {
+    if (!PlatformCapabilities.current.isDesktop) return;
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_windowsRegisteredKey) ?? false) return;
+    await _plugin.show(id: _testNotificationId, title: _t('n_test_title'), payload: 'home');
+    await prefs.setBool(_windowsRegisteredKey, true);
+  }
 
   Future<void> _cancel(int id) => _cancelMany([id]);
 
@@ -337,6 +352,7 @@ class NotificationService {
       if (started == false) return; // the OS refused: stay a no-op
       await _cancel(_reminderNotificationId);
       _ready = true;
+      await _registerWithWindows();
     } catch (_) {
       // Notifications unavailable in this environment — degrade silently.
     }
