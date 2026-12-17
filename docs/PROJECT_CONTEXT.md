@@ -86,9 +86,10 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 - **Phone checks (⏳ in `TODO.md`):** about ten built-and-tested features never
   confirmed on his phone (reader R2, tafsir recitation, hifz schedule, backup
-  restore, medicine reminders, Ruqya…). Ruqya (60 items since #8) is in
+  restore, medicine reminders, Ruqya…). Ruqya (65 items since 2026-12-17,
+  with the whole hadith and the commentators' «how it is done») is in
   `master` for both the phone and Windows; neither has been opened on a real
-  device yet.
+  device yet (Lenovo PC for Windows).
 - **Missing books (TODO stage د1):** Asma al-Husna is done (#10, Ibn
   Uthaymeen's 99 names from al-Qawa'id al-Muthla, his choice of 2026-12-16),
   and each of the 18 Sunnah names now shows a hadith that holds it, proven on
@@ -112,6 +113,9 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
   `assets/quran/quran-uthmani.txt`, hadith and scholars from their edition
   (Turath book id + page), checked by a build tool. Never typed from memory,
   never paraphrased. Leave out what has no authentic source.
+- **Windows is the main build target; every feature or fix added for Windows
+  is ported to Android in the same change** (Ismail, 2026-12-17). Shared Dart
+  serves both; say in the PR that both were checked.
 - New UI text goes through `basicText()` in all 13 languages from the first
   line (`app-translations` skill).
 - Every new feature answers the 10-question gate of
@@ -137,6 +141,11 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 ## 8. Session log (newest first, one entry per session that changed something)
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
+
+- 2026-12-17 · cloud · Ruqya v2: whole hadith (story) for all hadith refs,
+  an-Nawawi/Ibn Hajar «how it is done» for 17 entries (`SHARH_FOR`), 5 new
+  graded ruqyas (65 items); Windows→Android rule in CLAUDE.md ·
+  `claude/ruqya-full-stories` · real-device check on the Lenovo and phone.
 
 - 2026-12-16 · cloud · Names of Allah: hadith text for the 18 Sunnah names
   (`HADITH` in `tool/asma/build_asma.py`, proven by `asma-build`; al-Jawad and

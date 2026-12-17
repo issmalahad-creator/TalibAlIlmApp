@@ -171,3 +171,83 @@ def albani_grade_kalim(anchor: str) -> dict:
             return {'grade': grade, 'by': 'الألباني', 'work': 'تخريج الكلم الطيب', 'number': num,
                     'kalim_page_id': pid}
     raise CheckError(f'no grade by al-Albani in تخريج الكلم الطيب for «{anchor}»')
+
+
+# ------------------------------------------------------ the whole hadith
+
+# Lines that end a hadith in these editions: the next chapter title, al-Albani's
+# grade (Abu Dawud, Ibn Majah), or Muhammad Fu'ad Abd al-Baqi's glossary notes
+# under a Muslim hadith («(سليم) أي لديغ»).
+_STOP_LINE = re.compile(r'^\s*(?:\[حكم الألباني\]|\[تعليق|\((?![٠-٩]+\))[^)\n]{1,40}\)\s|[٠-٩]+\s*-?\s*م\s*-)')
+
+
+def _past(lines, i, at):
+    """True once line i lies after the anchor (a blank line before it may be a page break)."""
+    return sum(len(x) + 1 for x in lines[:i]) > at
+
+
+def full_hadith(book: int, number: int, found: dict, muslim: bool = False) -> str:
+    """The whole hadith `number` (its story, from its own number to the next
+    one), read across the page before and the two after the anchor's page."""
+    pid = found['page_id']
+    parts = [page(book, p)[0].rstrip() for p in (pid - 1, pid, pid + 1, pid + 2)]
+    joined = '\n'.join(parts)
+    # printed-page markers («⦗٢٠٨١⦘» with blank lines around) become spaces of
+    # the same length, so they neither end the hadith nor move the anchor
+    joined = re.sub(r'\s*⦗[^⦘]*⦘\s*', lambda m: ' ' * len(m.group(0)), joined)
+    at = len(parts[0]) + 1 + found['span'][0]
+    ms = markers(joined, muslim)
+    starts = [m for m in ms if m[0] <= at and m[1] == number]
+    if not starts:
+        raise CheckError(f'book {book}: no start of hadith {number} before the anchor')
+    start = starts[-1][0]
+    if muslim and starts[-1][2] is None:  # a «(٢٢٠١)» continuation: its first line is earlier
+        first = [m for m in ms if m[0] <= start and m[1] == number and m[2] is not None]
+        start = first[-1][0] if first else start
+    nxt = [m[0] for m in ms if m[0] > start]
+    if muslim:  # stop at the next chain, even of the same number
+        nxt = [p for p in nxt if p > at] or nxt
+    end = nxt[0] if nxt else len(joined)
+    lines = joined[start:end].split('\n')
+    keep = [lines[0]]
+    for i, line in enumerate(lines[1:], 1):
+        f = fold(line)
+        if (f.startswith(('باب', 'كتاب')) or _STOP_LINE.match(line)
+                or (muslim and not line.strip() and keep[-1].strip() and _past(lines, i, at - start))):
+            break
+        keep.append(line)
+    body = '\n'.join(keep)
+    body = re.sub(r'(?m)^\s*\[الحديث[^\]]*\]\s*$', '', body)
+    if not locate(body, joined[at:found['span'][1] + len(parts[0]) + 1]):
+        raise CheckError(f'book {book}: hadith {number} cut before its anchor')
+    if len(body) > 7000:
+        raise CheckError(f'book {book}: hadith {number} runs {len(body)} chars (end not found)')
+    body = re.sub(r'^\s*[٠-٩]+\s*-\s*(?:\([٠-٩]+\)\s*)?', '', body)  # its own number
+    return body.strip()
+
+
+# -------------------------------------- a commentary passage (sharh) by words
+
+SHARH = {
+    1711: ('شرح النووي على صحيح مسلم', 'النووي'),
+    1673: ('فتح الباري شرح صحيح البخاري', 'ابن حجر العسقلاني'),
+}
+
+
+def sharh_quote(book: int, start: str, end: str, query: str | None = None,
+                page_id: int | None = None) -> dict:
+    """The commentator's words from `start` through `end`, on one page
+    (the given page_id, or the first search hit that holds `start`)."""
+    seen = []
+    queries = [None] if page_id else ([fold(query)] if query else []) + _search_variants(start)
+    for q in queries:
+        for pid in ([page_id] if page_id else search(q, book)):
+            text, meta = page(book, pid)
+            if not locate(text, start):
+                seen.append(pid)
+                continue
+            quote = extract(text, start, end)
+            if len(quote) > 2200:
+                raise CheckError(f'sharh {book} page {pid}: «{start[:30]}…» runs {len(quote)} chars')
+            return {'page_id': pid, 'meta': meta, 'text': quote}
+    raise CheckError(f'sharh {book}: «{start[:40]}» not found (pages tried {seen[:8]})')

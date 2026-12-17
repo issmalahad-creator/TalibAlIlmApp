@@ -18,7 +18,9 @@ String _surah(int n) => _surahNames[n] ?? '$n';
 /// ruqya, each with its source; then, in their own labelled group, the verses
 /// scholars recommend (with the scholar's own words and page). Data:
 /// assets/ruqya/ruqya.json, built and verified by tool/ruqya/build_ruqya.py.
-/// Same screen on Android and on the Windows app.
+/// Same screen on Android and on the Windows app (shared Dart, one change
+/// serves both). Each hadith item also opens its whole hadith (the story)
+/// and the commentators' explanation of how it is done.
 class RuqyaScreen extends StatefulWidget {
   const RuqyaScreen({super.key});
 
@@ -186,6 +188,21 @@ class _ItemCard extends StatelessWidget {
                   style: const TextStyle(fontFamily: 'Amiri', fontSize: 13.5, height: 1.7, color: AppColors.textMuted)),
             ),
           for (final q in item.quotes) _QuoteBlock(quote: q),
+          if (item.refs.any((r) => r.full != null))
+            _Fold(
+              icon: Icons.auto_stories_outlined,
+              title: _t('ruqya_full_hadith'),
+              children: [
+                for (final r in item.refs.where((r) => r.full != null))
+                  _SourcedText(text: r.full!, source: '${r.label} — ${r.edition}'),
+              ],
+            ),
+          if (item.sharh.isNotEmpty)
+            _Fold(
+              icon: Icons.lightbulb_outline,
+              title: _t('ruqya_how_done'),
+              children: [for (final x in item.sharh) _SourcedText(text: x.text, source: x.label)],
+            ),
           if (item.refs.isNotEmpty || item.grade != null) ...[
             const SizedBox(height: 8),
             Wrap(
@@ -226,6 +243,58 @@ class _AyatBlock extends StatelessWidget {
             style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 20, height: 2.1),
           ),
           Text('[$ref]',
+              textDirection: TextDirection.rtl,
+              style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, fontWeight: FontWeight.w600)),
+        ],
+      ),
+    );
+  }
+}
+
+/// A closed-by-default panel inside a card (the whole hadith; the sharh).
+class _Fold extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final List<Widget> children;
+  const _Fold({required this.icon, required this.title, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    return Theme(
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        tilePadding: const EdgeInsets.symmetric(horizontal: 2),
+        childrenPadding: const EdgeInsets.only(bottom: 4),
+        dense: true,
+        leading: Icon(icon, size: 18, color: AppColors.primaryDark),
+        title: Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primaryDark)),
+        children: children,
+      ),
+    );
+  }
+}
+
+class _SourcedText extends StatelessWidget {
+  final String text;
+  final String source;
+  const _SourcedText({required this.text, required this.source});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+      decoration: BoxDecoration(
+        border: const BorderDirectional(start: BorderSide(color: AppColors.primary, width: 3)),
+        color: AppColors.primaryLight.withValues(alpha: 0.35),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SelectableText(text,
+              textDirection: TextDirection.rtl,
+              style: const TextStyle(fontFamily: 'Amiri', fontSize: 15, height: 1.85)),
+          Text('— $source',
               textDirection: TextDirection.rtl,
               style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted, fontWeight: FontWeight.w600)),
         ],
