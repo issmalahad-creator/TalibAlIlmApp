@@ -78,10 +78,29 @@ void main() {
         if (i.ayatNoteKey != null) i.ayatNoteKey!,
       'feat_ruqya', 'ruqya_loading', 'ruqya_load_error', 'ruqya_intro_title', 'ruqya_intro_body',
       'ruqya_count', 'ruqya_items', 'ruqya_ulama_hint', 'ruqya_copy', 'ruqya_copied',
+      'ruqya_full_hadith', 'ruqya_how_done',
     };
     for (final k in keys) {
       expect(basicTranslations[k]?.length, 13, reason: k);
     }
+  });
+
+  test('every hadith reference carries the whole hadith; explanations carry their page', () {
+    for (final i in items) {
+      for (final r in i.refs) {
+        expect(r.full, isNotNull, reason: '${i.id} ${r.label}');
+        expect(r.full!.length, greaterThan(20), reason: '${i.id} ${r.label}');
+      }
+      for (final x in i.sharh) {
+        expect(x.page, isNotNull, reason: '${i.id}: ${x.name}');
+        expect(x.text, isNotEmpty, reason: i.id);
+      }
+    }
+    // the Fatiha story («وما يدريك أنها رقية») and how turba is done
+    final fatiha = items.firstWhere((i) => i.id == 'fatiha');
+    expect(fatiha.refs.first.full, contains('رقية'));
+    expect(fatiha.sharh, isNotEmpty);
+    expect(items.firstWhere((i) => i.id == 'turba').sharh, isNotEmpty);
   });
 
   test('labels', () {

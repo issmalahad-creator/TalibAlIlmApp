@@ -16,7 +16,7 @@ class RuqyaData {
   static const assetPath = 'assets/ruqya/ruqya.json';
   static RuqyaData? _cache;
 
-  /// ~40 KB, parsed once on first open of the screen (never at startup).
+  /// ~156 KB, parsed once on first open of the screen (never at startup).
   static Future<RuqyaData> load() async {
     final cached = _cache;
     if (cached != null) return cached;
@@ -66,6 +66,10 @@ class RuqyaItem {
   final RuqyaGrade? grade;
   final List<RuqyaQuote> quotes;
 
+  /// How it is done, in the commentators' own words (an-Nawawi on Muslim,
+  /// Ibn Hajar's «فتح الباري»), each cut from its cited page.
+  final List<RuqyaSharh> sharh;
+
   const RuqyaItem({
     required this.id,
     required this.kind,
@@ -77,6 +81,7 @@ class RuqyaItem {
     this.refs = const [],
     this.grade,
     this.quotes = const [],
+    this.sharh = const [],
   });
 
   factory RuqyaItem.fromJson(Map<String, dynamic> j) => RuqyaItem(
@@ -90,6 +95,7 @@ class RuqyaItem {
         refs: [for (final r in (j['refs'] as List?) ?? const []) RuqyaRef.fromJson(r as Map<String, dynamic>)],
         grade: j['grade'] == null ? null : RuqyaGrade.fromJson(j['grade'] as Map<String, dynamic>),
         quotes: [for (final q in (j['quotes'] as List?) ?? const []) RuqyaQuote.fromJson(q as Map<String, dynamic>)],
+        sharh: [for (final q in (j['sharh'] as List?) ?? const []) RuqyaSharh.fromJson(q as Map<String, dynamic>)],
       );
 
   /// Consecutive ayat of one surah grouped, for «البقرة ٢٨٥–٢٨٦».
@@ -122,6 +128,16 @@ class RuqyaItem {
       b.writeln(r.label);
     }
     if (grade != null) b.writeln(grade!.label);
+    for (final r in refs.where((r) => r.full != null).take(1)) {
+      b
+        ..writeln()
+        ..writeln('${r.full} — ${r.label}');
+    }
+    for (final x in sharh) {
+      b
+        ..writeln()
+        ..writeln('${x.text} — ${x.label}');
+    }
     for (final q in quotes) {
       b.writeln('«${q.quote}» — ${q.label}');
     }
@@ -153,6 +169,10 @@ class RuqyaRef {
   final String vol;
   final int? page;
 
+  /// The whole hadith as the edition prints it (chain, story and words),
+  /// cut from the same pages as [number].
+  final String? full;
+
   const RuqyaRef({
     required this.collection,
     required this.book,
@@ -163,6 +183,7 @@ class RuqyaRef {
     required this.pageId,
     required this.vol,
     this.page,
+    this.full,
   });
 
   factory RuqyaRef.fromJson(Map<String, dynamic> j) => RuqyaRef(
@@ -175,6 +196,7 @@ class RuqyaRef {
         pageId: j['page_id'] as int,
         vol: (j['vol'] ?? '').toString(),
         page: j['page'] as int?,
+        full: j['full'] as String?,
       );
 
   /// «صحيح مسلم (٢٢٠٣/٦٧)» — the number as the named edition prints it.
@@ -221,6 +243,34 @@ class RuqyaQuote {
     final v = int.tryParse(vol);
     final volPart = vol.isEmpty ? '' : '${v != null ? arabicDigits(v) : vol}/';
     return '$name $volPart${arabicDigits(page!)}';
+  }
+}
+
+class RuqyaSharh {
+  final String name;
+  final String author;
+  final int turathBook;
+  final int pageId;
+  final String vol;
+  final int? page;
+  final String text;
+  const RuqyaSharh(this.name, this.author, this.turathBook, this.pageId, this.vol, this.page, this.text);
+
+  factory RuqyaSharh.fromJson(Map<String, dynamic> j) => RuqyaSharh(
+        j['name'] as String,
+        j['author'] as String,
+        j['turath'] as int,
+        j['page_id'] as int,
+        (j['vol'] ?? '').toString(),
+        j['page'] as int?,
+        j['text'] as String,
+      );
+
+  /// «النووي، شرح النووي على صحيح مسلم ١٤/١٨٤»
+  String get label {
+    final v = int.tryParse(vol);
+    final volPart = vol.isEmpty ? '' : '${v != null ? arabicDigits(v) : vol}/';
+    return '$author، $name${page == null ? '' : ' $volPart${arabicDigits(page!)}'}';
   }
 }
 

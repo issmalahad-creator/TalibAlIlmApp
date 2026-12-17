@@ -5,7 +5,7 @@ its source, Quran text never typed by hand, weak items left out; then «make bot
 the hadith and what the scholars said».
 
 Ismail, 2026-12-15: «خانة للرقية الشرعية بجميع أنواعها، الموثوق منها، باب خاص» on the
-phone and the desktop. Four sections were added (60 items in 12 sections):
+phone and the desktop. Four sections were added (60 items in 12 sections; 65 since 2026-12-17):
 
 | Section | Items |
 |---|---|
@@ -15,9 +15,33 @@ phone and the desktop. Four sections were added (60 items in 12 sections):
 | `ahkam` ضوابط الرقية وما يحرم | «لا يسترقون… وعلى ربهم يتوكلون» (5705, 218), amulets (Ahmad 17422, صحيح الجامع 6394), the ʿarraf (Muslim 2230), believing a kahin (Ahmad 9536, صحيح الجامع 5939) |
 | `usul` (added) | nafth and wiping with the Prophet's own hand (5735, 2192) |
 
-Left out because no al-Albani grade could be found in al-Jami' on Turath: Ibn Majah 3548
-(«اخرج عدو الله»), Abu Dawud 3883 («إن الرقى والتمائم والتولة شرك»), and «النشرة من عمل
-الشيطان» (Abu Dawud 3868). They can come back only with a grade the builder finds.
+Left out because no al-Albani grade could be found: Abu Dawud 3883 («إن الرقى والتمائم
+والتولة شرك») and «النشرة من عمل الشيطان» (Abu Dawud 3868). They can come back only with a
+grade the builder finds. Abu Dawud 3885 («اكشف الباس… تراب بطحان») stays out: al-Albani
+«ضعيف الإسناد».
+
+## Full stories and how it is done (2026-12-17, version 2)
+Ismail (voice): the section read «like small headlines»: the Fatiha entry had no story of
+«وما يدريك أنها رقية», «تربة أرضنا» had no word on the saliva and the earth, and some
+authentic ruqyas were missing. Now:
+
+- **The whole hadith** for every hadith reference (`refs[].full`): chain, story and words, cut
+  from the same Turath pages that prove the number (`full_hadith` in `turath_check.py`; it
+  stops at the next number, a «باب»/«كتاب» line, the grade line or the editor's notes).
+  On screen: «الحديث كاملًا (القصة وسببه)», closed by default.
+- **How it is done** (`sharh`): the commentators' own words, each from a fixed page of
+  an-Nawawi's «شرح صحيح مسلم» (Turath 1711) or Ibn Hajar's «فتح الباري» (Turath 1673),
+  listed in `SHARH_FOR` in `build_ruqya.py` (17 entries, 22 passages: Fatiha's story and the spitting,
+  turba, nafth, adhhib, Jibril's ruqya, the ʿayn wudu, nazra, namla, the evil-eye lessons,
+  ajwa, the Prophet's sihr, kursi, the muʿawwidhat, khinzab, the rules of ruqya). On screen:
+  «كيف تُفعل: شرح العلماء».
+- **New ruqyas** (each al-Albani «صحيح» as printed under the hadith in its own edition,
+  `grade: ('under',)`): honey «صدق الله وكذب بطن أخيك» (Bukhari 5684, with an-Nahl 69),
+  «اللهم اشف عبدك ينكأ لك عدوا» (Abu Dawud 3107), the Fatiha over the madman three days
+  morning and evening, gathering saliva and spitting (Abu Dawud 3420), «اخرج عدو الله»
+  (Ibn Majah 3548), and teaching ruqyat an-namla (Abu Dawud 3887).
+
+The screen is shared Dart, so all of this is in the Windows app and the Android app alike.
 
 ## Building where Turath is reachable
 Cloud sessions can't reach turath.io. `.github/workflows/ruqya-build.yml` runs the builder
@@ -29,7 +53,7 @@ while fixing an item, list `search <book> <words>` or `page <book> <page_id>` li
 The screen keeps its lines at 920 px on a wide desktop window, like the book reader.
 
 ## Data
-`assets/ruqya/ruqya.json` (~37 KB, both flavors, parsed on first open of the
+`assets/ruqya/ruqya.json` (~156 KB since v2, both flavors, parsed on first open of the
 screen only) is **generated** — never edit it by hand:
 
 ```
