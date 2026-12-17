@@ -101,6 +101,10 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
   bool _permissionDenied = false;
   bool _noCamera = false;
 
+  /// True while the camera is starting. Android's permission dialog also
+  /// pauses and resumes the app, and that must not start a second camera.
+  bool _startingCamera = false;
+
   StreamSubscription<OrientationEvent>? _orientationSub;
   double? _cameraBearingDeg;
   double? _smoothedPitchDeg;
@@ -115,6 +119,8 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
   }
 
   Future<void> _initCamera() async {
+    if (_startingCamera) return;
+    _startingCamera = true;
     try {
       final cameras = await availableCameras();
       if (cameras.isEmpty) {
@@ -132,6 +138,8 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
       setState(() => _controller = controller);
     } catch (_) {
       if (mounted) setState(() => _permissionDenied = true);
+    } finally {
+      _startingCamera = false;
     }
   }
 
@@ -177,16 +185,17 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    final controller = _controller;
-    if (controller == null) return;
     if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+      final controller = _controller;
+      if (controller == null) return;
+      setState(() => _controller = null); // stop drawing it before it closes
       controller.dispose();
-      _controller = null;
       _orientationSub?.cancel();
       _orientationSub = null;
     } else if (state == AppLifecycleState.resumed) {
-      _initCamera();
-      _initOrientationTracking();
+      // The controller is null here: it was closed on the way out.
+      if (_controller == null && !_permissionDenied && !_noCamera) _initCamera();
+      if (_orientationSub == null) _initOrientationTracking();
     }
   }
 

@@ -354,8 +354,8 @@ class _AyahStudyScreenState extends State<AyahStudyScreen> {
                                 sourceLabels: _sourceLabels,
                                 selection: _compareSelection,
                                 lang: lang,
-                                surah: widget.surah,
-                                ayah: widget.ayah,
+                                surah: _surah,
+                                ayah: _ayah,
                                 onToggle: _toggleCompareSelection,
                                 onBackToCards: () => setState(() {
                                   _mode = _StudyMode.cards;
