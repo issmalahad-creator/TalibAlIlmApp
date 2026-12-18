@@ -96,9 +96,14 @@ void main() {
       expect(find.text('حُذف المدخل'), findsOneWidget);
 
       await tester.tap(find.text('تراجع'));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+      // The SnackBar's exit animation starts on the next frame and only then
+      // runs its 250 ms; the reload after it reads the real database.
       await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      for (var i = 0; i < 10 && find.text('مدخل أكتبه بنفسي').evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       expect(find.text('مدخل أكتبه بنفسي'), findsOneWidget);
       final still = await tester.runAsync(() => AyahStudyRepository().entriesForAyah(1, 2));
       expect(still, hasLength(1));
