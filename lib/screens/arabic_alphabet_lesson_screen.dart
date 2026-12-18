@@ -9,6 +9,13 @@ import '../theme/app_theme.dart';
 import '../widgets/celebration_overlay.dart';
 import '../widgets/loading_view.dart';
 
+/// How many of the 28 letters are learned. `learnedKeys()` returns the keys
+/// of all five stages (`alphabet_*`, `reading_*`, `vocab_*`, …), so only the
+/// `alphabet_` keys of real letters count here (FIX_PLAN KNW-P1: a student
+/// with 30 vocab words and 2 letters used to see «32 من 28»).
+int alphabetLearnedCount(Set<String> learned) =>
+    arabicAlphabet.where((l) => learned.contains('alphabet_${l.letter}')).length;
+
 /// Stage 1 lesson: the 28-letter Arabic alphabet, each with its name,
 /// pronunciation guidance, and an example word — QURAN_COMPANION_ROADMAP.md
 /// Phase 10b.
@@ -65,7 +72,7 @@ class _ArabicAlphabetLessonScreenState extends State<ArabicAlphabetLessonScreen>
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text('${_learned.length} من ${arabicAlphabet.length}', style: const TextStyle(fontSize: 13, color: AppColors.textMuted)),
+                Text('${alphabetLearnedCount(_learned)} من ${arabicAlphabet.length}', style: const TextStyle(fontSize: 13, color: AppColors.textMuted)),
                 const SizedBox(height: 10),
                 ...arabicAlphabet.map((letter) => _LetterCard(
                       letter: letter,
