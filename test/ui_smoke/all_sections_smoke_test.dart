@@ -118,8 +118,14 @@ void main() {
         // Leave the screen so its timers and streams are disposed.
         await tester.pumpWidget(const SizedBox.shrink());
         drain();
-        await tester.pump(const Duration(seconds: 1));
-        drain();
+        // Let queries the screen started finish in real time, then run the
+        // clock past sqflite's 10 s lock-warning timer so none is left pending
+        // (CI machines are slower than a desktop).
+        for (var i = 0; i < 5; i++) {
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+          await tester.pump(const Duration(seconds: 3));
+          drain();
+        }
       } catch (e) {
         errors.add(e.toString().split('\n').first);
       } finally {
