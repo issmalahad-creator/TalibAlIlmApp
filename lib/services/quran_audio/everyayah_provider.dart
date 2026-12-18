@@ -49,7 +49,13 @@ class EveryAyahProvider implements QuranAudioProvider {
     QuranReciter(id: 'Yasser_Ad-Dussary_128kbps', nameAr: 'ياسر الدوسري'),
     QuranReciter(id: 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net', nameAr: 'أحمد العجمي'),
     QuranReciter(id: 'Abu_Bakr_Ash-Shaatree_128kbps', nameAr: 'أبو بكر الشاطري'),
-    QuranReciter(id: 'warsh', nameAr: 'ورش عن نافع (رواية)'),
+    // FIX_PLAN RDR-P1: the old id 'warsh' pointed at data/warsh/, which on
+    // EveryAyah holds only sub-folders (checked 2026-12-18), so every ayah
+    // failed with an "offline" message. This is a real folder of 001001.mp3
+    // style files. It is a different riwāya from the Ḥafṣ text on screen, so
+    // the name says so. A saved 'warsh' choice falls back to the first
+    // reciter (the reader checks the id is still listed).
+    QuranReciter(id: 'warsh_ibrahim_aldosary_128kbps', nameAr: 'إبراهيم الدوسري — رواية ورش (تختلف عن نص المصحف)'),
   ];
 
   @override
@@ -59,6 +65,12 @@ class EveryAyahProvider implements QuranAudioProvider {
   String? ayahAudioUrl({required String reciterId, required int surah, required int ayah}) {
     final s = surah.toString().padLeft(3, '0');
     final a = ayah.toString().padLeft(3, '0');
-    return 'https://everyayah.com/data/$reciterId/$s$a.mp3';
+    return 'https://everyayah.com/data/${everyAyahFolderFor(reciterId)}/$s$a.mp3';
   }
 }
+
+/// EveryAyah keeps the Warsh recitations one level down, under
+/// `data/warsh/`. The reciter id stays a single folder name so downloads stay
+/// one folder per reciter on disk.
+String everyAyahFolderFor(String reciterId) =>
+    reciterId.startsWith('warsh_') ? 'warsh/$reciterId' : reciterId;
