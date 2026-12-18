@@ -86,6 +86,11 @@ void main() {
     // CI builds copy app_config.example.dart, so this is the placeholder case.
     expect(TelegramService.configured, isFalse);
     LanguagePreferenceService.languageNotifier.value = 'en';
+    addTearDown(() => LanguagePreferenceService.languageNotifier.value = LanguagePreferenceService.defaultLanguage);
+    // Tall enough that the lazy ListView builds the whole FAQ.
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(const MaterialApp(home: SupportScreen()));
     await tester.pumpAndSettle();
 
