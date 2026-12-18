@@ -60,13 +60,6 @@ class QuranAudioEngine {
   Future<void> pause() async => _p?.pause();
   Future<void> resume() async => _p?.resume();
 
-  Future<Source> _sourceFor(String reciterId, int surah, int ayah) async {
-    final local = await _downloadService.localFileIfExists(reciterId, surah, ayah);
-    if (local != null) return DeviceFileSource(local.path);
-    final url = QuranAudioProviderRegistry.ayahAudioUrl(reciterId: reciterId, surah: surah, ayah: ayah);
-    return UrlSource(url ?? '');
-  }
-
   /// Plays one ayah and waits until it finishes (or [stop]).
   ///
   /// Fetches the file first (cached for next time) and plays it from disk:
