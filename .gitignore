@@ -111,3 +111,6 @@ lib/config/app_config.dart
 # Python tool caches
 __pycache__/
 .pytest_cache/
+
+# tool/ui_checker results (screenshots); pushed with git add -f to a results branch
+/ui_check_results/

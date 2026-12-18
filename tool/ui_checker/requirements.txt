@@ -1,0 +1,4 @@
+# Windows only. Install with: py -m pip install -r tool/ui_checker/requirements.txt
+pywinauto>=0.6.8
+Pillow>=10.0
+mss>=9.0

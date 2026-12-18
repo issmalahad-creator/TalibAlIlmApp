@@ -1,0 +1,33 @@
+"""tool/ui_checker: the section list matches the app, and the unsafe-label filter holds."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1] / 'ui_checker'
+sys.path.insert(0, str(HERE))
+
+import talib_checker  # noqa: E402
+
+
+def test_features_json_is_current():
+    before = (HERE / 'features.json').read_text(encoding='utf-8')
+    subprocess.run([sys.executable, str(HERE / 'gen_features.py')], check=True, capture_output=True)
+    after = (HERE / 'features.json').read_text(encoding='utf-8')
+    assert before == after, 'run: python tool/ui_checker/gen_features.py'
+    data = json.loads(after)
+    assert len(data['features']) >= 60
+    assert all(f['title'].get('ar') and f['title'].get('en') for f in data['features'])
+    assert data['drawer']['drawer_title']['ar'] == 'كل الأقسام'
+
+
+def test_unsafe_labels_are_skipped():
+    for name in ['حذف الخطة', 'مسح', 'مسح الكل', 'النسخة الاحتياطية الآن', 'مشاركة', 'حفظ', 'تم', 'إرسال',
+                 'تحميل التلاوة', 'Delete', 'Export', 'Add note', 'Sign out', '']:
+        assert talib_checker.deny(name), name
+
+
+def test_study_labels_are_not_skipped():
+    for name in ['الحفظ', 'خطة الحفظ', 'المسح على الخفين', 'الناسخ والمنسوخ', 'التالي', 'تمارين',
+                 'التفسير', 'Adhkar', 'Memorization', 'Credits']:
+        assert not talib_checker.deny(name), name
