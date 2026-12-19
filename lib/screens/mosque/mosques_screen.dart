@@ -26,12 +26,6 @@ class _MosquesScreenState extends State<MosquesScreen> {
   Mosque? _mine;
   String _query = '';
 
-  /// False when the server couldn't be reached this run: the list is the
-  /// saved copy and a banner offers to try again.
-  bool _serverOk = true;
-  bool _syncing = false;
-  bool _loadFailed = false;
-
   /// mosque id → metres from the user, when location is available. Empty
   /// means "no location" — the list keeps its name order untouched.
   Map<String, double> _distanceM = const {};
@@ -39,23 +33,8 @@ class _MosquesScreenState extends State<MosquesScreen> {
   @override
   void initState() {
     super.initState();
-    _load().then((_) => _sync());
+    _load();
     _locate();
-  }
-
-  /// Waits for the background pull, then re-reads so rows that arrived
-  /// after the first paint show up; on failure keeps the saved copy and
-  /// shows the retry banner. Never blocks the list.
-  Future<void> _sync({bool retry = false}) async {
-    if (!_repo.backendConfigured) return;
-    if (mounted) setState(() => _syncing = true);
-    final ok = await _repo.waitForSync(retry: retry);
-    if (!mounted) return;
-    setState(() {
-      _serverOk = ok;
-      _syncing = false;
-    });
-    await _load();
   }
 
   @override
@@ -106,23 +85,13 @@ class _MosquesScreenState extends State<MosquesScreen> {
   }
 
   Future<void> _load() async {
-    try {
-      final list = await _repo.allMosques(query: _query.isEmpty ? null : _query);
-      final mine = await _repo.myMosque();
-      if (!mounted) return;
-      setState(() {
-        _mosques = _sorted(list);
-        _mine = mine;
-        _loadFailed = false;
-      });
-    } catch (e) {
-      debugPrint('MosquesScreen: load failed ($e)');
-      if (!mounted) return;
-      setState(() {
-        _mosques ??= const [];
-        _loadFailed = true;
-      });
-    }
+    final list = await _repo.allMosques(query: _query.isEmpty ? null : _query);
+    final mine = await _repo.myMosque();
+    if (!mounted) return;
+    setState(() {
+      _mosques = _sorted(list);
+      _mine = mine;
+    });
   }
 
   void _open(String id) => Navigator.push(
@@ -159,12 +128,6 @@ class _MosquesScreenState extends State<MosquesScreen> {
                 ),
               ),
             ),
-            if (!_serverOk || _loadFailed)
-              _OfflineBanner(
-                lang: lang,
-                busy: _syncing,
-                onRetry: () => _loadFailed ? _load() : _sync(retry: true),
-              ),
             Expanded(
               child: _mosques == null
                   ? const Center(child: CircularProgressIndicator())
@@ -214,43 +177,6 @@ class _MosquesScreenState extends State<MosquesScreen> {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// "Couldn't reach the server, showing the saved copy" + a retry button.
-class _OfflineBanner extends StatelessWidget {
-  final String lang;
-  final bool busy;
-  final VoidCallback onRetry;
-  const _OfflineBanner({required this.lang, required this.busy, required this.onRetry});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-      padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.divider),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.cloud_off_rounded, size: 18, color: AppColors.textMuted),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(basicText('mosques_offline', lang),
-                style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
-          ),
-          busy
-              ? const Padding(
-                  padding: EdgeInsets.all(10),
-                  child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
-                )
-              : TextButton(onPressed: onRetry, child: Text(basicText('retry_action', lang))),
-        ],
       ),
     );
   }

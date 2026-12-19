@@ -3,20 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:talib_alilm_app/db/database_helper.dart';
-import 'package:talib_alilm_app/repositories/mosque_repository.dart';
-import 'package:talib_alilm_app/services/mosque/mosque_api_client.dart';
-import 'package:talib_alilm_app/services/mosque/supabase_mosque_api.dart';
 import 'package:talib_alilm_app/widgets/copy_source_button.dart';
-
-class _OfflineClient extends http.BaseClient {
-  @override
-  Future<http.StreamedResponse> send(http.BaseRequest request) =>
-      Future.error(const SocketException('offline (test)'));
-}
 
 /// Fixes from the Windows click-through run of 2026-12-19.
 void main() {
@@ -39,18 +29,6 @@ void main() {
     expect(screen, isNot(contains('adhan_beautiful.ogg')));
     // The Android notification channel keeps its own native copy.
     expect(File('android/app/src/main/res/raw/adhan_beautiful.ogg').existsSync(), isTrue);
-  });
-
-  test('Mosques: a server that cannot be reached is reported, and a retry runs again', () async {
-    await DatabaseHelper.instance.database;
-    final offline = MosqueRepository(
-      api: SupabaseMosqueApi(client: _OfflineClient(), url: 'https://ui.test.supabase.co', anonKey: 'ui-test-key'),
-    );
-    expect(await offline.waitForSync(), isFalse);
-    expect(await offline.waitForSync(retry: true), isFalse);
-    // The directory still reads (saved copy / demo row), it never hangs.
-    expect(await offline.allMosques(), isA<List>());
-    expect(await MosqueRepository(api: const LocalOnlyMosqueApi()).waitForSync(), isTrue);
   });
 
   testWidgets('copy with source confirms on the button itself, then turns back', (tester) async {
