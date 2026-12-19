@@ -3672,6 +3672,15 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'اذان کی آواز آزمائیں', 'tr': 'Ezan Sesini Dinle', 'id': 'Pratinjau Suara Adzan', 'bn': 'আজানের শব্দ শুনুন', 'ha': 'Gwada Sautin Kiran Salla',
     'so': 'Tijaabi Codka Azaanka', 'fa': 'پیش‌نمایش صدای اذان', 'ms': 'Pratonton Bunyi Azan',
   },
+  'notif_adhan_preview_failed': {
+    'ar': 'تعذّر تشغيل صوت الأذان على هذا الجهاز', 'en': "Couldn't play the adhan sound on this device",
+    'am': 'የአዛን ድምፅ በዚህ መሣሪያ ላይ መጫወት አልተቻለም', 'fr': "Impossible de lire l'adhan sur cet appareil",
+    'sw': 'Imeshindikana kucheza sauti ya adhana kwenye kifaa hiki', 'ur': 'اس آلے پر اذان کی آواز نہیں چل سکی',
+    'tr': 'Ezan sesi bu cihazda çalınamadı', 'id': 'Suara adzan tidak dapat diputar di perangkat ini',
+    'bn': 'এই ডিভাইসে আজানের শব্দ চালানো যায়নি', 'ha': 'An kasa kunna sautin kiran sallah a wannan na\'ura',
+    'so': 'Codka aadaanka laguma shidi karo qalabkan', 'fa': 'پخش صدای اذان روی این دستگاه ممکن نشد',
+    'ms': 'Bunyi azan tidak dapat dimainkan pada peranti ini',
+  },
   'quiet_hours_title': {
     'ar': 'ساعات الهدوء', 'en': 'Quiet Hours', 'am': 'የፀጥታ ሰዓቶች', 'fr': 'Heures silencieuses', 'sw': 'Saa za Kimya',
     'ur': 'خاموشی کے اوقات', 'tr': 'Sessiz Saatler', 'id': 'Jam Tenang', 'bn': 'নীরব সময়', 'ha': 'Sa\'o\'in Shiru',
@@ -6872,6 +6881,7 @@ const Map<String, Map<String, String>> basicTranslations = {
   'mosques_search_hint': {'ar': 'ابحث عن مسجد بالاسم...', 'en': 'Search a mosque by name...', 'am': 'መስጊድ በስም ይፈልጉ...', 'fr': 'Rechercher une mosquée par nom...', 'sw': 'Tafuta msikiti kwa jina...', 'ur': 'نام سے مسجد تلاش کریں...', 'tr': 'İsimle cami ara...', 'id': 'Cari masjid berdasarkan nama...', 'bn': 'নাম দিয়ে মসজিদ খুঁজুন...', 'ha': 'Nemo masallaci da suna...', 'so': 'Ka raadi masjid magaca...', 'fa': 'مسجد را با نام جستجو کنید...', 'ms': 'Cari masjid mengikut nama...'},
   'mosques_all': {'ar': 'كل المساجد', 'en': 'All mosques', 'am': 'ሁሉም መስጊዶች', 'fr': 'Toutes les mosquées', 'sw': 'Misikiti yote', 'ur': 'تمام مساجد', 'tr': 'Tüm camiler', 'id': 'Semua masjid', 'bn': 'সব মসজিদ', 'ha': 'Dukkan masallatai', 'so': 'Dhammaan masaajidda', 'fa': 'همه مساجد', 'ms': 'Semua masjid'},
   'mosques_empty': {'ar': 'لا توجد مساجد بعد', 'en': 'No mosques yet', 'am': 'ገና መስጊዶች የሉም', 'fr': 'Aucune mosquée pour l’instant', 'sw': 'Bado hakuna misikiti', 'ur': 'ابھی کوئی مسجد نہیں', 'tr': 'Henüz cami yok', 'id': 'Belum ada masjid', 'bn': 'এখনও কোনো মসজিদ নেই', 'ha': 'Babu masallatai tukuna', 'so': 'Weli masaajid ma jiraan', 'fa': 'هنوز مسجدی نیست', 'ms': 'Belum ada masjid'},
+  'mosques_offline': {'ar': 'تعذّر الوصول إلى الخادم، تُعرض النسخة المحفوظة', 'en': "Couldn't reach the server, showing the saved copy", 'am': 'አገልጋዩን ማግኘት አልተቻለም፣ የተቀመጠው ቅጂ ይታያል', 'fr': 'Serveur injoignable, copie enregistrée affichée', 'sw': 'Imeshindikana kufikia seva, nakala iliyohifadhiwa inaonyeshwa', 'ur': 'سرور تک رسائی نہیں ہو سکی، محفوظ نسخہ دکھایا جا رہا ہے', 'tr': 'Sunucuya ulaşılamadı, kayıtlı kopya gösteriliyor', 'id': 'Tidak dapat menjangkau server, menampilkan salinan tersimpan', 'bn': 'সার্ভারে পৌঁছানো যায়নি, সংরক্ষিত কপি দেখানো হচ্ছে', 'ha': 'An kasa isa uwar garken, ana nuna kwafin da aka ajiye', 'so': 'Server-ka lama gaarin, nuqulka kaydsan ayaa la muujinayaa', 'fa': 'دسترسی به سرور ممکن نشد، نسخهٔ ذخیره‌شده نمایش داده می‌شود', 'ms': 'Tidak dapat mencapai pelayan, memaparkan salinan tersimpan'},
   'mosque_my_mosque': {'ar': 'مسجدي', 'en': 'My mosque', 'am': 'የእኔ መስጊድ', 'fr': 'Ma mosquée', 'sw': 'Msikiti wangu', 'ur': 'میری مسجد', 'tr': 'Camim', 'id': 'Masjid saya', 'bn': 'আমার মসজিদ', 'ha': 'Masallacina', 'so': 'Masjidkayga', 'fa': 'مسجد من', 'ms': 'Masjid saya'},
   'mosque_set_mine': {'ar': 'اجعله مسجدي', 'en': 'Set as my mosque', 'am': 'እንደ የእኔ መስጊድ አድርግ', 'fr': 'Définir comme ma mosquée', 'sw': 'Weka kama msikiti wangu', 'ur': 'اسے میری مسجد بنائیں', 'tr': 'Camim olarak ayarla', 'id': 'Jadikan masjid saya', 'bn': 'আমার মসজিদ হিসেবে সেট করুন', 'ha': 'Sanya shi masallacina', 'so': 'Ka dhig masjidkayga', 'fa': 'به‌عنوان مسجد من تنظیم کن', 'ms': 'Tetapkan sebagai masjid saya'},
   'mosque_unset_mine': {'ar': 'إزالة من مسجدي', 'en': 'Unset my mosque', 'am': 'ከየእኔ መስጊድ አስወግድ', 'fr': 'Retirer de ma mosquée', 'sw': 'Ondoa kama msikiti wangu', 'ur': 'میری مسجد سے ہٹائیں', 'tr': 'Camimden kaldır', 'id': 'Batalkan masjid saya', 'bn': 'আমার মসজিদ থেকে সরান', 'ha': 'Cire daga masallacina', 'so': 'Ka saar masjidkayga', 'fa': 'از مسجد من حذف کن', 'ms': 'Nyahtetap masjid saya'},

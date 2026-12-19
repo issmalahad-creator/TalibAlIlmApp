@@ -32,9 +32,25 @@ class MosqueRepository {
 
   /// One background pull per app run, kicked off from the first read.
   static Future<void>? _bootSync;
+  static bool _bootSyncOk = true;
   void _kickSync() {
     if (!_api.isConfigured) return;
-    _bootSync ??= syncFromApi().catchError((_) {});
+    _bootSync ??= syncFromApi()
+        .then((_) => _bootSyncOk = lastSyncOk)
+        .catchError((_) => _bootSyncOk = false)
+        .timeout(const Duration(seconds: 30), onTimeout: () => _bootSyncOk = false);
+  }
+
+  /// Waits for this run's background pull (starting it if needed) and says
+  /// whether it reached the server, so the directory can refresh once the
+  /// rows arrive or say plainly that it is showing a saved copy.
+  /// [retry] starts a fresh pull. Always true with no backend configured.
+  Future<bool> waitForSync({bool retry = false}) async {
+    if (!_api.isConfigured) return true;
+    if (retry) _bootSync = null;
+    _kickSync();
+    await _bootSync;
+    return _bootSyncOk;
   }
 
   // ---- reads -----------------------------------------------------------
