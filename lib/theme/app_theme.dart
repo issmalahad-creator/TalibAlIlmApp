@@ -176,5 +176,19 @@ ThemeData buildAppTheme() {
       elevation: 8,
     ),
     dividerTheme: const DividerThemeData(color: AppColors.divider, thickness: 1),
+    // One look for the app's 14 «+» / «مهمة جديدة» buttons (2026-12-19 UI
+    // refresh): the solid brand green and white of the FilledButtons above,
+    // the card radius, a soft lift. Material 3's default (pale primary
+    // container) made them look washed out next to the green buttons.
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: AppColors.primary,
+      foregroundColor: Colors.white,
+      elevation: 3,
+      focusElevation: 4,
+      hoverElevation: 5,
+      highlightElevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadius.lg))),
+      extendedTextStyle: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+    ),
   );
 }

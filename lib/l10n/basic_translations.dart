@@ -3672,6 +3672,15 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'اذان کی آواز آزمائیں', 'tr': 'Ezan Sesini Dinle', 'id': 'Pratinjau Suara Adzan', 'bn': 'আজানের শব্দ শুনুন', 'ha': 'Gwada Sautin Kiran Salla',
     'so': 'Tijaabi Codka Azaanka', 'fa': 'پیش‌نمایش صدای اذان', 'ms': 'Pratonton Bunyi Azan',
   },
+  'notif_adhan_preview_failed': {
+    'ar': 'تعذّر تشغيل صوت الأذان على هذا الجهاز', 'en': "Couldn't play the adhan sound on this device",
+    'am': 'የአዛን ድምፅ በዚህ መሣሪያ ላይ መጫወት አልተቻለም', 'fr': "Impossible de lire l'adhan sur cet appareil",
+    'sw': 'Imeshindikana kucheza sauti ya adhana kwenye kifaa hiki', 'ur': 'اس آلے پر اذان کی آواز نہیں چل سکی',
+    'tr': 'Ezan sesi bu cihazda çalınamadı', 'id': 'Suara adzan tidak dapat diputar di perangkat ini',
+    'bn': 'এই ডিভাইসে আজানের শব্দ চালানো যায়নি', 'ha': 'An kasa kunna sautin kiran sallah a wannan na\'ura',
+    'so': 'Codka aadaanka laguma shidi karo qalabkan', 'fa': 'پخش صدای اذان روی این دستگاه ممکن نشد',
+    'ms': 'Bunyi azan tidak dapat dimainkan pada peranti ini',
+  },
   'quiet_hours_title': {
     'ar': 'ساعات الهدوء', 'en': 'Quiet Hours', 'am': 'የፀጥታ ሰዓቶች', 'fr': 'Heures silencieuses', 'sw': 'Saa za Kimya',
     'ur': 'خاموشی کے اوقات', 'tr': 'Sessiz Saatler', 'id': 'Jam Tenang', 'bn': 'নীরব সময়', 'ha': 'Sa\'o\'in Shiru',
