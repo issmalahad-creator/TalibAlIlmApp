@@ -196,6 +196,7 @@ class _ItemCard extends StatelessWidget {
           for (final q in item.quotes) _QuoteBlock(quote: q),
           if (item.refs.any((r) => r.full != null))
             _Fold(
+              storageId: '${item.id}_full',
               icon: Icons.auto_stories_outlined,
               title: _t('ruqya_full_hadith'),
               children: [
@@ -205,6 +206,7 @@ class _ItemCard extends StatelessWidget {
             ),
           if (item.sharh.isNotEmpty)
             _Fold(
+              storageId: '${item.id}_how',
               icon: Icons.lightbulb_outline,
               title: _t('ruqya_how_done'),
               children: [for (final x in item.sharh) _SourcedText(text: x.text, source: x.label)],
@@ -261,22 +263,32 @@ class _AyatBlock extends StatelessWidget {
 
 /// A closed-by-default panel inside a card (the whole hadith; the sharh).
 class _Fold extends StatelessWidget {
+  /// Unique per fold (item id + which fold). Each fold and each child gets
+  /// its own PageStorageKey: without them the fold's open/closed `bool` and
+  /// the SelectableText's scroll offset (a `double`) were saved under the
+  /// same PageStorage slot, so opening «الحديث كاملًا» threw
+  /// "type 'bool' is not a subtype of type 'double?'".
+  final String storageId;
   final IconData icon;
   final String title;
   final List<Widget> children;
-  const _Fold({required this.icon, required this.title, required this.children});
+  const _Fold({required this.storageId, required this.icon, required this.title, required this.children});
 
   @override
   Widget build(BuildContext context) {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
+        key: PageStorageKey<String>('ruqya_fold_$storageId'),
         tilePadding: const EdgeInsets.symmetric(horizontal: 2),
         childrenPadding: const EdgeInsets.only(bottom: 4),
         dense: true,
         leading: Icon(icon, size: 18, color: AppColors.primaryDark),
         title: Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primaryDark)),
-        children: children,
+        children: [
+          for (var i = 0; i < children.length; i++)
+            KeyedSubtree(key: PageStorageKey<String>('ruqya_fold_${storageId}_$i'), child: children[i]),
+        ],
       ),
     );
   }
