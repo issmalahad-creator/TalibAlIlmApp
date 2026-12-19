@@ -1,0 +1,2196 @@
+{
+ "version": 1,
+ "app_commit": "ec84118",
+ "window": {
+  "width": 540,
+  "height": 960,
+  "note": "Portrait 9:16 window for vertical video. Place it at a fixed spot and record only the window's client area. Pixel fallbacks below assume this size and Arabic (right-to-left) layout; take a screenshot dry run first."
+ },
+ "locale": "ar (right-to-left)",
+ "find_kinds": {
+  "path": "Program to launch.",
+  "text": "Visible text on screen (Flutter semantics label / UI Automation Name). Match on contains.",
+  "name": "Accessible name from a tooltip (UI Automation Name). Use the fallback offset if not found.",
+  "focused": "The control that has keyboard focus.",
+  "fraction": "[x, y] as fractions of the window client area.",
+  "fraction_in_drawer": "[x, y] fractions inside the side menu panel (304 px wide, at the right edge in Arabic).",
+  "offset_from_top_right_px / offset_from_top_center_px / offset_from_bottom_left_px / offset_from_bottom_center_px": "Pixel offset of the target's centre from that corner or edge of the client area."
+ },
+ "actions": {
+  "launch": "Start the program.",
+  "wait": "Do nothing for wait_s.",
+  "wait_for": "Poll until find is visible, timeout wait_s.",
+  "hover": "Move the pointer smoothly to the target (about 0.4 s), then wait_s.",
+  "click": "Left click, then wait_s.",
+  "type": "Type value at a human pace into the focused box, then wait_s.",
+  "scroll": "Mouse wheel over the target."
+ },
+ "rule": "Run each video once as a dry run with screenshots to confirm every target, before recording. Steps carry t = seconds from the start of the narration; if a step lands late, shift later ones by the same amount.",
+ "videos": [
+  {
+   "day": 1,
+   "code": "STR-1",
+   "title": {
+    "ar": "التثبيت وأول تشغيل",
+    "en": "Install and first open",
+    "am": "መጫን እና የመጀመሪያ መክፈቻ"
+   },
+   "duration_s": 58,
+   "prep": [
+    "Build the Windows Release app on the Lenovo (build\\windows\\x64\\runner\\Release\\talib_alilm_app.exe). There is no Windows installer yet.",
+    "For a true first open: back up %APPDATA%\\com.sunnahinstitute\\talib_alilm_app\\shared_preferences.json, then set \"flutter.has_seen_onboarding\" to false and \"flutter.app_ui_language\" to \"ar\". Restore the backup after recording. Check the path exists first; it comes from the app's CompanyName and ProductName.",
+    "Days 1, 2 and 3 can be one continuous take, cut into three videos."
+   ],
+   "narration": [
+    {
+     "start": 0,
+     "end": 9,
+     "ar": "قال النبي ﷺ: «مَن سَلَكَ طريقًا يلتمسُ فيه علمًا، سهَّل الله له به طريقًا إلى الجنة». رواه مسلم. وهذه أول خطوة في الطريق.",
+     "en": "The Prophet ﷺ said: “Whoever follows a path seeking knowledge, Allah makes easy for him, through it, a path to Paradise.” Narrated by Muslim. Here is the first step."
+    },
+    {
+     "start": 9,
+     "end": 15,
+     "ar": "على ويندوز شغّل برنامج طالب العلم، وعلى أندرويد افتح التطبيق بعد تثبيته.",
+     "en": "On Windows, run the Talib al-Ilm program. On Android, open the app after installing it."
+    },
+    {
+     "start": 15,
+     "end": 24,
+     "ar": "أول ما تراه شاشة البداية: الشعار، ثم اسم «طالب العلم»، وتحته بطاقة تتغيّر في كل مرة: حديث أو ذكر أو آية أو فائدة، مع مصدرها.",
+     "en": "First comes the opening screen: the logo, the name Talib al-Ilm, and under it a card that changes every time: a hadith, a dhikr, an ayah or a benefit, with its source."
+    },
+    {
+     "start": 24,
+     "end": 34,
+     "ar": "تمهّل واقرأها. وفي الأسفل سطر صغير: ما دام التطبيق يستعد ترى «جاري إعداد بيئتك»، وحين يجهز يظهر «اضغط للمتابعة».",
+     "en": "Take a moment to read it. At the bottom, a small line says “Setting up your space” while the app gets ready, then “Tap to continue”."
+    },
+    {
+     "start": 34,
+     "end": 41,
+     "ar": "وفي أسفل الشاشة رقم الإصدار: طالب العلم، الإصدار 1.0.0.",
+     "en": "At the very bottom is the version: Talib al-Ilm, version 1.0.0."
+    },
+    {
+     "start": 41,
+     "end": 51,
+     "ar": "اضغط في أي مكان على الشاشة لتتابع. في أول تشغيل تنتقل إلى صفحة «اختر لغتك».",
+     "en": "Tap anywhere on the screen to continue. On the first open, you go to the “Choose your language” page."
+    },
+    {
+     "start": 51,
+     "end": 58,
+     "ar": "وهذا درس الغد بإذن الله. طالب العلم: رفيقك في طلب العلم.",
+     "en": "That is tomorrow's lesson, in sha Allah. Talib al-Ilm: your companion in seeking knowledge."
+    }
+   ],
+   "captions": [
+    {
+     "start": 0,
+     "end": 9,
+     "ar": "«مَن سَلَكَ طريقًا يلتمسُ فيه علمًا، سهَّل الله له به طريقًا إلى الجنة» — رواه مسلم (2699)",
+     "en": "“Whoever follows a path seeking knowledge, Allah makes easy for him a path to Paradise.” (Muslim 2699)",
+     "am": "«ዕውቀትን ፍለጋ መንገድ የሄደ ሰው፣ አላህ ወደ ጀነት መንገድን ያገራለታል።» (ሙስሊም 2699)",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 9,
+     "end": 15,
+     "ar": "شغّل البرنامج على ويندوز، أو افتح التطبيق على أندرويد",
+     "en": "Run the program on Windows, or open the app on Android",
+     "am": "በዊንዶውስ ፕሮግራሙን ያስጀምሩ፣ ወይም በአንድሮይድ መተግበሪያውን ይክፈቱ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 15,
+     "end": 24,
+     "ar": "شاشة البداية: الشعار، والاسم، وبطاقة فائدة تتغيّر كل مرة",
+     "en": "Opening screen: logo, name, and a benefit card that changes each time",
+     "am": "የመክፈቻ ገጽ፦ አርማ፣ ስም እና በየጊዜው የሚቀየር ጠቃሚ ካርድ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 24,
+     "end": 34,
+     "ar": "«جاري إعداد بيئتك…» ثم «اضغط للمتابعة»",
+     "en": "“Setting up your space…” then “Tap to continue”",
+     "am": "«ቦታህን በማዘጋጀት ላይ…» ከዚያ «ለመቀጠል ይንኩ»",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 34,
+     "end": 41,
+     "ar": "طالب العلم • الإصدار 1.0.0",
+     "en": "Talib al-Ilm • Version 1.0.0",
+     "am": "ጣሊብ አል-ዒልም • ስሪት 1.0.0",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 41,
+     "end": 51,
+     "ar": "اضغط في أي مكان للمتابعة",
+     "en": "Tap anywhere to continue",
+     "am": "ለመቀጠል የትም ቦታ ይንኩ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 51,
+     "end": 58,
+     "ar": "غدًا: اختيار اللغة",
+     "en": "Tomorrow: choosing your language",
+     "am": "ነገ፦ ቋንቋ መምረጥ",
+     "am_needs_native_check": true
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "screen": "Windows desktop",
+     "control": "talib_alilm_app.exe",
+     "action": "launch",
+     "find": {
+      "by": "path",
+      "value": "build\\windows\\x64\\runner\\Release\\talib_alilm_app.exe"
+     },
+     "wait_s": 0.5,
+     "note": "Start recording just before launch. Resize/move the window to the set size as soon as it appears.",
+     "n": 1
+    },
+    {
+     "t": 1,
+     "screen": "Splash",
+     "control": "logo and name «طالب العلم»",
+     "action": "wait",
+     "wait_s": 3.0,
+     "note": "Logo rises, name fades in, benefit card appears.",
+     "n": 2
+    },
+    {
+     "t": 14,
+     "screen": "Splash",
+     "control": "benefit card (kind label, text, source)",
+     "action": "hover",
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.5,
+       0.55
+      ]
+     },
+     "wait_s": 6.0,
+     "note": "Slow pointer move onto the card while narration reads it.",
+     "n": 3
+    },
+    {
+     "t": 24,
+     "screen": "Splash",
+     "control": "status line above the footer",
+     "action": "hover",
+     "find": {
+      "by": "offset_from_bottom_center_px",
+      "value": [
+       0,
+       -70
+      ]
+     },
+     "wait_s": 1.0,
+     "note": "Shows «جاري إعداد بيئتك…» only if the app is still loading; on a fast start it already reads «اضغط للمتابعة».",
+     "n": 4
+    },
+    {
+     "t": 25,
+     "screen": "Splash",
+     "control": "text «اضغط للمتابعة»",
+     "action": "wait_for",
+     "find": {
+      "by": "text",
+      "value": "اضغط للمتابعة"
+     },
+     "wait_s": 12.0,
+     "note": "Timeout 12 s. A tap does nothing until this text is showing.",
+     "n": 5
+    },
+    {
+     "t": 34,
+     "screen": "Splash",
+     "control": "footer «طالب العلم • الإصدار 1.0.0»",
+     "action": "hover",
+     "find": {
+      "by": "offset_from_bottom_center_px",
+      "value": [
+       0,
+       -22
+      ]
+     },
+     "wait_s": 6.0,
+     "n": 6
+    },
+    {
+     "t": 44,
+     "screen": "Splash",
+     "control": "anywhere",
+     "action": "click",
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.5,
+       0.4
+      ]
+     },
+     "wait_s": 0.6,
+     "note": "The splash fades out.",
+     "n": 7
+    },
+    {
+     "t": 45,
+     "screen": "Choose your language",
+     "control": "title «اختر لغتك»",
+     "action": "wait_for",
+     "find": {
+      "by": "text",
+      "value": "اختر لغتك"
+     },
+     "wait_s": 3.0,
+     "n": 8
+    },
+    {
+     "t": 46,
+     "screen": "Choose your language",
+     "control": "(hold)",
+     "action": "wait",
+     "wait_s": 12.0,
+     "note": "Hold on the language page to the end of the narration; stop recording at 58 s.",
+     "n": 9
+    }
+   ],
+   "bugs": [
+    "STR-P2 (High): if a first-screen load fails, the splash waits its full 12 s. If «اضغط للمتابعة» takes about 12 s to show, stop and report it rather than recording.",
+    "No Windows installer yet: the app runs from the build folder (syllabus note)."
+   ]
+  },
+  {
+   "day": 2,
+   "code": "STR-2",
+   "title": {
+    "ar": "اختيار اللغة",
+    "en": "Choose your language",
+    "am": "ቋንቋዎን ይምረጡ"
+   },
+   "duration_s": 60,
+   "prep": [
+    "Start on the «اختر لغتك» page in Arabic (end of the day 1 take, or reset the onboarding flag as in day 1, launch, and tap the splash).",
+    "This video picks English, so the app stays in English afterwards. Before day 3, reset again: set \"flutter.app_ui_language\" to \"ar\" and \"flutter.has_seen_onboarding\" to false (from your backup copy), then restore the backup after the last take."
+   ],
+   "narration": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "تطبيق واحد بثلاث عشرة لغة، منها العربية والإنجليزية والأمهرية. ولغتك تختارها من أول صفحة.",
+     "en": "One app in thirteen languages, including Arabic, English and Amharic. You pick yours on the very first page."
+    },
+    {
+     "start": 6,
+     "end": 15,
+     "ar": "بعد شاشة البداية، في أول تشغيل، تظهر صفحة «اختر لغتك»: بطاقة لكل لغة، عليها علمها واسمها بلغتها.",
+     "en": "After the opening screen, on the first open, you see “Choose your language”: one card per language, with its flag and its own name."
+    },
+    {
+     "start": 15,
+     "end": 22,
+     "ar": "البطاقة المظلّلة هي اللغة الحالية، والعربية هي الأصل.",
+     "en": "The highlighted card is the current language. Arabic is the default."
+    },
+    {
+     "start": 22,
+     "end": 30,
+     "ar": "في الأعلى زر «تخطي»: يتجاوز التعريف كله ويدخلك إلى التطبيق مباشرة.",
+     "en": "At the top is “Skip”: it jumps over the whole introduction and takes you straight into the app."
+    },
+    {
+     "start": 30,
+     "end": 37,
+     "ar": "وفي الأسفل نقاط تبيّن أين أنت، وزر «التالي» يكمل باللغة الحالية.",
+     "en": "At the bottom, dots show where you are, and “Next” carries on in the current language."
+    },
+    {
+     "start": 37,
+     "end": 48,
+     "ar": "اضغط على لغة، مثل English: يتحوّل التطبيق كله فورًا، ويتبدّل اتجاه الشاشة، وينتقل وحده إلى الشريحة الأولى.",
+     "en": "Tap a language, like English: the whole app switches at once, the screen direction flips, and it moves on to the first slide by itself."
+    },
+    {
+     "start": 48,
+     "end": 55,
+     "ar": "وتستطيع تغيير اللغة لاحقًا من «ملفي والإعدادات» في القائمة.",
+     "en": "You can change the language later from “Profile & settings” in the menu."
+    },
+    {
+     "start": 55,
+     "end": 60,
+     "ar": "غدًا: شرائح التعريف الخمس.",
+     "en": "Tomorrow: the five welcome slides."
+    }
+   ],
+   "captions": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "13 لغة، منها العربية والإنجليزية والأمهرية",
+     "en": "13 languages, including Arabic, English and Amharic",
+     "am": "13 ቋንቋዎች፣ ዐረብኛ፣ እንግሊዝኛ እና አማርኛን ጨምሮ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 6,
+     "end": 15,
+     "ar": "«اختر لغتك»: بطاقة لكل لغة مع علمها",
+     "en": "“Choose your language”: one card per language, with its flag",
+     "am": "«ቋንቋዎን ይምረጡ»፦ ለእያንዳንዱ ቋንቋ ከሰንደቅ ዓላማው ጋር አንድ ካርድ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 15,
+     "end": 22,
+     "ar": "المظلّلة هي اللغة الحالية",
+     "en": "The highlighted card is the current language",
+     "am": "የደመቀው ካርድ የአሁኑ ቋንቋ ነው",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 22,
+     "end": 30,
+     "ar": "«تخطي» يدخلك إلى التطبيق مباشرة",
+     "en": "“Skip” takes you straight into the app",
+     "am": "«ዝለል» በቀጥታ ወደ መተግበሪያው ያስገባዎታል",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 30,
+     "end": 37,
+     "ar": "النقاط تبيّن مكانك، و«التالي» يكمل",
+     "en": "Dots show where you are; “Next” carries on",
+     "am": "ነጥቦቹ ያሉበትን ያሳያሉ፤ «ቀጣይ» ይቀጥላል",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 37,
+     "end": 48,
+     "ar": "اضغط لغة: يتحوّل التطبيق كله فورًا",
+     "en": "Tap a language: the whole app switches at once",
+     "am": "ቋንቋ ይንኩ፦ መተግበሪያው በሙሉ ወዲያው ይቀየራል",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 48,
+     "end": 55,
+     "ar": "غيّرها لاحقًا من «ملفي والإعدادات»",
+     "en": "Change it later in “Profile & settings”",
+     "am": "በኋላ በ«መገለጫና ቅንብሮች» ይቀይሩት",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 55,
+     "end": 60,
+     "ar": "غدًا: شرائح التعريف",
+     "en": "Tomorrow: the welcome slides",
+     "am": "ነገ፦ የመግቢያ ስላይዶች",
+     "am_needs_native_check": true
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "screen": "Choose your language",
+     "control": "title «🌐 اختر لغتك»",
+     "action": "wait_for",
+     "find": {
+      "by": "text",
+      "value": "اختر لغتك"
+     },
+     "wait_s": 2.0,
+     "n": 1
+    },
+    {
+     "t": 6,
+     "screen": "Choose your language",
+     "control": "language grid (2 columns)",
+     "action": "hover",
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.5,
+       0.35
+      ]
+     },
+     "wait_s": 2.0,
+     "n": 2
+    },
+    {
+     "t": 9,
+     "screen": "Choose your language",
+     "control": "language grid",
+     "action": "scroll",
+     "value": {
+      "direction": "down",
+      "clicks": 5
+     },
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.5,
+       0.5
+      ]
+     },
+     "wait_s": 1.5,
+     "note": "Mouse wheel. Shows all 13 cards. A mouse drag will not scroll on Windows.",
+     "n": 3
+    },
+    {
+     "t": 12,
+     "screen": "Choose your language",
+     "control": "language grid",
+     "action": "scroll",
+     "value": {
+      "direction": "up",
+      "clicks": 5
+     },
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.5,
+       0.5
+      ]
+     },
+     "wait_s": 1.0,
+     "n": 4
+    },
+    {
+     "t": 15,
+     "screen": "Choose your language",
+     "control": "card «العربية» (selected, first card on the right)",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "العربية"
+     },
+     "wait_s": 5.0,
+     "n": 5
+    },
+    {
+     "t": 22,
+     "screen": "Choose your language",
+     "control": "button «تخطي» (top-left corner)",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "تخطي"
+     },
+     "wait_s": 6.0,
+     "note": "Hover only. Do NOT click: it ends onboarding.",
+     "n": 6
+    },
+    {
+     "t": 30,
+     "screen": "Choose your language",
+     "control": "page dots (6)",
+     "action": "hover",
+     "find": {
+      "by": "offset_from_bottom_center_px",
+      "value": [
+       0,
+       -108
+      ]
+     },
+     "wait_s": 2.5,
+     "n": 7
+    },
+    {
+     "t": 33,
+     "screen": "Choose your language",
+     "control": "button «التالي»",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "التالي"
+     },
+     "wait_s": 3.0,
+     "note": "Hover only.",
+     "n": 8
+    },
+    {
+     "t": 40,
+     "screen": "Choose your language",
+     "control": "card «English» (left of «العربية»)",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "English"
+     },
+     "wait_s": 1.0,
+     "note": "App turns English and left-to-right, then slides to «Welcome to Talib al-Ilm 👋».",
+     "n": 9
+    },
+    {
+     "t": 42,
+     "screen": "Welcome slide 1 (English)",
+     "control": "title «Welcome to Talib al-Ilm 👋»",
+     "action": "wait_for",
+     "find": {
+      "by": "text",
+      "value": "Welcome to Talib al-Ilm"
+     },
+     "wait_s": 3.0,
+     "n": 10
+    },
+    {
+     "t": 45,
+     "screen": "Welcome slide 1 (English)",
+     "control": "(hold)",
+     "action": "wait",
+     "wait_s": 15.0,
+     "note": "Hold to 60 s. Do not press Next.",
+     "n": 11
+    }
+   ],
+   "bugs": [
+    "STR-P8: onboarding has no Back button and a mouse drag does not move pages on Windows, so after picking English you cannot return to this page in the same run.",
+    "STR-P10 (Low): some texts stay Arabic in other languages (activity categories, study tracks, some journey labels). Not on this page.",
+    "Translations other than Arabic and English are AI-made and not reviewed by native speakers (note in basic_translations.dart)."
+   ]
+  },
+  {
+   "day": 3,
+   "code": "STR-3",
+   "title": {
+    "ar": "شرائح التعريف",
+    "en": "The welcome slides",
+    "am": "የመግቢያ ስላይዶች"
+   },
+   "duration_s": 60,
+   "prep": [
+    "Reset as in day 1 (language \"ar\", onboarding not seen), launch, tap the splash, then start recording on «اختر لغتك», or trim the first seconds."
+   ],
+   "narration": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "خمس شرائح قصيرة تخبرك بكل ما يقدّمه طالب العلم. لنمرّ عليها معًا.",
+     "en": "Five short slides tell you everything Talib al-Ilm offers. Let's go through them together."
+    },
+    {
+     "start": 6,
+     "end": 14,
+     "ar": "بعد اختيار العربية تبدأ الأولى: «مرحباً بك في طالب العلم». رفيقك في حفظ القرآن وفهمه وتطبيقه، بلا إنترنت ولا إعلانات.",
+     "en": "After choosing Arabic, the first slide opens: “Welcome to Talib al-Ilm”. Your companion for memorizing, understanding and living the Qur'an, offline and ad-free."
+    },
+    {
+     "start": 14,
+     "end": 22,
+     "ar": "اضغط «التالي». الثانية: «حفظ القرآن ومراجعته»: المصحف برسم عثماني، ومحرّك مراجعة من ست محطات.",
+     "en": "Press Next. Slide two: “Memorizing and Reviewing the Qur'an”: the Mushaf in Uthmani script and a six-stage review engine."
+    },
+    {
+     "start": 22,
+     "end": 30,
+     "ar": "الثالثة: «رحلتك ومدرّب الحفظ»: حدّد هدف ختمك، وتابع وتيرتك يومًا بيوم بلا ضغط.",
+     "en": "Slide three: “Your Journey and Memorization Coach”: set your completion goal and follow your pace day by day, with no pressure."
+    },
+    {
+     "start": 30,
+     "end": 38,
+     "ar": "الرابعة: «أبعد من القرآن»: الأربعون النووية، والعقيدة الواسطية، وأحكام التجويد، وحصن المسلم.",
+     "en": "Slide four: “Beyond the Qur'an”: an-Nawawi's Forty, al-Aqidah al-Wasitiyyah, tajweed rules and Hisn al-Muslim."
+    },
+    {
+     "start": 38,
+     "end": 46,
+     "ar": "الخامسة: «جلسة اليوم ورفيقك»: خطة بحسب وقتك المتاح. ولاحظ أن الزر صار «ابدأ الآن».",
+     "en": "Slide five: “Today's Session and Your Companion”: a plan for the time you have. Notice the button now says “Start Now”."
+    },
+    {
+     "start": 46,
+     "end": 54,
+     "ar": "اضغط «ابدأ الآن»، فيفتح التطبيق على المصحف مباشرة، ولا تظهر هذه الشرائح مرة أخرى.",
+     "en": "Press Start Now: the app opens straight on the Mushaf, and these slides won't show again."
+    },
+    {
+     "start": 54,
+     "end": 60,
+     "ar": "على ويندوز تنقّل بزر «التالي»، وعلى الهاتف تستطيع السحب بين الشرائح.",
+     "en": "On Windows, move with the Next button. On the phone you can also swipe between slides."
+    }
+   ],
+   "captions": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "خمس شرائح تعرّفك بالتطبيق",
+     "en": "Five slides introduce the app",
+     "am": "መተግበሪያውን የሚያስተዋውቁ አምስት ስላይዶች",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 6,
+     "end": 14,
+     "ar": "١. مرحباً بك في طالب العلم 👋",
+     "en": "1. Welcome to Talib al-Ilm 👋",
+     "am": "1. እንኳን ወደ ጣሊብ አል-ዒልም በደህና መጡ 👋",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 14,
+     "end": 22,
+     "ar": "٢. حفظ القرآن ومراجعته",
+     "en": "2. Memorizing & Reviewing the Qur'an",
+     "am": "2. ቁርኣንን ማጥናት እና መከለስ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 22,
+     "end": 30,
+     "ar": "٣. رحلتك ومدرّب الحفظ",
+     "en": "3. Your Journey & Memorization Coach",
+     "am": "3. ጉዞዎ እና የማጥናት አሰልጣኝ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 30,
+     "end": 38,
+     "ar": "٤. أبعد من القرآن",
+     "en": "4. Beyond the Qur'an",
+     "am": "4. ከቁርኣን ባሻገር",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 38,
+     "end": 46,
+     "ar": "٥. جلسة اليوم ورفيقك — الزر: «ابدأ الآن»",
+     "en": "5. Today's Session & Your Companion — button: “Start Now”",
+     "am": "5. የዛሬው ክፍለ ጊዜ እና አጋርዎ — ቁልፉ፦ «አሁን ጀምር»",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 46,
+     "end": 54,
+     "ar": "«ابدأ الآن» يفتح المصحف",
+     "en": "“Start Now” opens the Mushaf",
+     "am": "«አሁን ጀምር» ሙስሐፉን ይከፍታል",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 54,
+     "end": 60,
+     "ar": "ويندوز: زر «التالي» • الهاتف: اسحب",
+     "en": "Windows: the Next button • Phone: swipe",
+     "am": "ዊንዶውስ፦ «ቀጣይ» ቁልፍ • ስልክ፦ ያንሸራትቱ",
+     "am_needs_native_check": true
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "screen": "Choose your language",
+     "control": "title «اختر لغتك»",
+     "action": "wait_for",
+     "find": {
+      "by": "text",
+      "value": "اختر لغتك"
+     },
+     "wait_s": 2.0,
+     "n": 1
+    },
+    {
+     "t": 5,
+     "screen": "Choose your language",
+     "control": "card «العربية»",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "العربية"
+     },
+     "wait_s": 0.8,
+     "note": "Moves to slide 1 by itself.",
+     "n": 2
+    },
+    {
+     "t": 6,
+     "screen": "Slide 1",
+     "control": "title «مرحباً بك في طالب العلم 👋»",
+     "action": "wait_for",
+     "find": {
+      "by": "text",
+      "value": "مرحباً بك في طالب العلم"
+     },
+     "wait_s": 2.0,
+     "n": 3
+    },
+    {
+     "t": 7,
+     "screen": "Slide 1",
+     "control": "slide body text",
+     "action": "hover",
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.5,
+       0.55
+      ]
+     },
+     "wait_s": 6.0,
+     "n": 4
+    },
+    {
+     "t": 14,
+     "screen": "Slide 1",
+     "control": "button «التالي»",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "التالي"
+     },
+     "wait_s": 7.5,
+     "n": 5
+    },
+    {
+     "t": 22,
+     "screen": "Slide 2 «حفظ القرآن ومراجعته»",
+     "control": "button «التالي»",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "التالي"
+     },
+     "wait_s": 7.5,
+     "n": 6
+    },
+    {
+     "t": 30,
+     "screen": "Slide 3 «رحلتك ومدرّب الحفظ»",
+     "control": "button «التالي»",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "التالي"
+     },
+     "wait_s": 7.5,
+     "n": 7
+    },
+    {
+     "t": 38,
+     "screen": "Slide 4 «أبعد من القرآن»",
+     "control": "button «التالي»",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "التالي"
+     },
+     "wait_s": 3.0,
+     "n": 8
+    },
+    {
+     "t": 41,
+     "screen": "Slide 5 «جلسة اليوم ورفيقك»",
+     "control": "button «ابدأ الآن»",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "ابدأ الآن"
+     },
+     "wait_s": 6.0,
+     "n": 9
+    },
+    {
+     "t": 48,
+     "screen": "Slide 5",
+     "control": "button «ابدأ الآن»",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "ابدأ الآن"
+     },
+     "wait_s": 2.0,
+     "n": 10
+    },
+    {
+     "t": 50,
+     "screen": "Mushaf (home)",
+     "control": "top bar with «كل الأقسام»",
+     "action": "wait_for",
+     "find": {
+      "by": "name",
+      "value": "كل الأقسام"
+     },
+     "wait_s": 5.0,
+     "n": 11
+    },
+    {
+     "t": 52,
+     "screen": "Mushaf (home)",
+     "control": "(hold)",
+     "action": "wait",
+     "wait_s": 8.0,
+     "note": "Stop recording at 60 s.",
+     "n": 12
+    }
+   ],
+   "bugs": [
+    "STR-P8: no Back button on the slides, and a mouse drag does not change slides on Windows. Use «التالي» only."
+   ]
+  },
+  {
+   "day": 4,
+   "code": "STR-4",
+   "title": {
+    "ar": "فتح القائمة الجانبية",
+    "en": "Open the side menu from the Mushaf",
+    "am": "የጎን ምናሌውን ከሙስሐፉ መክፈት"
+   },
+   "duration_s": 60,
+   "prep": [
+    "App open on the Mushaf home (default start screen), Arabic, after onboarding. The listening bar and tajweed mode closed."
+   ],
+   "narration": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "كل أقسام التطبيق في مكان واحد، وهذا هو الباب إليها.",
+     "en": "Every part of the app is in one place, and this is the door to it."
+    },
+    {
+     "start": 6,
+     "end": 13,
+     "ar": "يفتح التطبيق على المصحف، وفي الأعلى شريط الأدوات ظاهر من البداية.",
+     "en": "The app opens on the Mushaf, with the toolbar showing at the top."
+    },
+    {
+     "start": 13,
+     "end": 24,
+     "ar": "اضغط على مكان فارغ من الصفحة فيختفي الشريط لتقرأ بملء الشاشة، واضغط مرة أخرى فيعود. وهذا الزر الدائري في الزاوية يفعل الشيء نفسه.",
+     "en": "Tap an empty part of the page and the toolbar hides for full-screen reading; tap again and it returns. This round button in the corner does the same."
+    },
+    {
+     "start": 24,
+     "end": 32,
+     "ar": "في طرف الشريط زر المربعات الصغيرة: «كل الأقسام». اضغطه فتنزلق القائمة الجانبية.",
+     "en": "At the end of the toolbar is the small-squares button, “All sections”. Press it and the side menu slides in."
+    },
+    {
+     "start": 32,
+     "end": 40,
+     "ar": "في رأس القائمة أيقونة الكتاب، والعنوان «كل الأقسام»، وزر الإغلاق.",
+     "en": "At the top of the menu: a book icon, the title “All sections”, and the close button."
+    },
+    {
+     "start": 40,
+     "end": 48,
+     "ar": "أغلقها بزر الإغلاق، أو بالضغط في أي مكان خارجها.",
+     "en": "Close it with the close button, or by tapping anywhere outside it."
+    },
+    {
+     "start": 48,
+     "end": 56,
+     "ar": "وعلى الهاتف تستطيع فتحها بالسحب من حافة الشاشة إلى الداخل: من اليمين في العربية.",
+     "en": "On the phone you can also open it by swiping in from the edge of the screen: from the right in Arabic."
+    },
+    {
+     "start": 56,
+     "end": 60,
+     "ar": "غدًا: بطاقة «اليوم» في أعلى القائمة.",
+     "en": "Tomorrow: the “Today” card at the top of the menu."
+    }
+   ],
+   "captions": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "كل الأقسام في مكان واحد",
+     "en": "Every section in one place",
+     "am": "ሁሉም ክፍሎች በአንድ ቦታ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 6,
+     "end": 13,
+     "ar": "المصحف هو شاشة البداية",
+     "en": "The Mushaf is the start screen",
+     "am": "ሙስሐፉ የመነሻ ገጽ ነው",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 13,
+     "end": 24,
+     "ar": "اضغط مكانًا فارغًا لإخفاء الشريط وإظهاره",
+     "en": "Tap an empty spot to hide or show the toolbar",
+     "am": "የመሣሪያ አሞሌውን ለመደበቅ ወይም ለማሳየት ባዶ ቦታ ይንኩ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 24,
+     "end": 32,
+     "ar": "زر «كل الأقسام» يفتح القائمة",
+     "en": "The “All sections” button opens the menu",
+     "am": "«ሁሉም ክፍሎች» ቁልፍ ምናሌውን ይከፍታል",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 32,
+     "end": 40,
+     "ar": "الكتاب • «كل الأقسام» • ✕",
+     "en": "Book • “All sections” • ✕",
+     "am": "መጽሐፍ • «ሁሉም ክፍሎች» • ✕",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 40,
+     "end": 48,
+     "ar": "أغلق بـ ✕ أو بالضغط خارجها",
+     "en": "Close with ✕ or tap outside",
+     "am": "በ ✕ ይዝጉ ወይም ከውጭ ይንኩ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 48,
+     "end": 56,
+     "ar": "الهاتف: اسحب من الحافة اليمنى",
+     "en": "Phone: swipe in from the right edge",
+     "am": "ስልክ፦ ከቀኝ ጠርዝ ወደ ውስጥ ያንሸራትቱ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 56,
+     "end": 60,
+     "ar": "غدًا: بطاقة «اليوم»",
+     "en": "Tomorrow: the “Today” card",
+     "am": "ነገ፦ የ«ዛሬ» ካርድ",
+     "am_needs_native_check": true
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "screen": "Mushaf (home)",
+     "control": "page",
+     "action": "wait",
+     "wait_s": 6.0,
+     "note": "Top bar is already visible when the screen opens.",
+     "n": 1
+    },
+    {
+     "t": 6,
+     "screen": "Mushaf (home)",
+     "control": "top bar",
+     "action": "hover",
+     "find": {
+      "by": "offset_from_top_center_px",
+      "value": [
+       0,
+       24
+      ]
+     },
+     "wait_s": 6.0,
+     "n": 2
+    },
+    {
+     "t": 13,
+     "screen": "Mushaf (home)",
+     "control": "empty page margin (not a word)",
+     "action": "click",
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.5,
+       0.985
+      ]
+     },
+     "wait_s": 2.0,
+     "note": "A click on a word opens its caption instead. If that happens, use the corner button. Bar hides.",
+     "n": 3
+    },
+    {
+     "t": 16,
+     "screen": "Mushaf (home), bar hidden",
+     "control": "empty page margin",
+     "action": "click",
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.5,
+       0.985
+      ]
+     },
+     "wait_s": 2.0,
+     "note": "Bar shows again.",
+     "n": 4
+    },
+    {
+     "t": 19,
+     "screen": "Mushaf (home)",
+     "control": "round show/hide button, bottom-left corner",
+     "action": "click",
+     "find": {
+      "by": "offset_from_bottom_left_px",
+      "value": [
+       36,
+       -36
+      ]
+     },
+     "wait_s": 1.5,
+     "note": "Bar hides.",
+     "n": 5
+    },
+    {
+     "t": 21,
+     "screen": "Mushaf (home), bar hidden",
+     "control": "round show/hide button",
+     "action": "click",
+     "find": {
+      "by": "offset_from_bottom_left_px",
+      "value": [
+       36,
+       -36
+      ]
+     },
+     "wait_s": 2.0,
+     "note": "Bar shows.",
+     "n": 6
+    },
+    {
+     "t": 24,
+     "screen": "Mushaf (home)",
+     "control": "grid button «كل الأقسام» (top-right end of the bar)",
+     "action": "hover",
+     "find": {
+      "by": "name",
+      "value": "كل الأقسام",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       24
+      ]
+     },
+     "wait_s": 2.5,
+     "note": "Tooltip «كل الأقسام» appears on hover.",
+     "n": 7
+    },
+    {
+     "t": 28,
+     "screen": "Mushaf (home)",
+     "control": "grid button «كل الأقسام»",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "كل الأقسام",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       24
+      ]
+     },
+     "wait_s": 1.0,
+     "note": "Menu slides in from the right.",
+     "n": 8
+    },
+    {
+     "t": 32,
+     "screen": "Side menu",
+     "control": "header: book icon and «كل الأقسام»",
+     "action": "hover",
+     "find": {
+      "by": "offset_from_top_right_px",
+      "value": [
+       -80,
+       38
+      ]
+     },
+     "wait_s": 4.0,
+     "n": 9
+    },
+    {
+     "t": 37,
+     "screen": "Side menu",
+     "control": "close button ✕ (left end of the menu header)",
+     "action": "hover",
+     "find": {
+      "by": "name",
+      "value": "إغلاق",
+      "fallback_offset_from_top_right_px": [
+       -264,
+       38
+      ]
+     },
+     "wait_s": 3.0,
+     "note": "Accessible name comes from Flutter's Arabic Material strings; check it in the dry run.",
+     "n": 10
+    },
+    {
+     "t": 41,
+     "screen": "Side menu",
+     "control": "close button ✕",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "إغلاق",
+      "fallback_offset_from_top_right_px": [
+       -264,
+       38
+      ]
+     },
+     "wait_s": 1.5,
+     "n": 11
+    },
+    {
+     "t": 43,
+     "screen": "Mushaf (home)",
+     "control": "grid button «كل الأقسام»",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "كل الأقسام",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       24
+      ]
+     },
+     "wait_s": 1.5,
+     "n": 12
+    },
+    {
+     "t": 45,
+     "screen": "Side menu",
+     "control": "dimmed area outside the menu (left side)",
+     "action": "click",
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.12,
+       0.5
+      ]
+     },
+     "wait_s": 2.0,
+     "note": "Menu closes.",
+     "n": 13
+    },
+    {
+     "t": 48,
+     "screen": "Mushaf (home)",
+     "control": "right edge of the window",
+     "action": "hover",
+     "find": {
+      "by": "fraction",
+      "value": [
+       0.985,
+       0.5
+      ]
+     },
+     "wait_s": 8.0,
+     "note": "Only point at the edge while narration explains the phone swipe. Edge swipe was not checked with a mouse; record it on the phone if wanted.",
+     "n": 14
+    },
+    {
+     "t": 56,
+     "screen": "Mushaf (home)",
+     "control": "(hold)",
+     "action": "wait",
+     "wait_s": 4.0,
+     "n": 15
+    }
+   ],
+   "bugs": [
+    "RDR-P19 (Low): code comments still mention a side tab on the Mushaf home. It was removed; this script uses only the real button.",
+    "STR-P24 (Improvement): no keyboard shortcut opens the menu on Windows yet."
+   ]
+  },
+  {
+   "day": 5,
+   "code": "STR-5",
+   "title": {
+    "ar": "بطاقة «اليوم»",
+    "en": "The Today card in the menu",
+    "am": "በምናሌው ውስጥ ያለው የ«ዛሬ» ካርድ"
+   },
+   "duration_s": 60,
+   "prep": [
+    "So the prayer line shows: open «كل الأقسام» → «العبادة» → «مواقيت الصلاة» → «اختر مدينتك» → «أديس أبابا» once, before recording. (On Windows there is usually no GPS, and the card never asks for location itself.)",
+    "Optional, for more lines: a medicine due within 24 hours (علاجاتي), a hifz plan (جدول الحفظ), pages due for review, or an open most-important task for today in «مُحرّك الحياة». Do this on a test profile if you don't want demo data in your own.",
+    "If the prayer line turns orange (20 minutes or less to the prayer), that's expected and fine to record."
+   ],
+   "narration": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "ماذا أفعل الآن؟ بطاقة «اليوم» تجيبك بضغطة واحدة.",
+     "en": "What should I do now? The Today card answers in one tap."
+    },
+    {
+     "start": 6,
+     "end": 13,
+     "ar": "افتح القائمة من زر «كل الأقسام». أول ما تراه تحت مربع البحث بطاقة «اليوم».",
+     "en": "Open the menu with the “All sections” button. Right under the search box is the Today card."
+    },
+    {
+     "start": 13,
+     "end": 23,
+     "ar": "سطر الصلاة القادمة: اسمها ووقتها، والوقت المتبقي بجانبها. وإذا بقيت عشرون دقيقة أو أقل صار السطر برتقاليًا.",
+     "en": "The next-prayer line: its name and time, with the time left beside it. With twenty minutes or less to go, the line turns orange."
+    },
+    {
+     "start": 23,
+     "end": 33,
+     "ar": "وتظهر أسطر أخرى عند الحاجة فقط: جرعة الدواء القادمة، وورد الحفظ من خطتك، والصفحات التي تنتظر المراجعة، وأهم مهمة لليوم.",
+     "en": "Other lines appear only when they apply: your next medicine dose, today's hifz from your plan, pages waiting for review, and today's most important task."
+    },
+    {
+     "start": 33,
+     "end": 41,
+     "ar": "كل سطر يفتح مكانه. اضغط سطر الصلاة، فتفتح شاشة «أوقات الصلاة».",
+     "en": "Each line opens its place. Tap the prayer line and the Prayer Times screen opens."
+    },
+    {
+     "start": 41,
+     "end": 48,
+     "ar": "ارجع، وافتح القائمة من جديد: البطاقة تُحدَّث في كل مرة تفتحها.",
+     "en": "Go back and open the menu again: the card refreshes every time you open it."
+    },
+    {
+     "start": 48,
+     "end": 55,
+     "ar": "وإن لم يكن شيء ينتظرك ترى: «لا شيء ينتظرك الآن — بارك الله في وقتك».",
+     "en": "When nothing is waiting, it says: “Nothing waiting for you right now — may Allah bless your time.”"
+    },
+    {
+     "start": 55,
+     "end": 60,
+     "ar": "سطر الصلاة يحتاج مدينتك: اخترها مرة واحدة من «أوقات الصلاة».",
+     "en": "The prayer line needs your city: choose it once in Prayer Times."
+    }
+   ],
+   "captions": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "بطاقة «اليوم»: ماذا ينتظرك الآن",
+     "en": "The Today card: what's waiting for you now",
+     "am": "የ«ዛሬ» ካርድ፦ አሁን የሚጠብቅዎት",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 6,
+     "end": 13,
+     "ar": "تحت مربع البحث في «كل الأقسام»",
+     "en": "Under the search box in “All sections”",
+     "am": "በ«ሁሉም ክፍሎች» ውስጥ ከፍለጋ ሳጥኑ በታች",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 13,
+     "end": 23,
+     "ar": "الصلاة القادمة ووقتها — برتقالي قبلها بـ ٢٠ دقيقة",
+     "en": "Next prayer and its time — orange in the last 20 minutes",
+     "am": "ቀጣዩ ሶላትና ሰዓቱ — በመጨረሻ 20 ደቂቃዎች ብርቱካናማ ይሆናል",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 23,
+     "end": 33,
+     "ar": "الدواء • ورد الحفظ • المراجعة • أهم مهمة",
+     "en": "Medicine • Today's hifz • Reviews due • Top task",
+     "am": "መድኃኒት • የዛሬ ሐፍዝ • ክለሳ • ዋና ተግባር",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 33,
+     "end": 41,
+     "ar": "كل سطر يفتح مكانه",
+     "en": "Each line opens its place",
+     "am": "እያንዳንዱ መስመር የራሱን ቦታ ይከፍታል",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 41,
+     "end": 48,
+     "ar": "تُحدَّث كلما فتحت القائمة",
+     "en": "Refreshes each time you open the menu",
+     "am": "ምናሌውን በከፈቱ ቁጥር ይታደሳል",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 48,
+     "end": 55,
+     "ar": "«لا شيء ينتظرك الآن — بارك الله في وقتك.»",
+     "en": "“Nothing waiting for you right now — may Allah bless your time.”",
+     "am": "«አሁን የሚጠብቅህ ነገር የለም — አላህ ጊዜህን ይባርክ።»",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 55,
+     "end": 60,
+     "ar": "اختر مدينتك مرة من «أوقات الصلاة»",
+     "en": "Choose your city once in Prayer Times",
+     "am": "ከተማዎን አንድ ጊዜ በ«የጸሎት ሰዓቶች» ይምረጡ",
+     "am_needs_native_check": true
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "screen": "Mushaf (home)",
+     "control": "(hold)",
+     "action": "wait",
+     "wait_s": 5.0,
+     "n": 1
+    },
+    {
+     "t": 6,
+     "screen": "Mushaf (home)",
+     "control": "grid button «كل الأقسام»",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "كل الأقسام",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       24
+      ]
+     },
+     "wait_s": 1.0,
+     "n": 2
+    },
+    {
+     "t": 8,
+     "screen": "Side menu",
+     "control": "card «اليوم» under «ابحث عن قسم…»",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "اليوم"
+     },
+     "wait_s": 4.0,
+     "note": "The lines load within about 3 s of opening.",
+     "n": 3
+    },
+    {
+     "t": 13,
+     "screen": "Side menu › اليوم",
+     "control": "prayer line (clock icon, prayer name and time, countdown on the left)",
+     "action": "hover",
+     "find": {
+      "by": "fraction_in_drawer",
+      "value": [
+       0.5,
+       0.2
+      ]
+     },
+     "wait_s": 9.0,
+     "n": 4
+    },
+    {
+     "t": 23,
+     "screen": "Side menu › اليوم",
+     "control": "other lines, if any",
+     "action": "hover",
+     "find": {
+      "by": "fraction_in_drawer",
+      "value": [
+       0.5,
+       0.26
+      ]
+     },
+     "wait_s": 9.0,
+     "note": "If only the prayer line is there, keep the pointer still on the card.",
+     "n": 5
+    },
+    {
+     "t": 35,
+     "screen": "Side menu › اليوم",
+     "control": "prayer line",
+     "action": "click",
+     "find": {
+      "by": "fraction_in_drawer",
+      "value": [
+       0.5,
+       0.2
+      ]
+     },
+     "wait_s": 1.5,
+     "note": "Menu closes and «أوقات الصلاة» opens.",
+     "n": 6
+    },
+    {
+     "t": 37,
+     "screen": "Prayer times «أوقات الصلاة»",
+     "control": "app bar title",
+     "action": "wait_for",
+     "find": {
+      "by": "text",
+      "value": "أوقات الصلاة"
+     },
+     "wait_s": 3.0,
+     "n": 7
+    },
+    {
+     "t": 41,
+     "screen": "Prayer times",
+     "control": "back arrow (top-right of the app bar)",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "رجوع",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       28
+      ]
+     },
+     "wait_s": 1.0,
+     "note": "Accessible name comes from Flutter's Arabic Material strings; check it in the dry run.",
+     "n": 8
+    },
+    {
+     "t": 43,
+     "screen": "Mushaf (home)",
+     "control": "grid button «كل الأقسام»",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "كل الأقسام",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       24
+      ]
+     },
+     "wait_s": 1.0,
+     "n": 9
+    },
+    {
+     "t": 45,
+     "screen": "Side menu",
+     "control": "card «اليوم»",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "اليوم"
+     },
+     "wait_s": 10.0,
+     "n": 10
+    },
+    {
+     "t": 55,
+     "screen": "Side menu",
+     "control": "(hold)",
+     "action": "wait",
+     "wait_s": 5.0,
+     "n": 11
+    }
+   ],
+   "bugs": [
+    "WSH-P16 (Low): the menu calls this section «مواقيت الصلاة» but the screen title reads «أوقات الصلاة». The narration uses the screen's title.",
+    "STR-P1 (High): notifications don't fire on Windows, so the medicine line can show a dose whose alarm never rings on the PC. Not shown in this video."
+   ]
+  },
+  {
+   "day": 6,
+   "code": "STR-6",
+   "title": {
+    "ar": "المجموعات",
+    "en": "Groups: open, close, go",
+    "am": "ቡድኖች፦ መክፈት፣ መዝጋት፣ መሄድ"
+   },
+   "duration_s": 60,
+   "prep": [
+    "Mushaf home in Arabic. Before recording, open the menu once and make sure «القرآن» is the only open group (fold any others).",
+    "Do not open «المصحف» from the menu in any recording (RDR-P13)."
+   ],
+   "narration": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "اثنان وستون قسمًا في سبع مجموعات. هكذا تصل إلى أيٍّ منها.",
+     "en": "Sixty-two sections in seven groups. Here's how to reach any of them."
+    },
+    {
+     "start": 6,
+     "end": 14,
+     "ar": "افتح «كل الأقسام»، وانزل تحت بطاقة «اليوم» وبطاقة «المثبّتة».",
+     "en": "Open “All sections” and scroll past the Today card and the Pinned card."
+    },
+    {
+     "start": 14,
+     "end": 26,
+     "ar": "هذه المجموعات السبع: القرآن، والعبادة، والصحة، والعلم والمكتبة، وحياتي وخطتي، والمساجد والرفيق، والإعدادات. والرقم الصغير تحت كل اسم هو عدد أقسامها.",
+     "en": "Here are the seven groups: Quran, Worship, Health, Knowledge and library, My life and plan, Mosques and companion, and Settings. The small number under each name is how many sections it holds."
+    },
+    {
+     "start": 26,
+     "end": 33,
+     "ar": "مجموعة القرآن مفتوحة من البداية. اضغط على اسمها فتنطوي.",
+     "en": "The Quran group starts open. Tap its name and it folds away."
+    },
+    {
+     "start": 33,
+     "end": 40,
+     "ar": "اضغط على «العبادة» فتنفتح، وترى أقسامها: مواقيت الصلاة، والقبلة، والأذكار، وغيرها.",
+     "en": "Tap “Worship” and it opens: Prayer times, Qibla, Adhkar and more."
+    },
+    {
+     "start": 40,
+     "end": 48,
+     "ar": "اضغط على قسم، مثل «التسبيح»: تُغلق القائمة ويُفتح القسم مباشرة.",
+     "en": "Tap a section, like “Tasbih”: the menu closes and the section opens."
+    },
+    {
+     "start": 48,
+     "end": 55,
+     "ar": "وللرجوع اضغط سهم الرجوع في الأعلى، فتعود إلى المصحف.",
+     "en": "To go back, press the back arrow at the top, and you're back on the Mushaf."
+    },
+    {
+     "start": 55,
+     "end": 60,
+     "ar": "غدًا: كيف تجد أي قسم بالبحث.",
+     "en": "Tomorrow: finding any section by searching."
+    }
+   ],
+   "captions": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "٦٢ قسمًا في ٧ مجموعات",
+     "en": "62 sections in 7 groups",
+     "am": "62 ክፍሎች በ7 ቡድኖች",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 6,
+     "end": 14,
+     "ar": "تحت «اليوم» و«المثبّتة»",
+     "en": "Below “Today” and “Pinned”",
+     "am": "ከ«ዛሬ» እና «የተሰኩ» በታች",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 14,
+     "end": 26,
+     "ar": "القرآن ١٨ • العبادة ٨ • الصحة ١ • العلم والمكتبة ١٩ • حياتي وخطتي ٩ • المساجد والرفيق ٢ • الإعدادات ٥",
+     "en": "Quran 18 • Worship 8 • Health 1 • Knowledge & library 19 • My life & plan 9 • Mosques & companion 2 • Settings 5",
+     "am": "ቁርኣን 18 • አምልኮ 8 • ጤና 1 • እውቀትና ቤተ መጻሕፍት 19 • ሕይወቴና ዕቅዴ 9 • መስጊዶችና ጓደኛ 2 • ቅንብሮች 5",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 26,
+     "end": 33,
+     "ar": "اضغط اسم المجموعة لطيّها",
+     "en": "Tap a group's name to fold it",
+     "am": "ለማጠፍ የቡድኑን ስም ይንኩ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 33,
+     "end": 40,
+     "ar": "اضغط «العبادة» لفتحها",
+     "en": "Tap “Worship” to open it",
+     "am": "ለመክፈት «አምልኮ»ን ይንኩ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 40,
+     "end": 48,
+     "ar": "اضغط قسمًا ليُفتح مباشرة",
+     "en": "Tap a section to open it",
+     "am": "ክፍሉን ለመክፈት ይንኩት",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 48,
+     "end": 55,
+     "ar": "سهم الرجوع يعيدك إلى المصحف",
+     "en": "The back arrow returns you to the Mushaf",
+     "am": "የመመለሻ ቀስቱ ወደ ሙስሐፉ ይመልስዎታል",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 55,
+     "end": 60,
+     "ar": "غدًا: البحث عن قسم",
+     "en": "Tomorrow: searching for a section",
+     "am": "ነገ፦ ክፍልን መፈለግ",
+     "am_needs_native_check": true
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "screen": "Mushaf (home)",
+     "control": "(hold)",
+     "action": "wait",
+     "wait_s": 5.0,
+     "n": 1
+    },
+    {
+     "t": 6,
+     "screen": "Mushaf (home)",
+     "control": "grid button «كل الأقسام»",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "كل الأقسام",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       24
+      ]
+     },
+     "wait_s": 1.5,
+     "n": 2
+    },
+    {
+     "t": 9,
+     "screen": "Side menu",
+     "control": "menu list",
+     "action": "scroll",
+     "value": {
+      "direction": "down",
+      "clicks": 3
+     },
+     "find": {
+      "by": "fraction_in_drawer",
+      "value": [
+       0.5,
+       0.6
+      ]
+     },
+     "wait_s": 1.5,
+     "note": "Bring the «القرآن» card to the top half.",
+     "n": 3
+    },
+    {
+     "t": 14,
+     "screen": "Side menu",
+     "control": "group «القرآن» (count 18 under the name)",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "القرآن"
+     },
+     "wait_s": 2.0,
+     "n": 4
+    },
+    {
+     "t": 16,
+     "screen": "Side menu",
+     "control": "group «القرآن» title",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "القرآن"
+     },
+     "wait_s": 1.0,
+     "note": "Fold it now so all seven group cards fit on screen during the list. If the narration order matters more, swap with the t=26 step.",
+     "n": 5
+    },
+    {
+     "t": 17,
+     "screen": "Side menu",
+     "control": "seven group cards",
+     "action": "hover",
+     "find": {
+      "by": "fraction_in_drawer",
+      "value": [
+       0.5,
+       0.55
+      ]
+     },
+     "wait_s": 9.0,
+     "note": "Move slowly down the cards as each name is read.",
+     "n": 6
+    },
+    {
+     "t": 26,
+     "screen": "Side menu",
+     "control": "group «القرآن» title",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "القرآن"
+     },
+     "wait_s": 1.5,
+     "note": "Opens it again (shows it starts open).",
+     "n": 7
+    },
+    {
+     "t": 28,
+     "screen": "Side menu",
+     "control": "group «القرآن» title",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "القرآن"
+     },
+     "wait_s": 3.0,
+     "note": "Folds it.",
+     "n": 8
+    },
+    {
+     "t": 33,
+     "screen": "Side menu",
+     "control": "group «العبادة» title",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "العبادة"
+     },
+     "wait_s": 1.0,
+     "n": 9
+    },
+    {
+     "t": 34,
+     "screen": "Side menu › العبادة",
+     "control": "sections «مواقيت الصلاة», «القبلة», «الأذكار»",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "مواقيت الصلاة"
+     },
+     "wait_s": 5.0,
+     "n": 10
+    },
+    {
+     "t": 40,
+     "screen": "Side menu › العبادة",
+     "control": "section «التسبيح»",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "التسبيح"
+     },
+     "wait_s": 2.0,
+     "n": 11
+    },
+    {
+     "t": 43,
+     "screen": "Side menu › العبادة",
+     "control": "section «التسبيح»",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "التسبيح"
+     },
+     "wait_s": 1.5,
+     "note": "Menu closes; screen «التسبيح» opens.",
+     "n": 12
+    },
+    {
+     "t": 45,
+     "screen": "Tasbih «التسبيح»",
+     "control": "app bar title",
+     "action": "wait_for",
+     "find": {
+      "by": "text",
+      "value": "التسبيح"
+     },
+     "wait_s": 3.0,
+     "n": 13
+    },
+    {
+     "t": 50,
+     "screen": "Tasbih",
+     "control": "back arrow (top-right of the app bar)",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "رجوع",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       28
+      ]
+     },
+     "wait_s": 1.5,
+     "n": 14
+    },
+    {
+     "t": 52,
+     "screen": "Mushaf (home)",
+     "control": "(hold)",
+     "action": "wait",
+     "wait_s": 8.0,
+     "n": 15
+    }
+   ],
+   "bugs": [
+    "RDR-P13 (Medium): «المصحف» in the menu opens a second reader on top of the home reader. Don't tap it in recordings.",
+    "WSH-P16 (Low): several menu names differ from their screen titles (e.g. «مواقيت الصلاة» opens «أوقات الصلاة», «الأذكار» opens «حصن المسلم»). The demo uses «التسبيح», whose title matches.",
+    "STR-P18 (Low): only in the tabbed Home layout, the menu opens a second copy of tab screens. Not this layout."
+   ]
+  },
+  {
+   "day": 7,
+   "code": "STR-7",
+   "title": {
+    "ar": "البحث عن قسم",
+    "en": "Search the menu",
+    "am": "በምናሌው ውስጥ መፈለግ"
+   },
+   "duration_s": 60,
+   "prep": [
+    "Mushaf home in Arabic. Arabic keyboard layout available on Windows (switch with Win+Space); the script types Arabic and English text.",
+    "If typing Arabic through the keyboard layout is awkward for the recording script, paste the text into the box instead (the result list updates the same way)."
+   ],
+   "narration": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "لا تبحث بعينك بين اثنين وستين قسمًا. اكتب اسمه فقط.",
+     "en": "Don't hunt through sixty-two sections. Just type the name."
+    },
+    {
+     "start": 6,
+     "end": 13,
+     "ar": "افتح «كل الأقسام»، واضغط مربع «ابحث عن قسم…» في الأعلى.",
+     "en": "Open “All sections” and click the “Find a section…” box at the top."
+    },
+    {
+     "start": 13,
+     "end": 22,
+     "ar": "اكتب «قبله» بالهاء: تظهر «القبلة». البحث لا يهتم بالهمزة ولا بالتاء المربوطة ولا بالتشكيل.",
+     "en": "Type “qibla” in Arabic, even ending with ha: “Qibla” appears. Search ignores hamza, ta marbuta and vowel marks."
+    },
+    {
+     "start": 22,
+     "end": 29,
+     "ar": "امسح بزر الإلغاء، واكتب «صلاه»: يظهر قسمان، «مواقيت الصلاة» و«رفيق الصلاة».",
+     "en": "Clear it with the ✕ and type “salah”: two sections appear, Prayer times and Prayer companion."
+    },
+    {
+     "start": 29,
+     "end": 37,
+     "ar": "والبحث يعمل بالإنجليزية أيضًا: اكتب backup، فيظهر قسم «النسخة الاحتياطية».",
+     "en": "It works in English too: type backup, and the Backup section appears."
+    },
+    {
+     "start": 37,
+     "end": 44,
+     "ar": "وإن كتبت اسمًا غير موجود ترى: «لا يوجد قسم بهذا الاسم».",
+     "en": "Type something that isn't there and you'll see: “No section with that name”."
+    },
+    {
+     "start": 44,
+     "end": 52,
+     "ar": "اكتب «تسبيح» واضغط النتيجة: تُغلق القائمة ويُفتح قسم التسبيح.",
+     "en": "Type “tasbih” and tap the result: the menu closes and Tasbih opens."
+    },
+    {
+     "start": 52,
+     "end": 60,
+     "ar": "وكل قسم تفتحه يظهر تحت «الأخيرة» في أعلى القائمة. وهذا درس الغد.",
+     "en": "Every section you open appears under “Recent” at the top of the menu. That's tomorrow's lesson."
+    }
+   ],
+   "captions": [
+    {
+     "start": 0,
+     "end": 6,
+     "ar": "اكتب اسم القسم بدل البحث بعينك",
+     "en": "Type the section's name instead of hunting",
+     "am": "ከመፈለግ ይልቅ የክፍሉን ስም ይጻፉ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 6,
+     "end": 13,
+     "ar": "مربع «ابحث عن قسم…»",
+     "en": "The “Find a section…” box",
+     "am": "የ«ክፍል ፈልግ…» ሳጥን",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 13,
+     "end": 22,
+     "ar": "«قبله» ← «القبلة» (الهمزة والتاء المربوطة لا تهمّ)",
+     "en": "“قبله” → “Qibla” (hamza and ta marbuta don't matter)",
+     "am": "«قبله» → «ቂብላ» (ሀምዛ እና ታ መርቡጣ ግድ የላቸውም)",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 22,
+     "end": 29,
+     "ar": "«صلاه» ← قسمان",
+     "en": "“صلاه” → two sections",
+     "am": "«صلاه» → ሁለት ክፍሎች",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 29,
+     "end": 37,
+     "ar": "بالإنجليزية أيضًا: backup",
+     "en": "English works too: backup",
+     "am": "በእንግሊዝኛም ይሰራል፦ backup",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 37,
+     "end": 44,
+     "ar": "«لا يوجد قسم بهذا الاسم»",
+     "en": "“No section with that name”",
+     "am": "«በዚህ ስም ክፍል የለም»",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 44,
+     "end": 52,
+     "ar": "اضغط النتيجة لتفتح القسم",
+     "en": "Tap the result to open the section",
+     "am": "ክፍሉን ለመክፈት ውጤቱን ይንኩ",
+     "am_needs_native_check": true
+    },
+    {
+     "start": 52,
+     "end": 60,
+     "ar": "ما تفتحه يظهر تحت «الأخيرة» • غدًا",
+     "en": "What you open shows under “Recent” • tomorrow",
+     "am": "የከፈቱት በ«የቅርብ ጊዜ» ስር ይታያል • ነገ",
+     "am_needs_native_check": true
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "screen": "Mushaf (home)",
+     "control": "(hold)",
+     "action": "wait",
+     "wait_s": 5.0,
+     "n": 1
+    },
+    {
+     "t": 6,
+     "screen": "Mushaf (home)",
+     "control": "grid button «كل الأقسام»",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "كل الأقسام",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       24
+      ]
+     },
+     "wait_s": 1.5,
+     "n": 2
+    },
+    {
+     "t": 9,
+     "screen": "Side menu",
+     "control": "search box «ابحث عن قسم…»",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "ابحث عن قسم…",
+      "fallback_offset_from_top_right_px": [
+       -152,
+       92
+      ]
+     },
+     "wait_s": 3.0,
+     "n": 3
+    },
+    {
+     "t": 14,
+     "screen": "Side menu › search",
+     "control": "search box",
+     "action": "type",
+     "value": "قبله",
+     "find": {
+      "by": "focused"
+     },
+     "wait_s": 1.0,
+     "note": "Type at a human pace (about 6 letters per second). The Today card and groups disappear; one result «القبلة».",
+     "n": 4
+    },
+    {
+     "t": 16,
+     "screen": "Side menu › search",
+     "control": "result «القبلة»",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "القبلة"
+     },
+     "wait_s": 6.0,
+     "note": "Hover only. Don't open Qibla on Windows (no compass).",
+     "n": 5
+    },
+    {
+     "t": 22,
+     "screen": "Side menu › search",
+     "control": "clear ✕ inside the search box (left end)",
+     "action": "click",
+     "find": {
+      "by": "offset_from_top_right_px",
+      "value": [
+       -268,
+       92
+      ]
+     },
+     "wait_s": 1.0,
+     "note": "The ✕ has no tooltip; use the position. Alternatively select-all and Delete.",
+     "n": 6
+    },
+    {
+     "t": 24,
+     "screen": "Side menu › search",
+     "control": "search box",
+     "action": "type",
+     "value": "صلاه",
+     "find": {
+      "by": "focused"
+     },
+     "wait_s": 4.0,
+     "note": "Two results: «مواقيت الصلاة», «رفيق الصلاة».",
+     "n": 7
+    },
+    {
+     "t": 29,
+     "screen": "Side menu › search",
+     "control": "clear ✕",
+     "action": "click",
+     "find": {
+      "by": "offset_from_top_right_px",
+      "value": [
+       -268,
+       92
+      ]
+     },
+     "wait_s": 1.0,
+     "n": 8
+    },
+    {
+     "t": 31,
+     "screen": "Side menu › search",
+     "control": "search box",
+     "action": "type",
+     "value": "backup",
+     "find": {
+      "by": "focused"
+     },
+     "wait_s": 5.0,
+     "note": "Switch to the English keyboard layout first, or paste. One result «النسخة الاحتياطية».",
+     "n": 9
+    },
+    {
+     "t": 37,
+     "screen": "Side menu › search",
+     "control": "clear ✕",
+     "action": "click",
+     "find": {
+      "by": "offset_from_top_right_px",
+      "value": [
+       -268,
+       92
+      ]
+     },
+     "wait_s": 1.0,
+     "n": 10
+    },
+    {
+     "t": 39,
+     "screen": "Side menu › search",
+     "control": "search box",
+     "action": "type",
+     "value": "زكزكزك",
+     "find": {
+      "by": "focused"
+     },
+     "wait_s": 4.0,
+     "note": "Shows «لا يوجد قسم بهذا الاسم».",
+     "n": 11
+    },
+    {
+     "t": 44,
+     "screen": "Side menu › search",
+     "control": "clear ✕",
+     "action": "click",
+     "find": {
+      "by": "offset_from_top_right_px",
+      "value": [
+       -268,
+       92
+      ]
+     },
+     "wait_s": 1.0,
+     "n": 12
+    },
+    {
+     "t": 46,
+     "screen": "Side menu › search",
+     "control": "search box",
+     "action": "type",
+     "value": "تسبيح",
+     "find": {
+      "by": "focused"
+     },
+     "wait_s": 2.0,
+     "note": "One result «التسبيح».",
+     "n": 13
+    },
+    {
+     "t": 49,
+     "screen": "Side menu › search",
+     "control": "result «التسبيح»",
+     "action": "click",
+     "find": {
+      "by": "text",
+      "value": "التسبيح"
+     },
+     "wait_s": 1.5,
+     "note": "Menu closes; «التسبيح» opens.",
+     "n": 14
+    },
+    {
+     "t": 51,
+     "screen": "Tasbih «التسبيح»",
+     "control": "back arrow",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "رجوع",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       28
+      ]
+     },
+     "wait_s": 1.0,
+     "n": 15
+    },
+    {
+     "t": 53,
+     "screen": "Mushaf (home)",
+     "control": "grid button «كل الأقسام»",
+     "action": "click",
+     "find": {
+      "by": "name",
+      "value": "كل الأقسام",
+      "fallback_offset_from_top_right_px": [
+       -28,
+       24
+      ]
+     },
+     "wait_s": 1.0,
+     "note": "The search box is empty again (menu rebuilds each open).",
+     "n": 16
+    },
+    {
+     "t": 55,
+     "screen": "Side menu",
+     "control": "«الأخيرة» list in the «المثبّتة» card, showing «التسبيح»",
+     "action": "hover",
+     "find": {
+      "by": "text",
+      "value": "الأخيرة"
+     },
+     "wait_s": 5.0,
+     "n": 17
+    }
+   ],
+   "bugs": [
+    "WSH-P5 (Medium): Windows never shows the qibla bearing in degrees, and there is no compass on the PC, so the Qibla result is only hovered.",
+    "STR-P24 (Improvement): no Ctrl+K shortcut to jump into the search box yet.",
+    "STR-P21 (Low): no automated tests for the menu search normalisation; this video is a good manual check."
+   ]
+  }
+ ]
+}

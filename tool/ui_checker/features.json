@@ -1,0 +1,566 @@
+{
+ "source": "lib/services/app_feature_registry.dart + lib/l10n/basic_translations.dart",
+ "drawer": {
+  "drawer_title": {
+   "ar": "كل الأقسام",
+   "en": "All sections"
+  },
+  "drawer_search_hint": {
+   "ar": "ابحث عن قسم…",
+   "en": "Find a section…"
+  },
+  "drawer_no_match": {
+   "ar": "لا يوجد قسم بهذا الاسم",
+   "en": "No section with that name"
+  }
+ },
+ "groups": [
+  {
+   "id": "quran",
+   "title": {
+    "ar": "القرآن",
+    "en": "Quran"
+   }
+  },
+  {
+   "id": "worship",
+   "title": {
+    "ar": "العبادة",
+    "en": "Worship"
+   }
+  },
+  {
+   "id": "health",
+   "title": {
+    "ar": "الصحة",
+    "en": "Health"
+   }
+  },
+  {
+   "id": "knowledge",
+   "title": {
+    "ar": "العلم والمكتبة",
+    "en": "Knowledge & library"
+   }
+  },
+  {
+   "id": "life",
+   "title": {
+    "ar": "حياتي وخطتي",
+    "en": "My life & plan"
+   }
+  },
+  {
+   "id": "community",
+   "title": {
+    "ar": "المساجد والرفيق",
+    "en": "Mosques & companion"
+   }
+  },
+  {
+   "id": "settings",
+   "title": {
+    "ar": "الإعدادات",
+    "en": "Settings"
+   }
+  }
+ ],
+ "features": [
+  {
+   "id": "mushaf",
+   "group": "quran",
+   "title": {
+    "ar": "المصحف",
+    "en": "Mushaf"
+   }
+  },
+  {
+   "id": "hifz",
+   "group": "quran",
+   "title": {
+    "ar": "الحفظ",
+    "en": "Memorization"
+   }
+  },
+  {
+   "id": "hifz_schedule",
+   "group": "quran",
+   "title": {
+    "ar": "جدول الحفظ",
+    "en": "Hifz schedule"
+   }
+  },
+  {
+   "id": "review",
+   "group": "quran",
+   "title": {
+    "ar": "مراجعة الحفظ",
+    "en": "Hifz review"
+   }
+  },
+  {
+   "id": "knowledge_review",
+   "group": "quran",
+   "title": {
+    "ar": "مراجعتي",
+    "en": "My review cards"
+   }
+  },
+  {
+   "id": "recitation_mistakes",
+   "group": "quran",
+   "title": {
+    "ar": "سجل الأخطاء",
+    "en": "Mistakes log"
+   }
+  },
+  {
+   "id": "tajweed",
+   "group": "quran",
+   "title": {
+    "ar": "التجويد",
+    "en": "Tajweed"
+   }
+  },
+  {
+   "id": "understanding",
+   "group": "quran",
+   "title": {
+    "ar": "الفهم والتفسير",
+    "en": "Understanding & tafsir"
+   }
+  },
+  {
+   "id": "application",
+   "group": "quran",
+   "title": {
+    "ar": "العمل بالقرآن",
+    "en": "Living the Quran"
+   }
+  },
+  {
+   "id": "quran_notebook",
+   "group": "quran",
+   "title": {
+    "ar": "دفتر الآيات",
+    "en": "Ayah notebook"
+   }
+  },
+  {
+   "id": "topics",
+   "group": "quran",
+   "title": {
+    "ar": "موضوعات القرآن",
+    "en": "Quran topics"
+   }
+  },
+  {
+   "id": "journey",
+   "group": "quran",
+   "title": {
+    "ar": "رحلتي",
+    "en": "My journey"
+   }
+  },
+  {
+   "id": "daily_session",
+   "group": "quran",
+   "title": {
+    "ar": "جلسة اليوم",
+    "en": "Today’s session"
+   }
+  },
+  {
+   "id": "mushaf_stats",
+   "group": "quran",
+   "title": {
+    "ar": "إحصاءات المصحف",
+    "en": "Mushaf statistics"
+   }
+  },
+  {
+   "id": "sources",
+   "group": "quran",
+   "title": {
+    "ar": "عن المصادر",
+    "en": "About the sources"
+   }
+  },
+  {
+   "id": "prayer_times",
+   "group": "worship",
+   "title": {
+    "ar": "مواقيت الصلاة",
+    "en": "Prayer times"
+   }
+  },
+  {
+   "id": "qibla",
+   "group": "worship",
+   "title": {
+    "ar": "القبلة",
+    "en": "Qibla"
+   }
+  },
+  {
+   "id": "adhkar",
+   "group": "worship",
+   "title": {
+    "ar": "الأذكار",
+    "en": "Adhkar"
+   }
+  },
+  {
+   "id": "ruqya",
+   "group": "worship",
+   "title": {
+    "ar": "الرقية الشرعية",
+    "en": "Ruqya (Sharia healing)"
+   }
+  },
+  {
+   "id": "tasbih",
+   "group": "worship",
+   "title": {
+    "ar": "التسبيح",
+    "en": "Tasbih"
+   }
+  },
+  {
+   "id": "salah",
+   "group": "worship",
+   "title": {
+    "ar": "رفيق الصلاة",
+    "en": "Prayer companion"
+   }
+  },
+  {
+   "id": "worship_coach",
+   "group": "worship",
+   "title": {
+    "ar": "مدرّب العبادة",
+    "en": "Worship coach"
+   }
+  },
+  {
+   "id": "wird",
+   "group": "worship",
+   "title": {
+    "ar": "الورد والختمة",
+    "en": "Daily wird & khatma"
+   }
+  },
+  {
+   "id": "medications",
+   "group": "health",
+   "title": {
+    "ar": "علاجاتي (منبه الأدوية)",
+    "en": "My medicines (alarms)"
+   }
+  },
+  {
+   "id": "asma_husna",
+   "group": "knowledge",
+   "title": {
+    "ar": "أسماء الله الحسنى",
+    "en": "The Beautiful Names of Allah"
+   }
+  },
+  {
+   "id": "hadith",
+   "group": "knowledge",
+   "title": {
+    "ar": "الأحاديث",
+    "en": "Hadith"
+   }
+  },
+  {
+   "id": "offline_books",
+   "group": "knowledge",
+   "title": {
+    "ar": "الكتب الكاملة بلا إنترنت",
+    "en": "Full books, offline"
+   }
+  },
+  {
+   "id": "turath_library",
+   "group": "knowledge",
+   "title": {
+    "ar": "مكتبة التراث",
+    "en": "Turath library"
+   }
+  },
+  {
+   "id": "personal_library",
+   "group": "knowledge",
+   "title": {
+    "ar": "مكتبتي",
+    "en": "My library"
+   }
+  },
+  {
+   "id": "audio_library",
+   "group": "knowledge",
+   "title": {
+    "ar": "المكتبة الصوتية",
+    "en": "Audio library"
+   }
+  },
+  {
+   "id": "curriculum_map",
+   "group": "knowledge",
+   "title": {
+    "ar": "خريطة المنهج",
+    "en": "Curriculum map"
+   }
+  },
+  {
+   "id": "arabic",
+   "group": "knowledge",
+   "title": {
+    "ar": "تعلّم العربية",
+    "en": "Learn Arabic"
+   }
+  },
+  {
+   "id": "qaida",
+   "group": "knowledge",
+   "title": {
+    "ar": "القاعدة النورانية",
+    "en": "Noorani Qaida"
+   }
+  },
+  {
+   "id": "reading_days",
+   "group": "quran",
+   "title": {
+    "ar": "أيام القراءة",
+    "en": "Reading days"
+   }
+  },
+  {
+   "id": "recitation_downloads",
+   "group": "quran",
+   "title": {
+    "ar": "تحميل التلاوات",
+    "en": "Download recitations"
+   }
+  },
+  {
+   "id": "surah_tree",
+   "group": "quran",
+   "title": {
+    "ar": "تشجير السور",
+    "en": "Surah trees"
+   }
+  },
+  {
+   "id": "tashjeer",
+   "group": "knowledge",
+   "title": {
+    "ar": "المشجَّرات",
+    "en": "Knowledge trees"
+   }
+  },
+  {
+   "id": "fiqh_tree",
+   "group": "knowledge",
+   "title": {
+    "ar": "شجرة الفقه: زاد المستقنع",
+    "en": "Fiqh tree: Zad al-Mustaqni‘"
+   }
+  },
+  {
+   "id": "wasitiyyah",
+   "group": "knowledge",
+   "title": {
+    "ar": "العقيدة الواسطية",
+    "en": "Al-Aqidah al-Wasitiyyah"
+   }
+  },
+  {
+   "id": "zad_almaad",
+   "group": "knowledge",
+   "title": {
+    "ar": "زاد المعاد",
+    "en": "Zad al-Maʿad"
+   }
+  },
+  {
+   "id": "madarij",
+   "group": "knowledge",
+   "title": {
+    "ar": "مدارج السالكين",
+    "en": "Madarij al-Salikin"
+   }
+  },
+  {
+   "id": "adab",
+   "group": "knowledge",
+   "title": {
+    "ar": "باب الأدب",
+    "en": "Adab"
+   }
+  },
+  {
+   "id": "akhlaq",
+   "group": "knowledge",
+   "title": {
+    "ar": "الأخلاق",
+    "en": "Good character"
+   }
+  },
+  {
+   "id": "new_muslim",
+   "group": "knowledge",
+   "title": {
+    "ar": "دليل المسلم الجديد",
+    "en": "New Muslim guide"
+   }
+  },
+  {
+   "id": "certificates",
+   "group": "knowledge",
+   "title": {
+    "ar": "الشهادات",
+    "en": "Certificates"
+   }
+  },
+  {
+   "id": "home",
+   "group": "life",
+   "title": {
+    "ar": "الرئيسية (لوحة اليوم)",
+    "en": "Home (dashboard)"
+   }
+  },
+  {
+   "id": "book",
+   "group": "knowledge",
+   "title": {
+    "ar": "الكتاب والجديد",
+    "en": "Book & new content"
+   }
+  },
+  {
+   "id": "life_plan",
+   "group": "life",
+   "title": {
+    "ar": "مُحرّك الحياة",
+    "en": "Life engine"
+   }
+  },
+  {
+   "id": "daily_tasks",
+   "group": "life",
+   "title": {
+    "ar": "مهام اليوم",
+    "en": "Today’s tasks"
+   }
+  },
+  {
+   "id": "activities",
+   "group": "life",
+   "title": {
+    "ar": "الأنشطة",
+    "en": "Activities"
+   }
+  },
+  {
+   "id": "goals",
+   "group": "life",
+   "title": {
+    "ar": "الأهداف",
+    "en": "Goals"
+   }
+  },
+  {
+   "id": "completion_goals",
+   "group": "life",
+   "title": {
+    "ar": "خطة الختم",
+    "en": "Completion plan"
+   }
+  },
+  {
+   "id": "time_awareness",
+   "group": "life",
+   "title": {
+    "ar": "وقتي",
+    "en": "My time"
+   }
+  },
+  {
+   "id": "accountability",
+   "group": "life",
+   "title": {
+    "ar": "محاسبة النفس",
+    "en": "Self-accounting"
+   }
+  },
+  {
+   "id": "reading_stats",
+   "group": "life",
+   "title": {
+    "ar": "إحصائيات القراءة",
+    "en": "Reading stats"
+   }
+  },
+  {
+   "id": "mosques",
+   "group": "community",
+   "title": {
+    "ar": "مساجدنا",
+    "en": "Our mosques"
+   }
+  },
+  {
+   "id": "companion_chat",
+   "group": "community",
+   "title": {
+    "ar": "محادثة الرفيق",
+    "en": "Companion chat"
+   }
+  },
+  {
+   "id": "profile",
+   "group": "settings",
+   "title": {
+    "ar": "ملفي والإعدادات",
+    "en": "Profile & settings"
+   }
+  },
+  {
+   "id": "backup",
+   "group": "settings",
+   "title": {
+    "ar": "النسخة الاحتياطية",
+    "en": "Backup & restore"
+   }
+  },
+  {
+   "id": "notification_settings",
+   "group": "settings",
+   "title": {
+    "ar": "إعدادات التنبيهات",
+    "en": "Notification settings"
+   }
+  },
+  {
+   "id": "downloads",
+   "group": "settings",
+   "title": {
+    "ar": "التنزيلات والمساحة",
+    "en": "Downloads & storage"
+   }
+  },
+  {
+   "id": "support",
+   "group": "settings",
+   "title": {
+    "ar": "الدعم والتواصل",
+    "en": "Support & contact"
+   }
+  }
+ ]
+}

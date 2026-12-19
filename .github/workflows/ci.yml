@@ -32,7 +32,7 @@ jobs:
       # the ruqya asset is re-proven against Turath itself (live, on purpose).
       - name: Python tool tests
         run: |
-          pip install pytest
+          pip install pytest pillow  # pillow: tool/ui_checker image tests
           python -m pytest tool/tests -q
 
       - name: Re-check ruqya citations against their sources
