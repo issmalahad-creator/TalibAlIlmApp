@@ -706,8 +706,10 @@ class Checker:
         return self.find(BACK_NAMES[self.lang] + CLOSE_NAMES[self.lang], region=region)
 
     def is_home(self):
+        # Some pushed screens (the Home dashboard section) carry their own
+        # «كل الأقسام» button too, so a visible back button means "not home".
         b = self.drawer_button(timeout=0.6)
-        return b is not None and not self.drawer_open()
+        return b is not None and not self.drawer_open() and self.back_button() is None
 
     def drawer_open(self):
         """The side menu shows its search box, or at least its ✕ at the top of the menu panel."""
@@ -726,7 +728,7 @@ class Checker:
 
     def go_home(self, max_tries=7):
         """Back out of whatever is open until the home screen with «كل الأقسام» shows."""
-        bar_tried = False
+        bar_tried = tap_tried = False
         for i in range(max_tries):
             if not self.alive():
                 return False
@@ -738,6 +740,11 @@ class Checker:
                 self.click_at(self.center(b))
             elif i == 0:
                 self.keys("{ESC}")  # closes a dialog, sheet or popup menu
+            elif not tap_tried:
+                # A full-screen reader (the Mushaf section) hides its top bar
+                # until the page is tapped; the next round finds its back button.
+                tap_tried = True
+                self.click_at(self.point("fraction", [0.5, 0.5]))
             elif not bar_tried:
                 # The Mushaf home hides its top bar; the round button brings it back.
                 bar_tried = True
@@ -891,9 +898,13 @@ class Checker:
         for feat in feats:
             self.ensure_app()
             if not self.go_home():
-                self.record("section", f"{feat['id']}: could not get back to home first", False, id=feat["id"])
-                self.restart("stuck away from home")
-                continue
+                # Restart and still test this section: before 2026-12-19 the
+                # section was skipped, so «الحفظ», «الكتاب» and «التنزيلات
+                # والمساحة» were never opened after the Mushaf and Home screens.
+                self.restart(f"stuck away from home before {feat['id']}")
+                if not self.go_home():
+                    self.record("section", f"{feat['id']}: could not get back to home first", False, id=feat["id"])
+                    continue
             opened = self.open_section(feat)
             if opened[0] is False:
                 self.record("section", f"{feat['id']} «{self.title(feat)}»: {opened[2][0]}", False,
