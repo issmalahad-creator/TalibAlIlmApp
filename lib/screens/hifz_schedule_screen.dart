@@ -37,7 +37,11 @@ class _HifzScheduleScreenState extends State<HifzScheduleScreen> {
   HifzDirection _direction = HifzDirection.hybrid;
   HifzTimeline _timeline = HifzTimeline.months24;
   Set<int> _memorized = {};
+  Set<int> _memorizedPages = {};
   bool _skipMemorized = true;
+
+  /// HFZ-P8: new portions planned before today that aren't memorized.
+  int _behind = 0;
   Map<HifzTimeline, double>? _estimates;
 
   @override
@@ -49,13 +53,20 @@ class _HifzScheduleScreenState extends State<HifzScheduleScreen> {
   Future<void> _load() async {
     final choice = await _repo.choice();
     final memorized = await _repo.memorizedSurahs();
+    final pages = await _repo.memorizedPages();
     HifzSchedule? schedule;
-    if (choice != null) schedule = await _repo.schedule(choice);
+    var behind = 0;
+    if (choice != null) {
+      schedule = await _repo.schedule(choice);
+      behind = await _repo.portionsBehind(schedule, choice.dayNumber(DateTime.now()));
+    }
     if (!mounted) return;
     setState(() {
       _choice = choice;
       _schedule = schedule;
       _memorized = memorized;
+      _memorizedPages = pages;
+      _behind = behind;
       _loading = false;
     });
     if (choice == null) _refreshEstimates();
@@ -63,7 +74,11 @@ class _HifzScheduleScreenState extends State<HifzScheduleScreen> {
 
   Future<void> _refreshEstimates() async {
     setState(() => _estimates = null);
-    final e = await _repo.estimates(_direction, _skipMemorized ? _memorized : const {});
+    final e = await _repo.estimates(
+      _direction,
+      _skipMemorized ? _memorized : const {},
+      memorizedPages: _skipMemorized ? _memorizedPages : const {},
+    );
     if (!mounted) return;
     setState(() => _estimates = e);
   }
@@ -75,10 +90,26 @@ class _HifzScheduleScreenState extends State<HifzScheduleScreen> {
       timeline: _timeline,
       start: DateTime(now.year, now.month, now.day),
       memorizedSurahs: _skipMemorized ? _memorized : const {},
+      memorizedPages: _skipMemorized ? _memorizedPages : const {},
     );
     setState(() => _loading = true);
     await _repo.save(c);
     await _load();
+  }
+
+  /// «أدرِك الموعد» / «ابدأ من اليوم» — the plan is generated again from
+  /// what is memorized now (§5.1 of the schedule architecture).
+  Future<void> _replan({required bool keepEndDate}) async {
+    final old = _choice;
+    if (old == null) return;
+    setState(() => _loading = true);
+    await _repo.replan(old, keepEndDate: keepEndDate);
+    await _load();
+    final s = _schedule;
+    if (!mounted || s == null) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(_t('hs_replanned').replaceAll('{p}', (s.linesPerDay / HifzScheduleRepository.linesPerPage).toStringAsFixed(1))),
+    ));
   }
 
   Future<void> _changePlan() async {
@@ -253,6 +284,10 @@ class _HifzScheduleScreenState extends State<HifzScheduleScreen> {
           _t('hs_day_of').replaceAll('{d}', '${dayNo.clamp(1, s.days.length)}').replaceAll('{t}', '${s.days.length}'),
           style: const TextStyle(color: AppColors.textMuted),
         ),
+        if (_behind > 0) ...[
+          const SizedBox(height: 12),
+          _behindCard(),
+        ],
         const SizedBox(height: 12),
         if (today == null)
           Text(_t('hs_plan_over'))
@@ -265,6 +300,32 @@ class _HifzScheduleScreenState extends State<HifzScheduleScreen> {
       ],
     );
   }
+
+  Widget _behindCard() => Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFF7E6),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: const Color(0xFFE8CD8A)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(_t('hs_behind').replaceAll('{n}', '$_behind'), style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF8A6416))),
+            const SizedBox(height: 4),
+            Text(_t('hs_behind_body'), style: const TextStyle(fontSize: 12.5, color: Color(0xFF8A6416))),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                FilledButton(onPressed: () => _replan(keepEndDate: true), child: Text(_t('hs_catch_up'))),
+                OutlinedButton(onPressed: () => _replan(keepEndDate: false), child: Text(_t('hs_restart_today'))),
+              ],
+            ),
+          ],
+        ),
+      );
 
   static String _ref((int, int) r) => '${HifzScheduleRepository.surahName(r.$1)} ${r.$2}';
 
@@ -280,6 +341,8 @@ class _HifzScheduleScreenState extends State<HifzScheduleScreen> {
     final page = await MushafLayoutRepository().pageForAyah(d.from!.$1, d.from!.$2);
     if (!mounted || page == null) return;
     await Navigator.push(context, MaterialPageRoute(builder: (_) => PageHifzSessionScreen(page: page)));
+    // a finished page moves the measured progress (HFZ-P8)
+    if (mounted) await _load();
   }
 
   Widget _todayCard(HifzToday t) {

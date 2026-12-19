@@ -108,6 +108,21 @@ class MemorizationRepository {
       'station': 1,
       'consecutive_good_count': 0,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
+    await _checkIn(db, today);
+  }
+
+  /// A memorized page or a review counts as today's «سجّلت اليوم» in
+  /// «الحفظ» (HFZ-P1) — the streak used to be a third record that neither
+  /// reviews nor the 3×3 session ever reached.
+  Future<void> _checkIn(Database db, String today) =>
+      db.insert('hifz_daily_log', {'date': today}, conflictAlgorithm: ConflictAlgorithm.ignore);
+
+  /// «أحتاج مراجعة» outside a scheduled review (the self-test, HFZ-P12):
+  /// logs the page as a weak spot (`mistake_log`, read by
+  /// [recurringWeakSpots]) without moving its review date.
+  Future<void> logWeakSpot(int unitId, {String? note}) async {
+    final db = await DatabaseHelper.instance.database;
+    await db.insert('mistake_log', {'unit_id': unitId, 'review_id': null, 'note': note, 'logged_date': todayDate()});
   }
 
   /// "تعديل ما حفظت" (Ismail's request 2026-08-16) — undoes a mistaken
@@ -138,6 +153,7 @@ class MemorizationRepository {
       'review_date': today,
       'quality': quality.dbValue,
     });
+    await _checkIn(db, today);
 
     if (quality == ReviewQuality.needsReview) {
       await db.insert('mistake_log', {
