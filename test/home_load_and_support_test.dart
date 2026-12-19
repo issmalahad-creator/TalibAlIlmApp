@@ -43,6 +43,11 @@ void main() {
     expect(retried, 1);
   });
 
+  test('the Quran card counts surahs, so its label says surahs (STR-P5)', () {
+    expect(basicText('surahs_memorized_so_far', 'en'), contains('surahs'));
+    expect(basicText('surahs_memorized_so_far', 'ar'), contains('سورة'));
+  });
+
   group('isTelegramConfigured', () {
     test('placeholders from app_config.example.dart are not a real bot', () {
       expect(

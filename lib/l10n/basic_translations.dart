@@ -874,10 +874,12 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'حفظ، تکرار، تفسیر، مطالعہ، اور تلاش', 'tr': 'Ezber, tekrar, tefsir, okuma ve arama', 'id': 'Hafalan, pengulangan, tafsir, bacaan, dan pencarian', 'bn': 'হিফজ, পুনরাবৃত্তি, তাফসীর, পড়া, ও অনুসন্ধান', 'ha': 'Hifzi, maimaitawa, tafsiri, karatu, da bincike',
     'so': 'Xifdhid, ku celcelin, tafsiir, akhris, iyo raadinta', 'fa': 'حفظ، تکرار، تفسیر، خواندن و جستجو', 'ms': 'Hafazan, ulangan, tafsir, bacaan, dan carian',
   },
-  'pages_memorized_so_far': {
-    'ar': 'صفحة محفوظة حتى الآن', 'en': 'pages memorized so far', 'am': 'ገጾች እስካሁን ተጠንተዋል', 'fr': "pages mémorisées jusqu'à présent", 'sw': 'kurasa zilizohifadhiwa hadi sasa',
-    'ur': 'صفحات اب تک حفظ ہوئیں', 'tr': 'sayfa şimdiye kadar ezberlendi', 'id': 'halaman dihafal sejauh ini', 'bn': 'পৃষ্ঠা এখন পর্যন্ত মুখস্থ হয়েছে', 'ha': 'shafuka an haddace su har yanzu',
-    'so': 'bog oo la xifdhay ilaa hadda', 'fa': 'صفحه تاکنون حفظ شده', 'ms': 'muka surat dihafaz setakat ini',
+  // The Home Quran card counts memorised *surahs* (HifzRepository), so the
+  // unit is surahs; it used to say pages (FIX_PLAN STR-P5).
+  'surahs_memorized_so_far': {
+    'ar': 'سورة محفوظة حتى الآن', 'en': 'surahs memorized so far', 'am': 'ሱራዎች እስካሁን ተሐፍዘዋል', 'fr': "sourates mémorisées jusqu'à présent", 'sw': 'sura zilizohifadhiwa hadi sasa',
+    'ur': 'سورتیں اب تک حفظ ہوئیں', 'tr': 'sure şimdiye kadar ezberlendi', 'id': 'surah dihafal sejauh ini', 'bn': 'সূরা এখন পর্যন্ত মুখস্থ হয়েছে', 'ha': 'surori an haddace su har yanzu',
+    'so': 'suuradood oo la xifdhay ilaa hadda', 'fa': 'سوره تاکنون حفظ شده', 'ms': 'surah dihafaz setakat ini',
   },
   'month_progress_label': {
     'ar': 'تقدم شهر', 'en': 'Progress for', 'am': 'የ ወር እድገት', 'fr': 'Progrès du mois de', 'sw': 'Maendeleo ya mwezi',

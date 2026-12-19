@@ -163,8 +163,10 @@ class _HomeScreenState extends State<HomeScreen> {
     if (task.checklist.isNotEmpty && !task.completed) {
       // Has a review checklist — open the full tasks screen instead of
       // silently completing without letting the student see it.
-      final changed = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => const DailyTasksScreen()));
-      if (changed == true) _load();
+      // Reload whatever the Tasks screen returns: it never pops `true`, so
+      // ticks, adds and deletes there used to stay invisible here (STR-P4).
+      await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => const DailyTasksScreen()));
+      _load(full: false);
       return;
     }
     await _taskRepo.setCompleted(task.id!, !task.completed);
@@ -367,9 +369,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       const Spacer(),
                       TextButton(
                         onPressed: () async {
-                          final changed = await Navigator.push<bool>(
+                          await Navigator.push<bool>(
                               context, MaterialPageRoute(builder: (_) => const DailyTasksScreen()));
-                          if (changed == true) _load();
+                          _load(full: false);
                         },
                         child: Text(basicText('view_all', lang)),
                       ),
@@ -593,7 +595,7 @@ class _QuranHeroCardState extends State<_QuranHeroCard> with SingleTickerProvide
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(color: gold.withValues(alpha: 0.22), borderRadius: BorderRadius.circular(999)),
-                    child: Text('🔥 ${widget.memorizedCount} ${basicText('pages_memorized_so_far', widget.lang)}', style: const TextStyle(color: gold, fontSize: 11, fontWeight: FontWeight.w700)),
+                    child: Text('🔥 ${widget.memorizedCount} ${basicText('surahs_memorized_so_far', widget.lang)}', style: const TextStyle(color: gold, fontSize: 11, fontWeight: FontWeight.w700)),
                   ),
                 ],
               ],
