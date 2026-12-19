@@ -112,7 +112,8 @@ void main() {
       expect(find.text('مدخل أكتبه بنفسي'), findsOneWidget);
       final still = await tester.runAsync(() => AyahStudyRepository().entriesForAyah(1, 2));
       expect(still, hasLength(1));
-    
+    });
+
     testWidgets('a swiped goal comes back with «تراجع» (STR-P6)', (tester) async {
       await tester.pumpWidget(const MaterialApp(home: GoalsScreen()));
       for (var i = 0; i < 10 && find.text('هدف للتجربة').evaluate().isEmpty; i++) {
@@ -137,6 +138,5 @@ void main() {
       final goals = await tester.runAsync(() => GoalRepository().forMonth(currentMonth()));
       expect(goals!.where((g) => g.title == 'هدف للتجربة'), hasLength(1));
     });
-});
   });
 }
