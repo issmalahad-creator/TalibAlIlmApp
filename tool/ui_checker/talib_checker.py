@@ -73,6 +73,14 @@ LOG_ERROR_RE = re.compile(
     r"EXCEPTION CAUGHT|Unhandled Exception|Exception:|Error:|═══|RenderFlex overflowed|overflowed by|"
     r"Null check operator|setState\(\) called after dispose|Failed assertion|StackTrace|#0 ",
     re.IGNORECASE)
+# Log lines that are not the app's fault and must not fail a step (2026-12-19):
+# the Windows engine's accessibility bridge (it logs this once UI Automation,
+# i.e. this checker, turns accessibility on), and a server the PC can't reach.
+ENGINE_NOISE_RE = re.compile(r"accessibility_bridge\.cc|Failed to update ui::AXTree", re.IGNORECASE)
+NETWORK_RE = re.compile(r"SocketException|Failed host lookup|ClientException|HandshakeException|"
+                        r"Connection (refused|reset|timed out)|SupabaseMosqueApi", re.IGNORECASE)
+# Sections Ismail put on hold: not opened unless named with --only.
+ON_HOLD = {"mosques"}
 
 
 def deny(name: str) -> bool:
@@ -432,6 +440,7 @@ class Checker:
         self.lang = args.lang
         self.deadline = time.time() + args.max_minutes * 60
         self.features = json.loads((HERE / "features.json").read_text(encoding="utf-8"))
+        self.journey_first_open_pending = False
         self.n = 0
 
     # ---- logging
@@ -615,6 +624,18 @@ class Checker:
         self.win.foreground(self.hwnd)
         mouse.click(button="left", coords=xy)
 
+    def drag(self, a, b):
+        """Press at a, move to b in small steps, release (text selection, sliders)."""
+        from pywinauto import mouse
+        self.guard_tick()
+        self.win.foreground(self.hwnd)
+        mouse.press(button="left", coords=a)
+        time.sleep(0.6)  # long-press first, so text selection starts
+        for i in range(1, 11):
+            mouse.move(coords=(int(a[0] + (b[0] - a[0]) * i / 10), int(a[1] + (b[1] - a[1]) * i / 10)))
+            time.sleep(0.03)
+        mouse.release(button="left", coords=b)
+
     def hover_at(self, xy):
         from pywinauto import mouse
         self.guard_tick()
@@ -691,7 +712,14 @@ class Checker:
             except Exception as e:
                 shot_name = None
                 extra.setdefault("notes", []).append(f"screenshot failed: {e}")
-        errs = self.new_log_errors()
+        all_errs = self.new_log_errors()
+        engine = [e for e in all_errs if ENGINE_NOISE_RE.search(e)]
+        network = [e for e in all_errs if not ENGINE_NOISE_RE.search(e) and NETWORK_RE.search(e)]
+        errs = [e for e in all_errs if e not in engine and e not in network]
+        if engine:
+            extra["engine_notes"] = len(engine)
+        if network:
+            extra["server_unreachable"] = network[:3]
         t = extra.get("timing") or {}
         limit = extra.pop("lag_limit", LAG_S)
         lag = bool(t.get("shown_s") and t["shown_s"] > limit) or bool(t.get("kept_moving")) or bool(t.get("hung"))
@@ -743,25 +771,41 @@ class Checker:
             time.sleep(0.15)
         return False
 
-    def go_home(self, max_tries=7):
-        """Back out of whatever is open until the home screen with «كل الأقسام» shows."""
-        bar_tried = tap_tried = False
+    def menu_ready(self):
+        """The «كل الأقسام» button is on screen and nothing covers it (no menu, dialog or sheet)."""
+        return self.drawer_button(timeout=0.6) is not None and not self.drawer_open()
+
+    def go_home(self, max_tries=9):
+        """Back out to a screen where the side menu can be opened.
+
+        Home proper has «كل الأقسام» and no back button. Several pushed screens
+        (the Mushaf reader, the Home dashboard) carry «كل الأقسام» too; if
+        backing out of them stalls, opening the menu from there is good enough,
+        which avoids the app restarts of the 2026-12-19 run. When it stays
+        stuck, the screen is logged by its visible labels and a screenshot.
+        """
+        bar_tried = tap_tried = esc_tried = False
+        last_names = None
         for i in range(max_tries):
             if not self.alive():
                 return False
             if self.is_home():
                 return True
+            names = self.screen_names()
             if self.drawer_open():
                 self.keys("{ESC}")
             elif (b := self.back_button()) is not None:
                 self.click_at(self.center(b))
-            elif i == 0:
+            elif not esc_tried:
+                esc_tried = True
                 self.keys("{ESC}")  # closes a dialog, sheet or popup menu
             elif not tap_tried:
                 # A full-screen reader (the Mushaf section) hides its top bar
                 # until the page is tapped; the next round finds its back button.
                 tap_tried = True
                 self.click_at(self.point("fraction", [0.5, 0.5]))
+            elif self.menu_ready():
+                return True
             elif not bar_tried:
                 # The Mushaf home hides its top bar; the round button brings it back.
                 bar_tried = True
@@ -769,7 +813,14 @@ class Checker:
             else:
                 self.click_at(self.mirror("fallback_offset_from_top_right_px", [-28, 28]))
             time.sleep(0.6)
-        return self.is_home()
+            if names == last_names and self.menu_ready():
+                return True  # backing out changes nothing any more, but the menu works here
+            last_names = names
+        if self.is_home() or self.menu_ready():
+            return True
+        top = sorted(n for n in (last_names or set()) if len(n) < 60)[:10]
+        self.record("stuck", "could not get back to home; visible labels: " + " | ".join(top), False)
+        return False
 
     def open_drawer(self):
         b = self.drawer_button()
@@ -826,12 +877,12 @@ class Checker:
         prefs = {}
         if self.args.lang:
             prefs["app_ui_language"] = self.args.lang
-        if self.args.first_run:
+        if self.args.first_run or self.args.journey:
             prefs["has_seen_onboarding"] = False
         if prefs and self.guard.data and self.guard.data.exists():
             self.guard.set_prefs(prefs)
             self.say(f"Settings for this run: {prefs} (restored at the end)")
-        first_run = self.args.first_run or not self.guard.read_pref("has_seen_onboarding", False)
+        first_run = self.args.first_run or self.args.journey or not self.guard.read_pref("has_seen_onboarding", False)
         t0, window_s = self.launch()
         self.record("startup", "window appeared", True, timing={"shown_s": round(window_s, 3)}, no_shot=True, lag_limit=3.0)
         tap = "اضغط للمتابعة" if self.lang == "ar" else "Tap to continue"
@@ -845,6 +896,9 @@ class Checker:
             self.record("startup", "splash «tap to continue» text not seen in 15 s", False, fallback=True,
                         notes=["clicked the splash anyway"])
             self.click_at(self.point("fraction", [0.5, 0.4]))
+        if first_run and self.args.journey:
+            self.journey_first_open_pending = True  # the journey's first flow walks it, as a user would
+            return
         if first_run:
             self.phase_onboarding()
         home = self.drawer_button(timeout=15.0)
@@ -912,6 +966,8 @@ class Checker:
         if self.args.skip:
             skip = set(self.args.skip.split(","))
             feats = [f for f in feats if f["id"] not in skip]
+        if not self.args.only:
+            feats = [f for f in feats if f["id"] not in ON_HOLD]
         for feat in feats:
             self.ensure_app()
             if not self.go_home():
@@ -1091,6 +1147,21 @@ class Checker:
         self.record("video", label, ok, id=v["code"], found_by=found_by, fallback=found_by == "fallback",
                     timing=tm or {}, no_shot=act in ("wait", "hover", "type"))
 
+    # ---- journey
+    def phase_journey(self):
+        import journey
+        data = journey.load(self.args.journey_file)
+        bad = journey.validate(data, {f["id"] for f in self.features["features"]})
+        if bad:
+            raise SystemExit("journey file has problems:\n  " + "\n  ".join(bad))
+        only = set(self.args.only.split(",")) if self.args.only else None
+        skip = set(self.args.skip.split(",")) if self.args.skip else None
+        self.say(f"Journey: {len(data['flows'])} flows as «{data['persona'].get('name', '')}»")
+        results = journey.JourneyPlayer(self, data).play(only=only, skip=skip)
+        self.meta["journey"] = {"results": results, "not_reached": data.get("not_reached", [])}
+        (self.out / "journey.json").write_text(json.dumps(self.meta["journey"], ensure_ascii=False, indent=1),
+                                               encoding="utf-8")
+
     # ---- recovery
     def ensure_app(self):
         if not self.alive():
@@ -1120,11 +1191,13 @@ class Checker:
             self.meta["recording"] = recorder.start()
         try:
             self.phase_start()
-            if not self.args.no_home:
+            if self.args.journey:
+                self.phase_journey()
+            elif not self.args.no_home:
                 self.phase_home()
-            if self.args.videos:
+            if self.args.videos and not self.args.journey:
                 self.phase_videos()
-            if not self.args.videos_only:
+            if not self.args.videos_only and not self.args.journey:
                 self.phase_sections()
         except (Abort, KeyboardInterrupt) as e:
             status = f"stopped: {e or 'Ctrl+C'}"
@@ -1261,9 +1334,16 @@ def write_summary(out: Path, meta: dict, steps: list[dict]):
          f"Screen recording: {json.dumps(meta.get('recording', 'off (use --record)'), ensure_ascii=False)}", "",
          "## Summary", "",
          f"- Steps: {len(steps)}; problems: {len(bad)}; lag over {LAG_S:g} s: {len(lag)}; crashes: {len(crashes)}.",
-         f"- Sections opened: {sum(1 for s in sec if s['ok'])} of {len(sec)}."]
+         f"- Sections opened: {sum(1 for s in sec if s['ok'])} of {len(sec)}"
+         + (f" (on hold, not opened: {', '.join(sorted(ON_HOLD))})." if not meta.get('args', {}).get('only') else "."),
+         f"- Engine accessibility log lines (not counted as problems): {sum(s.get('engine_notes', 0) for s in steps)}.",
+         f"- Steps where a server could not be reached (not counted as problems): "
+         f"{sum(1 for s in steps if s.get('server_unreachable'))}."]
     if times:
         L.append(f"- Section open time: median {sorted(times)[len(times) // 2]:.2f} s, slowest {max(times):.2f} s.")
+    if meta.get("journey"):
+        import journey
+        L += [""] + journey.summary_lines(meta["journey"]["results"], meta["journey"]["not_reached"])
     L += ["", "## Problems", ""]
     for s in bad:
         L.append(f"- #{s['n']} {s['phase']}: {s['label']}" + (f" — {'; '.join(s.get('notes', []))}" if s.get("notes") else "")
@@ -1338,6 +1418,9 @@ def parse(argv=None):
     ap.add_argument("--max-minutes", type=float, default=90.0, help="stop cleanly after this long")
     ap.add_argument("--max-restarts", type=int, default=5)
     ap.add_argument("--max-backup-mb", type=int, default=2000)
+    ap.add_argument("--journey", action="store_true",
+                    help="play one user from the first open through real flows (journey.json) instead of the walk")
+    ap.add_argument("--journey-file", help="another journey file (default tool/ui_checker/journey.json)")
     ap.add_argument("--record", action="store_true",
                     help="record the screen to <out>/screen_recording.mp4 with ffmpeg (must already be installed)")
     ap.add_argument("--ffmpeg", help="path to ffmpeg.exe if it is not on PATH")
