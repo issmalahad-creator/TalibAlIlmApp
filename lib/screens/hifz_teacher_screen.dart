@@ -8,6 +8,7 @@ import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/hijri_date.dart';
 import 'hifz_student_detail_screen.dart';
+import '../widgets/delete_confirm.dart';
 import '../widgets/loading_view.dart';
 import '../utils/digits.dart';
 
@@ -115,6 +116,12 @@ class _HifzTeacherScreenState extends State<HifzTeacherScreen> {
     _load();
   }
 
+  Future<bool> _confirmDeleteStudent(HifzStudent student) => confirmDeleteDialog(
+        context,
+        title: _t('hz_delete_student'),
+        body: _t('hz_delete_student_body').replaceAll('{name}', student.name),
+      );
+
   Future<void> _deleteStudent(HifzStudent student) async {
     await _repo.delete(student.id!);
     _load();
@@ -187,6 +194,9 @@ class _HifzTeacherScreenState extends State<HifzTeacherScreen> {
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: const Icon(Icons.delete, color: Colors.white),
                           ),
+                          // FIX_PLAN HFZ-P3: one swipe (or one stray mouse drag on
+                          // Windows) used to delete the student and all their notes.
+                          confirmDismiss: (_) => _confirmDeleteStudent(s),
                           onDismissed: (_) => _deleteStudent(s),
                           child: Card(
                             margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

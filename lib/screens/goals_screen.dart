@@ -4,6 +4,7 @@ import '../models/goal.dart';
 import '../repositories/goal_repository.dart';
 import '../services/language_preference_service.dart';
 import '../utils/month.dart';
+import '../widgets/delete_confirm.dart';
 import '../widgets/loading_view.dart';
 import '../widgets/premium_modal.dart';
 import '../utils/digits.dart';
@@ -116,9 +117,13 @@ class _GoalsScreenState extends State<GoalsScreen> {
     _load();
   }
 
+  /// Same as activities: hide at once, delete only if «تراجع» isn't
+  /// pressed (FIX_PLAN STR-P6).
   Future<void> _deleteGoal(Goal goal) async {
-    await _repo.delete(goal.id!);
-    _load();
+    setState(() => _goals = _goals.where((x) => x.id != goal.id).toList());
+    final delete = await showUndoSnackBar(context, message: basicText('goal_deleted_undo', _lang));
+    if (delete) await _repo.delete(goal.id!);
+    if (mounted) _load();
   }
 
   @override
