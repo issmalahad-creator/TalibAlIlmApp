@@ -69,7 +69,7 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #6 | `claude/d3-library-trees` → `master` | D3 first slice: every Zad ruling opens at its page in Zad and al-Rawd, side by side | Merged 2026-12-16 (a7880b7) |
 | #8 | `claude/ruqya-all-kinds` → `master` | Ruqya of all kinds: 60 items in 12 sections (adds sorcery, jinn, stings, rulings on amulets and fortune-tellers), built and proven on Turath by the `ruqya-build` Actions workflow | Merged 2026-12-16 (7337aff) |
 | #7 | `claude/project-context` → `master` | This file, the `project-context` skill, the CLAUDE.md rule | Merged with this update |
-| draft | `claude/ui-click-checker` → `master` | Click-through checker for every screen (`tool/ui_checker/`, runs on the Lenovo, see its RUN.md) and a cloud smoke test that opens all 62 sections (`test/ui_smoke/`) | Draft, 2026-12-18 |
+| #21 | `claude/ui-click-checker` → `master` | Click-through checker for every screen (`tool/ui_checker/`, runs on the Lenovo, see its RUN.md) and a cloud smoke test that opens all 62 sections (`test/ui_smoke/`) | Draft, 2026-12-18 |
 | #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
 
 **Cloud builds that need Turath:** turath.io is blocked from the cloud
@@ -109,9 +109,10 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
   first). All mosque («مساجدنا») work is paused by his decision of 2026-11-12.
 
 - **UI checker run (2026-12-18):** the Lenovo Talib session runs
-  `tool/ui_checker/RUN.md` (quick pass, then full) and pushes the results to
-  branch `ui-check-results`. Bug, lag and dated-screen fixes start from that
-  report. The cloud smoke test already found one display error: the Ruqya and
+  `tool/ui_checker/RUN.md` (quick pass, then full, with `--record` for a
+  screen video). Results stay on the PC (roomiest drive,
+  `TalibCheckResults\`), never pushed, on Ismail's word of 2026-12-19. Bug,
+  lag and dated-screen fixes start from that report. The cloud smoke test already found one display error: the Ruqya and
   Names of Allah screens put a `ListTile` with a colour or tap ripple outside
   a `Material`, so the colour and ripple can be hidden.
 
@@ -154,8 +155,9 @@ Format: `date · where (PC session title / cloud) · what changed · branch or P
   Windows, pywinauto + pixel timing, backs up and restores app data) and an
   every-section smoke test (`test/ui_smoke/`, report-only unless
   `UI_SMOKE_STRICT=true`): 60 of 62 open cleanly, Ruqya and Names of Allah
-  show the ListTile ink warning · `claude/ui-click-checker` · Lenovo run,
-  then fixes and UI refresh.
+  show the ListTile ink warning; 2026-12-19 added `--record` (ffmpeg screen
+  video) and results on the roomiest drive, kept local · `claude/ui-click-checker`
+  (#21) · Lenovo run, then fixes and UI refresh.
 
 - 2026-12-17 · cloud · Ruqya v2: whole hadith (story) for all hadith refs,
   an-Nawawi/Ibn Hajar «how it is done» for 17 entries (`SHARH_FOR`), 5 new

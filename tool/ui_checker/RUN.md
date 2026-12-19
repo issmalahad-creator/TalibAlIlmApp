@@ -28,45 +28,62 @@ Close Talib Al-Ilm if it is open. The checker refuses to start while it is.
 ## 2. Quick pass: open every section (about 10 minutes)
 
 ```powershell
-py tool\ui_checker\talib_checker.py --quick --out ui_check_results\quick
+py tool\ui_checker\talib_checker.py --quick --record
 ```
 
 ## 3. Full pass: also click the controls inside each screen (about 45 minutes)
 
 ```powershell
-py tool\ui_checker\talib_checker.py --out ui_check_results\full
+py tool\ui_checker\talib_checker.py --record
 ```
+
+## Where the results go
+
+Each run makes its own folder on the PC's **fixed drive with the most free
+space** (USB sticks and network drives are skipped), for example
+`G:\TalibCheckResults\run-20261219-0950-quick\`. The checker prints the drive
+and the folder when it starts. The repo stays where it is.
+
+- `--results-root D:\Somewhere` puts the run folder under another folder.
+- `--out D:\Somewhere\exact_folder` sets the exact folder.
+
+**The results stay on the PC.** They are not committed or pushed: the
+screenshots and the video can show your own app data, and the repo is
+public. `.gitignore` also keeps out `ui_check_results/`, `TalibCheckResults/`
+and any `screen_recording*.mp4`, in case a folder ends up inside the repo.
+
+## Screen recording (`--record`)
+
+With `--record` the checker starts **ffmpeg** as a separate plain program when
+the run begins and stops it cleanly when the run ends, also when you stop it
+early (mouse into the top-left corner, or Ctrl+C). The video is
+`screen_recording.mp4` in the run folder: the whole desktop, 8 frames a
+second, 720 px tall, roughly a few hundred MB for an hour. Close anything
+private on the screen first, because the whole desktop is recorded.
+
+- Recording uses no Claude usage: nothing watches the screen, ffmpeg just
+  writes the file.
+- ffmpeg has to be installed already. If it isn't on PATH, pass
+  `--ffmpeg C:\path\to\ffmpeg.exe`. If it can't be found, the checker says so
+  and runs without a recording; it never installs anything.
+- `--record-fps 15` or `--record-height 1080` give a smoother or sharper
+  video (and a bigger file).
 
 Optional extras:
 
 ```powershell
 # the splash, language page and welcome slides too
-py tool\ui_checker\talib_checker.py --quick --first-run --out ui_check_results\first_run
+py tool\ui_checker\talib_checker.py --quick --first-run --record
 # dry-run the week-1 video click steps (days 4 to 7)
-py tool\ui_checker\talib_checker.py --videos 4-7 --videos-only --out ui_check_results\videos
+py tool\ui_checker\talib_checker.py --videos 4-7 --videos-only --record
 # one or two sections only
 py tool\ui_checker\talib_checker.py --only tasbih,adhkar --max-controls 30
 ```
 
-## 4. Send the results back
-
-Commit the results folder to its own branch, so Claude can read it from GitHub:
-
-```powershell
-git checkout -b ui-check-results
-git add -f ui_check_results
-git commit -m "UI checker results"
-git push -u origin ui-check-results
-git checkout claude/ui-click-checker
-```
-
-(`ui_check_results/` is in `.gitignore`, so `-f` is needed; the screenshots
-are a few MB.)
-
 ## What it does to your data
 
 - Before starting it copies `%APPDATA%\com.sunnahinstitute\talib_alilm_app\shared_preferences.json`
-  and the `databases` folder into `<results>\backup\before_run\`.
+  and the `databases` folder into `<results>\backup\before_run\` (inside the run folder).
 - For the run it sets the app language to Arabic (the click positions assume
   the Arabic layout); `--lang en` runs it in English.
 - At the end it copies the backed-up files back. It deletes nothing: any

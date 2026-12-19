@@ -360,12 +360,47 @@ class DataGuard:
         return {"restored": len(self.saved), "moved_side_files": moved, "new_files_left_in_place": new_files[:50]}
 
 
+# -------------------------------------------------------------- where results go
+def roomiest_fixed_drive() -> tuple[str, int] | None:
+    """The local fixed drive (no USB stick, CD or network share) with the most free space."""
+    if sys.platform != "win32":
+        return None
+    k32 = ctypes.windll.kernel32
+    mask = k32.GetLogicalDrives()
+    best = None
+    for i in range(26):
+        if not mask & (1 << i):
+            continue
+        root = f"{chr(65 + i)}:\\"
+        if k32.GetDriveTypeW(ctypes.c_wchar_p(root)) != 3:  # 3 = DRIVE_FIXED
+            continue
+        try:
+            free = shutil.disk_usage(root).free
+        except OSError:
+            continue
+        if best is None or free > best[1]:
+            best = (root, free)
+    return best
+
+
+def results_folder(args) -> Path:
+    if args.out:
+        return Path(args.out).resolve()
+    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M")
+    name = f"run-{stamp}-" + ("videos" if args.videos_only else "quick" if args.quick else "full")
+    if args.results_root:
+        return (Path(args.results_root) / name).resolve()
+    best = roomiest_fixed_drive()
+    if best:
+        return Path(best[0]) / "TalibCheckResults" / name
+    return (REPO / "ui_check_results" / name).resolve()
+
+
 # -------------------------------------------------------------- the checker
 class Checker:
     def __init__(self, args):
         self.args = args
-        stamp = dt.datetime.now().strftime("%Y%m%d-%H%M")
-        self.out = Path(args.out or (REPO / "ui_check_results" / f"run-{stamp}")).resolve()
+        self.out = results_folder(args)
         (self.out / "shots").mkdir(parents=True, exist_ok=True)
         self.steps: list[dict] = []
         self.meta: dict = {"started": now_iso(), "args": vars(args), "restarts": 0}
@@ -1050,6 +1085,11 @@ class Checker:
     # ---- run
     def run(self):
         status = "finished"
+        recorder = None
+        if self.args.record:
+            recorder = ScreenRecorder(self.out, self.args.ffmpeg, self.args.record_fps,
+                                      self.args.record_height, self.say)
+            self.meta["recording"] = recorder.start()
         try:
             self.phase_start()
             if not self.args.no_home:
@@ -1078,6 +1118,11 @@ class Checker:
                     self.meta["restore"] = self.guard.restore()
                 except Exception as e:
                     self.meta["restore"] = f"FAILED: {e}. Backup is in {self.guard.out / 'before_run'}"
+            if recorder:
+                try:
+                    self.meta["recording"] = recorder.stop()
+                except Exception as e:
+                    self.meta["recording"] = f"stopping ffmpeg failed: {e}"
             self.meta["status"] = status
             self.meta["finished"] = now_iso()
             self.new_log_errors()
@@ -1086,6 +1131,90 @@ class Checker:
             contact_sheet(self.out, self.steps)
             self.say(f"Report: {self.out / 'report.md'}")
         return 0 if status == "finished" else 1
+
+
+# ------------------------------------------------------------------ screen recording
+class ScreenRecorder:
+    """Records the desktop with ffmpeg while the checker runs.
+
+    ffmpeg runs as its own plain program (no Claude, no network). It is
+    never installed by the checker: if it isn't found, the run goes on
+    without a video. The file stays in the local results folder.
+    """
+
+    def __init__(self, out: Path, ffmpeg: str | None, fps: int, height: int, say):
+        self.say = say
+        self.path = out / "screen_recording.mp4"
+        self.log_path = out / "screen_recording_ffmpeg.log"
+        self.fps, self.height = fps, height
+        self.exe = ffmpeg or shutil.which("ffmpeg")
+        if self.exe and not Path(self.exe).exists() and not shutil.which(self.exe):
+            self.exe = None
+        self.proc = None
+        self.log = None
+        self.started = None
+
+    def command(self) -> list[str]:
+        return [
+            self.exe, "-hide_banner", "-loglevel", "warning", "-y",
+            "-f", "gdigrab", "-framerate", str(self.fps), "-draw_mouse", "1", "-i", "desktop",
+            # even width, at most `height` px tall: an hour stays a few hundred MB
+            "-vf", f"scale=-2:'min({self.height},ih)'",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-pix_fmt", "yuv420p",
+            "-movflags", "+faststart",
+            str(self.path),
+        ]
+
+    def start(self) -> str:
+        if not self.exe:
+            msg = ("ffmpeg not found, so no screen recording this run. Put ffmpeg.exe on PATH "
+                   "or pass --ffmpeg C:\\path\\to\\ffmpeg.exe; the checker never installs it.")
+            self.say(msg)
+            return "skipped: ffmpeg not found"
+        self.log = open(self.log_path, "w", encoding="utf-8")
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        try:
+            self.proc = subprocess.Popen(self.command(), stdin=subprocess.PIPE, stdout=self.log,
+                                         stderr=subprocess.STDOUT, creationflags=flags)
+        except OSError as e:
+            self.log.close()
+            self.say(f"Could not start ffmpeg ({e}); carrying on without a recording.")
+            return f"skipped: {e}"
+        time.sleep(1.0)
+        if self.proc.poll() is not None:
+            self.log.close()
+            self.say(f"ffmpeg stopped at once (see {self.log_path.name}); carrying on without a recording.")
+            return f"failed: ffmpeg exited {self.proc.returncode}"
+        self.started = time.time()
+        self.say(f"Recording the screen to {self.path}")
+        return "recording"
+
+    def stop(self) -> dict | str:
+        if not self.proc:
+            return "not recorded"
+        try:
+            if self.proc.poll() is None:
+                try:
+                    self.proc.stdin.write(b"q")  # ffmpeg's own clean stop: the file stays playable
+                    self.proc.stdin.flush()
+                except OSError:
+                    pass
+                try:
+                    self.proc.wait(timeout=30)
+                except subprocess.TimeoutExpired:
+                    self.proc.terminate()
+                    try:
+                        self.proc.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        self.proc.kill()
+        finally:
+            if self.log:
+                self.log.close()
+        size = self.path.stat().st_size if self.path.exists() else 0
+        info = {"file": self.path.name, "minutes": round((time.time() - (self.started or time.time())) / 60, 1),
+                "mb": round(size / 1e6, 1), "ffmpeg_exit": self.proc.returncode}
+        self.say(f"Recording saved: {self.path} ({info['mb']} MB)")
+        return info
 
 
 # ------------------------------------------------------------------ report
@@ -1100,7 +1229,8 @@ def write_summary(out: Path, meta: dict, steps: list[dict]):
     L = ["# Talib Al-Ilm click-through report", "",
          f"Run {meta.get('started')} to {meta.get('finished')}, {meta.get('status')}.",
          f"App: `{meta.get('exe')}`, window {meta.get('client_rect')}, scale {meta.get('scale')}, restarts {meta.get('restarts')}.",
-         f"Data restore: {json.dumps(meta.get('restore'), ensure_ascii=False)}", "",
+         f"Data restore: {json.dumps(meta.get('restore'), ensure_ascii=False)}",
+         f"Screen recording: {json.dumps(meta.get('recording', 'off (use --record)'), ensure_ascii=False)}", "",
          "## Summary", "",
          f"- Steps: {len(steps)}; problems: {len(bad)}; lag over {LAG_S:g} s: {len(lag)}; crashes: {len(crashes)}.",
          f"- Sections opened: {sum(1 for s in sec if s['ok'])} of {len(sec)}."]
@@ -1161,7 +1291,8 @@ def contact_sheet(out: Path, steps: list[dict]):
 def parse(argv=None):
     ap = argparse.ArgumentParser(description="Click through every screen of Talib Al-Ilm on Windows and report bugs and lag.")
     ap.add_argument("--exe", help="path to talib_alilm_app.exe (default: build/windows/x64/runner/Release)")
-    ap.add_argument("--out", help="report folder (default: ui_check_results/run-<date>)")
+    ap.add_argument("--out", help="exact report folder (default: <drive with most free space>:\\TalibCheckResults\\run-<date>-<kind>)")
+    ap.add_argument("--results-root", help="put the run folder under this folder instead of the roomiest drive")
     ap.add_argument("--lang", choices=("ar", "en"), default="ar", help="app language for the run (restored after)")
     ap.add_argument("--quick", action="store_true", help="open every section but click no controls inside (about 10 min)")
     ap.add_argument("--max-controls", type=int, default=12, help="controls to click per screen (default 12)")
@@ -1179,6 +1310,11 @@ def parse(argv=None):
     ap.add_argument("--max-minutes", type=float, default=90.0, help="stop cleanly after this long")
     ap.add_argument("--max-restarts", type=int, default=5)
     ap.add_argument("--max-backup-mb", type=int, default=2000)
+    ap.add_argument("--record", action="store_true",
+                    help="record the screen to <out>/screen_recording.mp4 with ffmpeg (must already be installed)")
+    ap.add_argument("--ffmpeg", help="path to ffmpeg.exe if it is not on PATH")
+    ap.add_argument("--record-fps", type=int, default=8, help="recording frame rate (default 8)")
+    ap.add_argument("--record-height", type=int, default=720, help="recording height in px (default 720)")
     ap.add_argument("--no-restore", action="store_true", help="leave the run's settings and data changes in place")
     a = ap.parse_args(argv)
     if a.quick:
@@ -1197,6 +1333,9 @@ def main(argv=None):
         return 2
     chk = Checker(args)
     signal.signal(signal.SIGINT, signal.default_int_handler)
+    best = roomiest_fixed_drive()
+    if best and not (args.out or args.results_root):
+        chk.say(f"Drive with the most free space: {best[0]} ({best[1] / 1e9:.0f} GB free).")
     chk.say(f"Results go to {chk.out}. Hands off the mouse and keyboard; push the mouse into the top-left corner to stop.")
     time.sleep(3)
     return chk.run()
