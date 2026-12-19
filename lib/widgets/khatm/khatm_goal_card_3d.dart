@@ -68,17 +68,33 @@ class _KhatmGoalCard3DState extends State<KhatmGoalCard3D> {
     return (g.startUnit ?? 1) - 1 + p;
   }
 
+  int get _startPage => widget.status.goal.startUnit ?? 1;
+
   int get _endPage {
     final g = widget.status.goal;
     return g.endUnit ?? ((g.startUnit ?? 1) - 1 + g.totalUnits);
   }
 
+  String? _typedError;
+
+  /// «صفحة أخرى» used to accept any 0–999 (FIX_PLAN RDR-P2). A typed page
+  /// may go back on purpose (to correct a mistake), but it has to be inside
+  /// this khatma.
   void _submitTyped() {
     final v = parseAnyDigits(_field.text);
-    if (v == null || v < 0) return;
+    if (v == null) return;
+    if (v < _startPage || v > _endPage) {
+      setState(() => _typedError = _t('khatm_page_out_of_range')
+          .replaceAll('{a}', '$_startPage')
+          .replaceAll('{b}', '$_endPage'));
+      return;
+    }
     HapticFeedback.lightImpact();
     widget.onRecordProgress(v);
-    setState(() => _typing = false);
+    setState(() {
+      _typing = false;
+      _typedError = null;
+    });
     _field.clear();
   }
 
@@ -92,7 +108,7 @@ class _KhatmGoalCard3DState extends State<KhatmGoalCard3D> {
     final next = (_lastPage + 1).clamp(1, _endPage);
     final wirdEnd = (_lastPage + s.pagesRemainingToday).clamp(next, _endPage);
     final hint = widget.currentPageHint;
-    final canRecordHint = hint != null && hint != _lastPage && !done;
+    final canRecordHint = hint != null && !done && khatmHintIsRecordable(start: _startPage, end: _endPage, recorded: _lastPage, page: hint);
 
     final (badgeColor, badge) = switch (s.scheduleStatus) {
       ScheduleStatus.ahead => (AppColors.primary, _t('ahead_of_plan_badge')),
@@ -238,6 +254,7 @@ class _KhatmGoalCard3DState extends State<KhatmGoalCard3D> {
                         filled: true,
                         fillColor: Colors.white,
                         labelText: _t('khatm_record_position_label'),
+                        errorText: _typedError,
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                         suffixIcon: IconButton(icon: const Icon(Icons.check_circle_rounded), onPressed: _submitTyped),
                       ),
@@ -253,6 +270,15 @@ class _KhatmGoalCard3DState extends State<KhatmGoalCard3D> {
     );
   }
 }
+
+/// Whether the reader's page can be offered as «قرأت حتى ص N» on a khatma
+/// card: inside the khatma and ahead of what it has recorded. The same rule
+/// as the reader's own strip (`_khatmCanRecord`). Before, any page different
+/// from the recorded one was offered, so page 500 on a juzʼ 1–5 khatma
+/// completed it in one tap, and a page behind moved it backwards (FIX_PLAN
+/// RDR-P2).
+bool khatmHintIsRecordable({required int start, required int end, required int recorded, required int page}) =>
+    page >= start && page <= end && page > recorded;
 
 class _MenuRow extends StatelessWidget {
   final IconData icon;

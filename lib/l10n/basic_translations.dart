@@ -2977,6 +2977,7 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'حذف کریں', 'tr': 'Sil', 'id': 'Hapus', 'bn': 'মুছে ফেলুন', 'ha': 'Share',
     'so': 'Tirtir', 'fa': 'حذف', 'ms': 'Padam',
   },
+  'khatm_page_out_of_range': {'ar': 'اكتب صفحة بين {a} و{b}', 'en': 'Enter a page between {a} and {b}', 'am': 'ከ{a} እስከ {b} ያለ ገጽ ያስገቡ', 'fr': 'Saisissez une page entre {a} et {b}', 'sw': 'Andika ukurasa kati ya {a} na {b}', 'ur': '{a} اور {b} کے درمیان صفحہ لکھیں', 'tr': '{a} ile {b} arasında bir sayfa girin', 'id': 'Masukkan halaman antara {a} dan {b}', 'bn': '{a} থেকে {b} এর মধ্যে একটি পৃষ্ঠা লিখুন', 'ha': 'Rubuta shafi tsakanin {a} da {b}', 'so': 'Qor bog u dhexeeya {a} iyo {b}', 'fa': 'صفحه‌ای بین {a} و {b} بنویسید', 'ms': 'Masukkan halaman antara {a} dan {b}'},
   'save_action': {
     'ar': 'حفظ', 'en': 'Save', 'am': 'አስቀምጥ', 'fr': 'Enregistrer', 'sw': 'Hifadhi',
     'ur': 'محفوظ کریں', 'tr': 'Kaydet', 'id': 'Simpan', 'bn': 'সংরক্ষণ করুন', 'ha': 'Ajiye',
