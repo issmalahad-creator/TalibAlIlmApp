@@ -158,7 +158,10 @@ Format: `date · where (PC session title / cloud) · what changed · branch or P
   video) and results on the roomiest drive, kept local · `claude/ui-click-checker`
   (#21). Lenovo full pass 2026-12-19: 51 of 62 clean, 0 crashes; fixes
   (adhan MP3 for Windows, Mosques offline banner, instant copy button, FAB
-  theme) in `claude/ui-check-fixes` · Lenovo re-run.
+  theme) in `claude/ui-check-fixes`. Re-run 2026-12-19: 0 crashes, 0 slow
+  steps. One-person journey (`--journey`, 32 flows, `docs/ui_journey_plan.md`)
+  in `claude/ui-journey` on top of #21; مساجدنا on hold · Lenovo journey run
+  when Ismail says.
 
 - 2026-12-17 · cloud · Ruqya v2: whole hadith (story) for all hadith refs,
   an-Nawawi/Ibn Hajar «how it is done» for 17 entries (`SHARH_FOR`), 5 new
