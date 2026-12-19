@@ -51,3 +51,15 @@ def test_recording_skips_cleanly_without_ffmpeg(tmp_path):
     assert rec.stop() == 'not recorded'
     cmd = talib_checker.ScreenRecorder(tmp_path, sys.executable, 8, 720, said.append).command()
     assert 'gdigrab' in cmd and cmd[-1].endswith('screen_recording.mp4')
+
+
+def test_small_changes_count_as_changes():
+    from PIL import Image, ImageDraw
+    base = Image.new('L', (135, 240), 230)
+    tick = base.copy()
+    ImageDraw.Draw(tick).rectangle([60, 100, 65, 105], fill=40)  # a 24 x 24 px tick at full size
+    caret = base.copy()
+    ImageDraw.Draw(caret).line([10, 10, 10, 13], fill=40)  # a text caret blinking
+    assert talib_checker.Grabber.changed(base, tick)
+    assert not talib_checker.Grabber.changed(base, caret)
+    assert not talib_checker.Grabber.changed(base, base.copy())

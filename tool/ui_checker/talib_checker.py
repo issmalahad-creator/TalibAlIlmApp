@@ -205,6 +205,23 @@ class Grabber:
             return 255.0
         return ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
 
+    @staticmethod
+    def changed(a, b) -> bool:
+        """A visible change anywhere, small ones included.
+
+        The window-wide mean alone missed small changes (a chip turning
+        green, a tick, a counter going 0 → 1, a popup menu): the Lenovo run of
+        2026-12-19 listed 36 such clicks as "nothing visible changed". Also
+        count the share of pixels that changed clearly; about a 16 × 16 px
+        patch at full size is enough, a blinking text caret is not.
+        """
+        if Grabber.diff(a, b) > 1.5:
+            return True
+        from PIL import ImageChops
+        d = ImageChops.difference(a, b).point(lambda v: 255 if v > 24 else 0)
+        moved = d.histogram()[255]
+        return moved >= max(12, int(a.width * a.height * 0.0004))
+
 
 # ----------------------------------------------------------- UI Automation
 class Uia:
@@ -636,7 +653,7 @@ class Checker:
             if self.win.hung(self.hwnd):
                 hung = True
             cur = Grabber.small(self.shot())
-            if first_change is None and Grabber.diff(cur, before_small) > 1.5:
+            if first_change is None and Grabber.changed(cur, before_small):
                 first_change = round(el, 3)
             if Grabber.diff(cur, last) < 0.8:
                 still_since = still_since or el
