@@ -189,3 +189,24 @@ List<CompletionGoalSession> dailyWerdPattern(int totalUnits, int days) {
     );
   });
 }
+
+/// Keeps a session list summing to a new daily target after the target
+/// changes (duration, range or preset) — FIX_PLAN QTL-P6. The difference
+/// goes to the last session; when the target drops, it comes off the last
+/// sessions first, never below zero. The sessions the person set up stay.
+List<CompletionGoalSession> rebalanceSessionsToTarget(List<CompletionGoalSession> sessions, int target) {
+  if (sessions.isEmpty) return sessions;
+  final goal = target < 0 ? 0 : target;
+  final next = [...sessions];
+  var diff = goal - next.fold<int>(0, (sum, s) => sum + s.units);
+  if (diff > 0) {
+    next[next.length - 1] = next.last.copyWith(units: next.last.units + diff);
+    return next;
+  }
+  for (var i = next.length - 1; i >= 0 && diff < 0; i--) {
+    final take = next[i].units < -diff ? next[i].units : -diff;
+    next[i] = next[i].copyWith(units: next[i].units - take);
+    diff += take;
+  }
+  return next;
+}
