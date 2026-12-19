@@ -146,14 +146,20 @@ class _ItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.fromLTRB(14, 10, 8, 12),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
+    // A Material, not a coloured Container: the card holds ExpansionTiles
+    // (the «الحديث كاملًا» / «كيف تُفعل» folds), and a ListTile under a
+    // painted box loses its ink splash (Flutter asserts on it in debug).
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+      color: AppColors.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.divider),
+        side: const BorderSide(color: AppColors.divider),
       ),
+      child: Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 8, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -216,6 +222,8 @@ class _ItemCard extends StatelessWidget {
             ),
           ],
         ],
+      ),
+      ),
       ),
     );
   }
