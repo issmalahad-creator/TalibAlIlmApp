@@ -19,7 +19,19 @@ import 'location_service.dart';
 import 'medication_schedule.dart';
 import 'prayer_notification_prefs.dart';
 import 'notification_policy.dart';
+import 'platform/platform_capabilities.dart';
 import 'quiet_hours_prefs.dart';
+
+/// How many days of a daily reminder are queued where the OS cannot repeat it.
+const kDesktopDailyDaysAhead = 7;
+
+/// When a daily reminder must be queued, starting at [first]: once if the OS
+/// repeats it, otherwise one entry per coming day at the same clock time.
+List<tz.TZDateTime> dailyOccurrences(tz.TZDateTime first, {required bool repeatsNatively}) => [
+      for (var d = 0; d < (repeatsNatively ? 1 : kDesktopDailyDaysAhead); d++)
+        // Built from the calendar day, so a clock change keeps the same hour.
+        tz.TZDateTime(first.location, first.year, first.month, first.day + d, first.hour, first.minute),
+    ];
 
 /// Schedules local notifications: one optional reminder per daily task, plus
 /// reading/hifz inactivity nudges. `FlutterLocalNotificationsPlugin`'s
@@ -259,6 +271,50 @@ class NotificationService {
     return _initFuture ??= _doInit();
   }
 
+  /// Windows shows toasts under this name. The id and GUID identify the app
+  /// to Windows: changing either orphans reminders that are already queued.
+  static const _windowsInit = WindowsInitializationSettings(
+    appName: 'طالب العلم',
+    appUserModelId: 'SunnahInstitute.TalibAlIlm.Desktop',
+    guid: '7d0c1a5e-3b52-4f0e-9a64-2c8f5e1b7d93',
+  );
+
+  /// Desktop has no repeating reminders: `matchDateTimeComponents` is ignored
+  /// there and the toast would show once. [dailyOccurrences] queues the coming
+  /// days instead, all under one id; every launch renews them.
+  static bool get _repeatsNatively => !PlatformCapabilities.current.isDesktop;
+
+  static const _windowsRegisteredKey = 'notif_windows_registered';
+
+  /// Windows accepts scheduled reminders from an app that has never shown a
+  /// notification, then silently drops every one when its time comes (event
+  /// 2417, "Element not found"; measured on Windows 11, 2026-12-17). Showing
+  /// one directly registers the app, so the first run on a PC shows a single
+  /// «هكذا ستصلك التذكيرات ✓». Never repeated, never on Android.
+  Future<void> _registerWithWindows() async {
+    if (!PlatformCapabilities.current.isDesktop) return;
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_windowsRegisteredKey) ?? false) return;
+    await _plugin.show(id: _testNotificationId, title: _t('n_test_title'), payload: 'home');
+    await prefs.setBool(_windowsRegisteredKey, true);
+  }
+
+  Future<void> _cancel(int id) => _cancelMany([id]);
+
+  /// Cancels every queued reminder whose id is in [ids]. On desktop one id can
+  /// hold several days and the plugin removes one per call, so the queue is
+  /// listed once and each match removed.
+  Future<void> _cancelMany(Iterable<int> ids) async {
+    var targets = ids;
+    if (!_repeatsNatively && _ready) {
+      final wanted = ids.toSet();
+      targets = (await _plugin.pendingNotificationRequests()).map((p) => p.id).where(wanted.contains);
+    }
+    for (final id in targets) {
+      await _plugin.cancel(id: id);
+    }
+  }
+
   Future<void> _doInit() async {
     tz.initializeTimeZones();
     await _syncLocalTimezone();
@@ -270,8 +326,8 @@ class NotificationService {
     // that breaks the app tree. Reminders simply don't schedule in that case.
     try {
       const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
-      await _plugin.initialize(
-        settings: const InitializationSettings(android: androidInit),
+      final started = await _plugin.initialize(
+        settings: const InitializationSettings(android: androidInit, windows: _windowsInit),
         onDidReceiveNotificationResponse: (response) async {
           // «أخذتها» pressed while the app is alive: record it, don't navigate.
           if (await handleMedicationAction(response)) return;
@@ -293,8 +349,10 @@ class NotificationService {
       // Report-deadline reminder removed with the Report feature (Phase -1).
       // Cancel any reminder a previous app version may have already scheduled
       // on this device so it doesn't keep firing with stale copy.
-      await _plugin.cancel(id: _reminderNotificationId);
+      if (started == false) return; // the OS refused: stay a no-op
+      await _cancel(_reminderNotificationId);
       _ready = true;
+      await _registerWithWindows();
     } catch (_) {
       // Notifications unavailable in this environment — degrade silently.
     }
@@ -306,6 +364,9 @@ class NotificationService {
   Future<bool> notificationsEnabled() async {
     await _ensureInitialized();
     if (!_ready) return false;
+    // Windows has no permission to ask for; the person can still mute the app
+    // in Windows settings, which the plugin cannot read.
+    if (PlatformCapabilities.current.isDesktop) return true;
     final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     return await android?.areNotificationsEnabled() ?? false;
   }
@@ -338,6 +399,7 @@ class NotificationService {
   Future<bool> exactAlarmsEnabled() async {
     await _ensureInitialized();
     if (!_ready) return false;
+    if (PlatformCapabilities.current.isDesktop) return true; // always exact there
     final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     return await android?.canScheduleExactNotifications() ?? false;
   }
@@ -359,7 +421,7 @@ class NotificationService {
     await _ensureInitialized();
     if (!_ready) return;
     final id = _taskNotificationIdBase + taskId;
-    await _plugin.cancel(id: id);
+    await _cancel(id);
     if (dateTime.isBefore(DateTime.now())) return;
 
     await _plugin.zonedSchedule(
@@ -384,7 +446,7 @@ class NotificationService {
   Future<void> cancelTaskReminder(int taskId) async {
     await _ensureInitialized();
     if (!_ready) return;
-    await _plugin.cancel(id: _taskNotificationIdBase + taskId);
+    await _cancel(_taskNotificationIdBase + taskId);
   }
 
   /// Pushes the "haven't read in a while" reminder [_readingReminderInactiveDays]
@@ -395,7 +457,7 @@ class NotificationService {
   Future<void> scheduleReadingReminder() async {
     await _ensureInitialized();
     if (!_ready) return;
-    await _plugin.cancel(id: _readingReminderNotificationId);
+    await _cancel(_readingReminderNotificationId);
     // Encouragement tier: quiet hours + daily cap (NotificationPolicy).
     final fireAt = await NotificationPolicy.instance.place(
         Encouragement.reading, DateTime.now().add(const Duration(days: _readingReminderInactiveDays)));
@@ -426,7 +488,7 @@ class NotificationService {
   Future<void> scheduleHifzReminder() async {
     await _ensureInitialized();
     if (!_ready) return;
-    await _plugin.cancel(id: _hifzReminderNotificationId);
+    await _cancel(_hifzReminderNotificationId);
     final fireAt = await NotificationPolicy.instance.place(
         Encouragement.hifz, DateTime.now().add(const Duration(days: _hifzReminderInactiveDays)));
     if (fireAt == null) return;
@@ -468,7 +530,7 @@ class NotificationService {
     await _ensureInitialized();
     if (!_ready) return;
     final id = _goalReminderNotificationIdBase + goalId;
-    await _plugin.cancel(id: id);
+    await _cancel(id);
 
     var fireAt = DateTime.now().copyWith(hour: hour ?? _goalReminderHour, minute: minute ?? 0, second: 0, millisecond: 0);
     if (fireAt.isBefore(DateTime.now())) fireAt = fireAt.add(const Duration(days: 1));
@@ -495,7 +557,7 @@ class NotificationService {
   Future<void> cancelGoalReminder(int goalId) async {
     await _ensureInitialized();
     if (!_ready) return;
-    await _plugin.cancel(id: _goalReminderNotificationIdBase + goalId);
+    await _cancel(_goalReminderNotificationIdBase + goalId);
   }
 
   /// Daily adhkar reminders (morning/evening/sleep) — true recurring alarms
@@ -569,7 +631,7 @@ class NotificationService {
     required String body,
   }) async {
     if (!await prefs.isEnabled(category)) {
-      await _plugin.cancel(id: id);
+      await _cancel(id);
       return;
     }
     final hour = await prefs.customHour(category) ?? defaultHour;
@@ -600,9 +662,7 @@ class NotificationService {
     final ids = _allPrayerIds;
 
     if (!await PrayerNotificationPrefs().isEnabled()) {
-      for (final id in ids) {
-        await _plugin.cancel(id: id);
-      }
+      await _cancelMany(ids);
       return;
     }
 
@@ -644,7 +704,7 @@ class NotificationService {
 
       final now = DateTime.now();
       for (final (id, name, time) in prayers) {
-        await _plugin.cancel(id: id);
+        await _cancel(id);
         final local = time.toLocal();
         if (local.isBefore(now)) continue; // already passed today
         await _plugin.zonedSchedule(
@@ -753,7 +813,7 @@ class NotificationService {
   Future<void> cancelCustomAdhkarReminder(int categoryId) async {
     await _ensureInitialized();
     if (!_ready) return;
-    await _plugin.cancel(id: _customAdhkarReminderIdBase + categoryId);
+    await _cancel(_customAdhkarReminderIdBase + categoryId);
   }
 
   /// Re-applies every saved custom reminder — call at app startup
@@ -790,7 +850,7 @@ class NotificationService {
         Encouragement.timeLog, DateTime(now.year, now.month, now.day, _timeLogReminderHour),
         daily: true);
     if (at == null) {
-      await _plugin.cancel(id: _timeLogReminderNotificationId);
+      await _cancel(_timeLogReminderNotificationId);
       return;
     }
     await _scheduleDailyAt(
@@ -823,7 +883,7 @@ class NotificationService {
     required String payload,
     bool applyQuiet = true,
   }) async {
-    await _plugin.cancel(id: id);
+    await _cancel(id);
 
     final quiet = QuietHoursPrefs();
     final effectiveHour = applyQuietHours(
@@ -837,24 +897,26 @@ class NotificationService {
     var scheduled = tz.TZDateTime(tz.local, now.year, now.month, now.day, effectiveHour);
     if (scheduled.isBefore(now)) scheduled = scheduled.add(const Duration(days: 1));
 
-    await _plugin.zonedSchedule(
-      id: id,
-      title: title,
-      body: body,
-      scheduledDate: scheduled,
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          channelId,
-          channelName,
-          channelDescription: channelDescription,
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
+    for (final when in dailyOccurrences(scheduled, repeatsNatively: _repeatsNatively)) {
+      await _plugin.zonedSchedule(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: when,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            channelId,
+            channelName,
+            channelDescription: channelDescription,
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+          ),
         ),
-      ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.time,
-      payload: payload,
-    );
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: _repeatsNatively ? DateTimeComponents.time : null,
+        payload: payload,
+      );
+    }
   }
 
   /// «أرسل إشعارًا تجريبيًا» (N4): one immediate notification so the
@@ -885,8 +947,8 @@ class NotificationService {
     await _ensureInitialized();
     await NotificationPolicy.instance.release(kind);
     if (!_ready) return;
-    await _plugin.cancel(
-      id: switch (kind) {
+    await _cancel(
+      switch (kind) {
         Encouragement.hifz => _hifzReminderNotificationId,
         Encouragement.timeLog => _timeLogReminderNotificationId,
         Encouragement.companion => _companionNotificationId,
@@ -934,9 +996,7 @@ class NotificationService {
   Future<void> scheduleMedicationReminders() async {
     await _ensureInitialized();
     if (!_ready) return;
-    for (var i = 0; i < kMedReminderMax; i++) {
-      await _plugin.cancel(id: kMedReminderIdBase + i);
-    }
+    await _cancelMany([for (var i = 0; i < kMedReminderMax; i++) kMedReminderIdBase + i]);
     final courses = await MedicationRepository().courses();
     if (courses.isEmpty) return;
     final lang = LanguagePreferenceService.currentLanguage;
@@ -986,12 +1046,12 @@ class NotificationService {
 
     // Clear the whole slot-id band + the fixed one-shot id first, so
     // yesterday's set never lingers.
-    for (var id = kLifeSlotReminderIdBase; id <= kLifeSlotReminderIdMax; id++) {
-      await _plugin.cancel(id: id);
-    }
-    await _plugin.cancel(id: kLifeNightlyReviewId);
+    await _cancelMany([
+      for (var id = kLifeSlotReminderIdBase; id <= kLifeSlotReminderIdMax; id++) id,
+      kLifeNightlyReviewId,
+    ]);
     if (started == null) {
-      await _plugin.cancel(id: kLifeMorningBriefId);
+      await _cancel(kLifeMorningBriefId);
       return;
     }
 
@@ -1065,7 +1125,7 @@ class NotificationService {
   Future<void> scheduleOrCancelCompanionMessage(CompanionMessage? message) async {
     await _ensureInitialized();
     if (!_ready) return;
-    await _plugin.cancel(id: _companionNotificationId);
+    await _cancel(_companionNotificationId);
     if (message == null) {
       await NotificationPolicy.instance.release(Encouragement.companion);
       return;

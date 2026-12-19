@@ -23,6 +23,11 @@ String _t(String key) => basicText(key, LanguagePreferenceService.currentLanguag
 /// use), not a guessed-and-forgotten magic number.
 const _assumedFovDeg = 60.0;
 
+/// How far to turn to face the qibla: −180..180 degrees, positive = right.
+/// Null when the device gives no heading, so "unknown" can't pass for "facing".
+double? qiblaTurnDegrees({required double qiblaBearing, required double? heading}) =>
+    heading == null ? null : ((qiblaBearing - heading + 540) % 360) - 180;
+
 /// "الواقع المعزز" — camera-background Qibla view (Ismail's request
 /// 2026-08-16, strengthened same day, then fixed again same day after he
 /// reported two concrete regressions on-device: had to tilt the phone back
@@ -96,6 +101,10 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
   bool _permissionDenied = false;
   bool _noCamera = false;
 
+  /// True while the camera is starting. Android's permission dialog also
+  /// pauses and resumes the app, and that must not start a second camera.
+  bool _startingCamera = false;
+
   StreamSubscription<OrientationEvent>? _orientationSub;
   double? _cameraBearingDeg;
   double? _smoothedPitchDeg;
@@ -110,6 +119,8 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
   }
 
   Future<void> _initCamera() async {
+    if (_startingCamera) return;
+    _startingCamera = true;
     try {
       final cameras = await availableCameras();
       if (cameras.isEmpty) {
@@ -127,6 +138,8 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
       setState(() => _controller = controller);
     } catch (_) {
       if (mounted) setState(() => _permissionDenied = true);
+    } finally {
+      _startingCamera = false;
     }
   }
 
@@ -172,16 +185,17 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    final controller = _controller;
-    if (controller == null) return;
     if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+      final controller = _controller;
+      if (controller == null) return;
+      setState(() => _controller = null); // stop drawing it before it closes
       controller.dispose();
-      _controller = null;
       _orientationSub?.cancel();
       _orientationSub = null;
     } else if (state == AppLifecycleState.resumed) {
-      _initCamera();
-      _initOrientationTracking();
+      // The controller is null here: it was closed on the way out.
+      if (_controller == null && !_permissionDenied && !_noCamera) _initCamera();
+      if (_orientationSub == null) _initOrientationTracking();
     }
   }
 
@@ -218,8 +232,12 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
 
     final distanceKm = haversineDistanceKm(widget.latitude, widget.longitude, kaabaLatitude, kaabaLongitude);
     final effectiveHeading = _cameraBearingDeg ?? widget.heading;
-    final diff = effectiveHeading == null ? 0.0 : ((widget.qiblaBearing - effectiveHeading + 540) % 360) - 180; // -180..180
-    final facingQibla = diff.abs() < 8;
+    final turn = qiblaTurnDegrees(qiblaBearing: widget.qiblaBearing, heading: effectiveHeading);
+    // No heading means the direction is unknown: say so and draw no direction,
+    // never "facing the qibla".
+    final hasHeading = turn != null;
+    final diff = turn ?? 0.0;
+    final facingQibla = hasHeading && diff.abs() < 8;
     final withinFov = diff.abs() <= _assumedFovDeg / 2;
 
     final pitchDelta = (_smoothedPitchDeg != null && _pitchBaselineDeg != null) ? (_smoothedPitchDeg! - _pitchBaselineDeg!).clamp(-40.0, 40.0) : 0.0;
@@ -244,7 +262,7 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
             // 3D placement (this view intentionally avoids ARCore, see the
             // class doc comment), so it doesn't claim more precision than
             // the underlying compass bearing actually has.
-            Positioned(
+            if (hasHeading) Positioned(
               bottom: 92,
               left: constraints.maxWidth / 2 - 46,
               child: Transform.rotate(
@@ -252,7 +270,7 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
                 child: CustomPaint(size: const Size(92, 92), painter: _PrayerRugPainter(color: facingQibla ? AppColors.primary : const Color(0xFFD9A441))),
               ),
             ),
-            if (withinFov)
+            if (hasHeading && withinFov)
               Positioned(
                 top: constraints.maxHeight * 0.35 - offsetY,
                 left: constraints.maxWidth / 2 + offsetX - 32,
@@ -269,7 +287,7 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
                   child: const Icon(Icons.mosque, color: Colors.white, size: 30),
                 ),
               )
-            else
+            else if (hasHeading)
               Positioned(
                 top: constraints.maxHeight * 0.35 - 26,
                 left: diff > 0 ? constraints.maxWidth - 60 : 12,
@@ -296,7 +314,9 @@ class _QiblaArViewState extends State<QiblaArView> with WidgetsBindingObserver {
                 child: Column(
                   children: [
                     Text(
-                      facingQibla
+                      !hasHeading
+                          ? _t('qb_no_compass')
+                          : facingQibla
                           ? _t('qb_facing')
                           : withinFov
                               ? _t('ar2_center')

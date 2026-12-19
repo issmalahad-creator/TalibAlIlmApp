@@ -66,13 +66,7 @@ class _UnderstandingScreenState extends State<UnderstandingScreen> {
     final db = await DatabaseHelper.instance.database;
     final unitId = _queue.first;
     final unitRows = await db.query('memorization_units', where: 'id = ?', whereArgs: [unitId], limit: 1);
-    final tafsirRows = await db.rawQuery('''
-      SELECT DISTINCT t.ayah_from, t.ayah_to, t.text FROM tafsir_entries t
-      JOIN memorization_units u ON u.id = ?
-      WHERE t.source = ? AND t.surah BETWEEN u.surah_start AND u.surah_end
-      ORDER BY t.surah, t.ayah_from
-      LIMIT 20
-    ''', [unitId, _defaultSource]);
+    final tafsirRows = await _repo.tafsirForUnit(unitId, _defaultSource);
     if (!mounted) return;
     setState(() {
       _currentUnit = unitRows.isEmpty ? null : unitRows.first;
