@@ -252,25 +252,33 @@ class _TasbihScreenState extends State<TasbihScreen> {
                             Misbaha3D(
                               count: _count,
                               complete: complete,
-                              center: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    '$_count',
-                                    style: const TextStyle(
-                                      fontSize: 48,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.textDark,
+                              // One live name for the count ("3 من 33"), so a screen
+                              // reader hears each tasbīḥa and Windows UI Automation can
+                              // read the number.
+                              center: Semantics(
+                                liveRegion: true,
+                                label: '$_count ${basicText('of_target_prefix', lang)} $_target',
+                                excludeSemantics: true,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      '$_count',
+                                      style: const TextStyle(
+                                        fontSize: 48,
+                                        fontWeight: FontWeight.w800,
+                                        color: AppColors.textDark,
+                                      ),
                                     ),
-                                  ),
-                                  Text(
-                                    '${basicText('of_target_prefix', lang)} $_target',
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      color: AppColors.textMuted,
+                                    Text(
+                                      '${basicText('of_target_prefix', lang)} $_target',
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        color: AppColors.textMuted,
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                             const SizedBox(height: 10),

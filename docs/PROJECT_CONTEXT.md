@@ -74,6 +74,7 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #15–#20, #23, #24, #26 | nine fix branches → `master` | Certificates, undo before delete, Tahfeez stop/resume, goal sessions, Warsh reciter, Home loading, Ruqya folds, search and range, adhan preview | Merged 2026-12-23 (f337aeb), tested together first: 1052 tests |
 | #21, then #27 | `claude/ui-click-checker` → `master`; the journey → #21's branch | Click-through checker; one-person journey. `journey.json` needs its script fixes (8 failed flows were the script, not the app) | Draft |
 | #28 | → `master` | How-to video scripts, first 84 of 244 | Draft |
+| new | `claude/journey-a11y-fixes` → `master` | Names Windows UI Automation and screen readers can read: the onboarding language card is its language and «selected» (no flag letters), the tasbih count reads «3 من 33» live; shared code, so Android too | Draft |
 | #25 | `claude/hifz-one-record` → `master` | One memorization record (HFZ-P1, his decision of 2026-12-19), schedule follows real progress with re-plan (P8), «كثّف» writes the target (P10), edit journey plan (P11), quiz weak spot (P12), engine tests (P24) | Merged 2026-12-23 (4651b81), reviewed on the PC with #14: 1096 tests, Windows and Android builds |
 | #14 | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Merged 2026-12-23. On Windows it stopped after the first sentence; fixed by the next row |
 | `claude/reader-handover-windows` | → `master` | Windows: the book reader keeps reading when the next sentence is already loaded (the player's file lock no longer stops it) | Merged with this update |
@@ -163,6 +164,11 @@ Format: `date · where (PC session title / cloud) · what changed · branch or P
   a row in a real book. Seen, not changed: the reader also speaks footnote
   numbers and quoted Quran verses (#33 is about the verses) ·
   `claude/reader-handover-windows` · Ismail judges the sound, then #33.
+- 2026-12-23 · cloud · Two names the one-person run could not read: the
+  language card (now one name, marked selected) and the tasbih count (now
+  «3 من 33», live). Test `test/journey_a11y_test.dart` · `claude/journey-a11y-fixes`
+  · journey re-run on the Lenovo with #27.
+
 - 2026-12-23 · PC · Reviewed and merged #29, nine small fixes (#15–#20, #23,
   #24, #26), then #14 and #25. Fixed on the way: a stopped ayah's late download
   played over the next one; a level change cut a long journey plan to 10
