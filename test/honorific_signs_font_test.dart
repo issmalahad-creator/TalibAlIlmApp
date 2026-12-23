@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:talib_alilm_app/theme/app_theme.dart';
 
-/// «رحمه الله» and the other honorific signs U+FD40–FD4F showed as empty
+/// «رحمه الله» and 18 more honorific signs showed as empty
 /// boxes in heritage books: no bundled font had them.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -25,7 +25,7 @@ void main() {
     await load('Amiri', 'assets/fonts/Amiri-Regular.ttf');
     await load('HonorificSigns', 'assets/fonts/HonorificSigns.ttf');
     final missing = width(String.fromCharCode(0xFD40));
-    for (var c = 0xFD40; c <= 0xFD4F; c++) {
+    for (final c in [for (var c = 0xFD40; c <= 0xFD4F; c++) c, 0xFDCF, 0xFDFE, 0xFDFF]) {
       final sign = String.fromCharCode(c);
       expect(width(sign), missing, reason: 'Amiri has no U+${c.toRadixString(16)}');
       expect(width(sign, fallback: kArabicFallbackFonts), isNot(closeTo(missing, 0.01)),

@@ -120,7 +120,7 @@ Knowledge tags used across `docs/quran/`:
 ## 10. Fonts in the repo  ·  **USED**
 
 - **AmiriQuran-Regular.ttf**, **Amiri-Regular/Bold.ttf** — SIL OFL 1.1 (`assets/fonts/AMIRI_QURAN_LICENSE.txt`). Used for ayah/Turath classical-Arabic display (has glyphs for rare ligatures the theme font lacks, e.g. U+FDFA, but **not** U+FD40–FD4F).
-- **HonorificSigns.ttf** — the 16 honorific signs U+FD40–FD4F only, cut from Noto Sans Arabic 2.012, SIL OFL 1.1 (`assets/fonts/HONORIFIC_SIGNS_LICENSE.txt`). Fallback font for all app text (`kArabicFallbackFonts`).
+- **HonorificSigns.ttf** — the 19 honorific signs U+FD40–FD4F, U+FDCF, U+FDFE and U+FDFF only, cut from Noto Sans Arabic 2.012, SIL OFL 1.1 (`assets/fonts/HONORIFIC_SIGNS_LICENSE.txt`). Fallback font for all app text (`kArabicFallbackFonts`).
 - **DigitalKhattMadina.otf** — SIL OFL 1.1 (`assets/fonts/DIGITALKHATT_MADINA_LICENSE.txt`), from github.com/DigitalKhatt/madinafont (Tarteel-sponsored). Madani-1420H-style script; offered as an alternative Quran font. `SOURCE-BACKED`: DigitalKhatt's *justification* magic (curvilinear letter stretching) needs its LuaLaTeX typesetter + a forked HarfBuzz — the plain OTF in a Flutter `Text` does **not** do parametric line-filling.
 - **What we must NOT assume:** a generic OpenType Quran font + runtime justification (kashida) is unreliable for fully-vocalised text (HarfBuzz doesn't insert kashida; Amiri devs document erroneous tatweel in full justify). This is *why* print masahif use per-word shaped glyphs.
 

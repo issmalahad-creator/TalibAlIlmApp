@@ -1,6 +1,6 @@
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
 
-HonorificSigns.ttf is Noto Sans Arabic Regular 2.012 cut down to U+FD40-U+FD4F
+HonorificSigns.ttf is Noto Sans Arabic Regular 2.012 cut down to U+FD40-U+FD4F, U+FDCF, U+FDFE, U+FDFF
 and renamed.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

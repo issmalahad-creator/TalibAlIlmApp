@@ -105,7 +105,7 @@ class AppTextStyles {
 }
 
 /// Fonts tried when the text's own font lacks a character: the honorific signs
-/// U+FD40–FD4F («رحمه الله»…) in heritage books showed as empty boxes. The
+/// (U+FD40 «رحمه الله» and 18 more) in heritage books showed as empty boxes. The
 /// theme passes this to every `Text`; a bare `RichText`/`TextPainter` inherits
 /// nothing, so it must name it itself.
 const kArabicFallbackFonts = ['HonorificSigns'];
