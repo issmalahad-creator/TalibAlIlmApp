@@ -197,13 +197,39 @@ class LifePlanRepository {
               0) +
           1;
     }
+    final isNew = s.slotNo <= 0;
     final row = {
       for (final e in s.copyWith().toRow().entries)
         if (_slotCols.contains(e.key)) e.key: e.value,
     }..['slot_no'] = no;
     await db.insert('life_slots', row,
         conflictAlgorithm: ConflictAlgorithm.replace);
+    if (isNew) await _placeByTime(no, s.startMin);
     return no;
+  }
+
+  /// A new block takes its place by its start time among the live blocks,
+  /// after any that start at the same time, keeping the order the student
+  /// dragged. It used to be saved with sort 0, and the day lists blocks by
+  /// sort first, so «أضِف فترة» at 21:00 showed at the top (found while
+  /// writing the day 150 how-to video, 2026-12-23).
+  Future<void> _placeByTime(int slotNo, int startMin) async {
+    final db = await _db;
+    await db.transaction((txn) async {
+      final rows = await txn.query('life_slots',
+          columns: ['slot_no', 'start_min'],
+          where: 'archived = 0 AND slot_no != ?',
+          whereArgs: [slotNo],
+          orderBy: 'sort ASC, start_min ASC');
+      final order = [for (final r in rows) r['slot_no'] as int];
+      var at = rows.indexWhere((r) => (r['start_min'] as int) > startMin);
+      if (at < 0) at = order.length;
+      order.insert(at, slotNo);
+      for (var i = 0; i < order.length; i++) {
+        await txn.update('life_slots', {'sort': i},
+            where: 'slot_no = ?', whereArgs: [order[i]]);
+      }
+    });
   }
 
   Future<void> setSlotArchived(int slotNo, bool archived) async {

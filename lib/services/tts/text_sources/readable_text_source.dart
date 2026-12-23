@@ -76,7 +76,7 @@ List<String> splitIntoPlayableParagraphs(String normalizedText) {
           keepTtsSafeChars(
             normalizeArabicLetterVariants(
               fixVisualOrderArabic(
-                normalizeArabicPresentationForms(_expandHonorificLigatures(_stripBidiFormatChars(normalizedText))),
+                normalizeArabicPresentationForms(_expandHonorificLigatures(replaceQuotedQuranVerses(_stripBidiFormatChars(normalizedText)))),
               ),
             ),
           ),
@@ -98,6 +98,31 @@ List<String> splitIntoPlayableParagraphs(String normalizedText) {
     result.addAll(_splitLongLine(line));
   }
   return result;
+}
+
+/// What the reader says in place of a Quran verse quoted inside a book.
+const String kQuotedVerseSpoken = 'آيةٌ كريمة';
+
+/// A verse quoted inside a book, between the ornate brackets ﴿ ﴾ or, as many
+/// heritage books mark them, between { }. Up to 1500 characters, so a stray
+/// bracket can't swallow a whole page.
+final RegExp _quotedVersePattern = RegExp(r'﴿[^﴿﴾]{0,1500}﴾|\{[^{}]{0,1500}\}');
+
+/// An opening ﴿ whose closing bracket never comes (page cut, OCR loss): the
+/// rest of that line is taken as the verse.
+final RegExp _openVerseToLineEnd = RegExp(r'﴿[^\n]*');
+
+/// Esmel's rule: the computer voice never recites the Quran. Before
+/// 2026-12-23 the book reader only dropped the ﴿ ﴾ brackets and read the
+/// verse between them aloud (found on the Lenovo, in a heritage book). Each
+/// quoted verse is now spoken as «آيةٌ كريمة», and the student reads or
+/// listens to it from a real reciter in the Mushaf.
+String replaceQuotedQuranVerses(String text) {
+  if (!text.contains('﴿') && !text.contains('{')) return text;
+  return text
+      .replaceAll(_quotedVersePattern, ' $kQuotedVerseSpoken ')
+      .replaceAll(_openVerseToLineEnd, ' $kQuotedVerseSpoken ')
+      .replaceAll('﴾', '');
 }
 
 /// رموز تحكّم اتجاه ثنائي (bidi) غير مرئية إطلاقًا — مثل LRM (U+200E) وRLM

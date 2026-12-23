@@ -219,7 +219,7 @@ class _AdhkarCategoryScreenState extends State<AdhkarCategoryScreen> {
     setState(() {
       _items = items;
       _alreadyDoneToday = doneToday;
-      _remaining = {for (final i in items) i.id: doneToday ? 0 : i.repeatCount};
+      _remaining = adhkarRemainingOnOpen(items, resumeIndex: resumeIndex, doneToday: doneToday);
       _currentIndex = resumeIndex;
       _pageController?.dispose();
       _pageController = PageController(initialPage: resumeIndex);
@@ -840,3 +840,12 @@ class _PageDepth extends StatelessWidget {
         },
       );
 }
+
+/// Repeats left for each dhikr when the chapter opens. The ones before the
+/// resume point were finished earlier today, so they start at 0; otherwise
+/// finishing the rest after a resume showed the completion page but never
+/// marked the chapter done (no ✓ or 🔥), because every count must be 0
+/// (found while writing the day 130 how-to video, 2026-12-23).
+Map<int, int> adhkarRemainingOnOpen(List<AdhkarItem> items, {required int resumeIndex, required bool doneToday}) => {
+      for (var n = 0; n < items.length; n++) items[n].id: (doneToday || n < resumeIndex) ? 0 : items[n].repeatCount,
+    };
