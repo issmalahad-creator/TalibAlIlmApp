@@ -142,6 +142,7 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2026-12-23 · cloud · Prayer reliability from a review of the leading prayer/Quran apps: a battery-saver check with a fix button in notification settings (Android; the adhan's top complaint elsewhere), ± minutes per prayer to match the local mosque, and method/madhab changes now move the scheduled alerts at once · `claude/prayer-reliability` · Lenovo Windows check + phone check of the battery row.
 - 2026-12-17 · cloud · Ruqya v2: whole hadith (story) for all hadith refs,
   an-Nawawi/Ibn Hajar «how it is done» for 17 entries (`SHARH_FOR`), 5 new
   graded ruqyas (65 items); Windows→Android rule in CLAUDE.md ·

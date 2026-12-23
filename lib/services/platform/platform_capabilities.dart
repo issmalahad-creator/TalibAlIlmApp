@@ -33,6 +33,11 @@ class PlatformCapabilities {
   /// A desktop window (mouse, keyboard, resizable) rather than a phone.
   final bool isDesktop;
 
+  /// The OS may hold back or silence scheduled alarms to save battery
+  /// (Android Doze and the phone makers' own app killers), and the student
+  /// can exempt the app in system settings. Desktop has no such switch.
+  final bool hasBatteryOptimization;
+
   const PlatformCapabilities({
     required this.hasCompass,
     required this.hasRotationSensor,
@@ -40,6 +45,7 @@ class PlatformCapabilities {
     required this.hasEmbeddedYoutube,
     required this.hasPlatformSpeech,
     required this.isDesktop,
+    this.hasBatteryOptimization = false,
   });
 
   /// A phone or tablet (Android/iOS): every sensor plugin the app uses.
@@ -49,7 +55,8 @@ class PlatformCapabilities {
       hasCamera = true,
       hasEmbeddedYoutube = true,
       hasPlatformSpeech = true,
-      isDesktop = false;
+      isDesktop = false,
+      hasBatteryOptimization = true;
 
   /// Windows / Linux / macOS: none of the phone-only plugins.
   const PlatformCapabilities.desktop()
@@ -58,7 +65,8 @@ class PlatformCapabilities {
       hasCamera = false,
       hasEmbeddedYoutube = false,
       hasPlatformSpeech = false,
-      isDesktop = true;
+      isDesktop = true,
+      hasBatteryOptimization = false;
 
   static PlatformCapabilities _detect() {
     if (kIsWeb) return const PlatformCapabilities.desktop();

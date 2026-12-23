@@ -1,6 +1,11 @@
 package com.sunnahinstitute.talib_alilm
 
+import android.content.Intent
 import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Build
+import android.os.PowerManager
+import android.provider.Settings
 import android.view.WindowManager
 import com.googlecode.tesseract.android.TessBaseAPI
 import io.flutter.embedding.android.FlutterActivity
@@ -46,6 +51,25 @@ class MainActivity : FlutterActivity() {
                 }
                 result.success(null)
             }
+        // توفير البطارية (lib/services/battery_optimization_service.dart):
+        // قراءة الحالة وفتح شاشة الإعدادات فقط — بلا إذن
+        // REQUEST_IGNORE_BATTERY_OPTIMIZATIONS، فالطالب نفسه يختار الإعفاء.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "talib_alilm/power")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "isIgnoringBatteryOptimizations" -> {
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+                            result.success(true)
+                        } else {
+                            val pm = getSystemService(POWER_SERVICE) as PowerManager
+                            result.success(pm.isIgnoringBatteryOptimizations(packageName))
+                        }
+                    }
+                    "manufacturer" -> result.success(Build.MANUFACTURER ?: "")
+                    "openBatteryOptimizationSettings" -> result.success(openBatterySettings())
+                    else -> result.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
             .setMethodCallHandler { call, result ->
                 if (call.method != "extractText") {
@@ -70,6 +94,26 @@ class MainActivity : FlutterActivity() {
                     }
                 }.start()
             }
+    }
+
+    private fun openBatterySettings(): Boolean {
+        val intents = mutableListOf<Intent>()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            intents.add(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        }
+        intents.add(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)),
+        )
+        for (intent in intents) {
+            try {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+                return true
+            } catch (_: Exception) {
+                // الهاتف لا يعرف هذه الشاشة — جرّب التالية.
+            }
+        }
+        return false
     }
 
     private fun runOcr(imagePath: String, dataPath: String, language: String): String {
