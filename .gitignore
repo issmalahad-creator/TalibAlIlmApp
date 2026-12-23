@@ -111,3 +111,8 @@ lib/config/app_config.dart
 # Python tool caches
 __pycache__/
 .pytest_cache/
+
+# tool/ui_checker results (screenshots, screen recording): kept on the PC, never committed
+/ui_check_results/
+/TalibCheckResults/
+screen_recording*.mp4
