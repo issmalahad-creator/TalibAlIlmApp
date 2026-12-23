@@ -170,12 +170,17 @@ class _NameTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final a = name.ayah;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
+    // A Material, not a coloured Container: a ListTile (inside the
+    // ExpansionTile) under a painted box loses its ink splash, and Flutter
+    // asserts on it in debug.
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
+      color: AppColors.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.divider),
+        side: const BorderSide(color: AppColors.divider),
       ),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -227,6 +232,7 @@ class _NameTile extends StatelessWidget {
             ],
           ],
         ),
+      ),
       ),
     );
   }
