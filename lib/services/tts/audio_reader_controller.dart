@@ -32,16 +32,45 @@ class AudioReaderController extends ChangeNotifier {
     required this.voiceId,
     AudioReaderService? service,
     AudioPlayer? player,
+    AudioPlayer? standbyPlayer,
   }) : _service = service ?? AudioReaderService(),
-       _player = player ?? AudioPlayer() {
-    _completeSub = _player.onPlayerComplete.listen((_) => _onParagraphComplete());
+       _players = [player ?? AudioPlayer(), standbyPlayer ?? AudioPlayer()] {
+    for (var i = 0; i < _players.length; i++) {
+      final index = i;
+      _completeSubs.add(
+        _players[i].onPlayerComplete.listen((_) {
+          // Only the player that is reading counts: the other one is just
+          // holding the next paragraph ready.
+          if (index == _active) _onParagraphComplete();
+        }),
+      );
+    }
   }
 
   final ReadableTextSource source;
   final String voiceId;
   final AudioReaderService _service;
-  final AudioPlayer _player;
-  late final StreamSubscription<void> _completeSub;
+
+  /// Two players, used in turn (2026-12-17, «القراءة سلسة»): while one reads
+  /// a paragraph, the other already holds the next one loaded, so the next
+  /// paragraph starts the moment this one ends. Before, each paragraph waited
+  /// for a new `play()` to open its file and start, a short silence between
+  /// every two paragraphs that made the reading sound halting.
+  final List<AudioPlayer> _players;
+  int _active = 0;
+  AudioPlayer get _player => _players[_active];
+  AudioPlayer get _standby => _players[1 - _active];
+  final List<StreamSubscription<void>> _completeSubs = [];
+
+  /// Which paragraph the standby player holds ready, as 'unit:paragraph',
+  /// or null. Any jump drops it.
+  String? _standbyHolds;
+  int _preloadGeneration = 0;
+
+  /// The next page's paragraphs, read while the last paragraph of this page
+  /// plays, so turning the page needs no wait for the text.
+  int? _nextUnitIndex;
+  List<String>? _nextUnitParagraphs;
 
   bool _disposed = false;
 
@@ -136,7 +165,10 @@ class AudioReaderController extends ChangeNotifier {
 
   Future<void> _loadUnit(int unitIndex, {required int startParagraph}) async {
     _unitIndex = unitIndex;
-    _paragraphs = await source.paragraphsForUnit(unitIndex);
+    final ready = _nextUnitIndex == unitIndex ? _nextUnitParagraphs : null;
+    _nextUnitIndex = null;
+    _nextUnitParagraphs = null;
+    _paragraphs = ready ?? await source.paragraphsForUnit(unitIndex);
     _paragraphIndex = startParagraph.clamp(0, _paragraphs.isEmpty ? 0 : _paragraphs.length - 1);
     _prefetchedUpTo = _paragraphIndex - 1; // وحدة جديدة — لا شيء استُبق منها بعد.
   }
@@ -162,10 +194,19 @@ class AudioReaderController extends ChangeNotifier {
         text: _paragraphs[_paragraphIndex],
       );
       unawaited(_updateAverageDuration(file));
-      await _player.play(DeviceFileSource(file.path));
+      if (_standbyHolds == '$_unitIndex:$_paragraphIndex') {
+        // Already loaded in the other player: start it now, no gap.
+        _active = 1 - _active;
+        _standbyHolds = null;
+        await _player.resume();
+      } else {
+        _dropStandby();
+        await _player.play(DeviceFileSource(file.path));
+      }
       await _player.setPlaybackRate(_speed);
       _state = AudioReaderPlaybackState.playing;
       _safeNotify();
+      unawaited(_preloadNext());
     } catch (e, st) {
       // كان هذا الخطأ يُبلَع صامتًا (لا طباعة إطلاقًا) رغم تعليق سابق يدّعي
       // أن التفصيل التقني "يذهب لـ debugPrint" — لم يكن يذهب لأي مكان فعليًا،
@@ -213,6 +254,72 @@ class AudioReaderController extends ChangeNotifier {
 
   /// يقرأ ترويسة WAV (44 بايت أولى، لا الملف كاملًا) لحساب مدة الفقرة
   /// الفعلية من حجم بيانات PCM ومعدّل العيّنة — أساس تقدير الوقت المتبقّي.
+  void _dropStandby() {
+    _preloadGeneration++;
+    if (_standbyHolds != null) {
+      _standbyHolds = null;
+      unawaited(_standby.stop().catchError((_) {}));
+    }
+  }
+
+  /// Loads the paragraph after the current one into the standby player (and
+  /// at the end of a page, the first paragraph of the next page).
+  Future<void> _preloadNext() async {
+    final generation = ++_preloadGeneration;
+    try {
+      int unit;
+      int index;
+      String text;
+      if (_paragraphIndex + 1 < _paragraphs.length) {
+        unit = _unitIndex;
+        index = _paragraphIndex + 1;
+        text = _paragraphs[index];
+      } else {
+        if (!_autoAdvancePage) return;
+        _totalUnitsCache ??= await source.totalUnits;
+        final next = _unitIndex + 1;
+        if (_totalUnitsCache! <= 0 || next > _totalUnitsCache!) return;
+        if (_nextUnitIndex != next) {
+          final paragraphs = await source.paragraphsForUnit(next);
+          if (_disposed || generation != _preloadGeneration) return;
+          _nextUnitIndex = next;
+          _nextUnitParagraphs = paragraphs;
+          unawaited(
+            _service
+                .prefetch(
+                  source: source,
+                  voiceId: voiceId,
+                  unitIndex: next,
+                  paragraphs: paragraphs,
+                  fromParagraphIndex: 0,
+                  lookahead: 2,
+                )
+                .catchError((Object e) => debugPrint('[AudioReader] تعذّر استباق الصفحة التالية: $e')),
+          );
+        }
+        final paragraphs = _nextUnitParagraphs!;
+        if (paragraphs.isEmpty) return;
+        unit = next;
+        index = 0;
+        text = paragraphs.first;
+      }
+      final file = await _service.fileForParagraph(
+        source: source,
+        voiceId: voiceId,
+        unitIndex: unit,
+        paragraphIndex: index,
+        text: text,
+      );
+      if (_disposed || generation != _preloadGeneration) return;
+      await _standby.setSource(DeviceFileSource(file.path));
+      if (_disposed || generation != _preloadGeneration) return;
+      _standbyHolds = '$unit:$index';
+    } catch (e) {
+      // Not fatal: the paragraph is then loaded the usual way when its turn comes.
+      debugPrint('[AudioReader] تعذّر تجهيز الفقرة التالية مسبقًا: $e');
+    }
+  }
+
   Future<void> _updateAverageDuration(File wavFile) async {
     try {
       final raf = await wavFile.open();
@@ -271,7 +378,10 @@ class AudioReaderController extends ChangeNotifier {
 
   /// إعادة محاولة توليد/تشغيل الفقرة الحالية نفسها بعد فشل — المسار
   /// الصحيح للتعافي، لا [resume].
-  Future<void> retry() => _playCurrentParagraph();
+  Future<void> retry() {
+    _dropStandby();
+    return _playCurrentParagraph();
+  }
 
   Future<void> replayParagraph() async {
     await _player.seek(Duration.zero);
@@ -298,6 +408,8 @@ class AudioReaderController extends ChangeNotifier {
   /// القراءة من موضع لمسه المستخدم يدويًا (4.4) — يقفز لفقرة محدَّدة مباشرة.
   Future<void> jumpToParagraph(int index) async {
     if (index < 0 || index >= _paragraphs.length) return;
+    _dropStandby();
+    await _player.stop();
     _paragraphIndex = index;
     await _playCurrentParagraph();
   }
@@ -331,9 +443,14 @@ class AudioReaderController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
-    _completeSub.cancel();
+    _preloadGeneration++;
+    for (final sub in _completeSubs) {
+      sub.cancel();
+    }
     _sleepTimer?.cancel();
-    _player.dispose();
+    for (final player in _players) {
+      player.dispose();
+    }
     super.dispose();
   }
 }

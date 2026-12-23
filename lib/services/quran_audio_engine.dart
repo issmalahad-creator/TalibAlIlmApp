@@ -24,7 +24,13 @@ class QuranAudioEngine {
   /// app's start screen, and most openings never play audio.
   AudioPlayer? _p;
   AudioPlayer get _player => _p ??= AudioPlayer();
-  final _downloadService = QuranAudioDownloadService();
+  final QuranAudioDownloadService _downloadService;
+
+  /// [player] and [downloads] are only for tests.
+  QuranAudioEngine({AudioPlayer? player, QuranAudioDownloadService? downloads})
+      : _p = player,
+        _downloadService = downloads ?? QuranAudioDownloadService();
+
   final _sessionPrefs = TahfeezSessionPrefs();
   final _stateController = StreamController<TahfeezPlaybackState>.broadcast();
 
@@ -78,7 +84,9 @@ class QuranAudioEngine {
       loading.value = true;
       final f = await _downloadService.ensureAyahDownloaded(reciterId, surah, ayah);
       loading.value = false;
-      if (_cancelled) return true;
+      // `stopped`, not only `_cancelled`: a new ayah clears `_cancelled`, and
+      // this late download would then play over it.
+      if (_cancelled || stopped.isCompleted) return true;
       if (f != null) {
         source = DeviceFileSource(f.path);
       } else {
@@ -87,7 +95,7 @@ class QuranAudioEngine {
         source = UrlSource(url);
       }
     }
-    if (_cancelled) return true;
+    if (_cancelled || stopped.isCompleted) return true;
     final done = _player.onPlayerComplete.first; // subscribe before play
     try {
       await _player.play(source);
