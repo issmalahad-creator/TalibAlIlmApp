@@ -491,7 +491,6 @@ Future<void> openNewCompletionGoalSheet(BuildContext context, {VoidCallback? onC
                       ),
                       if (sessionsEnabled)
                         CompletionGoalSessionEditor(
-                          key: ValueKey(estimatedDailyTarget()),
                           dailyTarget: estimatedDailyTarget(),
                           onChanged: (next) => sessions = next,
                         ),

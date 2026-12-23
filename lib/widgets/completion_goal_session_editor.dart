@@ -62,6 +62,20 @@ class _CompletionGoalSessionEditorState extends State<CompletionGoalSessionEdito
 
   int get _distributed => _sessions.fold(0, (sum, s) => sum + s.units);
 
+  /// The wizard used to rebuild this editor with a new key whenever the
+  /// daily target changed: the editor reset to no sessions while the wizard
+  /// still held the old list, so «إنشاء» was blocked by a sum the person
+  /// couldn't see (FIX_PLAN QTL-P6). Now the sessions stay and are
+  /// rebalanced in place, and the wizard is told at once.
+  @override
+  void didUpdateWidget(CompletionGoalSessionEditor oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.dailyTarget != widget.dailyTarget && _sessions.isNotEmpty) {
+      _sessions = rebalanceSessionsToTarget(_sessions, widget.dailyTarget);
+      widget.onChanged(_sessions);
+    }
+  }
+
   void _apply(List<CompletionGoalSession> next) {
     setState(() => _sessions = next);
     widget.onChanged(next);
