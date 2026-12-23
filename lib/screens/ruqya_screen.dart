@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../data/quran_surahs.dart';
 import '../l10n/basic_translations.dart';
 import '../models/ruqya.dart';
 import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/copy_source_button.dart';
 import '../widgets/loading_view.dart';
 
 String _t(String key) => basicText(key, LanguagePreferenceService.currentLanguage);
@@ -139,11 +139,6 @@ class _ItemCard extends StatelessWidget {
   final RuqyaItem item;
   const _ItemCard({required this.item});
 
-  void _copy(BuildContext context) {
-    Clipboard.setData(ClipboardData(text: item.shareText(_surah)));
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_t('ruqya_copied')), duration: const Duration(seconds: 2)));
-  }
-
   @override
   Widget build(BuildContext context) {
     // A Material, not a coloured Container: the card holds ExpansionTiles
@@ -169,11 +164,10 @@ class _ItemCard extends StatelessWidget {
                   textDirection: TextDirection.rtl,
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.primaryDark)),
             ),
-            IconButton(
+            CopySourceButton(
               tooltip: _t('ruqya_copy'),
-              visualDensity: VisualDensity.compact,
-              icon: const Icon(Icons.copy_rounded, size: 18, color: AppColors.textMuted),
-              onPressed: () => _copy(context),
+              copiedLabel: _t('ruqya_copied'),
+              text: () => item.shareText(_surah),
             ),
           ]),
           for (final r in item.ranges) _AyatBlock(item: item, range: r),

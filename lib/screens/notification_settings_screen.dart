@@ -87,8 +87,18 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
       return;
     }
     setState(() => _testPlaying = true);
-    await _testPlayer.stop();
-    await _testPlayer.play(AssetSource('audio/adhan_beautiful.ogg'));
+    try {
+      await _testPlayer.stop();
+      // MP3, not Ogg: Windows (Media Foundation) can't decode Ogg Vorbis.
+      await _testPlayer.play(AssetSource('audio/adhan_beautiful.mp3'));
+    } catch (e) {
+      debugPrint('adhan preview failed: $e');
+      if (!mounted) return;
+      setState(() => _testPlaying = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(basicText('notif_adhan_preview_failed', LanguagePreferenceService.currentLanguage))),
+      );
+    }
   }
 
   Future<void> _load() async {

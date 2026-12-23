@@ -213,7 +213,9 @@ flutter:
     # in-app "Test Adhan" preview; the notification-channel sound itself is
     # served from the separate android/app/src/main/res/raw copy, which
     # Android requires as a native resource rather than a Flutter asset.
-    - assets/audio/adhan_beautiful.ogg
+    # MP3 (converted from the Ogg original, 2026-12-19): Windows' Media
+    # Foundation, which audioplayers uses there, can't decode Ogg Vorbis.
+    - assets/audio/adhan_beautiful.mp3
     # القارئ الصوتي العام (docs/audio-reader/) — Piper TTS، صوت ar_JO-kareem-medium
     # (MIT license، rhasspy/piper-voices). مقعد اختيار القارئ في
     # TEXT_SOURCE_ADAPTERS.md §5 — voiceId يحدد أي صف من هذه الأصول يُستخدَم.

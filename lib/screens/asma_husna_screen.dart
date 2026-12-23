@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../data/quran_surahs.dart';
 import '../l10n/basic_translations.dart';
@@ -7,6 +6,7 @@ import '../models/asma_husna.dart';
 import '../models/ruqya.dart' show arabicDigits;
 import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/copy_source_button.dart';
 import '../widgets/loading_view.dart';
 
 String _t(String key) => basicText(key, LanguagePreferenceService.currentLanguage);
@@ -195,14 +195,10 @@ class _NameTile extends StatelessWidget {
           title: Text(name.name,
               textDirection: TextDirection.rtl,
               style: const TextStyle(fontFamily: 'Amiri', fontSize: 21, fontWeight: FontWeight.w700, color: AppColors.primaryDark)),
-          trailing: IconButton(
+          trailing: CopySourceButton(
             tooltip: _t('ruqya_copy'),
-            visualDensity: VisualDensity.compact,
-            icon: const Icon(Icons.copy_rounded, size: 18, color: AppColors.textMuted),
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: _shareText));
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_t('ruqya_copied')), duration: const Duration(seconds: 2)));
-            },
+            copiedLabel: _t('ruqya_copied'),
+            text: () => _shareText,
           ),
           children: [
             if (a != null) ...[
