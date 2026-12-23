@@ -5,6 +5,7 @@ import '../l10n/basic_translations.dart';
 import '../repositories/prayer_times_repository.dart';
 import '../services/language_preference_service.dart';
 import '../services/location_service.dart';
+import '../services/notification_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/loading_view.dart';
 import '../widgets/location_problem_view.dart';
@@ -33,6 +34,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
   String _method = 'muslimWorldLeague';
   Madhab _madhab = Madhab.shafi;
   String _highLatitudeRule = 'auto';
+  Map<Prayer, int> _adjustments = const {};
   bool _loading = true;
   bool _noLocation = false;
 
@@ -56,6 +58,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
     final method = await _prayerRepo.selectedMethod();
     final madhab = await _prayerRepo.selectedMadhab();
     final highLatitudeRule = await _prayerRepo.selectedHighLatitudeRule();
+    final adjustments = await _prayerRepo.adjustments();
     final times = await _prayerRepo.prayerTimesFor(coords);
     if (!mounted) return;
     setState(() {
@@ -64,6 +67,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
       _method = method;
       _madhab = madhab;
       _highLatitudeRule = highLatitudeRule;
+      _adjustments = adjustments;
       _noLocation = false;
       _loading = false;
     });
@@ -125,17 +129,35 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
 
   Future<void> _changeMethod(String method) async {
     await _prayerRepo.setMethod(method);
-    _load();
+    _afterTimesChanged();
   }
 
   Future<void> _changeMadhab(Madhab madhab) async {
     await _prayerRepo.setMadhab(madhab);
-    _load();
+    _afterTimesChanged();
   }
 
   Future<void> _changeHighLatitudeRule(String rule) async {
     await _prayerRepo.setHighLatitudeRule(rule);
+    _afterTimesChanged();
+  }
+
+  Future<void> _changeAdjustment(Prayer prayer, int minutes) async {
+    await _prayerRepo.setAdjustment(prayer, minutes);
+    _afterTimesChanged();
+  }
+
+  Future<void> _resetAdjustments() async {
+    await _prayerRepo.resetAdjustments();
+    _afterTimesChanged();
+  }
+
+  /// Any change to how times are computed reloads the screen and moves the
+  /// already-scheduled prayer alerts and adhan to the new times — before,
+  /// a new method only took effect at the next reschedule.
+  void _afterTimesChanged() {
     _load();
+    NotificationService().schedulePrayerTimeNotifications();
   }
 
   static const _highLatitudeRuleKeys = {
@@ -260,6 +282,8 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
         Text(
             '${basicText('asr_madhab_label_prefix', lang)}: ${_madhab == Madhab.hanafi ? basicText('hanafi_label', lang) : basicText('jumhoor_madhab_label', lang)}',
             style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
+        if (_adjustments.values.any((m) => m != 0))
+          Text(basicText('prayer_adjust_active', lang), style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
       ],
     );
   }
@@ -296,7 +320,8 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
       context: context,
       isScrollControlled: true,
       builder: (context) => StatefulBuilder(
-        builder: (context, setSheetState) => Padding(
+        builder: (context, setSheetState) => SingleChildScrollView(
+          child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -355,6 +380,34 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
                   _changeHighLatitudeRule(v);
                 },
               ),
+              const SizedBox(height: 16),
+              Text(basicText('prayer_adjust_title', lang), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+              Text(
+                basicText('prayer_adjust_desc', lang),
+                style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+              ),
+              const SizedBox(height: 4),
+              for (final p in PrayerTimesRepository.adjustablePrayers)
+                _AdjustmentRow(
+                  label: basicText(_prayerKey(p), lang),
+                  minutes: _adjustments[p] ?? 0,
+                  unit: basicText('prayer_adjust_min_short', lang),
+                  onChanged: (m) {
+                    setSheetState(() => _adjustments = {..._adjustments, p: m});
+                    _changeAdjustment(p, m);
+                  },
+                ),
+              if (_adjustments.values.any((m) => m != 0))
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton(
+                    onPressed: () {
+                      setSheetState(() => _adjustments = {for (final p in PrayerTimesRepository.adjustablePrayers) p: 0});
+                      _resetAdjustments();
+                    },
+                    child: Text(basicText('prayer_adjust_reset', lang)),
+                  ),
+                ),
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: () {
@@ -367,7 +420,62 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
             ],
           ),
         ),
+        ),
       ),
+    );
+  }
+}
+
+String _prayerKey(Prayer p) => switch (p) {
+      Prayer.fajr => 'prayer_fajr',
+      Prayer.sunrise => 'prayer_sunrise',
+      Prayer.dhuhr => 'prayer_dhuhr',
+      Prayer.asr => 'prayer_asr',
+      Prayer.maghrib => 'prayer_maghrib',
+      _ => 'prayer_isha',
+    };
+
+/// One prayer's hand correction: − [n min] +, one minute per tap, within
+/// ±[PrayerTimesRepository.maxAdjustmentMinutes].
+class _AdjustmentRow extends StatelessWidget {
+  const _AdjustmentRow({required this.label, required this.minutes, required this.unit, required this.onChanged});
+
+  final String label;
+  final int minutes;
+  final String unit;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    const max = PrayerTimesRepository.maxAdjustmentMinutes;
+    final shown = minutes > 0 ? '+$minutes' : '$minutes';
+    return Row(
+      children: [
+        Expanded(child: Text(label, style: const TextStyle(fontSize: 13))),
+        IconButton(
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.remove_circle_outline),
+          onPressed: minutes > -max ? () => onChanged(minutes - 1) : null,
+        ),
+        SizedBox(
+          width: 64,
+          child: Text(
+            '$shown $unit',
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.ltr,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: minutes == 0 ? FontWeight.w400 : FontWeight.w700,
+              color: minutes == 0 ? AppColors.textMuted : AppColors.primary,
+            ),
+          ),
+        ),
+        IconButton(
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.add_circle_outline),
+          onPressed: minutes < max ? () => onChanged(minutes + 1) : null,
+        ),
+      ],
     );
   }
 }

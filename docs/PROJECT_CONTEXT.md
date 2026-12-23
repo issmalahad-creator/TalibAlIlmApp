@@ -157,6 +157,7 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2026-12-23 · cloud · Prayer reliability from a review of the leading prayer/Quran apps: a battery-saver check with a fix button in notification settings (Android; the adhan's top complaint elsewhere), ± minutes per prayer to match the local mosque, and method/madhab changes now move the scheduled alerts at once · `claude/prayer-reliability` · Lenovo Windows check + phone check of the battery row.
 - 2026-12-23 · PC · Book reader on Windows stopped after the first sentence:
   the second player holds the next sentence's file open, and the cache failed
   when it touched that file. Fixed, 3 new tests (1099 pass), 11 parts read in

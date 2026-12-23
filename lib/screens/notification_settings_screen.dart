@@ -5,6 +5,7 @@ import '../l10n/basic_translations.dart';
 import '../repositories/adhkar_repository.dart';
 import '../repositories/custom_adhkar_reminder_repository.dart';
 import '../services/adhkar_notification_prefs.dart';
+import '../services/battery_optimization_service.dart';
 import '../services/language_preference_service.dart';
 import '../services/notification_policy.dart';
 import '../services/notification_service.dart';
@@ -35,13 +36,14 @@ class NotificationSettingsScreen extends StatefulWidget {
   State<NotificationSettingsScreen> createState() => _NotificationSettingsScreenState();
 }
 
-class _NotificationSettingsScreenState extends State<NotificationSettingsScreen> {
+class _NotificationSettingsScreenState extends State<NotificationSettingsScreen> with WidgetsBindingObserver {
   final _prefs = AdhkarNotificationPrefs();
   final _notifications = NotificationService();
   final _customRepo = CustomAdhkarReminderRepository();
   final _prayerPrefs = PrayerNotificationPrefs();
   final _quietHoursPrefs = QuietHoursPrefs();
   final _testPlayer = AudioPlayer();
+  final _battery = BatteryOptimizationService();
   Map<String, bool> _enabled = {};
   Map<String, int?> _customHours = {};
   List<AdhkarCategory> _allCategories = [];
@@ -55,20 +57,30 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
   bool _testPlaying = false;
   bool _notifAllowed = true;
   bool _exactOk = true;
+  bool _batteryOk = true;
   Map<Encouragement, bool> _encEnabled = {};
   int _cap = NotificationPolicy.defaultCap;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _load();
     _testPlayer.onPlayerComplete.listen((_) {
       if (mounted) setState(() => _testPlaying = false);
     });
   }
 
+  /// Back from the system battery screen: read the state again so the row
+  /// turns green as soon as the student exempts the app.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && !_loading) _load();
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _testPlayer.dispose();
     super.dispose();
   }
@@ -120,6 +132,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
     final cap = await policy.cap();
     final notifAllowed = await _notifications.notificationsEnabled();
     final exactOk = await _notifications.exactAlarmsEnabled();
+    final batteryOk = await _battery.isExempt();
     if (!mounted) return;
     setState(() {
       _enabled = enabled;
@@ -133,6 +146,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
       _cap = cap;
       _notifAllowed = notifAllowed;
       _exactOk = exactOk;
+      _batteryOk = batteryOk;
       _quietStart = quietStart;
       _quietEnd = quietEnd;
       _loading = false;
@@ -156,6 +170,34 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
     await ensureExactAlarmsForPrayer(context);
     await _notifications.schedulePrayerTimeNotifications();
     await _load();
+  }
+
+  Future<void> _fixBattery() async {
+    final lang = LanguagePreferenceService.currentLanguage;
+    final maker = await _battery.manufacturer();
+    if (!mounted) return;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(basicText('notif_battery_off', lang)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(basicText('notif_battery_how', lang), style: AppTextStyles.body),
+            if (_battery.needsMakerTip(maker)) ...[
+              const SizedBox(height: 10),
+              Text(basicText('notif_battery_maker_tip', lang), style: AppTextStyles.body),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(basicText('notif_fix_action', lang))),
+        ],
+      ),
+    );
+    if (go == true) await _battery.openSettings();
   }
 
   Future<void> _sendTest() async {
@@ -301,6 +343,9 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                   notifAllowed: _notifAllowed,
                   exactOk: _exactOk,
                   showExact: _prayerEnabled,
+                  batteryOk: _batteryOk,
+                  showBattery: _prayerEnabled && _battery.applies,
+                  onFixBattery: _fixBattery,
                   onFixNotifications: _fixNotifications,
                   onFixExact: _fixExactAlarms,
                   onSendTest: _sendTest,
@@ -497,6 +542,9 @@ class _PermissionStatusCard extends StatelessWidget {
     required this.notifAllowed,
     required this.exactOk,
     required this.showExact,
+    required this.batteryOk,
+    required this.showBattery,
+    required this.onFixBattery,
     required this.onFixNotifications,
     required this.onFixExact,
     required this.onSendTest,
@@ -506,6 +554,9 @@ class _PermissionStatusCard extends StatelessWidget {
   final bool notifAllowed;
   final bool exactOk;
   final bool showExact;
+  final bool batteryOk;
+  final bool showBattery;
+  final VoidCallback onFixBattery;
   final VoidCallback onFixNotifications;
   final VoidCallback onFixExact;
   final VoidCallback onSendTest;
@@ -540,6 +591,9 @@ class _PermissionStatusCard extends StatelessWidget {
           if (notifAllowed && showExact)
             _row(exactOk ? Icons.alarm_on_outlined : Icons.alarm_outlined, exactOk,
                 basicText(exactOk ? 'notif_exact_on' : 'notif_exact_off', lang), onFixExact),
+          if (notifAllowed && showBattery)
+            _row(batteryOk ? Icons.battery_full_outlined : Icons.battery_alert_outlined, batteryOk,
+                basicText(batteryOk ? 'notif_battery_on' : 'notif_battery_off', lang), onFixBattery),
           if (notifAllowed)
             Align(
               alignment: AlignmentDirectional.centerStart,
