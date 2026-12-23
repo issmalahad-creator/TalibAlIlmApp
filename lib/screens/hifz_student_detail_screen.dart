@@ -6,6 +6,7 @@ import '../repositories/hifz_student_repository.dart';
 import '../services/hifz_export_service.dart';
 import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/delete_confirm.dart';
 import '../widgets/loading_view.dart';
 import '../utils/digits.dart';
 
@@ -129,9 +130,26 @@ class _HifzStudentDetailScreenState extends State<HifzStudentDetailScreen> {
     _load();
   }
 
+  /// FIX_PLAN HFZ-P3: the field bin was instant. Hide the field, delete it
+  /// only if «تراجع» isn't pressed.
   Future<void> _deleteField(HifzStudentField field) async {
-    await _repo.deleteField(field.id!);
-    _load();
+    setState(() => _fields = _fields.where((f) => f.id != field.id).toList());
+    final delete = await showUndoSnackBar(context, message: _t('field_deleted_undo'));
+    if (delete) await _repo.deleteField(field.id!);
+    if (mounted) await _load();
+  }
+
+  /// An explicit delete for the student (swipe was the only way, and on
+  /// Windows nobody finds it). Confirms first: it takes every field too.
+  Future<void> _deleteStudent() async {
+    final ok = await confirmDeleteDialog(
+      context,
+      title: _t('hz_delete_student'),
+      body: _t('hz_delete_student_body').replaceAll('{name}', _student.name),
+    );
+    if (!ok) return;
+    await _repo.delete(_student.id!);
+    if (mounted) Navigator.pop(context, true);
   }
 
   Future<void> _export() async {
@@ -160,6 +178,11 @@ class _HifzStudentDetailScreenState extends State<HifzStudentDetailScreen> {
             onPressed: _exporting ? null : _export,
           ),
           IconButton(icon: const Icon(Icons.edit_rounded), tooltip: _t('hz_edit_details'), onPressed: _editStudentInfo),
+          IconButton(
+            icon: const Icon(Icons.delete_outline_rounded),
+            tooltip: _t('hz_delete_student'),
+            onPressed: _deleteStudent,
+          ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(

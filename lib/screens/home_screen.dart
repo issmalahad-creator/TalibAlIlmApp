@@ -113,26 +113,40 @@ class _HomeScreenState extends State<HomeScreen> {
   /// the old ring and lists until a manual pull-to-refresh).
   void _onReturn() => _load(full: false);
 
+  /// True when the last load could not read one or more parts of Home
+  /// (FIX_PLAN STR-P2). Home still shows what it could read, with a small
+  /// retry row, instead of staying on the skeleton.
+  bool _loadFailed = false;
+
   Future<void> _load({bool full = true}) async {
-    final entries = await _activityRepo.forMonth(currentMonth());
-    final goals = await _goalRepo.forMonth(currentMonth());
-    final profile = await _profileRepo.get();
-    final todayTasks = await _taskRepo.forDate(todayDate());
-    final hifzMemorized = await _hifzRepo.memorizedSurahNumbers();
-    final reviewDue = await _memorizationRepo.dueToday();
-    if (!mounted) return;
-    setState(() {
-      _recentActivities = entries.take(5).toList();
-      _goals = goals;
-      _todayTasks = todayTasks;
-      _fullName = profile.fullName;
-      _hifzMemorizedCount = hifzMemorized.length;
-      _reviewDueCount = reviewDue.length;
-      _loading = false;
-    });
-    if (!full) return;
-    // Home has real content on screen — let deferred startup work begin.
-    BootScheduler.instance.markHomeReady();
+    final failures = <String>[];
+    try {
+      // Each part is read on its own: one failing table (a DB or migration
+      // error) must not hide the rest of Home or hold the splash.
+      final entries = await homeLoadPart('activities', () => _activityRepo.forMonth(currentMonth()), _recentActivities, failures);
+      final goals = await homeLoadPart('goals', () => _goalRepo.forMonth(currentMonth()), _goals, failures);
+      final fullName = await homeLoadPart('profile', () async => (await _profileRepo.get()).fullName, _fullName, failures);
+      final todayTasks = await homeLoadPart('tasks', () => _taskRepo.forDate(todayDate()), _todayTasks, failures);
+      final hifzCount = await homeLoadPart('hifz', () async => (await _hifzRepo.memorizedSurahNumbers()).length, _hifzMemorizedCount, failures);
+      final reviewCount = await homeLoadPart('review', () async => (await _memorizationRepo.dueToday()).length, _reviewDueCount, failures);
+      if (!mounted) return;
+      setState(() {
+        _recentActivities = entries.take(5).toList();
+        _goals = goals;
+        _todayTasks = todayTasks;
+        _fullName = fullName;
+        _hifzMemorizedCount = hifzCount;
+        _reviewDueCount = reviewCount;
+        _loadFailed = failures.isNotEmpty;
+      });
+    } finally {
+      // Always leave the skeleton, even if something above threw.
+      if (mounted && _loading) setState(() => _loading = false);
+      // Home is on screen (possibly with a retry row) — let deferred
+      // startup work begin and release the splash. Safe to call twice.
+      if (full) BootScheduler.instance.markHomeReady();
+    }
+    if (!full || !mounted) return;
     // Best-effort, non-blocking: the banner is a nice-to-have and must never
     // delay/hide the rest of the home screen if the network is unavailable.
     _bookContentService.fetch().then((feed) {
@@ -140,6 +154,8 @@ class _HomeScreenState extends State<HomeScreen> {
       final b = feed.banner;
       final hasBanner = b != null && b.url.isNotEmpty;
       setState(() => _banner = hasBanner ? b : null);
+    }).catchError((Object e) {
+      debugPrint('home banner fetch failed: $e');
     });
   }
 
@@ -147,8 +163,10 @@ class _HomeScreenState extends State<HomeScreen> {
     if (task.checklist.isNotEmpty && !task.completed) {
       // Has a review checklist — open the full tasks screen instead of
       // silently completing without letting the student see it.
-      final changed = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => const DailyTasksScreen()));
-      if (changed == true) _load();
+      // Reload whatever the Tasks screen returns: it never pops `true`, so
+      // ticks, adds and deletes there used to stay invisible here (STR-P4).
+      await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => const DailyTasksScreen()));
+      _load(full: false);
       return;
     }
     await _taskRepo.setCompleted(task.id!, !task.completed);
@@ -191,6 +209,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
                 children: [
+                  if (_loadFailed)
+                    HomeLoadErrorRow(lang: lang, onRetry: _load),
                   _GreetingHeader(
                     name: _fullName.isEmpty ? basicText('default_user_name', lang) : _fullName,
                     greetingPrefix: basicText('home_greeting_prefix', lang),
@@ -349,9 +369,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       const Spacer(),
                       TextButton(
                         onPressed: () async {
-                          final changed = await Navigator.push<bool>(
+                          await Navigator.push<bool>(
                               context, MaterialPageRoute(builder: (_) => const DailyTasksScreen()));
-                          if (changed == true) _load();
+                          _load(full: false);
                         },
                         child: Text(basicText('view_all', lang)),
                       ),
@@ -575,7 +595,7 @@ class _QuranHeroCardState extends State<_QuranHeroCard> with SingleTickerProvide
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(color: gold.withValues(alpha: 0.22), borderRadius: BorderRadius.circular(999)),
-                    child: Text('🔥 ${widget.memorizedCount} ${basicText('pages_memorized_so_far', widget.lang)}', style: const TextStyle(color: gold, fontSize: 11, fontWeight: FontWeight.w700)),
+                    child: Text('🔥 ${widget.memorizedCount} ${basicText('surahs_memorized_so_far', widget.lang)}', style: const TextStyle(color: gold, fontSize: 11, fontWeight: FontWeight.w700)),
                   ),
                 ],
               ],
@@ -1167,6 +1187,57 @@ class _AkhlaqCard extends StatelessWidget {
             ),
             const Icon(Icons.chevron_left_rounded, color: AppColors.textMuted),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Reads one part of Home. On failure it records [name] in [failures],
+/// logs the error and returns [fallback] (the value already on screen), so
+/// the rest of Home still loads (FIX_PLAN STR-P2).
+Future<T> homeLoadPart<T>(String name, Future<T> Function() read, T fallback, List<String> failures) async {
+  try {
+    return await read();
+  } catch (e, st) {
+    failures.add(name);
+    debugPrint('home load "$name" failed: $e\n$st');
+    return fallback;
+  }
+}
+
+/// Small row shown above Home when part of it could not be read.
+class HomeLoadErrorRow extends StatelessWidget {
+  final String lang;
+  final Future<void> Function() onRetry;
+  const HomeLoadErrorRow({super.key, required this.lang, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: scheme.errorContainer,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: Row(
+            children: [
+              Icon(Icons.error_outline, color: scheme.onErrorContainer),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  basicText('home_load_failed', lang),
+                  style: TextStyle(color: scheme.onErrorContainer),
+                ),
+              ),
+              TextButton(
+                onPressed: onRetry,
+                child: Text(basicText('retry_action', lang)),
+              ),
+            ],
+          ),
         ),
       ),
     );

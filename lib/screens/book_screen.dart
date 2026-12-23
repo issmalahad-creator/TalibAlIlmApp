@@ -99,9 +99,21 @@ class _BookScreenState extends State<BookScreen> {
   }
 
   Future<void> _load() async {
-    final feed = await _contentService.fetch();
-    final hiddenIds = await _hiddenBooksService.getHiddenIds();
-    final personalBooks = await _libraryService.all();
+    final BookContentFeed feed;
+    final Set<String> hiddenIds;
+    final List<PersonalBook> personalBooks;
+    try {
+      feed = await _contentService.fetch();
+      hiddenIds = await _hiddenBooksService.getHiddenIds();
+      personalBooks = await _libraryService.all();
+    } catch (e, st) {
+      // A failing local read must not leave the Book tab on its loading
+      // view forever (FIX_PLAN STR-P2): show what is already there; pull
+      // to refresh tries again.
+      debugPrint('book screen load failed: $e\n$st');
+      if (mounted) setState(() => _loading = false);
+      return;
+    }
     if (!mounted) return;
     final visible = feed.books.where((b) => !hiddenIds.contains(b.id)).toList();
     // Default selection: newest *visible* book, unless the previously-

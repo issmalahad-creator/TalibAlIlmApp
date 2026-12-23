@@ -1,5 +1,7 @@
 # TODO.md — القارئ الصوتي العام (تتبّع مرحلي لهذه المبادرة فقط)
 
+> **2026-12-17:** smoother reading, a voice menu and adding Piper voices from files: see [`VOICES.md`](VOICES.md).
+
 **نطاق هذا الملف**: تنفيذ `BOOK_AUDIO_READER_ARCHITECTURE.md` (الجذر) + `docs/audio-reader/TEXT_SOURCE_ADAPTERS.md`. **يبدأ بعد إغلاق مسار الختمات الحالي بالكامل** (`docs/quran/MASTER_EXECUTION_QUEUE.md`) — لا تعمل عليهما معًا في نفس الوقت.
 
 **القاعدة الحاكمة**: حبة واحدة كل مرة، `flutter analyze` نظيف بعد كل حبة، commit منفرد.

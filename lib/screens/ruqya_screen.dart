@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../data/quran_surahs.dart';
 import '../l10n/basic_translations.dart';
 import '../models/ruqya.dart';
 import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/copy_source_button.dart';
 import '../widgets/loading_view.dart';
 
 String _t(String key) => basicText(key, LanguagePreferenceService.currentLanguage);
@@ -139,21 +139,22 @@ class _ItemCard extends StatelessWidget {
   final RuqyaItem item;
   const _ItemCard({required this.item});
 
-  void _copy(BuildContext context) {
-    Clipboard.setData(ClipboardData(text: item.shareText(_surah)));
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_t('ruqya_copied')), duration: const Duration(seconds: 2)));
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.fromLTRB(14, 10, 8, 12),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
+    // A Material, not a coloured Container: the card holds ExpansionTiles
+    // (the «الحديث كاملًا» / «كيف تُفعل» folds), and a ListTile under a
+    // painted box loses its ink splash (Flutter asserts on it in debug).
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+      color: AppColors.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.divider),
+        side: const BorderSide(color: AppColors.divider),
       ),
+      child: Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 8, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -163,11 +164,10 @@ class _ItemCard extends StatelessWidget {
                   textDirection: TextDirection.rtl,
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.primaryDark)),
             ),
-            IconButton(
+            CopySourceButton(
               tooltip: _t('ruqya_copy'),
-              visualDensity: VisualDensity.compact,
-              icon: const Icon(Icons.copy_rounded, size: 18, color: AppColors.textMuted),
-              onPressed: () => _copy(context),
+              copiedLabel: _t('ruqya_copied'),
+              text: () => item.shareText(_surah),
             ),
           ]),
           for (final r in item.ranges) _AyatBlock(item: item, range: r),
@@ -190,6 +190,7 @@ class _ItemCard extends StatelessWidget {
           for (final q in item.quotes) _QuoteBlock(quote: q),
           if (item.refs.any((r) => r.full != null))
             _Fold(
+              storageId: '${item.id}_full',
               icon: Icons.auto_stories_outlined,
               title: _t('ruqya_full_hadith'),
               children: [
@@ -199,6 +200,7 @@ class _ItemCard extends StatelessWidget {
             ),
           if (item.sharh.isNotEmpty)
             _Fold(
+              storageId: '${item.id}_how',
               icon: Icons.lightbulb_outline,
               title: _t('ruqya_how_done'),
               children: [for (final x in item.sharh) _SourcedText(text: x.text, source: x.label)],
@@ -216,6 +218,8 @@ class _ItemCard extends StatelessWidget {
             ),
           ],
         ],
+      ),
+      ),
       ),
     );
   }
@@ -253,22 +257,32 @@ class _AyatBlock extends StatelessWidget {
 
 /// A closed-by-default panel inside a card (the whole hadith; the sharh).
 class _Fold extends StatelessWidget {
+  /// Unique per fold (item id + which fold). Each fold and each child gets
+  /// its own PageStorageKey: without them the fold's open/closed `bool` and
+  /// the SelectableText's scroll offset (a `double`) were saved under the
+  /// same PageStorage slot, so opening «الحديث كاملًا» threw
+  /// "type 'bool' is not a subtype of type 'double?'".
+  final String storageId;
   final IconData icon;
   final String title;
   final List<Widget> children;
-  const _Fold({required this.icon, required this.title, required this.children});
+  const _Fold({required this.storageId, required this.icon, required this.title, required this.children});
 
   @override
   Widget build(BuildContext context) {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
+        key: PageStorageKey<String>('ruqya_fold_$storageId'),
         tilePadding: const EdgeInsets.symmetric(horizontal: 2),
         childrenPadding: const EdgeInsets.only(bottom: 4),
         dense: true,
         leading: Icon(icon, size: 18, color: AppColors.primaryDark),
         title: Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primaryDark)),
-        children: children,
+        children: [
+          for (var i = 0; i < children.length; i++)
+            KeyedSubtree(key: PageStorageKey<String>('ruqya_fold_${storageId}_$i'), child: children[i]),
+        ],
       ),
     );
   }

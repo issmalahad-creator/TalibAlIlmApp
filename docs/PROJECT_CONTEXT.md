@@ -53,7 +53,7 @@ To keep the PC sessions light:
 - Nothing from any other project goes into this repo, and nothing from this
   repo goes into another project's repo.
 
-## 4. Branches and pull requests (as of 2026-12-16)
+## 4. Branches and pull requests (as of 2026-12-23)
 
 On 2026-12-15/16 Ismail gave a standing yes to merge, release and fix
 TalibAlIlmApp without asking first, as long as checks pass. Still ask before
@@ -69,6 +69,13 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #6 | `claude/d3-library-trees` → `master` | D3 first slice: every Zad ruling opens at its page in Zad and al-Rawd, side by side | Merged 2026-12-16 (a7880b7) |
 | #8 | `claude/ruqya-all-kinds` → `master` | Ruqya of all kinds: 60 items in 12 sections (adds sorcery, jinn, stings, rulings on amulets and fortune-tellers), built and proven on Turath by the `ruqya-build` Actions workflow | Merged 2026-12-16 (7337aff) |
 | #7 | `claude/project-context` → `master` | This file, the `project-context` skill, the CLAUDE.md rule | Merged with this update |
+| #22 | PC → `master` | Windows reminders, right tafsir in understanding, qibla without a compass | Merged |
+| #29 | `claude/fix-honorific-signs` → `master` | «رحمه الله» and 18 more signs show in heritage books and are read aloud with the right words | Merged 2026-12-23 (0637d91) |
+| #15–#20, #23, #24, #26 | nine fix branches → `master` | Certificates, undo before delete, Tahfeez stop/resume, goal sessions, Warsh reciter, Home loading, Ruqya folds, search and range, adhan preview | Merged 2026-12-23 (f337aeb), tested together first: 1052 tests |
+| #21, then #27 | `claude/ui-click-checker` → `master`; the journey → #21's branch | Click-through checker; one-person journey. `journey.json` needs its script fixes (8 failed flows were the script, not the app) | Draft |
+| #28 | → `master` | How-to video scripts, first 84 of 244 | Draft |
+| #25 | `claude/hifz-one-record` → `master` | One memorization record (HFZ-P1, his decision of 2026-12-19), schedule follows real progress with re-plan (P8), «كثّف» writes the target (P10), edit journey plan (P11), quiz weak spot (P12), engine tests (P24) | Merged 2026-12-23 (4651b81), reviewed on the PC with #14: 1096 tests, Windows and Android builds |
+| #14 | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Merged 2026-12-23. Nobody has listened to the new reading yet |
 | #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
 | #21 | `claude/ui-click-checker` → `master` | Click-through checker for every screen (`tool/ui_checker/`, runs on the Lenovo, see its RUN.md) and a cloud smoke test that opens all 62 sections (`test/ui_smoke/`) | Draft, 2026-12-18 |
 
@@ -87,7 +94,9 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 - **Phone checks (⏳ in `TODO.md`):** about ten built-and-tested features never
   confirmed on his phone (reader R2, tafsir recitation, hifz schedule, backup
-  restore, medicine reminders, Ruqya…). Ruqya (65 items since 2026-12-17,
+  restore, medicine reminders, Ruqya…), and since 2026-12-23 what was
+  merged that day: ten fixes (#15–#20, #23, #24, #26, #29), the smooth reader
+  voice and Hifz session (#14) and the one memorization record (#25). Ruqya (65 items since 2026-12-17,
   with the whole hadith and the commentators' «how it is done») is in
   `master` for both the phone and Windows; neither has been opened on a real
   device yet (Lenovo PC for Windows).
@@ -97,6 +106,11 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
   Turath with al-Albani's grade outside the two Sahihs. `nawawi40.json` has
   no clear sharh source. The D2 OpenITI importer can't run from the cloud
   (Zenodo blocked) and the BOOK_MAPS.md trees live on the PC.
+- **Reader voice and Hifz (2026-12-17, draft PR #14):**
+  listening test of the smoother reader on Windows and the phone, adding a
+  Piper voice from files on both, the new Hifz session controls on both,
+  full builds. All on the Lenovo. His own voice: keep recording
+  (`docs/audio-reader/VOICES.md` §4).
 - **Decisions:** what the Home screen's goals are; which task system stays;
   one morning notification instead of several.
 - **Desktop:** D4, D5 and W1 wait for his go-ahead (`docs/WINDOWS_DESKTOP_PLAN.md`). D3 still has: the BOOK_MAPS.md trees, a tree from the
@@ -163,6 +177,24 @@ Format: `date · where (PC session title / cloud) · what changed · branch or P
   in `claude/ui-journey` on top of #21; مساجدنا on hold · Lenovo journey run
   when Ismail says.
 
+- 2026-12-23 · PC · Reviewed and merged #29, nine small fixes (#15–#20, #23,
+  #24, #26), then #14 and #25. Fixed on the way: a stopped ayah's late download
+  played over the next one; a level change cut a long journey plan to 10
+  years. Known small flaw from #16: deleting two items within 5 s can
+  show the second one again briefly (nothing is lost) · `master` 4651b81 ·
+  listen to the reader, phone check, then #21 and #27.
+- 2026-12-19 · cloud · Hifz: one memorization record (surah ticks follow
+  pages; ticking offers review; old ticks kept and offered as old hifz;
+  reviews and 3×3 count as check-in), schedule measures what was memorized
+  and re-plans, «كثّف» and «تعديل الخطة» in رحلتي, quiz logs weak pages,
+  20 engine tests · #25 (stacked on #14) · Windows and
+  phone look on the Lenovo.
+- 2026-12-17 · cloud · Reader voice made smooth (PDF line joins, better
+  cuts, letter variants, pauses by punctuation, gapless two-player playback),
+  voice menu + add a Piper voice from files, `docs/audio-reader/VOICES.md`;
+  Hifz page session: repeat ×1/×3/×5, echo pause, weak ayat, tap to hear,
+  hide levels with word-by-word reveal; Windows and Android alike · draft PR
+  #14 · Lenovo listening test and builds.
 - 2026-12-17 · cloud · Ruqya v2: whole hadith (story) for all hadith refs,
   an-Nawawi/Ibn Hajar «how it is done» for 17 entries (`SHARH_FOR`), 5 new
   graded ruqyas (65 items); Windows→Android rule in CLAUDE.md ·

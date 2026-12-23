@@ -74,15 +74,20 @@ List<String> splitIntoPlayableParagraphs(String normalizedText) {
       _neutralizeLeadingDecimalPoint(
         _replaceForwardSlash(
           keepTtsSafeChars(
-            fixVisualOrderArabic(
-              normalizeArabicPresentationForms(_expandHonorificLigatures(_stripBidiFormatChars(normalizedText))),
+            normalizeArabicLetterVariants(
+              fixVisualOrderArabic(
+                normalizeArabicPresentationForms(_expandHonorificLigatures(_stripBidiFormatChars(normalizedText))),
+              ),
             ),
           ),
         ),
       ),
     ),
   );
-  final lines = sanitized.split('\n').map((p) => p.trim()).where((p) => p.isNotEmpty && _hasSpeakableContent(p));
+  final lines = reflowWrappedLines(sanitized)
+      .split('\n')
+      .map((p) => p.trim())
+      .where((p) => p.isNotEmpty && _hasSpeakableContent(p));
 
   final result = <String>[];
   for (final line in lines) {
@@ -233,7 +238,7 @@ String _replaceForwardSlash(String text) {
 /// مقصودًا (الصلاة على النبي، الترحّم، إلخ)، لا مجرد زخرفة كعلامات الاقتباس.
 const _honorificLigatures = {
   'ﷺ': ' صلى الله عليه وسلم ', // U+FDFA
-  'ﷻ': ' عز وجل ', // U+FDFB
+  'ﷻ': ' جل جلاله ', // U+FDFB
   '﷽': ' بسم الله الرحمن الرحيم ', // U+FDFD
   'ﷲ': ' الله ', // U+FDF2
   'ﷳ': ' أكبر ', // U+FDF3 (أكبر)
@@ -243,17 +248,27 @@ const _honorificLigatures = {
   'ﷷ': ' عليه ', // U+FDF7
   'ﷸ': ' وسلم ', // U+FDF8
   'ﷹ': ' صلى ', // U+FDF9
-  '﵀': ' رحمه الله ', // U+FD40 — الحالة الحقيقية الثانية (ابن باز)
-  '﵁': ' رحمها الله ', // U+FD41
-  '﵂': ' رحمهم الله ', // U+FD42
-  '﵃': ' رضي الله عنه ', // U+FD43
-  '﵄': ' رضي الله عنها ', // U+FD44
-  '﵅': ' رضي الله عنهم ', // U+FD45
-  '﵆': ' رضي الله عنهما ', // U+FD46
-  '﵇': ' رحمهما الله ', // U+FD47
-  '﵈': ' جل جلاله ', // U+FD48
-  '﵉': ' جل جلاله ', // U+FD49
-  '﵊': ' رحمه الله ', // U+FD4A
+  // من هنا: المعنى من اسم الرمز الرسمي في Unicode — القائمة السابقة كانت
+  // مُزاحة (﵁ «رضي الله عنه» كان يُقرأ «رحمها الله»).
+  '﵀': ' رحمه الله ', // U+FD40
+  '﵁': ' رضي الله عنه ', // U+FD41
+  '﵂': ' رضي الله عنها ', // U+FD42
+  '﵃': ' رضي الله عنهم ', // U+FD43
+  '﵄': ' رضي الله عنهما ', // U+FD44
+  '﵅': ' رضي الله عنهن ', // U+FD45
+  '﵆': ' صلى الله عليه وآله ', // U+FD46
+  '﵇': ' عليه السلام ', // U+FD47
+  '﵈': ' عليهم السلام ', // U+FD48
+  '﵉': ' عليهما السلام ', // U+FD49
+  '﵊': ' عليه الصلاة والسلام ', // U+FD4A
+  '﵋': ' قدس سره ', // U+FD4B
+  '﵌': ' صلى الله عليه وآله وسلم ', // U+FD4C
+  '﵍': ' عليها السلام ', // U+FD4D
+  '﵎': ' تبارك وتعالى ', // U+FD4E
+  '﵏': ' رحمهم الله ', // U+FD4F
+  '﷏': ' سلامه علينا ', // U+FDCF
+  '﷾': ' سبحانه وتعالى ', // U+FDFE
+  '﷿': ' عز وجل ', // U+FDFF
 };
 
 String _expandHonorificLigatures(String text) {
@@ -299,7 +314,6 @@ String _ensureTrailingPause(String text) {
 /// يُقسِّم سطرًا طويلًا عند أول علامة نهاية جملة بعد تجاوز الحد، لا عند حد
 /// حرفي صارم — يحافظ على جمل كاملة صالحة للنطق، لا قطعًا عشوائيًا في المنتصف.
 List<String> _splitLongLine(String line) {
-  const sentenceEnders = ['. ', '، ', '؛ ', '! ', '؟ '];
   final chunks = <String>[];
   var start = 0;
 
@@ -309,13 +323,7 @@ List<String> _splitLongLine(String line) {
       break;
     }
 
-    var cut = -1;
-    for (final ender in sentenceEnders) {
-      final idx = line.indexOf(ender, start + kMaxParagraphChars ~/ 2);
-      if (idx != -1 && idx < start + kMaxParagraphChars && (cut == -1 || idx < cut)) {
-        cut = idx + ender.length;
-      }
-    }
+    var cut = _bestCut(line, start);
     // لا علامة نهاية جملة مناسبة ضمن النطاق؟ قصّ عند آخر مسافة قبل الحد
     // الأقصى بدل قصّ حرفي صارم قد يقع في منتصف كلمة — كل قطعة تُولَّد
     // كاستدعاء TTS مستقلّ، فقصّ كلمة نصفين يُنتِج "ابتلاع حروف" حقيقي عند
@@ -334,6 +342,145 @@ List<String> _splitLongLine(String line) {
 
   return chunks.where((c) => c.isNotEmpty).toList();
 }
+
+/// Where to end the next chunk of a long line (2026-12-17, «القراءة سلسة»).
+/// The old rule took the EARLIEST comma after the half-way mark, so a
+/// sentence was often cut at a weak comma while a full stop sat a few words
+/// later — the voice then dropped its pitch mid-sentence. Now, inside the
+/// window (start + 35% of the limit … start + limit), the LAST strong stop
+/// (. ! ؟ ? ؛ :) wins, then the last comma (، ,). -1 = none → caller cuts at
+/// the last space.
+int _bestCut(String line, int start) {
+  final from = start + (kMaxParagraphChars * 0.35).round();
+  final to = start + kMaxParagraphChars; // the ender itself must sit before this
+  int lastOf(List<String> marks) {
+    var best = -1;
+    for (final m in marks) {
+      final idx = line.lastIndexOf('$m ', to - 1);
+      if (idx >= from && idx > best) best = idx;
+    }
+    return best == -1 ? -1 : best + 2;
+  }
+
+  final strong = lastOf(const ['.', '!', '؟', '?', '؛', ':']);
+  if (strong != -1) return strong;
+  return lastOf(const ['،', ',']);
+}
+
+/// Printed books (PDF text in «مكتبتي», OCR pages) break every sentence at
+/// the edge of the page: one sentence comes out as three or four short
+/// "lines". Each line used to become its own voice chunk with a forced
+/// pause — the reading sounded choppy, a breath every few words. This joins
+/// the lines of one printed paragraph back into running text before
+/// chunking (2026-12-17).
+///
+/// Only inside a block of 3+ lines (blank lines separate blocks) whose
+/// widest line looks like a printed line (30–110 characters — real
+/// paragraphs in «تراث» are longer and stay as they are). A line is joined
+/// to the next when it is nearly full (≥ 60% of the widest) and does not
+/// already end a sentence. Short lines — headings, the last line of a
+/// paragraph — keep their break.
+String reflowWrappedLines(String text) {
+  if (!text.contains('\n')) return text;
+  final out = <String>[];
+  var block = <String>[];
+
+  void flush() {
+    if (block.isEmpty) return;
+    out.addAll(_reflowBlock(block));
+    block = <String>[];
+  }
+
+  for (final raw in text.split('\n')) {
+    if (raw.trim().isEmpty) {
+      flush();
+      out.add('');
+    } else {
+      block.add(raw.trim());
+    }
+  }
+  flush();
+  return out.join('\n');
+}
+
+const _sentenceEndings = ['.', '!', '؟', '?', '؛', ':'];
+
+List<String> _reflowBlock(List<String> lines) {
+  if (lines.length < 3) return lines;
+  final widest = lines.map((l) => l.length).reduce((a, b) => a > b ? a : b);
+  if (widest < 30 || widest > 110) return lines;
+  final joinAt = widest * 0.6;
+  final result = <String>[];
+  var current = lines.first;
+  for (var i = 1; i < lines.length; i++) {
+    final prevLine = lines[i - 1];
+    final next = lines[i];
+    final endsSentence = _sentenceEndings.any(prevLine.endsWith);
+    if (prevLine.length >= joinAt && !endsSentence && _hasSpeakableContent(next)) {
+      current = '$current $next';
+    } else {
+      result.add(current);
+      current = next;
+    }
+  }
+  result.add(current);
+  return result;
+}
+
+/// Letters and marks the voice knows under another code point. Before
+/// 2026-12-17 [keepTtsSafeChars] turned each of them into a SPACE — inside
+/// the word: «الـعـلـم» (tatweel) was read as five broken pieces, «ٱلرَّحْمَٰنِ»
+/// (Quranic alef wasla) lost its first letter, Persian/Urdu ی ک were dropped,
+/// and Quranic pause signs (ۚ ۖ ۗ) split words. Now: tatweel and Quranic
+/// annotation signs are removed (no sound of their own), letter variants are
+/// mapped to the standard Arabic letter, and a separate hamza/madda mark is
+/// joined to its letter.
+String normalizeArabicLetterVariants(String text) {
+  if (!_letterVariantsPattern.hasMatch(text)) return text;
+  final t = text
+      .replaceAll('\u0627\u0654', '\u0623') // alef + hamza above → أ
+      .replaceAll('\u0627\u0655', '\u0625') // alef + hamza below → إ
+      .replaceAll('\u0627\u0653', '\u0622') // alef + madda → آ
+      .replaceAll('\u0648\u0654', '\u0624') // waw + hamza → ؤ
+      .replaceAll('\u064A\u0654', '\u0626') // ya + hamza → ئ
+      .replaceAll('\u0649\u0654', '\u0626') // alef maqsura + hamza → ئ
+      .replaceAll('\u0627\u0674', '\u0623'); // alef + high hamza → أ
+  final b = StringBuffer();
+  for (final r in t.runes) {
+    final mapped = _letterVariantMap[r];
+    if (mapped != null) {
+      b.write(mapped);
+    } else if (r == 0x0640 || (r >= 0x0653 && r <= 0x065F) || (r >= 0x06D6 && r <= 0x06ED)) {
+      // tatweel, leftover combining marks, Quranic annotation signs: no sound.
+    } else {
+      b.writeCharCode(r);
+    }
+  }
+  return b.toString();
+}
+
+final RegExp _letterVariantsPattern = RegExp('[\u0640\u0653-\u065F\u0671-\u0673\u0674\u06A9\u06AA\u06AF\u06C0-\u06C3\u06CC\u06D0\u06D2\u06D5-\u06ED\u06F0-\u06F9]');
+
+const Map<int, String> _letterVariantMap = {
+  0x0671: 'ا', // ٱ alef wasla
+  0x0672: 'أ',
+  0x0673: 'إ',
+  0x0674: 'ء',
+  0x06A9: 'ك', // ک
+  0x06AA: 'ك',
+  0x06AF: 'ك', // گ (closest letter the voice has)
+  0x06C0: 'ه', // ۀ
+  0x06C1: 'ه', // ہ
+  0x06C2: 'ه',
+  0x06C3: 'ة',
+  0x06CC: 'ي', // ی
+  0x06D0: 'ي',
+  0x06D2: 'ي', // ے
+  0x06D5: 'ه', // ە
+  // Persian/Urdu digits → Arabic-Indic digits the voice reads.
+  0x06F0: '٠', 0x06F1: '١', 0x06F2: '٢', 0x06F3: '٣', 0x06F4: '٤',
+  0x06F5: '٥', 0x06F6: '٦', 0x06F7: '٧', 0x06F8: '٨', 0x06F9: '٩',
+};
 
 /// Arabic PDFs (book scans with a text layer, «مكتبتي») often store each
 /// joined glyph as a Presentation Form (FB50–FDFF / FE70–FEFF) instead of the

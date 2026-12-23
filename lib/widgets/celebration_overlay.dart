@@ -24,6 +24,11 @@ import 'premium_modal.dart';
 /// around the certificate over a dark backdrop), which a bordered card
 /// shell would only get in the way of. Just the blur+rise+scale entrance
 /// is reused here, not the card chrome.
+/// The date printed on a certificate: the day it was earned, not the day it
+/// is reopened or shared (FIX_PLAN HFZ-P2). Falls back to today only for a
+/// milestone with no stored date.
+String certificateDateFor(Milestone milestone) => milestone.achievedDate ?? todayDate();
+
 Future<void> showCelebration(BuildContext context, Milestone milestone) async {
   final profile = await ProfileRepository().get();
   if (!context.mounted) return;
@@ -102,7 +107,7 @@ class _CelebrationDialogState extends State<_CelebrationDialog> {
                 child: CertificateCard(
                   studentName: widget.studentName,
                   title: widget.milestone.title,
-                  hijriDate: todayDate(),
+                  hijriDate: certificateDateFor(widget.milestone),
                   grand: grand,
                   photoPath: widget.photoPath,
                 ),

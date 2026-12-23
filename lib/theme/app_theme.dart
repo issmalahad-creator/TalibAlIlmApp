@@ -104,6 +104,12 @@ class AppTextStyles {
   static const duaBody = TextStyle(fontFamily: 'Amiri', fontSize: 16, height: 1.9);
 }
 
+/// Fonts tried when the text's own font lacks a character: the honorific signs
+/// (U+FD40 «رحمه الله» and 18 more) in heritage books showed as empty boxes. The
+/// theme passes this to every `Text`; a bare `RichText`/`TextPainter` inherits
+/// nothing, so it must name it itself.
+const kArabicFallbackFonts = ['HonorificSigns'];
+
 ThemeData buildAppTheme() {
   final colorScheme = ColorScheme.fromSeed(
     seedColor: AppColors.primary,
@@ -116,6 +122,7 @@ ThemeData buildAppTheme() {
     colorScheme: colorScheme,
     scaffoldBackgroundColor: AppColors.background,
     fontFamily: 'Tahoma',
+    fontFamilyFallback: kArabicFallbackFonts,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.background,
       foregroundColor: AppColors.textDark,
@@ -176,5 +183,19 @@ ThemeData buildAppTheme() {
       elevation: 8,
     ),
     dividerTheme: const DividerThemeData(color: AppColors.divider, thickness: 1),
+    // One look for the app's 14 «+» / «مهمة جديدة» buttons (2026-12-19 UI
+    // refresh): the solid brand green and white of the FilledButtons above,
+    // the card radius, a soft lift. Material 3's default (pale primary
+    // container) made them look washed out next to the green buttons.
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: AppColors.primary,
+      foregroundColor: Colors.white,
+      elevation: 3,
+      focusElevation: 4,
+      hoverElevation: 5,
+      highlightElevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadius.lg))),
+      extendedTextStyle: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+    ),
   );
 }
