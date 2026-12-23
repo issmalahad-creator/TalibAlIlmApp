@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/basic_translations.dart';
 import '../repositories/daily_session_repository.dart';
+import '../repositories/memorization_repository.dart';
 import '../repositories/quiz_repository.dart';
 import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
@@ -27,11 +28,16 @@ class MemorizationQuizScreen extends StatefulWidget {
 class _MemorizationQuizScreenState extends State<MemorizationQuizScreen> {
   final _repo = QuizRepository();
   final _sessionRepo = DailySessionRepository();
+  final _memoRepo = MemorizationRepository();
 
   MemorizationQuizQuestion? _question;
   bool _revealed = false;
   bool _loading = true;
   bool _markedToday = false;
+
+  /// This question was graded (HFZ-P12: every question can be graded, not
+  /// only the first of the day).
+  bool _graded = false;
 
   /// Progressive hinting before full reveal — Ismail's session (2026-08-16
   /// Phase 14 Sub-phase A) flagged the old "one reveal button" as a "blind
@@ -52,6 +58,7 @@ class _MemorizationQuizScreenState extends State<MemorizationQuizScreen> {
     setState(() {
       _loading = true;
       _revealed = false;
+      _graded = false;
       _hintWordCount = 0;
     });
     final q = await _repo.randomQuestion();
@@ -68,9 +75,19 @@ class _MemorizationQuizScreenState extends State<MemorizationQuizScreen> {
   }
 
   Future<void> _selfReport(bool knewIt) async {
-    await _sessionRepo.markStep(quiz: true);
+    if (!_markedToday) await _sessionRepo.markStep(quiz: true);
+    // «أحتاج مراجعة» logs the page as a weak spot (HFZ-P12); before, both
+    // grades only ticked the daily-session step and recorded nothing.
+    final q = _question;
+    if (!knewIt && q != null) {
+      final unit = await _memoRepo.unitForAyah(q.nextSurah, q.nextAyah);
+      if (unit != null) await _memoRepo.logWeakSpot(unit, note: 'quiz ${q.nextSurah}:${q.nextAyah}');
+    }
     if (!mounted) return;
-    setState(() => _markedToday = true);
+    setState(() {
+      _markedToday = true;
+      _graded = true;
+    });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(knewIt ? _t('mq_good') : _t('mq_review_it'))),
     );
@@ -146,7 +163,7 @@ class _MemorizationQuizScreenState extends State<MemorizationQuizScreen> {
               child: Text(q.nextText, textAlign: TextAlign.right, style: const TextStyle(fontSize: 18, height: 1.9)),
             ),
             const SizedBox(height: 16),
-            if (_markedToday)
+            if (_graded)
               TextButton(onPressed: _loadQuestion, child: Text(_t('mq_another')))
             else
               Row(

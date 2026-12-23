@@ -17,16 +17,42 @@ class HifzPlanChoice {
   final HifzTimeline timeline;
   final DateTime start;
 
-  /// Surahs already memorized when the plan was made (from «حفظي»); their
+  /// Surahs already memorized when the plan was made (from «الحفظ»); their
   /// ayat are not scheduled again.
   final Set<int> memorizedSurahs;
-  const HifzPlanChoice({required this.direction, required this.timeline, required this.start, this.memorizedSurahs = const {}});
+
+  /// Pages already in the review engine when the plan was made (3×3
+  /// sessions, «حفظتها», old hifz added from «الحفظ») — HFZ-P8: these are
+  /// not scheduled again either.
+  final Set<int> memorizedPages;
+
+  /// Days of this plan when it was re-planned to keep the old end date
+  /// («أدرِك الموعد»); null = the [timeline]'s own length.
+  final int? totalDays;
+
+  const HifzPlanChoice({
+    required this.direction,
+    required this.timeline,
+    required this.start,
+    this.memorizedSurahs = const {},
+    this.memorizedPages = const {},
+    this.totalDays,
+  });
+
+  int get planDays => totalDays ?? timeline.totalDays;
+
+  /// The closing khatm phase, shortened for a short re-plan.
+  int get finalPhaseDays => totalDays == null
+      ? timeline.finalPhaseDays
+      : (timeline.finalPhaseDays < totalDays! ~/ 4 ? timeline.finalPhaseDays : totalDays! ~/ 4);
 
   Map<String, Object> toJson() => {
         'direction': direction.name,
         'timeline': timeline.name,
         'start': '${start.year}-${start.month}-${start.day}',
         'memorized': memorizedSurahs.toList(),
+        if (memorizedPages.isNotEmpty) 'pages': memorizedPages.toList(),
+        'total_days': ?totalDays,
       };
 
   static HifzPlanChoice? fromJson(Map<String, dynamic> j) {
@@ -37,6 +63,8 @@ class HifzPlanChoice {
         timeline: HifzTimeline.values.byName(j['timeline'] as String),
         start: DateTime(d[0], d[1], d[2]),
         memorizedSurahs: {for (final s in j['memorized'] as List) s as int},
+        memorizedPages: {for (final s in (j['pages'] as List?) ?? const []) s as int},
+        totalDays: j['total_days'] as int?,
       );
     } catch (_) {
       return null;
@@ -52,11 +80,19 @@ class _GenArgs {
   final HifzDirection direction;
   final HifzTimeline timeline;
   final Set<(int, int)> skip;
-  const _GenArgs(this.ayat, this.direction, this.timeline, this.skip);
+  final int? totalDays;
+  final int? finalPhaseDays;
+  const _GenArgs(this.ayat, this.direction, this.timeline, this.skip, {this.totalDays, this.finalPhaseDays});
 }
 
-HifzSchedule _generate(_GenArgs a) =>
-    generateSchedule(mushafOrder: a.ayat, direction: a.direction, timeline: a.timeline, alreadyMemorized: a.skip);
+HifzSchedule _generate(_GenArgs a) => generateSchedule(
+      mushafOrder: a.ayat,
+      direction: a.direction,
+      timeline: a.timeline,
+      alreadyMemorized: a.skip,
+      totalDays: a.totalDays,
+      finalPhaseDays: a.finalPhaseDays,
+    );
 
 Map<HifzTimeline, double> _estimate(_GenArgs a) => {
       for (final t in HifzTimeline.values)
@@ -107,24 +143,88 @@ class HifzScheduleRepository {
     await p.remove(_prefKey);
   }
 
-  /// Surahs marked memorized in «حفظي».
+  /// Memorized surahs: ticked in «الحفظ» or fully in the page engine.
   Future<Set<int>> memorizedSurahs() => HifzRepository().memorizedSurahNumbers();
+
+  /// Pages in the review engine.
+  Future<Set<int>> memorizedPages() => HifzRepository().pagesInEngine();
+
+  /// `(surah, ayah)` of every ayah on [pages], from `memorization_units`.
+  Future<Set<(int, int)>> _ayatOnPages(List<AyahLines> ayat, Set<int> pages) async {
+    if (pages.isEmpty) return {};
+    final db = await DatabaseHelper.instance.database;
+    final rows = await db.query('memorization_units', orderBy: 'id');
+    final ranges = [
+      for (final r in rows)
+        if (pages.contains(r['id'] as int))
+          ((r['surah_start'] as int) * 1000 + (r['ayah_start'] as int), (r['surah_end'] as int) * 1000 + (r['ayah_end'] as int)),
+    ];
+    return ayatInRanges(ayat, ranges);
+  }
 
   Set<(int, int)> _skip(List<AyahLines> ayat, Set<int> surahs) => {
         for (final a in ayat)
           if (surahs.contains(a.surah)) (a.surah, a.ayah),
       };
 
+  Future<Set<(int, int)>> _skipFor(List<AyahLines> ayat, Set<int> surahs, Set<int> pages) async =>
+      {..._skip(ayat, surahs), ...await _ayatOnPages(ayat, pages)};
+
   Future<HifzSchedule> schedule(HifzPlanChoice c) async {
     final ayat = await ayahLines();
-    return compute(_generate, _GenArgs(ayat, c.direction, c.timeline, _skip(ayat, c.memorizedSurahs)));
+    final skip = await _skipFor(ayat, c.memorizedSurahs, c.memorizedPages);
+    return compute(
+      _generate,
+      _GenArgs(ayat, c.direction, c.timeline, skip, totalDays: c.totalDays, finalPhaseDays: c.totalDays == null ? null : c.finalPhaseDays),
+    );
   }
 
   /// Lines per day each timeline would need — for the plan chooser.
-  Future<Map<HifzTimeline, double>> estimates(HifzDirection direction, Set<int> memorizedSurahs) async {
+  Future<Map<HifzTimeline, double>> estimates(HifzDirection direction, Set<int> memorizedSurahs, {Set<int> memorizedPages = const {}}) async {
     final ayat = await ayahLines();
-    return compute(_estimate, _GenArgs(ayat, direction, HifzTimeline.months24, _skip(ayat, memorizedSurahs)));
+    final skip = await _skipFor(ayat, memorizedSurahs, memorizedPages);
+    return compute(_estimate, _GenArgs(ayat, direction, HifzTimeline.months24, skip));
   }
+
+  /// Every ayah memorized right now: surahs from «الحفظ» and pages in the
+  /// review engine.
+  Future<Set<(int, int)>> memorizedAyatNow() async {
+    final ayat = await ayahLines();
+    return _skipFor(ayat, await memorizedSurahs(), await memorizedPages());
+  }
+
+  /// HFZ-P8: new portions planned before today that are not memorized yet
+  /// (measured from what was actually memorized, not from the calendar).
+  Future<int> portionsBehind(HifzSchedule s, int dayNumber) async =>
+      countPortionsBehind(s, dayNumber, await memorizedAyatNow());
+
+  /// Starts the plan again from today, skipping everything memorized now.
+  /// [keepEndDate] («أدرِك الموعد») keeps the old end date, so the daily
+  /// portion grows; otherwise the plan gets its timeline's full length
+  /// again from today. Returns the saved choice.
+  Future<HifzPlanChoice> replan(HifzPlanChoice old, {required bool keepEndDate}) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    int? total;
+    if (keepEndDate) {
+      final left = old.planDays - (old.dayNumber(today) - 1);
+      total = left < minReplanDays ? minReplanDays : left;
+    }
+    final c = HifzPlanChoice(
+      direction: old.direction,
+      timeline: old.timeline,
+      start: today,
+      memorizedSurahs: await memorizedSurahs(),
+      memorizedPages: await memorizedPages(),
+      totalDays: total,
+    );
+    await save(c);
+    return c;
+  }
+
+  /// The shortest plan «أدرِك الموعد» makes, so a plan that is nearly over
+  /// still gets a sane daily portion.
+  static const minReplanDays = 14;
 
   /// A surah's name for display.
   static String surahName(int n) => quranSurahs.firstWhere((s) => s.number == n, orElse: () => quranSurahs.first).name;
@@ -165,4 +265,33 @@ class HifzToday {
       manzilLines: olderLines / manzilCycle,
     );
   }
+}
+
+/// `(surah, ayah)` of every ayah of [ayat] inside one of [ranges] (each
+/// range `surah*1000+ayah` from–to, inclusive).
+Set<(int, int)> ayatInRanges(List<AyahLines> ayat, List<(int, int)> ranges) {
+  if (ranges.isEmpty) return {};
+  final out = <(int, int)>{};
+  for (final a in ayat) {
+    final key = a.surah * 1000 + a.ayah;
+    for (final r in ranges) {
+      if (key >= r.$1 && key <= r.$2) {
+        out.add((a.surah, a.ayah));
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+/// New portions of [s] planned before [dayNumber] whose first or last ayah
+/// is not in [memorized].
+int countPortionsBehind(HifzSchedule s, int dayNumber, Set<(int, int)> memorized) {
+  var behind = 0;
+  for (final d in s.days) {
+    if (d.day >= dayNumber) break;
+    if (d.kind != DayKind.newPortion) continue;
+    if (!memorized.contains(d.from) || !memorized.contains(d.to)) behind++;
+  }
+  return behind;
 }

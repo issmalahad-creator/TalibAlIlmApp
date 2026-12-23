@@ -69,6 +69,7 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #6 | `claude/d3-library-trees` → `master` | D3 first slice: every Zad ruling opens at its page in Zad and al-Rawd, side by side | Merged 2026-12-16 (a7880b7) |
 | #8 | `claude/ruqya-all-kinds` → `master` | Ruqya of all kinds: 60 items in 12 sections (adds sorcery, jinn, stings, rulings on amulets and fortune-tellers), built and proven on Turath by the `ruqya-build` Actions workflow | Merged 2026-12-16 (7337aff) |
 | #7 | `claude/project-context` → `master` | This file, the `project-context` skill, the CLAUDE.md rule | Merged with this update |
+| #25 | `claude/hifz-one-record` → `claude/hifz-and-smooth-reader` | One memorization record (HFZ-P1, his decision of 2026-12-19), schedule follows real progress with re-plan (P8), «كثّف» writes the target (P10), edit journey plan (P11), quiz weak spot (P12), engine tests (P24) | Draft, opened 2026-12-19, stacked on #14 |
 | #14 | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Draft, opened 2026-12-17 |
 | #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
 
@@ -148,6 +149,12 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2026-12-19 · cloud · Hifz: one memorization record (surah ticks follow
+  pages; ticking offers review; old ticks kept and offered as old hifz;
+  reviews and 3×3 count as check-in), schedule measures what was memorized
+  and re-plans, «كثّف» and «تعديل الخطة» in رحلتي, quiz logs weak pages,
+  20 engine tests · #25 (stacked on #14) · Windows and
+  phone look on the Lenovo.
 - 2026-12-17 · cloud · Reader voice made smooth (PDF line joins, better
   cuts, letter variants, pauses by punctuation, gapless two-player playback),
   voice menu + add a Piper voice from files, `docs/audio-reader/VOICES.md`;
