@@ -304,7 +304,10 @@ class _DashboardView extends StatelessWidget {
   Future<void> _editPlan(BuildContext context) async {
     final current = await repo.yearsLeft() ?? 1;
     if (!context.mounted) return;
-    var years = current.clamp(0.25, 10.0);
+    // The slider stops at 10 years, but an extended plan can be longer, so
+    // the date only changes when the slider was moved.
+    var years = current;
+    var moved = false;
     var level = status.plan.level;
     final saved = await showDialog<bool>(
       context: context,
@@ -317,16 +320,19 @@ class _DashboardView extends StatelessWidget {
             children: [
               Text(basicText('journey_years_left', lang), style: const TextStyle(fontWeight: FontWeight.w700)),
               Slider(
-                value: years,
+                value: years.clamp(0.25, 10.0),
                 min: 0.25,
                 max: 10,
                 divisions: 39,
                 label: '${years.toStringAsFixed(2)} ${basicText('years_label', lang)}',
-                onChanged: (v) => setDialog(() => years = v),
+                onChanged: (v) => setDialog(() {
+                  years = v;
+                  moved = true;
+                }),
               ),
               Text(
                 '${years.toStringAsFixed(2)} ${basicText('years_label', lang)} · '
-                '${(status.goalStatus.remaining / (years * 365)).toStringAsFixed(2)} ${status.goal.unitLabel} ${basicText('daily_suffix', lang)}',
+                '${(status.goalStatus.remaining / (years.clamp(0.1, 60.0) * 365)).toStringAsFixed(2)} ${status.goal.unitLabel} ${basicText('daily_suffix', lang)}',
                 style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
               ),
               const SizedBox(height: 12),
@@ -353,7 +359,7 @@ class _DashboardView extends StatelessWidget {
       ),
     );
     if (saved != true) return;
-    await repo.editPlan(yearsLeft: years, level: level);
+    await repo.editPlan(yearsLeft: moved ? years : null, level: level);
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(basicText('journey_plan_saved', lang))));
     }

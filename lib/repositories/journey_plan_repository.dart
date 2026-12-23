@@ -158,12 +158,15 @@ class JourneyPlanRepository {
 
   /// «تعديل الخطة» (HFZ-P11): change the years left and the level without
   /// starting over — the goal and its progress stay, only the target date
-  /// (counted from today) and the level change.
-  Future<void> editPlan({required double yearsLeft, required String level}) async {
+  /// (counted from today) and the level change. Null [yearsLeft] keeps the
+  /// target date.
+  Future<void> editPlan({required double? yearsLeft, required String level}) async {
     final goal = await _activeGoal();
     if (goal == null) return;
-    final days = (yearsLeft * 365).clamp(30, 365 * 60).round();
-    await _goalRepo.reschedule(goal.id, _addDays(todayDate(), days));
+    if (yearsLeft != null) {
+      final days = (yearsLeft * 365).clamp(30, 365 * 60).round();
+      await _goalRepo.reschedule(goal.id, _addDays(todayDate(), days));
+    }
     await updateLevel(level);
   }
 

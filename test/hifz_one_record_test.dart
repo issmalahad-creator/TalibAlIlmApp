@@ -381,6 +381,16 @@ void main() {
       expect(await journey.yearsLeft(), closeTo(2, 0.01));
     });
 
+    test('changing only the level keeps a plan longer than 10 years', () async {
+      await journey.create(targetYears: 3, level: 'beginner');
+      await journey.editPlan(yearsLeft: 15, level: 'beginner');
+      final before = (await journey.status())!.goal.targetDate;
+      await journey.editPlan(yearsLeft: null, level: 'advanced');
+      final s = (await journey.status())!;
+      expect(s.goal.targetDate, before);
+      expect(s.plan.level, 'advanced');
+    });
+
     test('extend at the current pace pushes the end date out', () async {
       await journey.create(targetYears: 1, level: 'beginner');
       final s = (await journey.status())!;
