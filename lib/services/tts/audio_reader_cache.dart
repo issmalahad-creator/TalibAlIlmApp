@@ -59,7 +59,13 @@ class AudioReaderCache {
     if (!await file.exists() || await file.length() == 0) return null;
     // إعادة كتابة وقت التعديل الحالي تُبقي هذا الملف "حديثًا" لسياسة الإخلاء
     // أدناه دون إعادة توليد الصوت أو نسخ محتواه.
-    await file.setLastModified(DateTime.now());
+    // Windows refuses this while a player has the file open, and the reader's
+    // second player holds the next paragraph open: the sound is still good.
+    try {
+      await file.setLastModified(DateTime.now());
+    } on FileSystemException {
+      // The date only matters for eviction.
+    }
     return file;
   }
 
@@ -100,7 +106,7 @@ class AudioReaderCache {
 
     final sorted = withLatestMtime.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     for (final entry in sorted.skip(keepBooks)) {
-      await entry.key.delete(recursive: true);
+      await _deleteWhatIsFree(entry.key);
     }
   }
 
@@ -122,8 +128,28 @@ class AudioReaderCache {
   /// يُمسّ، فقط ملفات WAV المولَّدة القابلة لإعادة التوليد.
   Future<void> clearAll() async {
     final root = await _rootDir();
-    if (await root.exists()) {
-      await root.delete(recursive: true);
+    if (await root.exists()) await _deleteWhatIsFree(root);
+  }
+
+  /// Deletes [dir], leaving only files a player has open (Windows refuses to
+  /// delete those); they go with the next clearing or eviction.
+  Future<void> _deleteWhatIsFree(Directory dir) async {
+    try {
+      await dir.delete(recursive: true);
+      return;
+    } on FileSystemException {
+      if (!await dir.exists()) return;
+    }
+    for (final entity in await dir.list().toList()) {
+      if (entity is Directory) {
+        await _deleteWhatIsFree(entity);
+      } else {
+        try {
+          await entity.delete();
+        } on FileSystemException {
+          // Playing right now.
+        }
+      }
     }
   }
 
