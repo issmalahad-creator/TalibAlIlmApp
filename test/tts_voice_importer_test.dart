@@ -92,7 +92,7 @@ void main() {
     try {
       final file = File('${dir.path}/model.onnx');
       await file.writeAsBytes([0x0F, 0xFF, 0xFF]);
-      expect(
+      await expectLater(
         () => readOnnxMetadataKeys(file),
         throwsA(isA<TtsVoiceImportException>()),
       );
