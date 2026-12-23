@@ -6,6 +6,7 @@ import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/month.dart';
 import '../widgets/category_pill.dart';
+import '../widgets/delete_confirm.dart';
 import 'add_activity_screen.dart';
 import '../widgets/loading_view.dart';
 import '../widgets/feedback/empty_state.dart';
@@ -38,9 +39,15 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
     });
   }
 
+  /// The swipe hides the row at once; it is deleted only if «تراجع» isn't
+  /// pressed (FIX_PLAN STR-P6: one stray swipe, or a touch-pad drag on
+  /// Windows, used to lose the activity for good).
   Future<void> _delete(ActivityEntry entry) async {
-    await _repo.delete(entry.id!);
-    _load();
+    setState(() => _entries = _entries.where((x) => x.id != entry.id).toList());
+    final lang = LanguagePreferenceService.currentLanguage;
+    final delete = await showUndoSnackBar(context, message: basicText('activity_deleted_undo', lang));
+    if (delete) await _repo.delete(entry.id!);
+    if (mounted) _load();
   }
 
   @override
