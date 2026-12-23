@@ -14,18 +14,25 @@ import 'package:path_provider/path_provider.dart';
 class AudioReaderCache {
   /// v2 (2026-11-13): paragraphs are diacritized before the voice reads them
   /// (`arabic_diacritizer.dart`), so audio made before that is dropped once.
+  /// v3 (2026-12-17): chunks are cut and joined differently (printed lines
+  /// rejoined, pauses by punctuation) — the cache key is the paragraph's
+  /// position, not its text, so v2 audio would no longer match its paragraph.
   static bool _legacyCleared = false;
+
+  static const _legacyDirs = ['audio_reader_cache', 'audio_reader_cache_v2'];
 
   Future<Directory> _rootDir() async {
     final supportDir = await getApplicationSupportDirectory();
     if (!_legacyCleared) {
       _legacyCleared = true;
-      final legacy = Directory(p.join(supportDir.path, 'audio_reader_cache'));
-      try {
-        if (await legacy.exists()) await legacy.delete(recursive: true);
-      } catch (_) {}
+      for (final name in _legacyDirs) {
+        final legacy = Directory(p.join(supportDir.path, name));
+        try {
+          if (await legacy.exists()) await legacy.delete(recursive: true);
+        } catch (_) {}
+      }
     }
-    return Directory(p.join(supportDir.path, 'audio_reader_cache_v2'));
+    return Directory(p.join(supportDir.path, 'audio_reader_cache_v3'));
   }
 
   Future<File> _fileFor({

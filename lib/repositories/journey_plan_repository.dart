@@ -146,10 +146,37 @@ class JourneyPlanRepository {
     await _goalRepo.reschedule(goal.id, newTarget);
   }
 
-  /// The other reschedule option, "كثّف للوصول للهدف الأصلي", needs no
-  /// method at all: the intensified pace IS
-  /// `CompletionGoalStatus.recalculatedDailyTarget` below, already computed
-  /// live against the existing target date — the UI just shows that number.
+  /// «كثّف للوصول للهدف الأصلي» (HFZ-P10): keeps the target date and makes
+  /// today's recalculated pace the new daily target, re-anchored from
+  /// today. Before, the choice only closed the dialog. Returns the new
+  /// daily target.
+  Future<double> intensifyToOriginalTarget(CompletionGoal goal) async {
+    await _goalRepo.reschedule(goal.id, goal.targetDate);
+    final updated = await _activeGoal();
+    return updated?.dailyTarget ?? goal.dailyTarget;
+  }
+
+  /// «تعديل الخطة» (HFZ-P11): change the years left and the level without
+  /// starting over — the goal and its progress stay, only the target date
+  /// (counted from today) and the level change. Null [yearsLeft] keeps the
+  /// target date.
+  Future<void> editPlan({required double? yearsLeft, required String level}) async {
+    final goal = await _activeGoal();
+    if (goal == null) return;
+    if (yearsLeft != null) {
+      final days = (yearsLeft * 365).clamp(30, 365 * 60).round();
+      await _goalRepo.reschedule(goal.id, _addDays(todayDate(), days));
+    }
+    await updateLevel(level);
+  }
+
+  /// Years from today to the current target date (for the edit dialog).
+  Future<double?> yearsLeft() async {
+    final goal = await _activeGoal();
+    if (goal == null) return null;
+    return _daysBetween(todayDate(), goal.targetDate) / 365;
+  }
+
   Future<JourneyStatus?> status() async {
     final plan = await get();
     final goal = await _activeGoal();

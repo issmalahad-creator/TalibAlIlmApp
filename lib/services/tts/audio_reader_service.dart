@@ -17,9 +17,36 @@ class AudioReaderService {
   final TtsEngine _engine;
   final AudioReaderCache _cache;
 
+  /// Paragraphs being made right now (2026-12-17). The player, the
+  /// look-ahead and the gapless pre-load can all ask for the same paragraph
+  /// at once; before this each asked the voice to read it again, and the
+  /// queue behind it grew. Now they share the one result.
+  final Map<String, Future<File>> _inFlight = {};
+
   /// ملف WAV جاهز للتشغيل لفقرة واحدة — من التخزين المؤقت إن وُجد، وإلا
   /// يُولَّد الآن (بشكل متزامن مع طلب التشغيل الفعلي) ويُخزَّن لأول مرة.
   Future<File> fileForParagraph({
+    required ReadableTextSource source,
+    required String voiceId,
+    required int unitIndex,
+    required int paragraphIndex,
+    required String text,
+  }) {
+    final key = '$voiceId|${source.sourceId}|$unitIndex|$paragraphIndex';
+    final running = _inFlight[key];
+    if (running != null) return running;
+    final future = _makeFile(
+      source: source,
+      voiceId: voiceId,
+      unitIndex: unitIndex,
+      paragraphIndex: paragraphIndex,
+      text: text,
+    );
+    _inFlight[key] = future;
+    return future.whenComplete(() => _inFlight.remove(key));
+  }
+
+  Future<File> _makeFile({
     required ReadableTextSource source,
     required String voiceId,
     required int unitIndex,
