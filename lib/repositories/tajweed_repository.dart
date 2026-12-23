@@ -23,6 +23,13 @@ class TajweedRepository {
     );
   }
 
+  /// Takes a rule back off the learned list (FIX_PLAN QTL-P12: a stray tap
+  /// used to mark a rule learned for good).
+  Future<void> unmarkLearned(String ruleKey) async {
+    final db = await DatabaseHelper.instance.database;
+    await db.delete('tajweed_progress', where: 'rule_key = ?', whereArgs: [ruleKey]);
+  }
+
   bool isTierComplete(TajweedTier tier, Set<String> learned) {
     return tier.rules.every((r) => learned.contains('${tier.key}_${r.titleAr}'));
   }

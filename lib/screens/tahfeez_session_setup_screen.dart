@@ -60,9 +60,36 @@ class _TahfeezSessionSetupScreenState extends State<TahfeezSessionSetupScreen> {
     setState(() {
       _surahTo = surah;
       _ayahTo = _ayahCountOf(surah);
-      if (_surahTo < _surahFrom) _surahFrom = _surahTo;
+      if (_surahTo < _surahFrom) {
+        _surahFrom = _surahTo;
+        _ayahFrom = 1;
+      }
     });
   }
+
+  // Within one surah, keep From ≤ To whichever end moves (FIX_PLAN QTL-P3:
+  // a reversed range played nothing, with no message).
+  void _onAyahFromChanged(int ayah) {
+    setState(() {
+      _ayahFrom = ayah;
+      if (_surahTo == _surahFrom && _ayahTo < _ayahFrom) _ayahTo = _ayahFrom;
+    });
+  }
+
+  void _onAyahToChanged(int ayah) {
+    setState(() {
+      _ayahTo = ayah;
+      if (_surahTo == _surahFrom && _ayahTo < _ayahFrom) _ayahFrom = _ayahTo;
+    });
+  }
+
+  bool get _rangeValid => tahfeezRangeIsValid(
+        surahFrom: _surahFrom,
+        ayahFrom: _ayahFrom,
+        surahTo: _surahTo,
+        ayahTo: _ayahTo,
+        ayahCountOf: _ayahCountOf,
+      );
 
   void _start() {
     final config = TahfeezSessionConfig(
@@ -120,9 +147,9 @@ class _TahfeezSessionSetupScreenState extends State<TahfeezSessionSetupScreen> {
           const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: _SurahAyahPicker(label: basicText('life_field_start', _lang), surah: _surahFrom, ayah: _ayahFrom, onSurahChanged: _onSurahFromChanged, onAyahChanged: (a) => setState(() => _ayahFrom = a))),
+              Expanded(child: _SurahAyahPicker(label: basicText('life_field_start', _lang), surah: _surahFrom, ayah: _ayahFrom, onSurahChanged: _onSurahFromChanged, onAyahChanged: _onAyahFromChanged)),
               const SizedBox(width: 10),
-              Expanded(child: _SurahAyahPicker(label: basicText('life_field_end', _lang), surah: _surahTo, ayah: _ayahTo, onSurahChanged: _onSurahToChanged, onAyahChanged: (a) => setState(() => _ayahTo = a))),
+              Expanded(child: _SurahAyahPicker(label: basicText('life_field_end', _lang), surah: _surahTo, ayah: _ayahTo, onSurahChanged: _onSurahToChanged, onAyahChanged: _onAyahToChanged)),
             ],
           ),
           const SizedBox(height: 20),
@@ -134,7 +161,14 @@ class _TahfeezSessionSetupScreenState extends State<TahfeezSessionSetupScreen> {
           const SizedBox(height: 10),
           _DoubleStepper(label: basicText('tz_silence', _lang), value: _silenceMultiplier, min: 0.5, max: 4, step: 0.5, onChanged: (v) => setState(() => _silenceMultiplier = v)),
           const SizedBox(height: 28),
-          FilledButton(onPressed: _start, child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text(basicText('tz_start', _lang)))),
+          if (!_rangeValid)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(basicText('tz_range_invalid', _lang),
+                  key: const ValueKey('tz_range_invalid'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12.5)),
+            ),
+          FilledButton(onPressed: _rangeValid ? _start : null, child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text(basicText('tz_start', _lang)))),
         ],
       ),
     );
@@ -237,4 +271,20 @@ class _DoubleStepper extends StatelessWidget {
       ),
     );
   }
+}
+
+/// True when the range has at least one ayah, runs forwards, and every ayah
+/// number exists in its surah (FIX_PLAN QTL-P3).
+bool tahfeezRangeIsValid({
+  required int surahFrom,
+  required int ayahFrom,
+  required int surahTo,
+  required int ayahTo,
+  required int Function(int surah) ayahCountOf,
+}) {
+  if (surahFrom < 1 || surahTo > 114 || surahFrom > surahTo) return false;
+  if (ayahFrom < 1 || ayahTo < 1) return false;
+  if (ayahFrom > ayahCountOf(surahFrom) || ayahTo > ayahCountOf(surahTo)) return false;
+  if (surahFrom == surahTo && ayahFrom > ayahTo) return false;
+  return true;
 }

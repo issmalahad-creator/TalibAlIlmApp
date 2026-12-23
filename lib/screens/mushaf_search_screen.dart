@@ -67,6 +67,7 @@ class _MushafSearchScreenState extends State<MushafSearchScreen> {
         _numbers = const [];
         _counts = null;
         _searched = false;
+        _searching = false;
       });
       return;
     }
@@ -77,6 +78,7 @@ class _MushafSearchScreenState extends State<MushafSearchScreen> {
         _results = const [];
         _counts = null;
         _searched = true;
+        _searching = false;
         _numbers = [
           if (n >= 1 && n <= 604)
             _NumberHit('${basicText('page_label', lang)} ${mushafDigits(n, lang)}', () async => n),
@@ -90,10 +92,21 @@ class _MushafSearchScreenState extends State<MushafSearchScreen> {
     }
     setState(() => _searching = true);
     final exact = _exact;
-    final results = _search.search(q, exact: exact);
-    final counts = _search.textCounts(q, exact: exact);
-    final r = await results;
-    final c = await counts;
+    List<QuranSearchResult> r;
+    ({int surahs, int ayat, int occurrences}) c;
+    try {
+      // Both run together; `.wait` collects both so neither error is left
+      // unhandled.
+      (r, c) = await (_search.search(q, exact: exact), _search.textCounts(q, exact: exact)).wait;
+    } catch (e) {
+      // A failed search (database still seeding on first launch, or a query
+      // the full-text index rejects, like a lone `"` or `*`) used to leave
+      // the spinner up until the screen closed (FIX_PLAN RDR-P9). Show
+      // «لا توجد نتائج» instead.
+      debugPrint('mushaf search failed for "$q": $e');
+      r = const [];
+      c = (surahs: 0, ayat: 0, occurrences: 0);
+    }
     if (!mounted || _ctrl.text.trim() != q || _exact != exact) return;
     setState(() {
       _results = r;
