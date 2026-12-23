@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:talib_alilm_app/db/database_helper.dart';
 import 'package:talib_alilm_app/l10n/basic_translations.dart';
+import 'package:talib_alilm_app/repositories/quran_book_cache.dart';
 import 'package:talib_alilm_app/repositories/quran_corpus_repository.dart';
 import 'package:talib_alilm_app/repositories/quran_corpus_sync.dart';
 import 'package:talib_alilm_app/screens/ayah_study_screen.dart';
@@ -100,5 +101,56 @@ void main() {
     // card-list section headers gone).
     expect(find.text(bookName), findsOneWidget);
     expect(find.text(basicText('ql_tafsir_section', 'ar')), findsNothing);
+  });
+
+  testWidgets('compare shows the tafsir of the ayah moved to, not the first one', (tester) async {
+    final books = (await tester.runAsync(() => QuranCorpusRepository().tafsirBooks(bundled: true)))!;
+    // Two books whose text differs between 112:1 and 112:2.
+    final picked = <(String, String, String)>[];
+    await tester.runAsync(() async {
+      for (final b in books) {
+        final first = (await QuranBookCache.instance.tafsirEntry(b['id'] as int, 112, 1))?['text'] as String?;
+        final second = (await QuranBookCache.instance.tafsirEntry(b['id'] as int, 112, 2))?['text'] as String?;
+        if (first != null && second != null && first != second) {
+          picked.add(('${b['name'] ?? b['short'] ?? ''}', first, second));
+        }
+        if (picked.length == 2) break;
+      }
+    });
+    expect(picked.length, 2);
+
+    Future<void> settle() async {
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+        await tester.pump();
+      }
+    }
+
+    await tester.runAsync(() async {
+      final db = await DatabaseHelper.instance.database;
+      for (final a in [1, 2]) {
+        await db.insert('quran_ayat',
+            {'surah': 112, 'ayah': a, 'text_uthmani': 'x$a', 'text_normalized': 'x$a', 'juz_number': 30, 'page_number': 604},
+            conflictAlgorithm: ConflictAlgorithm.replace);
+        // The compare button needs two imported sources on the ayah.
+        for (final source in ['saadi', 'almukhtasar']) {
+          await db.insert('tafsir_entries', {'surah': 112, 'ayah_from': a, 'ayah_to': a, 'source': source, 'text': '$source $a'});
+        }
+      }
+    });
+    await pumpScreen(tester, const AyahStudyScreen(surah: 112, ayah: 1));
+    await tester.tap(find.text(basicText('next_ayah_action', 'ar')));
+    await settle();
+    await tester.tap(find.text(basicText('compare_tafsirs_action', 'ar')));
+    await tester.pump();
+    for (final (name, _, _) in picked) {
+      await tester.ensureVisible(find.text(name).first);
+      await tester.tap(find.text(name).first);
+      await tester.pump();
+    }
+    await settle();
+    final shown = tester.widgetList<SelectableText>(find.byType(SelectableText)).map((w) => w.data).toList();
+    expect(shown, contains(picked.first.$3));
+    expect(shown, isNot(contains(picked.first.$2)));
   });
 }

@@ -40,6 +40,35 @@ void main() {
       expect(result, ['محمد بن عبد الله صلى الله عليه وسلم والذي ما ترك خيرًا،']);
     });
 
+    test('reads every honorific sign as its official Unicode meaning', () {
+      const meanings = {
+        0xFDFB: 'جل جلاله',
+        0xFD40: 'رحمه الله',
+        0xFD41: 'رضي الله عنه',
+        0xFD42: 'رضي الله عنها',
+        0xFD43: 'رضي الله عنهم',
+        0xFD44: 'رضي الله عنهما',
+        0xFD45: 'رضي الله عنهن',
+        0xFD46: 'صلى الله عليه وآله',
+        0xFD47: 'عليه السلام',
+        0xFD48: 'عليهم السلام',
+        0xFD49: 'عليهما السلام',
+        0xFD4A: 'عليه الصلاة والسلام',
+        0xFD4B: 'قدس سره',
+        0xFD4C: 'صلى الله عليه وآله وسلم',
+        0xFD4D: 'عليها السلام',
+        0xFD4E: 'تبارك وتعالى',
+        0xFD4F: 'رحمهم الله',
+        0xFDCF: 'سلامه علينا',
+        0xFDFE: 'سبحانه وتعالى',
+        0xFDFF: 'عز وجل',
+      };
+      meanings.forEach((code, words) {
+        expect(splitIntoPlayableParagraphs('قال ${String.fromCharCode(code)} كلمة'), ['قال $words كلمة،'],
+            reason: 'U+${code.toRadixString(16)}');
+      });
+    });
+
     test('strips isolated ASCII punctuation tokens but keeps embedded ones', () {
       // خلل حقيقي ثالث حدث على الجهاز (2026-09-19): فاصلة لاتينية `,`
       // معزولة بمسافات أسقطت التطبيق (عنوان عطل 0x2f، نفس نمط علامات

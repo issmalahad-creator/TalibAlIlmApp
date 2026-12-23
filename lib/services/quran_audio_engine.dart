@@ -24,7 +24,13 @@ class QuranAudioEngine {
   /// app's start screen, and most openings never play audio.
   AudioPlayer? _p;
   AudioPlayer get _player => _p ??= AudioPlayer();
-  final _downloadService = QuranAudioDownloadService();
+  final QuranAudioDownloadService _downloadService;
+
+  /// [player] and [downloads] are only for tests.
+  QuranAudioEngine({AudioPlayer? player, QuranAudioDownloadService? downloads})
+      : _p = player,
+        _downloadService = downloads ?? QuranAudioDownloadService();
+
   final _sessionPrefs = TahfeezSessionPrefs();
   final _stateController = StreamController<TahfeezPlaybackState>.broadcast();
 
@@ -47,6 +53,7 @@ class QuranAudioEngine {
 
   void stop() {
     _cancelled = true;
+    _sessionId++;
     _p?.stop();
     loading.value = false;
     final s = _stopped;
@@ -58,13 +65,6 @@ class QuranAudioEngine {
   /// starting and never actually silenced audio already playing).
   Future<void> pause() async => _p?.pause();
   Future<void> resume() async => _p?.resume();
-
-  Future<Source> _sourceFor(String reciterId, int surah, int ayah) async {
-    final local = await _downloadService.localFileIfExists(reciterId, surah, ayah);
-    if (local != null) return DeviceFileSource(local.path);
-    final url = QuranAudioProviderRegistry.ayahAudioUrl(reciterId: reciterId, surah: surah, ayah: ayah);
-    return UrlSource(url ?? '');
-  }
 
   /// Plays one ayah and waits until it finishes (or [stop]).
   ///
@@ -84,7 +84,9 @@ class QuranAudioEngine {
       loading.value = true;
       final f = await _downloadService.ensureAyahDownloaded(reciterId, surah, ayah);
       loading.value = false;
-      if (_cancelled) return true;
+      // `stopped`, not only `_cancelled`: a new ayah clears `_cancelled`, and
+      // this late download would then play over it.
+      if (_cancelled || stopped.isCompleted) return true;
       if (f != null) {
         source = DeviceFileSource(f.path);
       } else {
@@ -93,7 +95,7 @@ class QuranAudioEngine {
         source = UrlSource(url);
       }
     }
-    if (_cancelled) return true;
+    if (_cancelled || stopped.isCompleted) return true;
     final done = _player.onPlayerComplete.first; // subscribe before play
     try {
       await _player.play(source);
@@ -142,61 +144,98 @@ class QuranAudioEngine {
     }
   }
 
+  /// Bumped by every new session and by [stop], so a session loop that was
+  /// left waiting can tell it is no longer the live one (FIX_PLAN QTL-P1).
+  int _sessionId = 0;
+
   /// The full تحفيظ session: for each pass through the range, each ayah
   /// plays once, then (if `singleAyahRepeatCount > 0`) repeats that many
   /// more times, with a silence gap after every play sized to the ayah's
   /// own duration × `silenceMultiplier` — long enough for the student to
-  /// recite it back before the next play. Saves position after every ayah
-  /// via `TahfeezSessionPrefs` so `resumeSession()` can pick up here again.
-  Future<void> playListenAndRepeatSession(TahfeezSessionConfig config) async {
+  /// recite it back before the next play. Saves position (and pass) after
+  /// every ayah via `TahfeezSessionPrefs` so `resumeSession()` can pick up
+  /// here again.
+  ///
+  /// [startPass]/[startAt] continue a stopped session from where it was.
+  ///
+  /// Returns [TahfeezSessionEnd.couldNotPlay] when an ayah can't be played
+  /// (offline and not downloaded), instead of throwing and leaving the
+  /// screen stuck (FIX_PLAN QTL-P4). Only one session runs at a time: a new
+  /// one, or [stop], ends the old loop even while it waits on the player,
+  /// because `stop()` never fires `onPlayerComplete` (FIX_PLAN QTL-P1).
+  Future<TahfeezSessionEnd> playListenAndRepeatSession(
+    TahfeezSessionConfig config, {
+    int startPass = 1,
+    (int, int)? startAt,
+  }) async {
+    final id = ++_sessionId;
     _cancelled = false;
-    final ayahs = _ayahsInRange(config.surahFrom, config.ayahFrom, config.surahTo, config.ayahTo);
+    final stopped = _stopped = Completer<void>();
+    bool live() => !_cancelled && id == _sessionId;
 
-    for (var pass = 1; pass <= config.rangeRepeatCount; pass++) {
-      for (final pair in ayahs) {
-        if (_cancelled) return;
-        final surah = pair.$1;
-        final ayah = pair.$2;
-        await _sessionPrefs.save(config, surah, ayah);
+    for (final step in tahfeezSessionSteps(config, startPass: startPass, startAt: startAt)) {
+      if (!live()) return TahfeezSessionEnd.stopped;
+      final (pass, surah, ayah, rep) = step;
+      if (rep == 1) await _sessionPrefs.save(config, surah, ayah, pass: pass);
+      if (!live()) return TahfeezSessionEnd.stopped;
 
-        final totalRepeats = config.singleAyahRepeatCount > 0 ? config.singleAyahRepeatCount : 1;
-        for (var rep = 1; rep <= totalRepeats; rep++) {
-          if (_cancelled) return;
-          _emit(surah, ayah, TahfeezPlaybackMode.playing, pass, rep);
-          final source = await _sourceFor(config.reciterId, surah, ayah);
-          await _player.play(source);
-          await _player.onPlayerComplete.first;
-
-          if (_cancelled) return;
-          _emit(surah, ayah, TahfeezPlaybackMode.silence, pass, rep);
-          final duration = await _player.getDuration() ?? const Duration(seconds: 3);
-          await Future.delayed(duration * config.silenceMultiplier);
-        }
+      _emit(surah, ayah, TahfeezPlaybackMode.playing, pass, rep);
+      final Source source;
+      try {
+        source = await _playableSource(config.reciterId, surah, ayah);
+      } catch (_) {
+        if (!live()) return TahfeezSessionEnd.stopped;
+        _emit(surah, ayah, TahfeezPlaybackMode.idle, pass, rep);
+        return TahfeezSessionEnd.couldNotPlay;
       }
+      if (!live()) return TahfeezSessionEnd.stopped;
+      final done = _player.onPlayerComplete.first; // subscribe before play
+      try {
+        await _player.play(source);
+      } catch (_) {
+        if (!live()) return TahfeezSessionEnd.stopped;
+        _emit(surah, ayah, TahfeezPlaybackMode.idle, pass, rep);
+        return TahfeezSessionEnd.couldNotPlay;
+      }
+      await Future.any([done, stopped.future]);
+      if (!live()) return TahfeezSessionEnd.stopped;
+
+      _emit(surah, ayah, TahfeezPlaybackMode.silence, pass, rep);
+      final duration = await _player.getDuration() ?? const Duration(seconds: 3);
+      await Future.any([Future<void>.delayed(duration * config.silenceMultiplier), stopped.future]);
     }
+    if (!live()) return TahfeezSessionEnd.stopped;
     _emit(config.surahTo, config.ayahTo, TahfeezPlaybackMode.finished, config.rangeRepeatCount, 1);
     await _sessionPrefs.clear();
+    return TahfeezSessionEnd.finished;
   }
 
-  /// Resumes the last saved session (if any) from where it left off,
-  /// starting the range at the saved (surah, ayah) instead of the
-  /// original `surahFrom`/`ayahFrom`.
-  Future<bool> resumeSession() async {
+  /// A downloaded file if there is one, otherwise fetch it now; a URL only
+  /// as the last resort. Throws when there is nothing to play.
+  Future<Source> _playableSource(String reciterId, int surah, int ayah) async {
+    final local = await _downloadService.localFileIfExists(reciterId, surah, ayah);
+    if (local != null) return DeviceFileSource(local.path);
+    loading.value = true;
+    try {
+      final f = await _downloadService.ensureAyahDownloaded(reciterId, surah, ayah);
+      if (f != null) return DeviceFileSource(f.path);
+    } finally {
+      loading.value = false;
+    }
+    final url = QuranAudioProviderRegistry.ayahAudioUrl(reciterId: reciterId, surah: surah, ayah: ayah);
+    if (url == null || url.isEmpty) throw StateError('no audio for $surah:$ayah');
+    return UrlSource(url);
+  }
+
+  /// Resumes the last saved session (if any) from the saved ayah and pass,
+  /// keeping the original range and the passes still to come (FIX_PLAN
+  /// QTL-P2: «استئناف» used to restart from the first ayah). Returns null
+  /// when there is nothing to resume.
+  Future<TahfeezSessionEnd?> resumeSession() async {
     final saved = await _sessionPrefs.load();
-    if (saved == null) return false;
-    final (config, surah, ayah) = saved;
-    final resumeConfig = TahfeezSessionConfig(
-      reciterId: config.reciterId,
-      surahFrom: surah,
-      ayahFrom: ayah,
-      surahTo: config.surahTo,
-      ayahTo: config.ayahTo,
-      rangeRepeatCount: 1,
-      singleAyahRepeatCount: config.singleAyahRepeatCount,
-      silenceMultiplier: config.silenceMultiplier,
-    );
-    await playListenAndRepeatSession(resumeConfig);
-    return true;
+    if (saved == null) return null;
+    final (config, surah, ayah, pass) = saved;
+    return playListenAndRepeatSession(config, startPass: pass, startAt: (surah, ayah));
   }
 
   Future<bool> hasResumableSession() async => (await _sessionPrefs.load()) != null;
@@ -228,4 +267,42 @@ class QuranAudioEngine {
     _stateController.close();
     _p?.dispose();
   }
+}
+
+/// How a تحفيظ session ended.
+enum TahfeezSessionEnd { finished, stopped, couldNotPlay }
+
+/// Every play of a تحفيظ session in order, as (pass, surah, ayah, repeat).
+/// Pure, so the order — and where a resumed session continues — is tested
+/// without audio. [startAt] skips the ayat before it in [startPass] only;
+/// later passes cover the whole range again.
+List<(int, int, int, int)> tahfeezSessionSteps(
+  TahfeezSessionConfig config, {
+  int startPass = 1,
+  (int, int)? startAt,
+}) {
+  final ayahs = <(int, int)>[];
+  for (var s = config.surahFrom; s <= config.surahTo; s++) {
+    final surah = quranSurahs.firstWhere((x) => x.number == s);
+    final first = s == config.surahFrom ? config.ayahFrom : 1;
+    final last = s == config.surahTo ? config.ayahTo : surah.ayahCount;
+    for (var a = first; a <= last; a++) {
+      ayahs.add((s, a));
+    }
+  }
+  final repeats = config.singleAyahRepeatCount > 0 ? config.singleAyahRepeatCount : 1;
+  final steps = <(int, int, int, int)>[];
+  for (var pass = startPass < 1 ? 1 : startPass; pass <= config.rangeRepeatCount; pass++) {
+    var skipping = pass == startPass && startAt != null && ayahs.contains(startAt);
+    for (final (surah, ayah) in ayahs) {
+      if (skipping) {
+        if ((surah, ayah) != startAt) continue;
+        skipping = false;
+      }
+      for (var rep = 1; rep <= repeats; rep++) {
+        steps.add((pass, surah, ayah, rep));
+      }
+    }
+  }
+  return steps;
 }

@@ -7,6 +7,7 @@ import '../repositories/ayah_study_repository.dart';
 import '../repositories/quran_reading_repository.dart';
 import '../services/language_preference_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/delete_confirm.dart';
 
 /// "دفتر الآية" — the per-ayah study page (`79-sa-D-ayah`,
 /// `docs/AYAH_STUDY_NOTEBOOK_DESIGN.md`). A study *journey* over time, not a
@@ -297,11 +298,19 @@ class _AyahNotebookScreenState extends State<AyahNotebookScreen> {
         if (v == 'edit') {
           _openEntrySheet(existing: e);
         } else if (v == 'delete') {
-          await _repo.deleteEntry(e.id);
-          _load();
+          await _deleteWithUndo(e, lang);
         }
       },
     );
+  }
+
+  /// Hides the entry at once and deletes it only if «تراجع» isn't pressed
+  /// (FIX_PLAN LRN-P3: one misclick used to lose the student's own writing).
+  Future<void> _deleteWithUndo(AyahStudyEntry e, String lang) async {
+    setState(() => _entries = _entries.where((x) => x.id != e.id).toList());
+    final delete = await showUndoSnackBar(context, message: basicText('entry_deleted_undo', lang));
+    if (delete) await _repo.deleteEntry(e.id);
+    if (mounted) await _load();
   }
 
   static String _defaultColorFor(String type) {
