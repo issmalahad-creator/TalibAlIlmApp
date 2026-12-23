@@ -42,3 +42,7 @@ and fix every problem it reports before you finish.
 - Don't message anyone, don't push, don't touch git, don't call any mcp__hearthbot__ tool.
 - Be efficient: read the code you need for labels, not the whole repo.
 - When done, reply with: file path, days written, days marked android, checker result, and any day you could not verify against the code (and why).
+
+## Resuming (Dec 23)
+Your file already exists with some days. Do NOT rewrite them: read the file to see the last day written and its style, then APPEND the following days with DAYS.append({...}) in day order. App fixes are being worked on now: if a day's screen is likely to change (a screen named in an open PR or in FIX_PLAN's High/Medium items), add a line to changes_from_syllabus starting "Friday check:" with what to re-check.
+The clone at /home/claude/talibalilmapp is now master f337aeb: PRs #15–#20, #23, #24 and #26 are merged into it, so check those screens against the code directly. Only #14 and #25 (memorization, book reader voice) are still open draft PRs; pr_ui_changes.txt still describes them.

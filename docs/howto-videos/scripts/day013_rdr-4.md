@@ -2,7 +2,7 @@
 
 Amharic title: ገጹን ማጉላት (needs native check)
 
-Length: about 60 s. Checked against TalibAlIlmApp master e3abad9 plus open draft PRs. Record on the Android phone, not the Lenovo.
+Length: about 60 s. Checked against TalibAlIlmApp master e3abad9/f337aeb plus open draft PRs. Record on the Android phone, not the Lenovo.
 
 ## Hook
 

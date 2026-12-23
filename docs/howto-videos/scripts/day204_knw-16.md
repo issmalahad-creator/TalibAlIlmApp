@@ -2,7 +2,7 @@
 
 Amharic title: ሰንሰለቱ፦ ጽሑፍ፣ ማብራሪያ፣ ማስረጃ (needs native check)
 
-Length: about 68 s. Checked against TalibAlIlmApp master e3abad9 plus open draft PRs. Record on the Lenovo, Windows build, Arabic UI, window 540×960.
+Length: about 68 s. Checked against TalibAlIlmApp master e3abad9/f337aeb plus open draft PRs. Record on the Lenovo, Windows build, Arabic UI, window 540×960.
 
 ## Hook
 

@@ -10,7 +10,7 @@ DAYS.sort(key=lambda d: d["day"])
 SKIPPED = [d for d in DAYS if d.get("skip")]
 DAYS = [d for d in DAYS if not d.get("skip")]
 for d in DAYS: d.setdefault("record_on", "windows")
-NEW_COMMIT = "e3abad9"
+NEW_COMMIT = "e3abad9/f337aeb"
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 
