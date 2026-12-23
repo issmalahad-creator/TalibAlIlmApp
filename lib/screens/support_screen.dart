@@ -35,17 +35,22 @@ class _SupportScreenState extends State<SupportScreen> {
   }
 
   Future<void> _loadFaq() async {
-    final feed = await _contentService.fetch();
+    var faq = <FaqEntry>[];
+    try {
+      faq = (await _contentService.fetch()).faq;
+    } catch (_) {
+      // Fall through to the built-in answers below.
+    }
     if (!mounted) return;
     setState(() {
-      _faq = feed.faq;
+      _faq = faq;
       _loadingFaq = false;
     });
   }
 
   Future<void> _send() async {
     final text = _messageController.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty || !TelegramService.configured) return;
     setState(() => _sending = true);
     final ok = await _telegramService.sendToAllAdmins('📩 رسالة من مستخدم التطبيق:\n\n$text');
     if (!mounted) return;
@@ -55,6 +60,7 @@ class _SupportScreenState extends State<SupportScreen> {
       _messageController.clear();
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(basicText('support_send_success', lang))));
     } else {
+      // The typed message stays in the box so the user can try again.
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(basicText('support_send_failure', lang))),
       );
@@ -95,6 +101,15 @@ class _SupportScreenState extends State<SupportScreen> {
           const SizedBox(height: 20),
           Text(basicText('contact_us_header', lang), style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
+          if (!TelegramService.configured)
+            Padding(
+              key: const ValueKey('support_not_set_up'),
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                basicText('support_form_not_set_up', lang),
+                style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted, height: 1.6),
+              ),
+            ),
           TextField(
             controller: _messageController,
             maxLines: 5,
@@ -107,7 +122,7 @@ class _SupportScreenState extends State<SupportScreen> {
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
-              onPressed: _sending ? null : _send,
+              onPressed: _sending || !TelegramService.configured ? null : _send,
               icon: _sending
                   ? const SizedBox(
                       width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
@@ -120,13 +135,8 @@ class _SupportScreenState extends State<SupportScreen> {
           const SizedBox(height: 8),
           if (_loadingFaq)
             const Center(child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator()))
-          else if (_faq.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Text(basicText('no_faq_yet_text', lang), textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
-            )
           else
-            ..._faq.map((f) => Card(
+            ...faqWithFallback(_faq, lang).map((f) => Card(
                   margin: const EdgeInsets.only(bottom: 8),
                   child: ExpansionTile(
                     title: Text(f.question, style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -140,4 +150,20 @@ class _SupportScreenState extends State<SupportScreen> {
       ),
     );
   }
+}
+
+/// The FAQ to show: the admin's entries from the feed, or a few built-in
+/// answers when the feed is empty, offline or not set up in this build
+/// (FIX_PLAN STR-P3), so the section is never blank.
+List<FaqEntry> faqWithFallback(List<FaqEntry> fromFeed, String lang) {
+  final real = fromFeed.where((f) => f.question.trim().isNotEmpty).toList();
+  if (real.isNotEmpty) return real;
+  return [
+    for (final id in const ['language', 'tour'])
+      FaqEntry(
+        question: basicText('faq_builtin_${id}_q', lang),
+        answer: basicText('faq_builtin_${id}_a', lang),
+        date: '',
+      ),
+  ];
 }
