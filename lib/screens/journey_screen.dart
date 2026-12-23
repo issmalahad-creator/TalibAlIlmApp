@@ -286,9 +286,84 @@ class _DashboardView extends StatelessWidget {
     if (choice == 'extend') {
       await repo.extendAtCurrentPace(status.goal, gs.remaining);
       onChanged();
+    } else if (choice == 'intensify') {
+      // HFZ-P10: the new pace becomes the daily target, same end date.
+      final target = await repo.intensifyToOriginalTarget(status.goal);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(basicText('journey_intensified', lang)
+              .replaceAll('{n}', target.toStringAsFixed(2))
+              .replaceAll('{u}', status.goal.unitLabel)),
+        ));
+      }
+      onChanged();
     }
-    // 'intensify' needs no write — the dashboard already shows the live
-    // recalculated pace; the choice is just informational.
+  }
+
+  /// «تعديل الخطة» (HFZ-P11): years left and level, without starting over.
+  Future<void> _editPlan(BuildContext context) async {
+    final current = await repo.yearsLeft() ?? 1;
+    if (!context.mounted) return;
+    // The slider stops at 10 years, but an extended plan can be longer, so
+    // the date only changes when the slider was moved.
+    var years = current;
+    var moved = false;
+    var level = status.plan.level;
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialog) => AlertDialog(
+          title: Text(basicText('journey_edit_plan', lang)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(basicText('journey_years_left', lang), style: const TextStyle(fontWeight: FontWeight.w700)),
+              Slider(
+                value: years.clamp(0.25, 10.0),
+                min: 0.25,
+                max: 10,
+                divisions: 39,
+                label: '${years.toStringAsFixed(2)} ${basicText('years_label', lang)}',
+                onChanged: (v) => setDialog(() {
+                  years = v;
+                  moved = true;
+                }),
+              ),
+              Text(
+                '${years.toStringAsFixed(2)} ${basicText('years_label', lang)} · '
+                '${(status.goalStatus.remaining / (years.clamp(0.1, 60.0) * 365)).toStringAsFixed(2)} ${status.goal.unitLabel} ${basicText('daily_suffix', lang)}',
+                style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+              ),
+              const SizedBox(height: 12),
+              Text(basicText('journey_level_question', lang), style: const TextStyle(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final l in const ['beginner', 'intermediate', 'advanced'])
+                    ChoiceChip(
+                      label: Text(basicText('level_$l', lang)),
+                      selected: level == l,
+                      onSelected: (_) => setDialog(() => level = l),
+                    ),
+                ],
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(basicText('cancel', lang))),
+            FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(basicText('save', lang))),
+          ],
+        ),
+      ),
+    );
+    if (saved != true) return;
+    await repo.editPlan(yearsLeft: moved ? years : null, level: level);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(basicText('journey_plan_saved', lang))));
+    }
+    onChanged();
   }
 
   @override
@@ -324,6 +399,14 @@ class _DashboardView extends StatelessWidget {
           const SizedBox(height: 10),
           OutlinedButton(onPressed: () => _showReplanChoices(context), child: Text(basicText('replan_button', lang))),
         ],
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: () => _editPlan(context),
+            icon: const Icon(Icons.edit_calendar_outlined, size: 18),
+            label: Text(basicText('journey_edit_plan', lang)),
+          ),
+        ),
         if (status.difficultyAdvisory != null) ...[
           const SizedBox(height: 12),
           Container(

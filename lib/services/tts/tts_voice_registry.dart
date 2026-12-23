@@ -7,6 +7,10 @@
 /// يدخل كصف جديد هنا فقط — بلا تعديل في محرك التوليد أو التخزين المؤقت.
 library;
 
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
 enum TtsVoiceSource { bundled, userRecorded, professional }
 
 class TtsVoiceOption {
@@ -21,6 +25,12 @@ class TtsVoiceOption {
     required this.source,
     this.assetVersion = '1',
     this.packId,
+    this.localDir,
+    this.licence = '',
+    this.qualityNote = '',
+    this.lengthScale = 1.0,
+    this.noiseScale = 0.667,
+    this.noiseScaleW = 0.8,
   });
 
   /// مفتاح فريد، مثال: 'piper:ar_JO-kareem-medium'.
@@ -49,6 +59,63 @@ class TtsVoiceOption {
 
   /// Content pack holding [modelAssetPath] when this build doesn't bundle it.
   final String? packId;
+
+  /// A voice added from files on this device (2026-12-17): the folder that
+  /// already holds its `model.onnx` + `tokens.txt` (`TtsVoiceImporter`).
+  /// Null for voices that ship with the app. The espeak data is still taken
+  /// from the app's own assets, so an added voice is only its model.
+  final String? localDir;
+
+  /// Shown in the voice picker: the licence the voice is published under, and
+  /// an honest one-line note on how it sounds (2026-12-17).
+  final String licence;
+  final String qualityNote;
+
+  /// Piper's own inference settings from the voice's `.onnx.json`
+  /// (`inference.length_scale / noise_scale / noise_w`). They shape the
+  /// speaking pace and how lively the voice sounds; each voice keeps the
+  /// values it was trained with.
+  final double lengthScale;
+  final double noiseScale;
+  final double noiseScaleW;
+
+  bool get isImported => localDir != null;
+
+  Map<String, Object?> toJson() => {
+    'voiceId': voiceId,
+    'displayName': displayName,
+    'localDir': localDir,
+    'licence': licence,
+    'qualityNote': qualityNote,
+    'lengthScale': lengthScale,
+    'noiseScale': noiseScale,
+    'noiseScaleW': noiseScaleW,
+    'source': source.name,
+    'assetVersion': assetVersion,
+  };
+
+  /// An added voice, read back from the saved list. Its espeak data comes
+  /// from the bundled Kareem voice's asset folder (same Arabic rules).
+  static TtsVoiceOption importedFromJson(Map<String, Object?> j) => TtsVoiceOption(
+    voiceId: j['voiceId']! as String,
+    displayName: j['displayName']! as String,
+    modelAssetPath: '',
+    configAssetPath: '',
+    tokensAssetPath: '',
+    espeakDataAssetDir: TtsVoiceRegistry.defaultVoice.espeakDataAssetDir,
+    espeakDataFiles: TtsVoiceRegistry.defaultVoice.espeakDataFiles,
+    source: TtsVoiceSource.values.firstWhere(
+      (s) => s.name == j['source'],
+      orElse: () => TtsVoiceSource.userRecorded,
+    ),
+    assetVersion: (j['assetVersion'] as String?) ?? '1',
+    localDir: j['localDir']! as String,
+    licence: (j['licence'] as String?) ?? '',
+    qualityNote: (j['qualityNote'] as String?) ?? '',
+    lengthScale: (j['lengthScale'] as num?)?.toDouble() ?? 1.0,
+    noiseScale: (j['noiseScale'] as num?)?.toDouble() ?? 0.667,
+    noiseScaleW: (j['noiseScaleW'] as num?)?.toDouble() ?? 0.8,
+  );
 }
 
 class TtsVoiceRegistry {
@@ -80,14 +147,28 @@ class TtsVoiceRegistry {
       'lang/sem/ar',
     ],
     source: TtsVoiceSource.bundled,
+    licence: 'MIT (rhasspy/piper-voices)',
+    qualityNote: 'صوت رجل واضح، يعمل بلا إنترنت على Windows وAndroid',
+    // From ar_JO-kareem-medium.onnx.json `inference` — the values the voice
+    // was trained with (the same ones the engine used by default before).
+    lengthScale: 1.0,
+    noiseScale: 0.667,
+    noiseScaleW: 0.8,
     // '2': بعد رقعة البيانات الوصفية (sample_rate إلخ) + إضافة lang/sem/ar
     // (2026-09-18) — كلاهما غيّر محتوى الأصول الفعلي دون تغيير voiceId.
     assetVersion: '2',
   );
 
-  /// اليوم: صف واحد فقط. لا منطق اختيار واجهة بعد (المرحلة 1.3 من
-  /// docs/audio-reader/TODO.md) — هذا فقط أساس التخزين.
-  static List<TtsVoiceOption> get availableVoices => const [_kareemMedium];
+  /// Voices built into the app. Kareem is the only free Arabic voice today
+  /// that has a clear licence for use inside an app AND runs offline on both
+  /// Windows and Android (survey 2026-12-17 in docs/audio-reader/VOICES.md).
+  static const List<TtsVoiceOption> builtInVoices = [_kareemMedium];
+
+  static List<TtsVoiceOption> _imported = const [];
+
+  /// Built-in voices, then voices added from files on this device. Call
+  /// [loadImported] once before relying on the added ones.
+  static List<TtsVoiceOption> get availableVoices => [...builtInVoices, ..._imported];
 
   static TtsVoiceOption get defaultVoice => _kareemMedium;
 
@@ -95,4 +176,56 @@ class TtsVoiceRegistry {
     (v) => v.voiceId == voiceId,
     orElse: () => defaultVoice,
   );
+
+  static const _importedKey = 'audio_reader_imported_voices';
+  static const _preferredKey = 'audio_reader_voice';
+
+  /// Reads the list of added voices (cheap: a short JSON string).
+  static Future<void> loadImported() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_importedKey);
+    if (raw == null || raw.isEmpty) {
+      _imported = const [];
+      return;
+    }
+    try {
+      final list = (jsonDecode(raw) as List).cast<Map<String, Object?>>();
+      _imported = [for (final j in list) TtsVoiceOption.importedFromJson(j)];
+    } catch (_) {
+      _imported = const [];
+    }
+  }
+
+  static Future<void> _saveImported() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_importedKey, jsonEncode([for (final v in _imported) v.toJson()]));
+  }
+
+  /// Adds (or replaces, same id) a voice that `TtsVoiceImporter` prepared.
+  static Future<void> addImported(TtsVoiceOption voice) async {
+    _imported = [..._imported.where((v) => v.voiceId != voice.voiceId), voice];
+    await _saveImported();
+  }
+
+  /// Takes an added voice off the list. Its folder is removed by the caller.
+  static Future<void> removeImported(String voiceId) async {
+    _imported = _imported.where((v) => v.voiceId != voiceId).toList();
+    await _saveImported();
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getString(_preferredKey) == voiceId) await prefs.remove(_preferredKey);
+  }
+
+  /// The voice the reader last used (picked in the reader's voice menu), or
+  /// the default when none was picked or it was removed.
+  static Future<TtsVoiceOption> preferredVoice() async {
+    await loadImported();
+    final prefs = await SharedPreferences.getInstance();
+    final id = prefs.getString(_preferredKey);
+    return id == null ? defaultVoice : byId(id);
+  }
+
+  static Future<void> setPreferredVoice(String voiceId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_preferredKey, voiceId);
+  }
 }
