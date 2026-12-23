@@ -249,6 +249,13 @@ flutter:
         - asset: assets/fonts/Amiri-Regular.ttf
         - asset: assets/fonts/Amiri-Bold.ttf
           weight: 700
+    # The 19 honorific signs U+FD40-FD4F, FDCF, FDFE, FDFF (rahimahu Allah, radiya Allahu anhu…),
+    # which none of the fonts here have: Noto Sans Arabic cut down to them
+    # (SIL Open Font License 1.1, see assets/fonts/HONORIFIC_SIGNS_LICENSE.txt).
+    # Only ever a fallback (`kArabicFallbackFonts`), 22 KB.
+    - family: HonorificSigns
+      fonts:
+        - asset: assets/fonts/HonorificSigns.ttf
     # Digital Khatt "Madina" (SIL Open Font License 1.1, see
     # assets/fonts/DIGITALKHATT_MADINA_LICENSE.txt) — matches the 1420H
     # Madani Mushaf script, sourced from github.com/DigitalKhatt/madinafont

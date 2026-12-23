@@ -219,7 +219,7 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
       if (textBox != null && _scrollController.hasClients) {
         final scrollBox = context.findRenderObject() as RenderBox?;
         final topInView = scrollBox == null ? 0.0 : textBox.localToGlobal(Offset.zero, ancestor: scrollBox).dy;
-        final style = TextStyle(fontFamily: 'Amiri', fontSize: 16 * TextScalePreferenceService.scaleNotifier.value, height: 2.0);
+        final style = TextStyle(fontFamily: 'Amiri', fontFamilyFallback: kArabicFallbackFonts, fontSize: 16 * TextScalePreferenceService.scaleNotifier.value, height: 2.0);
         final tp = TextPainter(
           text: TextSpan(text: _normText, style: style),
           textDirection: TextDirection.rtl,
@@ -936,7 +936,7 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
                   PenPageText(
                     text: _normText,
                     highlights: _pageHighlights(),
-                    style: TextStyle(fontFamily: 'Amiri', fontSize: 16 * scale, height: 2.0, color: textColor),
+                    style: TextStyle(fontFamily: 'Amiri', fontFamilyFallback: kArabicFallbackFonts, fontSize: 16 * scale, height: 2.0, color: textColor),
                     night: _nightMode,
                     colorKey: _penColor,
                     onPaint: (start, end) => _quickHighlight(_normText.substring(start, end), start, _penColor, lang),
@@ -956,12 +956,11 @@ class _TurathReaderScreenState extends State<TurathReaderScreen> {
                   // annotations are anchored against.
                   text: _normText,
                   highlights: _pageHighlights(),
-                  // 'Amiri' -- not the theme default -- because the default
-                  // has no glyph for real classical-Arabic ligatures like
-                  // U+FD4A (found live 2026-08-28: rendered as an empty
-                  // "[]" box on a real book page). Amiri is built for
-                  // exactly this kind of classical typesetting.
-                  style: TextStyle(fontFamily: 'Amiri', fontSize: 16 * scale, height: 2.0, color: textColor),
+                  // 'Amiri' -- not the theme default -- because it is built
+                  // for this kind of classical typesetting. It has no glyph
+                  // for the honorific signs U+FD40-FD4F (empty boxes on real
+                  // book pages); kArabicFallbackFonts supplies those.
+                  style: TextStyle(fontFamily: 'Amiri', fontFamilyFallback: kArabicFallbackFonts, fontSize: 16 * scale, height: 2.0, color: textColor),
                   night: _nightMode,
                   onTapHighlight: (id) => _openAnnotationSheet(id, lang),
                   contextMenuBuilder: (context, editableTextState) {

@@ -104,6 +104,12 @@ class AppTextStyles {
   static const duaBody = TextStyle(fontFamily: 'Amiri', fontSize: 16, height: 1.9);
 }
 
+/// Fonts tried when the text's own font lacks a character: the honorific signs
+/// (U+FD40 «رحمه الله» and 18 more) in heritage books showed as empty boxes. The
+/// theme passes this to every `Text`; a bare `RichText`/`TextPainter` inherits
+/// nothing, so it must name it itself.
+const kArabicFallbackFonts = ['HonorificSigns'];
+
 ThemeData buildAppTheme() {
   final colorScheme = ColorScheme.fromSeed(
     seedColor: AppColors.primary,
@@ -116,6 +122,7 @@ ThemeData buildAppTheme() {
     colorScheme: colorScheme,
     scaffoldBackgroundColor: AppColors.background,
     fontFamily: 'Tahoma',
+    fontFamilyFallback: kArabicFallbackFonts,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.background,
       foregroundColor: AppColors.textDark,
