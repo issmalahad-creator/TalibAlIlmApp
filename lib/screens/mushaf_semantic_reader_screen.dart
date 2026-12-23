@@ -2524,7 +2524,9 @@ class _MushafSemanticReaderScreenState
                           onPressed: () => _openKhatmSheet(lang),
                         ),
                         IconButton(
-                          tooltip: basicText('mushaf_index_surahs', lang),
+                          // Opens the whole reader menu, not only the index
+                          // (FIX_PLAN RDR-P8).
+                          tooltip: basicText('mushaf_menu_tooltip', lang),
                           icon: Icon(Icons.menu_rounded, color: onBg),
                           onPressed: () => _openMenu(lang),
                         ),

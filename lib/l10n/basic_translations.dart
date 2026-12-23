@@ -1315,6 +1315,18 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'منسوخ کریں', 'tr': 'İptal', 'id': 'Batal', 'bn': 'বাতিল', 'ha': 'Soke',
     'so': 'Jooji', 'fa': 'لغو', 'ms': 'Batal',
   },
+  'tz_range_invalid': {
+    'ar': 'نهاية المقطع قبل بدايته. اختر آية نهاية بعد آية البداية.', 'en': 'The end of the range is before its start. Pick an end ayah after the start ayah.', 'am': 'የክፍሉ መጨረሻ ከመጀመሪያው በፊት ነው። ከመጀመሪያው አንቀጽ በኋላ ያለ የመጨረሻ አንቀጽ ይምረጡ።', 'fr': 'La fin du passage est avant son début. Choisissez un verset de fin après le verset de début.', 'sw': 'Mwisho wa kipande uko kabla ya mwanzo wake. Chagua aya ya mwisho baada ya aya ya mwanzo.', 'ur': 'حصے کا اختتام اس کے آغاز سے پہلے ہے۔ آغاز والی آیت کے بعد کی آیت اختتام کے لیے چنیں۔', 'tr': 'Aralığın sonu başlangıcından önce. Başlangıç ayetinden sonra gelen bir bitiş ayeti seçin.', 'id': 'Akhir rentang berada sebelum awalnya. Pilih ayat akhir setelah ayat awal.', 'bn': 'অংশের শেষ এর শুরুর আগে। শুরুর আয়াতের পরের একটি শেষ আয়াত বেছে নিন।', 'ha': 'Ƙarshen sashen yana gaban farkonsa. Zaɓi ayar ƙarshe bayan ayar farko.', 'so': 'Dhammaadka qaybta wuxuu ka horreeyaa bilowgeeda. Dooro aayad dhammaad ah oo ka dambeysa aayadda bilowga.', 'fa': 'پایان بازه پیش از آغاز آن است. آیهٔ پایانی را بعد از آیهٔ آغاز انتخاب کن.', 'ms': 'Akhir julat berada sebelum permulaannya. Pilih ayat akhir selepas ayat mula.',
+  },
+  'tajweed_mark_learned': {
+    'ar': 'تعلّمتها', 'en': 'I learned this', 'am': 'ይህን ተምሬያለሁ', 'fr': 'Je l\'ai apprise', 'sw': 'Nimejifunza hii', 'ur': 'میں نے یہ سیکھ لیا', 'tr': 'Bunu öğrendim', 'id': 'Saya sudah mempelajarinya', 'bn': 'আমি এটি শিখেছি', 'ha': 'Na koyi wannan', 'so': 'Waan bartay', 'fa': 'این را یاد گرفتم', 'ms': 'Saya sudah mempelajarinya',
+  },
+  'tajweed_unmark_learned': {
+    'ar': 'إلغاء «تعلّمتها»', 'en': 'Unmark as learned', 'am': '«ተምሬያለሁ»ን ሰርዝ', 'fr': 'Retirer « apprise »', 'sw': 'Ondoa alama ya «nimejifunza»', 'ur': '«سیکھ لیا» ہٹائیں', 'tr': 'Öğrenildi işaretini kaldır', 'id': 'Batalkan tanda dipelajari', 'bn': '«শিখেছি» চিহ্ন সরান', 'ha': 'Cire alamar «na koya»', 'so': 'Ka saar calaamadda «waan bartay»', 'fa': 'برداشتن علامت «یاد گرفتم»', 'ms': 'Buang tanda dipelajari',
+  },
+  'mushaf_menu_tooltip': {
+    'ar': 'قائمة المصحف', 'en': 'Mushaf menu', 'am': 'የሙስሐፍ ምናሌ', 'fr': 'Menu du Mushaf', 'sw': 'Menyu ya Msahafu', 'ur': 'مصحف کا مینو', 'tr': 'Mushaf menüsü', 'id': 'Menu Mushaf', 'bn': 'মুসহাফ মেনু', 'ha': 'Menu na Mushafi', 'so': 'Liiska Kitaabka', 'fa': 'منوی مصحف', 'ms': 'Menu Mushaf',
+  },
   'go_action': {
     'ar': 'اذهب', 'en': 'Go', 'am': 'ሂድ', 'fr': 'Aller', 'sw': 'Nenda',
     'ur': 'جائیں', 'tr': 'Git', 'id': 'Pergi', 'bn': 'যান', 'ha': 'Tafi',
