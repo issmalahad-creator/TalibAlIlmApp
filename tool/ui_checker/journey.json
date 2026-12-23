@@ -1,0 +1,1313 @@
+{
+  "version": 1,
+  "persona": {
+    "name": "أحمد",
+    "about": "A new student who installs Talib Al-Ilm on Windows, picks Arabic, and in one sitting sets up memorization, his day, his worship and his reading, then checks that what he saved is still there.",
+    "language": "ar",
+    "test_text": "رحلة الفحص {stamp}"
+  },
+  "steps_help": {
+    "open": "open a section from the side menu by its id in features.json",
+    "home": "back out until the side menu can be opened",
+    "reveal": "tap the middle of the page once (shows the Mushaf reader's hidden bars)",
+    "tap": "find a control by its label (or any of several labels) and press it; 'pick': 'last' takes the lowest one on screen; 'fallback' is a position used only if the label is not found",
+    "tap_at": "press a position: [x, y] as fractions of the window",
+    "type": "type text; 'into' is a field label, 'field:N' (Nth text box) or left out (the focused box); 'clear' selects all first; {stamp} becomes this run's time",
+    "key": "press keys, pywinauto notation (^g = Ctrl+G)",
+    "see": "a label that must be on screen (or a list: any of them)",
+    "see_not": "a label that must be gone",
+    "scroll": "scroll the page: positive = down",
+    "wait": "seconds to wait",
+    "back": "go back once (back button, else Esc)",
+    "common keys": "'optional': true never fails the flow; 'unless_see': skip this step when that label is already on screen; 'times': repeat; 'timeout': seconds to look for a label; 'unless_see_not': skip when that label is not on screen; 'exact': the label must match whole; 'pick': 'first' or 'last' when several match; 'seek': scroll down up to N times to bring the label into view; 'starts': the label must begin the element's name (a book title, not a snippet that mentions it)",
+    "drag": "press, move and release between two [x, y] positions (selects text)"
+  },
+  "flows": [
+    {
+      "id": "first_open",
+      "title": {
+        "ar": "أول تشغيل: اللغة والشرائح",
+        "en": "First open: language and welcome slides"
+      },
+      "codes": [
+        "STR-1",
+        "STR-2",
+        "STR-3"
+      ],
+      "steps": [
+        {
+          "see": [
+            "اختر لغتك",
+            "Choose your language"
+          ],
+          "timeout": 15
+        },
+        {
+          "tap": "العربية",
+          "optional": true,
+          "unless_see": "ابدأ الآن"
+        },
+        {
+          "tap": "التالي",
+          "exact": true,
+          "times": 5,
+          "optional": true,
+          "unless_see": "ابدأ الآن"
+        },
+        {
+          "tap": "ابدأ الآن",
+          "exact": true,
+          "optional": true
+        },
+        {
+          "tap": "تخطي",
+          "exact": true,
+          "optional": true,
+          "unless_see_not": "تخطي"
+        },
+        {
+          "see": "كل الأقسام",
+          "timeout": 15
+        }
+      ]
+    },
+    {
+      "id": "mushaf_goto",
+      "title": {
+        "ar": "المصحف: الانتقال إلى سورة",
+        "en": "Mushaf: go to a surah"
+      },
+      "codes": [
+        "RDR-1",
+        "RDR-5"
+      ],
+      "steps": [
+        {
+          "home": true
+        },
+        {
+          "key": "^g"
+        },
+        {
+          "see": "انتقل إلى"
+        },
+        {
+          "type": "الكهف"
+        },
+        {
+          "wait": 1
+        },
+        {
+          "tap": "الكهف",
+          "pick": "last"
+        },
+        {
+          "reveal": true
+        },
+        {
+          "see": "الكهف"
+        }
+      ]
+    },
+    {
+      "id": "mushaf_bookmark",
+      "title": {
+        "ar": "المصحف: علامة على الصفحة",
+        "en": "Mushaf: bookmark the page"
+      },
+      "codes": [
+        "RDR-16",
+        "RDR-17"
+      ],
+      "steps": [
+        {
+          "home": true
+        },
+        {
+          "reveal": true,
+          "unless_see": "ضع علامة على هذه الصفحة"
+        },
+        {
+          "tap": "ضع علامة على هذه الصفحة"
+        },
+        {
+          "tap": [
+            "أخضر",
+            "green"
+          ],
+          "optional": true,
+          "fallback": [
+            0.5,
+            0.82
+          ]
+        },
+        {
+          "wait": 1
+        },
+        {
+          "reveal": true,
+          "unless_see": "ضع علامة على هذه الصفحة"
+        },
+        {
+          "tap": [
+            "ضع علامة على هذه الصفحة",
+            "إزالة العلامة"
+          ]
+        },
+        {
+          "see": [
+            "العلامات المرجعية",
+            "إزالة العلامة"
+          ]
+        },
+        {
+          "tap": "إزالة العلامة",
+          "optional": true
+        },
+        {
+          "back": true,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "mushaf_listen",
+      "title": {
+        "ar": "المصحف: الاستماع للآية",
+        "en": "Mushaf: listen"
+      },
+      "codes": [
+        "RDR-14"
+      ],
+      "steps": [
+        {
+          "home": true
+        },
+        {
+          "reveal": true,
+          "unless_see": "الاستماع للآية"
+        },
+        {
+          "tap": "الاستماع للآية"
+        },
+        {
+          "see": [
+            "إيقاف التلاوة",
+            "تشغيل / إيقاف مؤقت"
+          ]
+        },
+        {
+          "tap": "تشغيل / إيقاف مؤقت",
+          "optional": true
+        },
+        {
+          "wait": 3
+        },
+        {
+          "tap": "إيقاف التلاوة"
+        },
+        {
+          "see_not": "إيقاف التلاوة"
+        }
+      ]
+    },
+    {
+      "id": "mushaf_tajweed",
+      "title": {
+        "ar": "المصحف: وضع التجويد",
+        "en": "Mushaf: tajweed colours on and off"
+      },
+      "codes": [
+        "RDR-19"
+      ],
+      "steps": [
+        {
+          "home": true
+        },
+        {
+          "reveal": true,
+          "unless_see": "الفهرس"
+        },
+        {
+          "tap": "الفهرس"
+        },
+        {
+          "tap": "الخصائص"
+        },
+        {
+          "tap": "وضع التجويد"
+        },
+        {
+          "back": true
+        },
+        {
+          "see": "تجويد",
+          "timeout": 4
+        },
+        {
+          "reveal": true,
+          "unless_see": "الفهرس"
+        },
+        {
+          "tap": "الفهرس"
+        },
+        {
+          "tap": "الخصائص"
+        },
+        {
+          "tap": "وضع التجويد"
+        },
+        {
+          "back": true
+        }
+      ]
+    },
+    {
+      "id": "khatma",
+      "title": {
+        "ar": "إنشاء ختمة باسم وتذكير",
+        "en": "Create a khatma with a name and reminder"
+      },
+      "codes": [
+        "QTL-1",
+        "QTL-3",
+        "RDR-21",
+        "RDR-22"
+      ],
+      "steps": [
+        {
+          "home": true
+        },
+        {
+          "reveal": true,
+          "unless_see": "الختمات"
+        },
+        {
+          "tap": "الختمات"
+        },
+        {
+          "tap": "إنشاء الخطة"
+        },
+        {
+          "tap": "30 يومًا"
+        },
+        {
+          "type": "ختمة {test_text}",
+          "into": "اسم الختمة",
+          "clear": true,
+          "optional": true
+        },
+        {
+          "tap": "الوقت",
+          "optional": true
+        },
+        {
+          "tap": [
+            "حسنًا",
+            "موافق",
+            "OK"
+          ],
+          "optional": true
+        },
+        {
+          "tap": "إنشاء الخطة",
+          "pick": "last"
+        },
+        {
+          "see": [
+            "ختمة {test_text}",
+            "يومًا"
+          ]
+        },
+        {
+          "back": true,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "hifz_mark_surah",
+      "title": {
+        "ar": "الحفظ: تعليم سورة وتسجيل اليوم",
+        "en": "Hifz: tick a surah and log today"
+      },
+      "codes": [
+        "HFZ-1",
+        "HFZ-2"
+      ],
+      "steps": [
+        {
+          "open": "hifz"
+        },
+        {
+          "type": "الملك",
+          "into": "ابحث عن سورة"
+        },
+        {
+          "tap": "الملك"
+        },
+        {
+          "scroll": -12
+        },
+        {
+          "tap": "سجّلت اليوم",
+          "unless_see": "تم تسجيل اليوم"
+        },
+        {
+          "see": "تم تسجيل اليوم"
+        }
+      ]
+    },
+    {
+      "id": "hifz_plan",
+      "title": {
+        "ar": "جدول الحفظ: اختيار خطة وبدؤها",
+        "en": "Hifz schedule: choose and start a plan"
+      },
+      "codes": [
+        "HFZ-3",
+        "HFZ-4"
+      ],
+      "steps": [
+        {
+          "open": "hifz_schedule"
+        },
+        {
+          "tap": "من الناس",
+          "unless_see": "ورد اليوم"
+        },
+        {
+          "wait": 2,
+          "unless_see": "ورد اليوم"
+        },
+        {
+          "tap": "19 شهرًا",
+          "unless_see": "ورد اليوم"
+        },
+        {
+          "tap": "ابدأ الخطة اليوم",
+          "unless_see": "ورد اليوم",
+          "timeout": 10
+        },
+        {
+          "see": "ورد اليوم",
+          "timeout": 8
+        },
+        {
+          "tap": "تعديل الخطة",
+          "optional": true
+        },
+        {
+          "back": true,
+          "optional": true
+        },
+        {
+          "home": true
+        },
+        {
+          "open": "hifz_schedule"
+        },
+        {
+          "see": "ورد اليوم",
+          "timeout": 8
+        }
+      ]
+    },
+    {
+      "id": "hifz_time",
+      "title": {
+        "ar": "وقت الحفظ: جلسة موجّهة بالوقت",
+        "en": "Hifz time: a guided session by minutes"
+      },
+      "codes": [
+        "HFZ-13",
+        "HFZ-14"
+      ],
+      "steps": [
+        {
+          "open": "daily_session"
+        },
+        {
+          "tap": "جلسة موجّهة بالوقت"
+        },
+        {
+          "tap": "45 د"
+        },
+        {
+          "see": "حفظ جديد"
+        },
+        {
+          "tap": "ابدأ الجلسة"
+        },
+        {
+          "see": "مراجعة سريعة",
+          "optional": true
+        },
+        {
+          "back": true
+        },
+        {
+          "back": true,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "today_session",
+      "title": {
+        "ar": "جلسة اليوم: القراءة وحفظ صفحة",
+        "en": "Today's session: reading done, mark a page"
+      },
+      "codes": [
+        "HFZ-11",
+        "QTL-21",
+        "HFZ-7"
+      ],
+      "steps": [
+        {
+          "open": "daily_session"
+        },
+        {
+          "tap": "أنجزتها",
+          "unless_see_not": "أنجزتها"
+        },
+        {
+          "tap": "تصفّح القرآن"
+        },
+        {
+          "tap": "حفظتها",
+          "pick": "first"
+        },
+        {
+          "see": [
+            "ضمن المراجعة",
+            "سبق"
+          ],
+          "timeout": 4
+        },
+        {
+          "back": true
+        },
+        {
+          "home": true
+        },
+        {
+          "open": "daily_session"
+        },
+        {
+          "see_not": "أنجزتها"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": {
+        "ar": "مراجعة الحفظ والتقييم",
+        "en": "Daily review and rating"
+      },
+      "codes": [
+        "HFZ-8",
+        "HFZ-10"
+      ],
+      "steps": [
+        {
+          "open": "review"
+        },
+        {
+          "see": [
+            "قيّم مراجعتك",
+            "لا توجد مراجعات مستحقة اليوم",
+            "أحسنت"
+          ]
+        },
+        {
+          "tap": "ممتاز",
+          "optional": true
+        },
+        {
+          "see": [
+            "قيّم مراجعتك",
+            "لا توجد مراجعات مستحقة اليوم",
+            "أحسنت"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self_quiz",
+      "title": {
+        "ar": "اختبر نفسك: ما الآية التالية؟",
+        "en": "Self-quiz: what comes next?"
+      },
+      "codes": [
+        "HFZ-12"
+      ],
+      "steps": [
+        {
+          "open": "daily_session"
+        },
+        {
+          "scroll": 6
+        },
+        {
+          "tap": "ابدأ",
+          "exact": true,
+          "pick": "last"
+        },
+        {
+          "see": [
+            "ما الآية التالية؟",
+            "احفظ صفحة على الأقل"
+          ]
+        },
+        {
+          "tap": "تلميح كلمة",
+          "optional": true
+        },
+        {
+          "tap": "أظهر الإجابة كاملة",
+          "optional": true
+        },
+        {
+          "tap": "كنت أعرفها",
+          "optional": true
+        },
+        {
+          "back": true
+        }
+      ]
+    },
+    {
+      "id": "my_journey",
+      "title": {
+        "ar": "رحلتي: البدء وتكليف اليوم",
+        "en": "My journey: start it and today's assignment"
+      },
+      "codes": [
+        "HFZ-15",
+        "HFZ-16",
+        "HFZ-17"
+      ],
+      "steps": [
+        {
+          "open": "journey"
+        },
+        {
+          "tap": "متوسط",
+          "unless_see": "تكليف اليوم"
+        },
+        {
+          "type": "{test_text}",
+          "into": "التزام شخصي",
+          "unless_see": "تكليف اليوم",
+          "optional": true
+        },
+        {
+          "tap": "ابدأ رحلتي",
+          "unless_see": "تكليف اليوم"
+        },
+        {
+          "see": "تكليف اليوم",
+          "timeout": 8
+        },
+        {
+          "tap": "أعِد التخطيط",
+          "optional": true
+        },
+        {
+          "tap": "أكمل بوتيرتي الحالية",
+          "optional": true
+        },
+        {
+          "home": true
+        },
+        {
+          "open": "journey"
+        },
+        {
+          "see": "تكليف اليوم"
+        }
+      ]
+    },
+    {
+      "id": "wird",
+      "title": {
+        "ar": "الورد اليومي: الاستغفار",
+        "en": "Today's wird: count istighfar"
+      },
+      "codes": [
+        "QTL-19"
+      ],
+      "steps": [
+        {
+          "open": "wird"
+        },
+        {
+          "tap": "الاستغفار",
+          "times": 3
+        },
+        {
+          "see": "/ 100"
+        },
+        {
+          "home": true
+        },
+        {
+          "open": "wird"
+        },
+        {
+          "see": "/ 100"
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": {
+        "ar": "مهام اليوم: إضافة مهمة بوقت",
+        "en": "Tasks: add a task with a time"
+      },
+      "codes": [
+        "STR-16",
+        "STR-17"
+      ],
+      "steps": [
+        {
+          "open": "daily_tasks"
+        },
+        {
+          "tap": "مهمة جديدة"
+        },
+        {
+          "type": "مهمة {test_text}",
+          "into": "field:1"
+        },
+        {
+          "tap": "بدون وقت محدد",
+          "optional": true
+        },
+        {
+          "tap": [
+            "حسنًا",
+            "موافق",
+            "OK"
+          ],
+          "optional": true
+        },
+        {
+          "tap": "إضافة المهمة"
+        },
+        {
+          "see": "مهمة {test_text}"
+        },
+        {
+          "home": true
+        },
+        {
+          "open": "daily_tasks"
+        },
+        {
+          "see": "مهمة {test_text}"
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "title": {
+        "ar": "الأنشطة: إضافة نشاط",
+        "en": "Activities: add an activity"
+      },
+      "codes": [
+        "STR-18"
+      ],
+      "steps": [
+        {
+          "open": "activities"
+        },
+        {
+          "tap": "إضافة نشاط"
+        },
+        {
+          "type": "نشاط {test_text}",
+          "into": "العنوان"
+        },
+        {
+          "tap": "إضافة",
+          "exact": true
+        },
+        {
+          "see": "نشاط {test_text}"
+        },
+        {
+          "home": true
+        },
+        {
+          "open": "activities"
+        },
+        {
+          "see": "نشاط {test_text}"
+        }
+      ]
+    },
+    {
+      "id": "goals",
+      "title": {
+        "ar": "الأهداف: هدف جديد وخطوة",
+        "en": "Goals: a new goal and one step"
+      },
+      "codes": [
+        "STR-19"
+      ],
+      "steps": [
+        {
+          "open": "goals"
+        },
+        {
+          "tap": [
+            "أضف هدفًا",
+            "هدف جديد"
+          ],
+          "fallback": [
+            0.12,
+            0.93
+          ],
+          "exact": true
+        },
+        {
+          "type": "هدف {test_text}",
+          "into": "field:1"
+        },
+        {
+          "type": "5",
+          "into": "field:2",
+          "optional": true
+        },
+        {
+          "tap": [
+            "حفظ",
+            "إضافة"
+          ],
+          "exact": true
+        },
+        {
+          "see": "هدف {test_text}"
+        },
+        {
+          "home": true
+        },
+        {
+          "open": "goals"
+        },
+        {
+          "see": "هدف {test_text}"
+        }
+      ]
+    },
+    {
+      "id": "my_time",
+      "title": {
+        "ar": "وقتي: تسجيل الساعات",
+        "en": "My time: log today's hours"
+      },
+      "codes": [
+        "WSH-35"
+      ],
+      "steps": [
+        {
+          "open": "time_awareness"
+        },
+        {
+          "type": "7",
+          "into": "كم نمت"
+        },
+        {
+          "type": "2",
+          "into": "كم درست"
+        },
+        {
+          "see": "استفدت"
+        },
+        {
+          "tap": "حفظ",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "id": "adhkar",
+      "title": {
+        "ar": "الأذكار: قراءة الذكر والعدّ",
+        "en": "Adhkar: read and count"
+      },
+      "codes": [
+        "WSH-9",
+        "WSH-10"
+      ],
+      "steps": [
+        {
+          "open": "adhkar"
+        },
+        {
+          "tap": "أذكار الصباح والمساء",
+          "seek": 8,
+          "exact": true
+        },
+        {
+          "see": "أذكار الصباح"
+        },
+        {
+          "tap_at": [
+            0.5,
+            0.45
+          ],
+          "times": 3
+        },
+        {
+          "back": true
+        }
+      ]
+    },
+    {
+      "id": "tasbih",
+      "title": {
+        "ar": "التسبيح: عبارة وهدف وعدّ",
+        "en": "Tasbih: phrase, target, count"
+      },
+      "codes": [
+        "WSH-17"
+      ],
+      "steps": [
+        {
+          "open": "tasbih"
+        },
+        {
+          "tap": "سبحان الله",
+          "exact": true
+        },
+        {
+          "tap": "33",
+          "exact": true
+        },
+        {
+          "tap_at": [
+            0.5,
+            0.66
+          ],
+          "times": 3
+        },
+        {
+          "see": [
+            "3 من 33",
+            "٣ من ٣٣"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prayer_times",
+      "title": {
+        "ar": "مواقيت الصلاة: اختيار المدينة",
+        "en": "Prayer times: pick a city"
+      },
+      "codes": [
+        "WSH-1",
+        "WSH-3",
+        "WSH-4"
+      ],
+      "steps": [
+        {
+          "open": "prayer_times"
+        },
+        {
+          "tap": "اختر مدينتك",
+          "unless_see": "القادم",
+          "timeout": 10
+        },
+        {
+          "type": "أديس",
+          "unless_see": "القادم",
+          "optional": true
+        },
+        {
+          "tap": "أديس أبابا",
+          "unless_see": "القادم"
+        },
+        {
+          "see": "القادم",
+          "timeout": 10
+        },
+        {
+          "home": true
+        },
+        {
+          "open": "prayer_times"
+        },
+        {
+          "see": "القادم",
+          "timeout": 10
+        }
+      ]
+    },
+    {
+      "id": "prayer_log",
+      "title": {
+        "ar": "رفيق الصلاة: تسجيل صلاة الفجر",
+        "en": "Prayer log: log Fajr"
+      },
+      "codes": [
+        "WSH-19"
+      ],
+      "steps": [
+        {
+          "open": "salah"
+        },
+        {
+          "tap": "الفجر"
+        },
+        {
+          "tap": "صليتها في وقتها"
+        },
+        {
+          "see": "صليتها في وقتها"
+        }
+      ]
+    },
+    {
+      "id": "ruqya",
+      "title": {
+        "ar": "الرقية: النسخ مع المصدر",
+        "en": "Ruqya: copy with source"
+      },
+      "codes": [
+        "WSH-15",
+        "WSH-16"
+      ],
+      "steps": [
+        {
+          "open": "ruqya"
+        },
+        {
+          "see": "رقية صحيحة"
+        },
+        {
+          "tap": "انسخ مع المصدر"
+        },
+        {
+          "see": "نُسخ مع مصدره",
+          "timeout": 2
+        }
+      ]
+    },
+    {
+      "id": "asma_husna",
+      "title": {
+        "ar": "أسماء الله الحسنى: فتح اسم ونسخه",
+        "en": "Names of Allah: open a name and copy it"
+      },
+      "codes": [
+        "WSH-27"
+      ],
+      "steps": [
+        {
+          "open": "asma_husna"
+        },
+        {
+          "tap": "الرحمن",
+          "seek": 12,
+          "exact": true
+        },
+        {
+          "tap": "انسخ مع المصدر"
+        },
+        {
+          "see": "نُسخ مع مصدره",
+          "timeout": 2
+        }
+      ]
+    },
+    {
+      "id": "turath_library",
+      "title": {
+        "ar": "مكتبة التراث: كتاب وتظليل وملاحظة",
+        "en": "Heritage library: a book, a highlight, a note"
+      },
+      "codes": [
+        "LIB-1",
+        "LIB-2",
+        "LIB-4",
+        "LIB-6",
+        "LIB-10",
+        "LIB-11"
+      ],
+      "needs_internet": true,
+      "steps": [
+        {
+          "open": "turath_library"
+        },
+        {
+          "type": "رياض الصالحين",
+          "into": "ابحث في آلاف الكتب"
+        },
+        {
+          "key": "{ENTER}"
+        },
+        {
+          "tap": "رياض الصالحين",
+          "pick": "first",
+          "timeout": 12,
+          "starts": true
+        },
+        {
+          "see": "رياض الصالحين",
+          "timeout": 12
+        },
+        {
+          "tap": [
+            "اقرأ",
+            "ابدأ القراءة"
+          ],
+          "optional": true,
+          "timeout": 8
+        },
+        {
+          "drag": [
+            [
+              0.7,
+              0.4
+            ],
+            [
+              0.3,
+              0.4
+            ]
+          ],
+          "optional": true
+        },
+        {
+          "tap": "أضف ملاحظة",
+          "optional": true
+        },
+        {
+          "type": "{test_text}",
+          "optional": true
+        },
+        {
+          "see": [
+            "ظُلِّل وحُفظ",
+            "ص"
+          ],
+          "optional": true
+        },
+        {
+          "back": true,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "hadith",
+      "title": {
+        "ar": "الأربعون النووية: حفظ حديث",
+        "en": "Forty Hadith: mark one memorized"
+      },
+      "codes": [
+        "KNW-1"
+      ],
+      "steps": [
+        {
+          "open": "hadith"
+        },
+        {
+          "tap": "الحديث 1",
+          "timeout": 8
+        },
+        {
+          "tap": "حفظته",
+          "unless_see_not": "حفظته"
+        },
+        {
+          "see": "من 42"
+        }
+      ]
+    },
+    {
+      "id": "knowledge_tree",
+      "title": {
+        "ar": "شجرة الفقه: فتح باب",
+        "en": "Fiqh tree: open a chapter"
+      },
+      "codes": [
+        "KNW-15",
+        "KNW-16"
+      ],
+      "steps": [
+        {
+          "open": "fiqh_tree"
+        },
+        {
+          "tap": "الطهارة"
+        },
+        {
+          "see": "المياه"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": {
+        "ar": "ملفي والإعدادات: حجم الخط",
+        "en": "Profile and settings: font size"
+      },
+      "codes": [
+        "STR-22",
+        "STR-23",
+        "STR-24"
+      ],
+      "steps": [
+        {
+          "open": "profile"
+        },
+        {
+          "scroll": 4
+        },
+        {
+          "tap": "كبير",
+          "exact": true
+        },
+        {
+          "wait": 1
+        },
+        {
+          "tap": "عادي",
+          "exact": true
+        },
+        {
+          "see": "حجم الخط"
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "title": {
+        "ar": "التنبيهات: إشعار تجريبي وصوت الأذان",
+        "en": "Notifications: test notification and adhan sound"
+      },
+      "codes": [
+        "STR-25",
+        "STR-26"
+      ],
+      "steps": [
+        {
+          "open": "notification_settings"
+        },
+        {
+          "tap": "أرسل إشعارًا تجريبيًا",
+          "optional": true
+        },
+        {
+          "tap": "تجربة صوت الأذان",
+          "seek": 10
+        },
+        {
+          "see": "إيقاف",
+          "exact": true
+        },
+        {
+          "wait": 2
+        },
+        {
+          "tap": "إيقاف",
+          "exact": true
+        },
+        {
+          "see": "تجربة صوت الأذان"
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "title": {
+        "ar": "النسخة الاحتياطية: الشاشة فقط",
+        "en": "Backup: screen only"
+      },
+      "codes": [
+        "STR-30"
+      ],
+      "note": "Looks only: saving a backup opens the system share sheet and restoring needs a file picker; both leave the app.",
+      "steps": [
+        {
+          "open": "backup"
+        },
+        {
+          "see": "احفظ نسخة الآن"
+        },
+        {
+          "see": "استعادة من ملف"
+        }
+      ]
+    },
+    {
+      "id": "downloads",
+      "title": {
+        "ar": "التنزيلات والمساحة: الشاشة فقط",
+        "en": "Downloads and storage: screen only"
+      },
+      "codes": [
+        "STR-31"
+      ],
+      "note": "Looks only: no pack is downloaded (size and network).",
+      "steps": [
+        {
+          "open": "downloads"
+        },
+        {
+          "see": "تستخدم التنزيلات"
+        }
+      ]
+    }
+  ],
+  "not_reached": [
+    {
+      "what": "مساجدنا (KNW-28 to KNW-30)",
+      "why": "on hold by Ismail's decision of 2026-12-19; not opened"
+    },
+    {
+      "what": "Compass and AR qibla (WSH-7, WSH-8)",
+      "why": "phone sensors and camera; a Windows PC has none"
+    },
+    {
+      "what": "Location by GPS (WSH-1 permission dialog)",
+      "why": "Windows has no GPS here; the journey picks a city instead"
+    },
+    {
+      "what": "Saving and restoring a backup (STR-30 steps 2 to 5)",
+      "why": "opens the system share sheet or a file picker outside the app"
+    },
+    {
+      "what": "Adding a PDF, importing a voice (LIB-29, voice menu)",
+      "why": "needs the Windows file picker"
+    },
+    {
+      "what": "Audio library episodes (QTL-26, LIB-32)",
+      "why": "open YouTube in the browser on Windows"
+    },
+    {
+      "what": "Downloading packs and recitations (STR-31, QTL-14)",
+      "why": "large downloads over the network; the screens are only opened"
+    },
+    {
+      "what": "Companion chat (STR-33)",
+      "why": "needs its online service"
+    },
+    {
+      "what": "Hifz teacher Excel export (HFZ-22)",
+      "why": "saves a file outside the app"
+    },
+    {
+      "what": "A reminder actually firing at its time (STR-26, WSH-13)",
+      "why": "the journey can't wait for the clock; it sends a test notification instead"
+    },
+    {
+      "what": "Android-only system screens (permissions, exact alarms)",
+      "why": "the journey runs on Windows"
+    }
+  ]
+}
