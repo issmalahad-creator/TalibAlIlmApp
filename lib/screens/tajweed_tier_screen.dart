@@ -40,9 +40,16 @@ class _TajweedTierScreenState extends State<TajweedTierScreen> {
     });
   }
 
+  /// A real toggle on the card's check button (FIX_PLAN QTL-P12): tapping
+  /// the card itself only reads it, and a learned rule can be taken back.
   Future<void> _toggle(TajweedRule rule) async {
     final key = '${widget.tier.key}_${rule.titleAr}';
-    if (_learned.contains(key)) return;
+    if (_learned.contains(key)) {
+      await _repo.unmarkLearned(key);
+      if (!mounted) return;
+      setState(() => _learned = {..._learned}..remove(key));
+      return;
+    }
     await _repo.markLearned(key);
     final newLearned = {..._learned, key};
     if (!mounted) return;
@@ -66,10 +73,7 @@ class _TajweedTierScreenState extends State<TajweedTierScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: widget.tier.rules
-                  .map((rule) => InkWell(
-                        onTap: () => _toggle(rule),
-                        borderRadius: BorderRadius.circular(14),
-                        child: Container(
+                  .map((rule) => Container(
                           margin: const EdgeInsets.only(bottom: 12),
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
@@ -83,10 +87,18 @@ class _TajweedTierScreenState extends State<TajweedTierScreen> {
                               Row(
                                 children: [
                                   Expanded(child: Text('${rule.titleAr} (${rule.titleEn})', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800))),
-                                  Icon(
-                                    _learned.contains('${widget.tier.key}_${rule.titleAr}') ? Icons.check_circle : Icons.circle_outlined,
-                                    size: 18,
-                                    color: _learned.contains('${widget.tier.key}_${rule.titleAr}') ? AppColors.primary : AppColors.textMuted,
+                                  IconButton(
+                                    key: ValueKey('tajweed_toggle_${rule.titleAr}'),
+                                    visualDensity: VisualDensity.compact,
+                                    tooltip: basicText(
+                                        _learned.contains('${widget.tier.key}_${rule.titleAr}') ? 'tajweed_unmark_learned' : 'tajweed_mark_learned',
+                                        LanguagePreferenceService.currentLanguage),
+                                    onPressed: () => _toggle(rule),
+                                    icon: Icon(
+                                      _learned.contains('${widget.tier.key}_${rule.titleAr}') ? Icons.check_circle : Icons.circle_outlined,
+                                      size: 22,
+                                      color: _learned.contains('${widget.tier.key}_${rule.titleAr}') ? AppColors.primary : AppColors.textMuted,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -107,8 +119,7 @@ class _TajweedTierScreenState extends State<TajweedTierScreen> {
                               ),
                             ],
                           ),
-                        ),
-                      ))
+                        ))
                   .toList(),
             ),
     );

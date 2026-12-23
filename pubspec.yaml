@@ -213,7 +213,9 @@ flutter:
     # in-app "Test Adhan" preview; the notification-channel sound itself is
     # served from the separate android/app/src/main/res/raw copy, which
     # Android requires as a native resource rather than a Flutter asset.
-    - assets/audio/adhan_beautiful.ogg
+    # MP3 (converted from the Ogg original, 2026-12-19): Windows' Media
+    # Foundation, which audioplayers uses there, can't decode Ogg Vorbis.
+    - assets/audio/adhan_beautiful.mp3
     # القارئ الصوتي العام (docs/audio-reader/) — Piper TTS، صوت ar_JO-kareem-medium
     # (MIT license، rhasspy/piper-voices). مقعد اختيار القارئ في
     # TEXT_SOURCE_ADAPTERS.md §5 — voiceId يحدد أي صف من هذه الأصول يُستخدَم.
@@ -249,6 +251,13 @@ flutter:
         - asset: assets/fonts/Amiri-Regular.ttf
         - asset: assets/fonts/Amiri-Bold.ttf
           weight: 700
+    # The 19 honorific signs U+FD40-FD4F, FDCF, FDFE, FDFF (rahimahu Allah, radiya Allahu anhu…),
+    # which none of the fonts here have: Noto Sans Arabic cut down to them
+    # (SIL Open Font License 1.1, see assets/fonts/HONORIFIC_SIGNS_LICENSE.txt).
+    # Only ever a fallback (`kArabicFallbackFonts`), 22 KB.
+    - family: HonorificSigns
+      fonts:
+        - asset: assets/fonts/HonorificSigns.ttf
     # Digital Khatt "Madina" (SIL Open Font License 1.1, see
     # assets/fonts/DIGITALKHATT_MADINA_LICENSE.txt) — matches the 1420H
     # Madani Mushaf script, sourced from github.com/DigitalKhatt/madinafont

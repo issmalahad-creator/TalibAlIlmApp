@@ -874,10 +874,12 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'حفظ، تکرار، تفسیر، مطالعہ، اور تلاش', 'tr': 'Ezber, tekrar, tefsir, okuma ve arama', 'id': 'Hafalan, pengulangan, tafsir, bacaan, dan pencarian', 'bn': 'হিফজ, পুনরাবৃত্তি, তাফসীর, পড়া, ও অনুসন্ধান', 'ha': 'Hifzi, maimaitawa, tafsiri, karatu, da bincike',
     'so': 'Xifdhid, ku celcelin, tafsiir, akhris, iyo raadinta', 'fa': 'حفظ، تکرار، تفسیر، خواندن و جستجو', 'ms': 'Hafazan, ulangan, tafsir, bacaan, dan carian',
   },
-  'pages_memorized_so_far': {
-    'ar': 'صفحة محفوظة حتى الآن', 'en': 'pages memorized so far', 'am': 'ገጾች እስካሁን ተጠንተዋል', 'fr': "pages mémorisées jusqu'à présent", 'sw': 'kurasa zilizohifadhiwa hadi sasa',
-    'ur': 'صفحات اب تک حفظ ہوئیں', 'tr': 'sayfa şimdiye kadar ezberlendi', 'id': 'halaman dihafal sejauh ini', 'bn': 'পৃষ্ঠা এখন পর্যন্ত মুখস্থ হয়েছে', 'ha': 'shafuka an haddace su har yanzu',
-    'so': 'bog oo la xifdhay ilaa hadda', 'fa': 'صفحه تاکنون حفظ شده', 'ms': 'muka surat dihafaz setakat ini',
+  // The Home Quran card counts memorised *surahs* (HifzRepository), so the
+  // unit is surahs; it used to say pages (FIX_PLAN STR-P5).
+  'surahs_memorized_so_far': {
+    'ar': 'سورة محفوظة حتى الآن', 'en': 'surahs memorized so far', 'am': 'ሱራዎች እስካሁን ተሐፍዘዋል', 'fr': "sourates mémorisées jusqu'à présent", 'sw': 'sura zilizohifadhiwa hadi sasa',
+    'ur': 'سورتیں اب تک حفظ ہوئیں', 'tr': 'sure şimdiye kadar ezberlendi', 'id': 'surah dihafal sejauh ini', 'bn': 'সূরা এখন পর্যন্ত মুখস্থ হয়েছে', 'ha': 'surori an haddace su har yanzu',
+    'so': 'suuradood oo la xifdhay ilaa hadda', 'fa': 'سوره تاکنون حفظ شده', 'ms': 'surah dihafaz setakat ini',
   },
   'month_progress_label': {
     'ar': 'تقدم شهر', 'en': 'Progress for', 'am': 'የ ወር እድገት', 'fr': 'Progrès du mois de', 'sw': 'Maendeleo ya mwezi',
@@ -1285,6 +1287,24 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'اللہ آپ کے وقت میں برکت دے — آپ کا دن درج ہو گیا، اللہ آپ کو اپنے آپ سے سچائی پر جزائے خیر دے', 'tr': 'Allah vaktini mübarek kılsın — günün kaydedildi, kendine karşı dürüstlüğün için Allah seni mükafatlandırsın', 'id': 'Semoga Allah memberkati waktu Anda — hari Anda telah dicatat, semoga Allah membalas kejujuran Anda pada diri sendiri', 'bn': 'আল্লাহ আপনার সময়ে বরকত দিন — আপনার দিন লগ করা হয়েছে, নিজের প্রতি সততার জন্য আল্লাহ আপনাকে প্রতিদান দিন', 'ha': 'Allah Ya albarkaci lokacinka — an rubuta ranarka, Allah Ya saka maka da gaskiyarka da kanka',
     'so': 'Ilaahay ha ku barakeeyo waqtigaaga — maalintaadu waa la diiwaangeliyay, Ilaahay ha kuu abaal mariyo run ka ahaanshahaaga naftaada', 'fa': 'خدا وقتت را برکت دهد — روزت ثبت شد، خدا صداقتت با خودت را پاداش دهد', 'ms': 'Semoga Allah memberkati masa anda — hari anda telah direkodkan, semoga Allah membalas kejujuran anda terhadap diri sendiri',
   },
+  'home_load_failed': {
+    'ar': 'تعذّر تحميل بعض أجزاء الصفحة الرئيسية.', 'en': 'Some parts of Home could not be loaded.', 'am': 'አንዳንድ የመነሻ ገጽ ክፍሎች ሊጫኑ አልቻሉም።', 'fr': 'Certaines parties de l\'accueil n\'ont pas pu être chargées.', 'sw': 'Baadhi ya sehemu za ukurasa wa mwanzo hazikuweza kupakiwa.', 'ur': 'ہوم کے کچھ حصے لوڈ نہیں ہو سکے۔', 'tr': 'Ana sayfanın bazı bölümleri yüklenemedi.', 'id': 'Beberapa bagian Beranda tidak dapat dimuat.', 'bn': 'হোমের কিছু অংশ লোড করা যায়নি।', 'ha': 'Ba a iya loda wasu sassan shafin farko ba.', 'so': 'Qaybo ka mid ah bogga hore lama soo gelin karin.', 'fa': 'برخی بخش‌های صفحهٔ اصلی بارگذاری نشد.', 'ms': 'Sebahagian Laman Utama tidak dapat dimuatkan.',
+  },
+  'support_form_not_set_up': {
+    'ar': 'نموذج التواصل غير مفعّل في هذه النسخة من التطبيق، لذلك لا يمكن إرسال الرسائل منها.', 'en': 'The contact form is not set up in this copy of the app, so messages cannot be sent from it.', 'am': 'የመገናኛ ቅጹ በዚህ የመተግበሪያ ቅጂ አልተዘጋጀም፣ ስለዚህ መልዕክቶች ከዚህ ሊላኩ አይችሉም።', 'fr': 'Le formulaire de contact n\'est pas configuré dans cette version de l\'application ; les messages ne peuvent donc pas être envoyés.', 'sw': 'Fomu ya mawasiliano haijawekwa katika nakala hii ya programu, kwa hiyo ujumbe hauwezi kutumwa kutoka hapa.', 'ur': 'رابطہ فارم ایپ کے اس نسخے میں فعال نہیں ہے، اس لیے یہاں سے پیغام نہیں بھیجے جا سکتے۔', 'tr': 'İletişim formu uygulamanın bu sürümünde kurulu değil, bu yüzden buradan mesaj gönderilemez.', 'id': 'Formulir kontak belum diatur di versi aplikasi ini, jadi pesan tidak dapat dikirim dari sini.', 'bn': 'অ্যাপের এই সংস্করণে যোগাযোগ ফর্ম চালু করা হয়নি, তাই এখান থেকে বার্তা পাঠানো যাবে না।', 'ha': 'Ba a saita fom ɗin tuntuɓa a wannan kwafin manhajar ba, don haka ba za a iya aika saƙonni daga nan ba.', 'so': 'Foomka xiriirka lagama habeyn nuqulkan app-ka, sidaas darteed fariimo halkan lagama diri karo.', 'fa': 'فرم تماس در این نسخهٔ برنامه فعال نیست، بنابراین از اینجا نمی‌توان پیام فرستاد.', 'ms': 'Borang hubungan belum disediakan dalam salinan aplikasi ini, jadi mesej tidak dapat dihantar dari sini.',
+  },
+  'faq_builtin_language_q': {
+    'ar': 'كيف أغيّر لغة التطبيق؟', 'en': 'How do I change the app language?', 'am': 'የመተግበሪያውን ቋንቋ እንዴት እቀይራለሁ?', 'fr': 'Comment changer la langue de l\'application ?', 'sw': 'Ninabadilishaje lugha ya programu?', 'ur': 'میں ایپ کی زبان کیسے بدلوں؟', 'tr': 'Uygulamanın dilini nasıl değiştiririm?', 'id': 'Bagaimana cara mengganti bahasa aplikasi?', 'bn': 'আমি অ্যাপের ভাষা কীভাবে পরিবর্তন করব?', 'ha': 'Ta yaya zan canza harshen manhajar?', 'so': 'Sideen u beddelaa luqadda app-ka?', 'fa': 'چطور زبان برنامه را عوض کنم؟', 'ms': 'Bagaimana saya menukar bahasa aplikasi?',
+  },
+  'faq_builtin_language_a': {
+    'ar': 'اضغط على الدائرة التي فيها أول حرف من اسمك أعلى الصفحة الرئيسية لفتح ملفك الشخصي، ثم اختر اللغة من القائمة. يُعاد تشغيل التطبيق باللغة الجديدة.', 'en': 'Tap the circle with the first letter of your name at the top of Home to open your profile, then pick the language from the list. The app restarts in the new language.', 'am': 'መገለጫዎን ለመክፈት በመነሻ ገጹ ላይ የስምዎ የመጀመሪያ ፊደል ያለበትን ክብ ይንኩ፣ ከዚያ ቋንቋውን ከዝርዝሩ ይምረጡ። መተግበሪያው በአዲሱ ቋንቋ እንደገና ይጀምራል።', 'fr': 'Touchez le cercle avec la première lettre de votre nom en haut de l\'accueil pour ouvrir votre profil, puis choisissez la langue dans la liste. L\'application redémarre dans la nouvelle langue.', 'sw': 'Gusa duara lenye herufi ya kwanza ya jina lako juu ya ukurasa wa mwanzo ili kufungua wasifu wako, kisha chagua lugha kwenye orodha. Programu itaanza upya kwa lugha mpya.', 'ur': 'اپنا پروفائل کھولنے کے لیے ہوم کے اوپر اپنے نام کے پہلے حرف والے دائرے پر ٹیپ کریں، پھر فہرست سے زبان منتخب کریں۔ ایپ نئی زبان میں دوبارہ شروع ہو جائے گی۔', 'tr': 'Profilinizi açmak için Ana sayfanın üstündeki adınızın ilk harfinin bulunduğu daireye dokunun, ardından listeden dili seçin. Uygulama yeni dilde yeniden başlar.', 'id': 'Ketuk lingkaran berisi huruf pertama nama Anda di bagian atas Beranda untuk membuka profil, lalu pilih bahasa dari daftar. Aplikasi akan dimulai ulang dengan bahasa baru.', 'bn': 'আপনার প্রোফাইল খুলতে হোমের উপরে আপনার নামের প্রথম অক্ষরসহ বৃত্তটিতে ট্যাপ করুন, তারপর তালিকা থেকে ভাষা বেছে নিন। অ্যাপটি নতুন ভাষায় আবার চালু হবে।', 'ha': 'Taɓa da\'irar da ke da harafin farko na sunanka a saman shafin farko don buɗe bayananka, sannan zaɓi harshe daga jerin. Manhajar za ta sake farawa da sabon harshen.', 'so': 'Taabo goobada ay ku qoran tahay xarafka ugu horreeya ee magacaaga ee kore ee bogga hore si aad u furto astaantaada, kadibna ka dooro luqadda liiska. App-ku wuxuu dib ugu bilaabanayaa luqadda cusub.', 'fa': 'برای باز کردن نمایه‌ات روی دایره‌ای که حرف اول نامت در آن است، بالای صفحهٔ اصلی بزن، سپس زبان را از فهرست انتخاب کن. برنامه با زبان جدید دوباره باز می‌شود.', 'ms': 'Ketik bulatan dengan huruf pertama nama anda di bahagian atas Laman Utama untuk membuka profil, kemudian pilih bahasa daripada senarai. Aplikasi akan bermula semula dalam bahasa baharu.',
+  },
+  'faq_builtin_tour_q': {
+    'ar': 'كيف أرى شرح استخدام التطبيق مرة أخرى؟', 'en': 'How do I see the app tour again?', 'am': 'የመተግበሪያውን አጠቃቀም ማብራሪያ እንደገና እንዴት አያለሁ?', 'fr': 'Comment revoir la présentation de l\'application ?', 'sw': 'Ninaonaje tena maelezo ya kutumia programu?', 'ur': 'میں ایپ کے استعمال کی وضاحت دوبارہ کیسے دیکھوں؟', 'tr': 'Uygulama tanıtımını tekrar nasıl görürüm?', 'id': 'Bagaimana cara melihat panduan aplikasi lagi?', 'bn': 'অ্যাপ ব্যবহারের পরিচিতি আবার কীভাবে দেখব?', 'ha': 'Ta yaya zan sake ganin bayanin amfani da manhajar?', 'so': 'Sideen mar kale u arkaa sharaxaadda isticmaalka app-ka?', 'fa': 'چطور دوباره راهنمای استفاده از برنامه را ببینم؟', 'ms': 'Bagaimana saya melihat semula panduan aplikasi?',
+  },
+  'faq_builtin_tour_a': {
+    'ar': 'اضغط على زر علامة الاستفهام أعلى الصفحة الرئيسية، بجانب التحية.', 'en': 'Tap the question-mark button at the top of Home, next to the greeting.', 'am': 'በመነሻ ገጹ ላይ ከሰላምታው አጠገብ ያለውን የጥያቄ ምልክት ቁልፍ ይንኩ።', 'fr': 'Touchez le bouton point d\'interrogation en haut de l\'accueil, à côté de la salutation.', 'sw': 'Gusa kitufe cha alama ya kuuliza juu ya ukurasa wa mwanzo, karibu na salamu.', 'ur': 'ہوم کے اوپر سلام کے ساتھ سوالیہ نشان والے بٹن پر ٹیپ کریں۔', 'tr': 'Ana sayfanın üstünde, selamlamanın yanındaki soru işareti düğmesine dokunun.', 'id': 'Ketuk tombol tanda tanya di bagian atas Beranda, di samping salam.', 'bn': 'হোমের উপরে শুভেচ্ছার পাশে প্রশ্নবোধক চিহ্নের বোতামে ট্যাপ করুন।', 'ha': 'Taɓa maɓallin alamar tambaya a saman shafin farko, kusa da gaisuwa.', 'so': 'Taabo badhanka calaamadda su\'aasha ee kore ee bogga hore, agtiisa salaanta.', 'fa': 'روی دکمهٔ علامت سؤال بالای صفحهٔ اصلی، کنار خوشامد، بزن.', 'ms': 'Ketik butang tanda soal di bahagian atas Laman Utama, di sebelah ucapan salam.',
+  },
   'retry_action': {
     'ar': 'إعادة المحاولة', 'en': 'Retry', 'am': 'እንደገና ሞክር', 'fr': 'Réessayer', 'sw': 'Jaribu Tena',
     'ur': 'دوبارہ کوشش کریں', 'tr': 'Tekrar Dene', 'id': 'Coba Lagi', 'bn': 'আবার চেষ্টা করুন', 'ha': 'Sake Gwadawa',
@@ -1294,6 +1314,18 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ar': 'إلغاء', 'en': 'Cancel', 'am': 'ሰርዝ', 'fr': 'Annuler', 'sw': 'Ghairi',
     'ur': 'منسوخ کریں', 'tr': 'İptal', 'id': 'Batal', 'bn': 'বাতিল', 'ha': 'Soke',
     'so': 'Jooji', 'fa': 'لغو', 'ms': 'Batal',
+  },
+  'tz_range_invalid': {
+    'ar': 'نهاية المقطع قبل بدايته. اختر آية نهاية بعد آية البداية.', 'en': 'The end of the range is before its start. Pick an end ayah after the start ayah.', 'am': 'የክፍሉ መጨረሻ ከመጀመሪያው በፊት ነው። ከመጀመሪያው አንቀጽ በኋላ ያለ የመጨረሻ አንቀጽ ይምረጡ።', 'fr': 'La fin du passage est avant son début. Choisissez un verset de fin après le verset de début.', 'sw': 'Mwisho wa kipande uko kabla ya mwanzo wake. Chagua aya ya mwisho baada ya aya ya mwanzo.', 'ur': 'حصے کا اختتام اس کے آغاز سے پہلے ہے۔ آغاز والی آیت کے بعد کی آیت اختتام کے لیے چنیں۔', 'tr': 'Aralığın sonu başlangıcından önce. Başlangıç ayetinden sonra gelen bir bitiş ayeti seçin.', 'id': 'Akhir rentang berada sebelum awalnya. Pilih ayat akhir setelah ayat awal.', 'bn': 'অংশের শেষ এর শুরুর আগে। শুরুর আয়াতের পরের একটি শেষ আয়াত বেছে নিন।', 'ha': 'Ƙarshen sashen yana gaban farkonsa. Zaɓi ayar ƙarshe bayan ayar farko.', 'so': 'Dhammaadka qaybta wuxuu ka horreeyaa bilowgeeda. Dooro aayad dhammaad ah oo ka dambeysa aayadda bilowga.', 'fa': 'پایان بازه پیش از آغاز آن است. آیهٔ پایانی را بعد از آیهٔ آغاز انتخاب کن.', 'ms': 'Akhir julat berada sebelum permulaannya. Pilih ayat akhir selepas ayat mula.',
+  },
+  'tajweed_mark_learned': {
+    'ar': 'تعلّمتها', 'en': 'I learned this', 'am': 'ይህን ተምሬያለሁ', 'fr': 'Je l\'ai apprise', 'sw': 'Nimejifunza hii', 'ur': 'میں نے یہ سیکھ لیا', 'tr': 'Bunu öğrendim', 'id': 'Saya sudah mempelajarinya', 'bn': 'আমি এটি শিখেছি', 'ha': 'Na koyi wannan', 'so': 'Waan bartay', 'fa': 'این را یاد گرفتم', 'ms': 'Saya sudah mempelajarinya',
+  },
+  'tajweed_unmark_learned': {
+    'ar': 'إلغاء «تعلّمتها»', 'en': 'Unmark as learned', 'am': '«ተምሬያለሁ»ን ሰርዝ', 'fr': 'Retirer « apprise »', 'sw': 'Ondoa alama ya «nimejifunza»', 'ur': '«سیکھ لیا» ہٹائیں', 'tr': 'Öğrenildi işaretini kaldır', 'id': 'Batalkan tanda dipelajari', 'bn': '«শিখেছি» চিহ্ন সরান', 'ha': 'Cire alamar «na koya»', 'so': 'Ka saar calaamadda «waan bartay»', 'fa': 'برداشتن علامت «یاد گرفتم»', 'ms': 'Buang tanda dipelajari',
+  },
+  'mushaf_menu_tooltip': {
+    'ar': 'قائمة المصحف', 'en': 'Mushaf menu', 'am': 'የሙስሐፍ ምናሌ', 'fr': 'Menu du Mushaf', 'sw': 'Menyu ya Msahafu', 'ur': 'مصحف کا مینو', 'tr': 'Mushaf menüsü', 'id': 'Menu Mushaf', 'bn': 'মুসহাফ মেনু', 'ha': 'Menu na Mushafi', 'so': 'Liiska Kitaabka', 'fa': 'منوی مصحف', 'ms': 'Menu Mushaf',
   },
   'go_action': {
     'ar': 'اذهب', 'en': 'Go', 'am': 'ሂድ', 'fr': 'Aller', 'sw': 'Nenda',
@@ -3015,6 +3047,7 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'حذف کریں', 'tr': 'Sil', 'id': 'Hapus', 'bn': 'মুছে ফেলুন', 'ha': 'Share',
     'so': 'Tirtir', 'fa': 'حذف', 'ms': 'Padam',
   },
+  'khatm_page_out_of_range': {'ar': 'اكتب صفحة بين {a} و{b}', 'en': 'Enter a page between {a} and {b}', 'am': 'ከ{a} እስከ {b} ያለ ገጽ ያስገቡ', 'fr': 'Saisissez une page entre {a} et {b}', 'sw': 'Andika ukurasa kati ya {a} na {b}', 'ur': '{a} اور {b} کے درمیان صفحہ لکھیں', 'tr': '{a} ile {b} arasında bir sayfa girin', 'id': 'Masukkan halaman antara {a} dan {b}', 'bn': '{a} থেকে {b} এর মধ্যে একটি পৃষ্ঠা লিখুন', 'ha': 'Rubuta shafi tsakanin {a} da {b}', 'so': 'Qor bog u dhexeeya {a} iyo {b}', 'fa': 'صفحه‌ای بین {a} و {b} بنویسید', 'ms': 'Masukkan halaman antara {a} dan {b}'},
   'save_action': {
     'ar': 'حفظ', 'en': 'Save', 'am': 'አስቀምጥ', 'fr': 'Enregistrer', 'sw': 'Hifadhi',
     'ur': 'محفوظ کریں', 'tr': 'Kaydet', 'id': 'Simpan', 'bn': 'সংরক্ষণ করুন', 'ha': 'Ajiye',
@@ -3709,6 +3742,15 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ar': 'تجربة صوت الأذان', 'en': 'Preview Adhan Sound', 'am': 'የአዛን ድምፅ ይሞክሩ', 'fr': "Aperçu du son de l'adhan", 'sw': 'Jaribu Sauti ya Adhana',
     'ur': 'اذان کی آواز آزمائیں', 'tr': 'Ezan Sesini Dinle', 'id': 'Pratinjau Suara Adzan', 'bn': 'আজানের শব্দ শুনুন', 'ha': 'Gwada Sautin Kiran Salla',
     'so': 'Tijaabi Codka Azaanka', 'fa': 'پیش‌نمایش صدای اذان', 'ms': 'Pratonton Bunyi Azan',
+  },
+  'notif_adhan_preview_failed': {
+    'ar': 'تعذّر تشغيل صوت الأذان على هذا الجهاز', 'en': "Couldn't play the adhan sound on this device",
+    'am': 'የአዛን ድምፅ በዚህ መሣሪያ ላይ መጫወት አልተቻለም', 'fr': "Impossible de lire l'adhan sur cet appareil",
+    'sw': 'Imeshindikana kucheza sauti ya adhana kwenye kifaa hiki', 'ur': 'اس آلے پر اذان کی آواز نہیں چل سکی',
+    'tr': 'Ezan sesi bu cihazda çalınamadı', 'id': 'Suara adzan tidak dapat diputar di perangkat ini',
+    'bn': 'এই ডিভাইসে আজানের শব্দ চালানো যায়নি', 'ha': 'An kasa kunna sautin kiran sallah a wannan na\'ura',
+    'so': 'Codka aadaanka laguma shidi karo qalabkan', 'fa': 'پخش صدای اذان روی این دستگاه ممکن نشد',
+    'ms': 'Bunyi azan tidak dapat dimainkan pada peranti ini',
   },
   'quiet_hours_title': {
     'ar': 'ساعات الهدوء', 'en': 'Quiet Hours', 'am': 'የፀጥታ ሰዓቶች', 'fr': 'Heures silencieuses', 'sw': 'Saa za Kimya',
@@ -4508,11 +4550,19 @@ const Map<String, Map<String, String>> basicTranslations = {
     'ur': 'واپس لیں', 'tr': 'Geri Al', 'id': 'Batalkan', 'bn': 'পূর্বাবস্থায় ফিরুন', 'ha': 'Soke',
     'so': 'Dib u celi', 'fa': 'واگرد', 'ms': 'Buat Asal',
   },
+  // ---- confirm-and-undo deletes (FIX_PLAN LRN-P3, HFZ-P3)
+  'entry_deleted_undo': {'ar': 'حُذف المدخل', 'en': 'Entry deleted', 'am': 'ግቤቱ ተሰርዟል', 'fr': 'Entrée supprimée', 'sw': 'Ingizo limefutwa', 'ur': 'اندراج حذف ہو گیا', 'tr': 'Kayıt silindi', 'id': 'Entri dihapus', 'bn': 'এন্ট্রি মুছে ফেলা হয়েছে', 'ha': 'An share shigarwar', 'so': 'Gelinta waa la tirtiray', 'fa': 'یادداشت حذف شد', 'ms': 'Entri dipadam'},
+  'field_deleted_undo': {'ar': 'حُذفت الخانة', 'en': 'Field deleted', 'am': 'መስኩ ተሰርዟል', 'fr': 'Champ supprimé', 'sw': 'Sehemu imefutwa', 'ur': 'خانہ حذف ہو گیا', 'tr': 'Alan silindi', 'id': 'Kolom dihapus', 'bn': 'ঘর মুছে ফেলা হয়েছে', 'ha': 'An share filin', 'so': 'Goobta waa la tirtiray', 'fa': 'خانه حذف شد', 'ms': 'Medan dipadam'},
+  'activity_deleted_undo': {'ar': 'حُذف النشاط', 'en': 'Activity deleted', 'am': 'እንቅስቃሴው ተሰርዟል', 'fr': 'Activité supprimée', 'sw': 'Shughuli imefutwa', 'ur': 'سرگرمی حذف ہو گئی', 'tr': 'Etkinlik silindi', 'id': 'Kegiatan dihapus', 'bn': 'কার্যক্রম মুছে ফেলা হয়েছে', 'ha': 'An share aikin', 'so': 'Hawsha waa la tirtiray', 'fa': 'فعالیت حذف شد', 'ms': 'Aktiviti dipadam'},
+  'goal_deleted_undo': {'ar': 'حُذف الهدف', 'en': 'Goal deleted', 'am': 'ግቡ ተሰርዟል', 'fr': 'Objectif supprimé', 'sw': 'Lengo limefutwa', 'ur': 'ہدف حذف ہو گیا', 'tr': 'Hedef silindi', 'id': 'Target dihapus', 'bn': 'লক্ষ্য মুছে ফেলা হয়েছে', 'ha': 'An share burin', 'so': 'Hadafka waa la tirtiray', 'fa': 'هدف حذف شد', 'ms': 'Matlamat dipadam'},
+  'hz_delete_student': {'ar': 'حذف الطالب', 'en': 'Delete student', 'am': 'ተማሪውን ሰርዝ', 'fr': 'Supprimer l\'élève', 'sw': 'Futa mwanafunzi', 'ur': 'طالب علم حذف کریں', 'tr': 'Öğrenciyi sil', 'id': 'Hapus murid', 'bn': 'ছাত্র মুছুন', 'ha': 'Share ɗalibi', 'so': 'Tirtir ardayga', 'fa': 'حذف شاگرد', 'ms': 'Padam pelajar'},
+  'hz_delete_student_body': {'ar': 'سيُحذف «{name}» مع كل خاناته وملاحظاته. لا يمكن التراجع عن هذا.', 'en': '“{name}” will be deleted with all their fields and notes. This can’t be undone.', 'am': '«{name}» ከሁሉም መስኮቹና ማስታወሻዎቹ ጋር ይሰረዛል። ይህ ሊቀለበስ አይችልም።', 'fr': '« {name} » sera supprimé avec tous ses champs et notes. Action irréversible.', 'sw': '“{name}” atafutwa pamoja na sehemu na maelezo yake yote. Hili haliwezi kutenduliwa.', 'ur': '«{name}» اپنے تمام خانوں اور نوٹس سمیت حذف ہو جائے گا۔ یہ واپس نہیں ہو سکتا۔', 'tr': '“{name}” tüm alanları ve notlarıyla silinecek. Bu geri alınamaz.', 'id': '“{name}” akan dihapus beserta semua kolom dan catatannya. Ini tidak dapat dibatalkan.', 'bn': '“{name}” এর সব ঘর ও নোটসহ মুছে যাবে। এটি ফেরানো যাবে না।', 'ha': 'Za a share “{name}” tare da dukkan filaye da bayanansa. Ba za a iya sokewa ba.', 'so': '“{name}” waa la tirtiri doonaa iyo dhammaan goobihiisa iyo qoraalladiisa. Tan dib looma celin karo.', 'fa': '«{name}» با همهٔ خانه‌ها و یادداشت‌هایش حذف می‌شود. این کار بازگشت‌پذیر نیست.', 'ms': '“{name}” akan dipadam bersama semua medan dan catatannya. Ini tidak boleh dibatalkan.'},
   'custom_dhikr_chip_label': {
     'ar': 'ذكر مخصص', 'en': 'Custom Dhikr', 'am': 'ብጁ ዚክር', 'fr': 'Dhikr personnalisé', 'sw': 'Dhikr Maalum',
     'ur': 'حسبِ ضرورت ذکر', 'tr': 'Özel Zikir', 'id': 'Dzikir Kustom', 'bn': 'কাস্টম জিকির', 'ha': 'Zikiri na Musamman',
     'so': 'Dhikr Gaar ah', 'fa': 'ذکر سفارشی', 'ms': 'Zikir Tersuai',
   },
+  'tp_could_not_play': {'ar': 'تعذّر تشغيل هذه الآية. تحقّق من الاتصال أو نزّل السورة أولًا، ثم اضغط «استئناف».', 'en': 'This ayah could not be played. Check your connection or download the surah first, then press Resume.', 'am': 'ይህ አያ ሊጫወት አልቻለም። ግንኙነትዎን ያረጋግጡ ወይም ሱራውን መጀመሪያ ያውርዱ፣ ከዚያ ቀጥል ይጫኑ።', 'fr': 'Impossible de lire ce verset. Vérifiez la connexion ou téléchargez la sourate, puis appuyez sur Reprendre.', 'sw': 'Aya hii haikuweza kuchezwa. Angalia muunganisho au pakua sura kwanza, kisha bonyeza Endelea.', 'ur': 'یہ آیت نہیں چل سکی۔ کنکشن دیکھیں یا پہلے سورت ڈاؤن لوڈ کریں، پھر جاری رکھیں دبائیں۔', 'tr': 'Bu ayet çalınamadı. Bağlantıyı kontrol edin veya önce sureyi indirin, sonra Devam\'a basın.', 'id': 'Ayat ini tidak dapat diputar. Periksa koneksi atau unduh suratnya dulu, lalu tekan Lanjutkan.', 'bn': 'এই আয়াত চালানো গেল না। সংযোগ দেখুন বা আগে সূরাটি ডাউনলোড করুন, তারপর চালিয়ে যান চাপুন।', 'ha': 'Ba a iya kunna wannan aya ba. Duba haɗin intanet ko sauke surar tukuna, sannan danna Ci gaba.', 'so': 'Aayaddan lama shidi karin. Hubi xiriirka ama marka hore soo deji suuradda, kadib riix Sii wad.', 'fa': 'پخش این آیه ممکن نشد. اتصال را بررسی کنید یا اول سوره را بارگیری کنید، سپس «ادامه» را بزنید.', 'ms': 'Ayat ini tidak dapat dimainkan. Semak sambungan atau muat turun surah dahulu, kemudian tekan Sambung.'},
   'target_label_prefix': {
     'ar': 'الهدف: ', 'en': 'Target: ', 'am': 'ግብ፦ ', 'fr': 'Objectif : ', 'sw': 'Lengo: ',
     'ur': 'ہدف: ', 'tr': 'Hedef: ', 'id': 'Target: ', 'bn': 'লক্ষ্য: ', 'ha': 'Manufa: ',
