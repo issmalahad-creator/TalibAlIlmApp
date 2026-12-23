@@ -61,15 +61,29 @@ class _TahfeezPlaybackScreenState extends State<TahfeezPlaybackScreen> {
     });
   }
 
+  /// The first press starts the configured session; every later press
+  /// (after «إيقاف») continues from the saved ayah and pass instead of the
+  /// first ayah (FIX_PLAN QTL-P2). Only one session at a time (QTL-P1).
+  bool _startedOnce = false;
+
   Future<void> _startOrResume() async {
+    if (_running) return;
     setState(() => _running = true);
-    if (widget.resume) {
-      await _engine.resumeSession();
+    final TahfeezSessionEnd? end;
+    if (widget.resume || _startedOnce) {
+      end = await _engine.resumeSession() ??
+          (widget.config == null ? null : await _engine.playListenAndRepeatSession(widget.config!));
     } else {
-      await _engine.playListenAndRepeatSession(widget.config!);
+      end = await _engine.playListenAndRepeatSession(widget.config!);
     }
+    _startedOnce = true;
     if (!mounted) return;
     setState(() => _running = false);
+    if (end == TahfeezSessionEnd.couldNotPlay) {
+      // FIX_PLAN QTL-P4: offline with an ayah not downloaded used to throw
+      // and leave the screen stuck.
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_t('tp_could_not_play'))));
+    }
   }
 
   void _stop() {
