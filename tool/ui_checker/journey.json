@@ -19,7 +19,7 @@
     "scroll": "scroll the page: positive = down",
     "wait": "seconds to wait",
     "back": "go back once (back button, else Esc)",
-    "common keys": "'optional': true never fails the flow; 'unless_see': skip this step when that label is already on screen; 'times': repeat; 'timeout': seconds to look for a label; 'unless_see_not': skip when that label is not on screen; 'exact': the label must match whole; 'pick': 'first' or 'last' when several match",
+    "common keys": "'optional': true never fails the flow; 'unless_see': skip this step when that label is already on screen; 'times': repeat; 'timeout': seconds to look for a label; 'unless_see_not': skip when that label is not on screen; 'exact': the label must match whole; 'pick': 'first' or 'last' when several match; 'seek': scroll down up to N times to bring the label into view; 'starts': the label must begin the element's name (a book title, not a snippet that mentions it)",
     "drag": "press, move and release between two [x, y] positions (selects text)"
   },
   "flows": [
@@ -44,14 +44,26 @@
         },
         {
           "tap": "العربية",
-          "exact": true
+          "optional": true,
+          "unless_see": "ابدأ الآن"
         },
         {
           "tap": "التالي",
-          "times": 4
+          "exact": true,
+          "times": 5,
+          "optional": true,
+          "unless_see": "ابدأ الآن"
         },
         {
-          "tap": "ابدأ الآن"
+          "tap": "ابدأ الآن",
+          "exact": true,
+          "optional": true
+        },
+        {
+          "tap": "تخطي",
+          "exact": true,
+          "optional": true,
+          "unless_see_not": "تخطي"
         },
         {
           "see": "كل الأقسام",
@@ -326,9 +338,6 @@
       "steps": [
         {
           "open": "hifz"
-        },
-        {
-          "scroll": 6
         },
         {
           "type": "الملك",
@@ -754,13 +763,14 @@
         },
         {
           "tap": [
-            "هدف جديد",
-            "إضافة هدف"
+            "أضف هدفًا",
+            "هدف جديد"
           ],
           "fallback": [
             0.12,
             0.93
-          ]
+          ],
+          "exact": true
         },
         {
           "type": "هدف {test_text}",
@@ -837,7 +847,9 @@
           "open": "adhkar"
         },
         {
-          "tap": "أذكار الصباح والمساء"
+          "tap": "أذكار الصباح والمساء",
+          "seek": 8,
+          "exact": true
         },
         {
           "see": "أذكار الصباح"
@@ -884,10 +896,9 @@
         },
         {
           "see": [
-            "3",
-            "٣"
-          ],
-          "exact": true
+            "3 من 33",
+            "٣ من ٣٣"
+          ]
         }
       ]
     },
@@ -1000,7 +1011,9 @@
           "open": "asma_husna"
         },
         {
-          "tap": "الرحمن"
+          "tap": "الرحمن",
+          "seek": 12,
+          "exact": true
         },
         {
           "tap": "انسخ مع المصدر"
@@ -1040,7 +1053,8 @@
         {
           "tap": "رياض الصالحين",
           "pick": "first",
-          "timeout": 12
+          "timeout": 12,
+          "starts": true
         },
         {
           "see": "رياض الصالحين",
@@ -1189,10 +1203,8 @@
           "optional": true
         },
         {
-          "scroll": 6
-        },
-        {
-          "tap": "تجربة صوت الأذان"
+          "tap": "تجربة صوت الأذان",
+          "seek": 10
         },
         {
           "see": "إيقاف",

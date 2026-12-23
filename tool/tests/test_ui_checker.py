@@ -209,3 +209,44 @@ def test_journey_player_reports_passed_failed_and_not_reached():
     no_button.open_section = lambda feat: (False, False, ['side menu did not open'])
     r = journey.JourneyPlayer(no_button, data).play()[0]
     assert r['status'] == 'not reached'
+
+
+def test_journey_seek_scrolls_to_a_label_and_failures_list_the_screen():
+    flow = {'id': 'tasks', 'title': {'ar': 'م', 'en': 't'}, 'steps': [
+        {'open': 'tasks'}, {'tap': 'الرحمن', 'seek': 3, 'exact': True}, {'see': 'نُسخ', 'timeout': 0.3}]}
+    data = {'persona': {}, 'flows': [flow]}
+    far = _FakeChecker({'الرحمن': {'نُسخ'}})
+    scrolls = []
+
+    def scroll_at(xy, notches):
+        scrolls.append(notches)
+        if len(scrolls) == 2:  # the name comes into view after two scrolls
+            far.labels = far.labels | {'الرحمن'}
+    far.scroll_at = scroll_at
+    r = journey.JourneyPlayer(far, data).play()[0]
+    assert r['status'] == 'passed', r
+    assert scrolls == [-3, -3]
+    lost = _FakeChecker({})
+    lost.scroll_at = lambda xy, n: None
+    r = journey.JourneyPlayer(lost, data).play()[0]
+    assert r['status'] == 'failed' and 'step 2' in r['reason']
+    assert 'مهمة جديدة' in r['on_screen']
+    assert any('on screen: مهمة جديدة' in line for line in journey.summary_lines([r], []))
+
+
+def test_journey_starts_matches_a_title_not_a_snippet():
+    flow = {'id': 'tasks', 'title': {'ar': 'م', 'en': 't'}, 'steps': [
+        {'open': 'tasks'}, {'tap': 'رياض الصالحين', 'starts': True, 'pick': 'first'}, {'see': 'فتح', 'timeout': 0.3}]}
+    chk = _FakeChecker({'رياض الصالحين للنووي': {'فتح'}, 'فتاوى: من رياض الصالحين': {'خطأ'}})
+    chk.open_section = lambda feat: (setattr(chk, 'labels', {'فتاوى: من رياض الصالحين', 'رياض الصالحين للنووي'})
+                                     or (None, False, []))
+    r = journey.JourneyPlayer(chk, {'persona': {}, 'flows': [flow]}).play()[0]
+    assert r['status'] == 'passed', r
+
+
+def test_journey_first_open_ends_on_home_even_when_the_language_is_preselected():
+    first = next(f for f in journey.load()['flows'] if f['id'] == 'first_open')
+    lang = next(s for s in first['steps'] if s.get('tap') == 'العربية')
+    assert lang.get('optional') and not lang.get('exact')
+    assert any(s.get('tap') == 'تخطي' for s in first['steps'])
+    assert first['steps'][-1] == {'see': 'كل الأقسام', 'timeout': 15}

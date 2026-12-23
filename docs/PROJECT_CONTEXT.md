@@ -72,7 +72,7 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #22 | PC → `master` | Windows reminders, right tafsir in understanding, qibla without a compass | Merged |
 | #29 | `claude/fix-honorific-signs` → `master` | «رحمه الله» and 18 more signs show in heritage books and are read aloud with the right words | Merged 2026-12-23 (0637d91) |
 | #15–#20, #23, #24, #26 | nine fix branches → `master` | Certificates, undo before delete, Tahfeez stop/resume, goal sessions, Warsh reciter, Home loading, Ruqya folds, search and range, adhan preview | Merged 2026-12-23 (f337aeb), tested together first: 1052 tests |
-| #21, then #27 | `claude/ui-click-checker` → `master`; the journey → #21's branch | Click-through checker; one-person journey. `journey.json` needs its script fixes (8 failed flows were the script, not the app) | Draft |
+| #21, then #27 | `claude/ui-click-checker` → `master`; the journey → #21's branch | Click-through checker; one-person journey. `journey.json` script fixes for the 2026-12-19 run done 2026-12-23; re-run next | Draft |
 | #28 | → `master` | How-to video scripts, first 84 of 244 | Draft |
 | #25 | `claude/hifz-one-record` → `master` | One memorization record (HFZ-P1, his decision of 2026-12-19), schedule follows real progress with re-plan (P8), «كثّف» writes the target (P10), edit journey plan (P11), quiz weak spot (P12), engine tests (P24) | Merged 2026-12-23 (4651b81), reviewed on the PC with #14: 1096 tests, Windows and Android builds |
 | #14 | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Merged 2026-12-23. Nobody has listened to the new reading yet |
@@ -175,7 +175,11 @@ Format: `date · where (PC session title / cloud) · what changed · branch or P
   theme) in `claude/ui-check-fixes`. Re-run 2026-12-19: 0 crashes, 0 slow
   steps. One-person journey (`--journey`, 32 flows, `docs/ui_journey_plan.md`)
   in `claude/ui-journey` on top of #21; مساجدنا on hold · Lenovo journey run
-  when Ismail says.
+  2026-12-19 (`run-20261219-1523-full`): 18 passed, 8 failed, 5 not reached,
+  all script problems · 2026-12-23: script fixes (first open ends on home,
+  `seek`/`starts` steps, on-screen names logged on each failure, go_home
+  skips the welcome slides) + app names in `claude/journey-a11y-fixes`
+  (language card, tasbih count) · re-run on the Lenovo next.
 
 - 2026-12-23 · PC · Reviewed and merged #29, nine small fixes (#15–#20, #23,
   #24, #26), then #14 and #25. Fixed on the way: a stopped ayah's late download

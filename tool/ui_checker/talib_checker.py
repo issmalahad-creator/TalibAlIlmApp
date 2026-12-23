@@ -792,6 +792,16 @@ class Checker:
             if self.is_home():
                 return True
             names = self.screen_names()
+            if "تخطي" in names and ({"التالي", "ابدأ الآن"} & names):
+                # The welcome slides (first open) have no back button and no
+                # menu; «تخطي» finishes them. On 2026-12-19 a missed language
+                # tap left the app here and five later flows never started.
+                skip = next((h for h in self.uia.everything(self.root())
+                             if (h["name"] or "").strip() == "تخطي" and self._inside(h, self.rect)), None)
+                if skip is not None:
+                    self.click_at(self.center(skip))
+                    time.sleep(1.2)
+                    continue
             if self.drawer_open():
                 self.keys("{ESC}")
             elif (b := self.back_button()) is not None:

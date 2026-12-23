@@ -52,7 +52,8 @@ tasbih, prayer times and the prayer log, Ruqya, the Names of Allah, the
 heritage library, hadith, the fiqh tree, settings, notifications, backup and
 downloads. It types real text, leaves, comes back and checks that what it
 saved is still there. `report.md` gets a Journey section with each flow as
-passed, failed or not reached. The plan is `docs/ui_journey_plan.md`; the
+passed, failed or not reached; a step that fails also lists the names that
+were on screen, so a wrong button name is easy to fix. The plan is `docs/ui_journey_plan.md`; the
 flows are `tool/ui_checker/journey.json`. `--only tasks,goals` plays some
 flows only. مساجدنا is on hold and never opened.
 
