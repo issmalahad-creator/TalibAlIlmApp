@@ -51,8 +51,14 @@ class _TahfeezSessionSetupScreenState extends State<TahfeezSessionSetupScreen> {
     setState(() {
       _surahFrom = surah;
       _ayahFrom = 1;
-      if (_surahTo < _surahFrom) _surahTo = _surahFrom;
-      if (_surahTo == _surahFrom && _ayahTo < _ayahFrom) _ayahTo = _ayahFrom;
+      final (surahTo, ayahTo) = tahfeezEndAfterStartSurah(
+        surahFrom: _surahFrom,
+        surahTo: _surahTo,
+        ayahTo: _ayahTo,
+        ayahCountOf: _ayahCountOf,
+      );
+      _surahTo = surahTo;
+      _ayahTo = ayahTo;
     });
   }
 
@@ -287,4 +293,21 @@ bool tahfeezRangeIsValid({
   if (ayahFrom > ayahCountOf(surahFrom) || ayahTo > ayahCountOf(surahTo)) return false;
   if (surahFrom == surahTo && ayahFrom > ayahTo) return false;
   return true;
+}
+
+/// Where the range's end goes when the start surah changes. An end before the
+/// new start moves to the start surah's last ayah, and an end ayah past the
+/// end of its surah is pulled back to that surah's last ayah. Before this,
+/// picking «الإخلاص» as the start with «الآية 7» as the end left a range
+/// that «ابدأ» refused, with no way to see why (found while writing the
+/// day 43 how-to video, 2026-12-23).
+(int, int) tahfeezEndAfterStartSurah({
+  required int surahFrom,
+  required int surahTo,
+  required int ayahTo,
+  required int Function(int surah) ayahCountOf,
+}) {
+  if (surahTo < surahFrom) return (surahFrom, ayahCountOf(surahFrom));
+  final last = ayahCountOf(surahTo);
+  return (surahTo, ayahTo.clamp(1, last));
 }

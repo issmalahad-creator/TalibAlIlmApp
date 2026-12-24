@@ -4,6 +4,7 @@
 library;
 
 import 'arabic_presentation_forms.dart';
+import 'quran_verse_matcher.dart';
 
 abstract class ReadableTextSource {
   /// مثال: 'turath:137' أو 'library:bookKey'. مفتاح فريد يدخل في مفتاح
@@ -66,19 +67,25 @@ const int kMaxParagraphChars = 130;
 /// تُقسَّم إضافيًا عند علامات نهاية الجملة العربية بدل إرسالها كاملة لاستدعاء
 /// توليد واحد طويل. مشترك بين كل منفِّذي `ReadableTextSource` — منطق تقسيم
 /// واحد، لا تكرار لكل مصدر.
-List<String> splitIntoPlayableParagraphs(String normalizedText) {
+///
+/// Every source passes [quran], so verses are left out whether or not the
+/// book marks them; without it only the marked ones are.
+List<String> splitIntoPlayableParagraphs(String normalizedText, {QuranVerseMatcher? quran}) {
   if (normalizedText.isEmpty) return const [];
+
+  final logical = _stripBidiFormatChars(normalizedText);
+  var text = _expandHonorificLigatures(replaceQuotedQuranVerses(logical, quran: quran));
+  final readable = fixVisualOrderArabic(normalizeArabicPresentationForms(text));
+  // Some PDFs store letters as shapes, or lines back to front: their verses
+  // can only be recognised once that is undone.
+  text = readable == text ? text : replaceQuotedQuranVerses(readable, quran: quran);
 
   final sanitized = _stripTtsUnsafeMarks(
     _stripIsolatedAsciiPunctuationTokens(
       _neutralizeLeadingDecimalPoint(
         _replaceForwardSlash(
           keepTtsSafeChars(
-            normalizeArabicLetterVariants(
-              fixVisualOrderArabic(
-                normalizeArabicPresentationForms(_expandHonorificLigatures(_stripBidiFormatChars(normalizedText))),
-              ),
-            ),
+            normalizeArabicLetterVariants(text),
           ),
         ),
       ),
@@ -98,6 +105,86 @@ List<String> splitIntoPlayableParagraphs(String normalizedText) {
     result.addAll(_splitLongLine(line));
   }
   return result;
+}
+
+/// What the reader says in place of a Quran verse quoted inside a book.
+const String kQuotedVerseSpoken = 'آيةٌ كريمة';
+
+/// A verse quoted inside a book, between the ornate brackets ﴿ ﴾ or, as many
+/// heritage books mark them, between { }. Up to 1500 characters, so a stray
+/// bracket can't swallow a whole page.
+final RegExp _quotedVersePattern = RegExp(r'﴿[^﴿﴾]{0,1500}﴾|\{[^{}]{0,1500}\}');
+
+/// An opening ﴿ whose closing bracket never comes (page cut, OCR loss): the
+/// rest of that line is taken as the verse.
+final RegExp _openVerseToLineEnd = RegExp(r'﴿[^\n]*');
+
+final RegExp _letter = RegExp(r'\p{L}', unicode: true);
+
+/// Esmel's rule: the computer voice never recites the Quran. Before
+/// 2026-12-23 the book reader only dropped the ﴿ ﴾ brackets and read the
+/// verse between them aloud (found on the Lenovo, in a heritage book). Each
+/// quoted verse is now spoken as «آيةٌ كريمة», and the student reads or
+/// listens to it from a real reciter in the Mushaf.
+///
+/// The brackets alone are not enough: of 150 real heritage pages, about 45
+/// print verses in quotation marks, in round brackets or with no mark at all,
+/// and some begin with the end of a verse from the page before. So [quran]
+/// compares the words themselves with the Quran.
+String replaceQuotedQuranVerses(String text, {QuranVerseMatcher? quran}) {
+  final closed = <VerseSpan>[
+    for (final m in _quotedVersePattern.allMatches(text)) (start: m.start, end: m.end),
+  ];
+  bool covered(int i) => closed.any((s) => s.start <= i && i < s.end);
+  final open = [
+    for (final m in _openVerseToLineEnd.allMatches(text))
+      if (!covered(m.start)) (start: m.start, end: m.end),
+  ];
+  final spans = [...closed, ...open];
+
+  if (quran != null) {
+    // The first closing bracket with no opening one ends a verse that began
+    // on the page before.
+    final close = text.indexOf(RegExp('[﴾}]'));
+    if (close != -1 && !covered(close)) {
+      final start = quran.tailStart(text, close);
+      if (start != null) spans.add((start: start, end: close + 1));
+    }
+    // Between the marked verses. A bracket that is never closed may hold a
+    // verse longer than its line, so the search starts again from there.
+    void search(int from, int to, {bool startsWithVerse = false}) {
+      for (final s in quran.find(text.substring(from, to), startsWithVerse: startsWithVerse)) {
+        spans.add((start: from + s.start, end: from + s.end));
+      }
+    }
+
+    final stops = [...closed, for (final o in open) (start: o.start, end: o.start)]
+      ..sort((a, b) => a.start.compareTo(b.start));
+    var from = 0;
+    var afterOpen = false;
+    for (final s in stops) {
+      search(from, s.start, startsWithVerse: afterOpen);
+      from = s.end;
+      afterOpen = s.end == s.start;
+    }
+    search(from, text.length, startsWithVerse: afterOpen);
+  }
+  if (spans.isEmpty) return text.replaceAll('﴾', '');
+
+  spans.sort((a, b) => a.start.compareTo(b.start));
+  final out = StringBuffer();
+  var end = 0;
+  for (final s in spans) {
+    if (s.end <= end) continue;
+    // Verse after verse, with only a number or a bracket between: said once.
+    final between = s.start > end ? text.substring(end, s.start) : '';
+    if (end == 0 || _letter.hasMatch(between)) {
+      out.write('$between $kQuotedVerseSpoken ');
+    }
+    end = s.end;
+  }
+  out.write(text.substring(end));
+  return out.toString().replaceAll('﴾', '');
 }
 
 /// رموز تحكّم اتجاه ثنائي (bidi) غير مرئية إطلاقًا — مثل LRM (U+200E) وRLM

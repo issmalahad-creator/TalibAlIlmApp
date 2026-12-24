@@ -26,8 +26,27 @@ void main() {
       // للتوليد على بناء master بعد الدمج: قوسا الاقتباس القرآني الزخرفيان
       // (لا إدخال لهما في جدول أصوات espeak-ng — عنوان عطل عشوائي ضخم، نفس
       // فئة خلل ﷺ). زخرفة بصرية بحتة تُحاط بها الآيات، تُحذَف كليًا.
+      // 2026-12-23: the verse between them is not read aloud either (the
+      // computer voice never recites the Quran); it is spoken as «آيةٌ كريمة».
       final result = splitIntoPlayableParagraphs('قال الله تعالى: ﴿قُلْ إِنْ كُنْتُمْ﴾');
-      expect(result, ['قال الله تعالى: قُلْ إِنْ كُنْتُمْ،']);
+      expect(result, ['قال الله تعالى: آيةٌ كريمة،']);
+    });
+
+    test('never reads a quoted verse aloud, in ﴿ ﴾ or { }, and keeps the rest', () {
+      final ornate = splitIntoPlayableParagraphs('قال تعالى: ﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ وفي هذا بشارة.');
+      expect(ornate, ['قال تعالى: آيةٌ كريمة وفي هذا بشارة.']);
+      final braces = splitIntoPlayableParagraphs('ودليله قوله تعالى: {وَأَقِيمُوا الصَّلَاةَ} فهذا أمر.');
+      expect(braces, ['ودليله قوله تعالى: آيةٌ كريمة فهذا أمر.']);
+      for (final p in [...ornate, ...braces]) {
+        expect(p, isNot(contains('يُسْرًا')));
+        expect(p, isNot(contains('الصَّلَاةَ')));
+      }
+    });
+
+    test('a verse whose closing bracket is missing stops at the line end', () {
+      final result = splitIntoPlayableParagraphs('قال تعالى: ﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ\nوهذا تفسيرها.');
+      expect(result.join(' '), isNot(contains('وَاعْتَصِمُوا')));
+      expect(result.join(' '), contains('وهذا تفسيرها.'));
     });
 
     test('expands the ﷺ honorific ligature instead of dropping it', () {

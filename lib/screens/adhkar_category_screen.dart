@@ -131,6 +131,9 @@ class _AdhkarCategoryScreenState extends State<AdhkarCategoryScreen> {
   // Per-session «done today» + resume position (the DB keeps one per
   // chapter; the streak still counts the chapter once a day).
   String get _sessionKey => 'adhkar_me_${_session}_${widget.category.id}';
+
+  /// Where today's counts are kept, for every chapter.
+  String get _countsKey => _session != null ? '${_sessionKey}_counts' : 'adhkar_counts_${widget.category.id}';
   Future<bool> _sessionDoneToday() async =>
       (await SharedPreferences.getInstance()).getString('${_sessionKey}_done') == todayDate();
   Future<int> _sessionResume() async {
@@ -214,12 +217,13 @@ class _AdhkarCategoryScreenState extends State<AdhkarCategoryScreen> {
     final resumeIndex = doneToday
         ? 0
         : (session != null ? await _sessionResume() : await _repo.resumePosition(widget.category.id)).clamp(0, items.length);
+    final savedCounts = (await SharedPreferences.getInstance()).getString(_countsKey);
     final minutes = await _repo.estimatedMinutes(widget.category.id);
     if (!mounted) return;
     setState(() {
       _items = items;
       _alreadyDoneToday = doneToday;
-      _remaining = {for (final i in items) i.id: doneToday ? 0 : i.repeatCount};
+      _remaining = adhkarRemainingOnOpen(items, saved: savedCounts, today: todayDate(), doneToday: doneToday);
       _currentIndex = resumeIndex;
       _pageController?.dispose();
       _pageController = PageController(initialPage: resumeIndex);
@@ -282,12 +286,19 @@ class _AdhkarCategoryScreenState extends State<AdhkarCategoryScreen> {
       HapticFeedback.mediumImpact();
       _advanceAfterDone(item);
     }
-    if (!_remaining.values.every((v) => v <= 0)) return;
+    final countsKey = _countsKey;
+    final allDone = _remaining.values.every((v) => v <= 0);
+    final counts = encodeAdhkarCounts(_remaining, todayDate());
+    final prefs = await SharedPreferences.getInstance();
+    if (!allDone) {
+      await prefs.setString(countsKey, counts);
+      return;
+    }
+    await prefs.remove(countsKey);
 
     if (_session != null) {
-      final p = await SharedPreferences.getInstance();
-      await p.setString('${_sessionKey}_done', todayDate());
-      await p.remove('${_sessionKey}_pos');
+      await prefs.setString('${_sessionKey}_done', todayDate());
+      await prefs.remove('${_sessionKey}_pos');
       if (!await _repo.isCompletedToday(widget.category.id)) {
         await _repo.markCompletedToday(widget.category.id);
       }
@@ -840,3 +851,29 @@ class _PageDepth extends StatelessWidget {
         },
       );
 }
+
+/// Repeats left for each dhikr when the chapter opens: what was really counted
+/// earlier today, [saved] as [encodeAdhkarCounts] wrote it. A dhikr that was
+/// only swiped past still has all its repeats; one that was finished stays
+/// finished, so finishing the rest after a break marks the chapter done
+/// (it never did before: found while writing the day 130 how-to video,
+/// 2026-12-23).
+Map<int, int> adhkarRemainingOnOpen(List<AdhkarItem> items, {String? saved, required String today, required bool doneToday}) {
+  final counts = <int, int>{};
+  final parts = saved?.split('|');
+  if (parts != null && parts.length == 2 && parts[0] == today) {
+    for (final pair in parts[1].split(',')) {
+      final kv = pair.split(':');
+      final id = int.tryParse(kv.first);
+      final left = int.tryParse(kv.last);
+      if (kv.length == 2 && id != null && left != null) counts[id] = left;
+    }
+  }
+  return {
+    for (final item in items) item.id: doneToday ? 0 : (counts[item.id] ?? item.repeatCount).clamp(0, item.repeatCount),
+  };
+}
+
+/// `date|id:left,id:left`: the counts belong to one day only.
+String encodeAdhkarCounts(Map<int, int> remaining, String today) =>
+    '$today|${[for (final e in remaining.entries) '${e.key}:${e.value}'].join(',')}';

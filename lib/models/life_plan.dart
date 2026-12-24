@@ -15,6 +15,15 @@ class LifePillar {
   final String key; // 'quran' | 'books' | 'social' | 'coding' | 'erp' | ...
   final String label; // '📖 القرآن الكريم'
   final String emoji;
+
+  /// The pillar as shown in a menu or a row. Most labels already start with
+  /// their emoji ('📖 القرآن الكريم'), so it isn't added a second time
+  /// («🕌 🕌 الصلاة والذكر» in the block sheet, found 2026-12-23).
+  String get display {
+    final e = emoji.trim();
+    if (e.isEmpty || label.trimLeft().startsWith(e)) return label.trim();
+    return '$e $label'.trim();
+  }
   final String targetText; // 'يومي' / '3–4 فيديو/أسبوع'
   final LifeCadence cadence;
   final int weeklyTarget; // for weekly pillars: e.g. 4 videos

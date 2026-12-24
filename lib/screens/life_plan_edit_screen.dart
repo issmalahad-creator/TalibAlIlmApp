@@ -394,7 +394,7 @@ class _LifePlanEditScreenState extends State<LifePlanEditScreen> {
           title:
               s.activity.isEmpty ? basicText('life_untitled', lang) : s.activity,
           subtitle: pillar != null
-              ? '${pillar.emoji} ${pillar.label}'.trim()
+              ? pillar.display
               : (s.mihwar ?? basicText('life_no_pillar', lang)),
           archived: s.archived,
           accent: _parseColor(pillar?.color),
@@ -435,7 +435,7 @@ class _LifePlanEditScreenState extends State<LifePlanEditScreen> {
           title: t.title.isEmpty ? basicText('life_untitled', lang) : t.title,
           subtitle: [
             kindLabel,
-            if (pillar != null) '${pillar.emoji} ${pillar.label}'.trim(),
+            if (pillar != null) pillar.display,
             if (t.milestoneDone) '✓',
           ].where((s) => s.isNotEmpty).join('  ·  '),
           archived: t.archived,
@@ -861,7 +861,7 @@ class _SlotFormState extends State<_SlotForm> {
             for (final p in widget.pillars)
               DropdownMenuItem<String?>(
                 value: p.key,
-                child: Text('${p.emoji} ${p.label}'.trim(),
+                child: Text(p.display,
                     overflow: TextOverflow.ellipsis),
               ),
           ],
@@ -1095,7 +1095,7 @@ class _TaskFormState extends State<_TaskForm> {
             for (final p in widget.pillars)
               DropdownMenuItem<String?>(
                 value: p.key,
-                child: Text('${p.emoji} ${p.label}'.trim(),
+                child: Text(p.display,
                     overflow: TextOverflow.ellipsis),
               ),
           ],

@@ -4,6 +4,7 @@ library;
 
 import '../../../repositories/turath_repository.dart';
 import '../../../utils/study_annotation_anchor.dart' show normalizePageText;
+import 'quran_verse_matcher.dart';
 import 'readable_text_source.dart';
 
 class TurathTextSource implements ReadableTextSource {
@@ -23,7 +24,7 @@ class TurathTextSource implements ReadableTextSource {
   @override
   Future<List<String>> paragraphsForUnit(int unitIndex) async {
     final page = await _repo.getPage(bookId, unitIndex);
-    return _splitParagraphs(page.text);
+    return _splitParagraphs(page.text, await QuranVerseMatcher.load());
   }
 
   @override
@@ -48,8 +49,8 @@ class TurathTextSource implements ReadableTextSource {
 
   /// فقرات مفصولة بسطر فارغ فأكثر، مع تقسيم إضافي لأي فقرة تتجاوز
   /// [kMaxParagraphChars] عند حدود الجمل (`splitIntoPlayableParagraphs`).
-  static List<String> _splitParagraphs(String rawText) {
-    return splitIntoPlayableParagraphs(normalizePageText(rawText));
+  static List<String> _splitParagraphs(String rawText, QuranVerseMatcher quran) {
+    return splitIntoPlayableParagraphs(normalizePageText(rawText), quran: quran);
   }
 
   @override

@@ -74,6 +74,7 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #15–#20, #23, #24, #26 | nine fix branches → `master` | Certificates, undo before delete, Tahfeez stop/resume, goal sessions, Warsh reciter, Home loading, Ruqya folds, search and range, adhan preview | Merged 2026-12-23 (f337aeb), tested together first: 1052 tests |
 | #21, then #27 | `claude/ui-click-checker` → `master`; the journey → #21's branch | Click-through checker; one-person journey. `journey.json` needs its script fixes (8 failed flows were the script, not the app) | Draft |
 | #28 | → `master` | How-to video scripts, first 84 of 244 | Draft |
+| new | `claude/scripts-found-fixes` → `master` | Five bugs found writing the how-to scripts (Tahfeez start surah, adhkar resume never done, medicine alarm sheet title, new Life Engine block at the top, pillar emoji twice) and the book reader no longer reads Quran verses aloud, marked or not («آيةٌ كريمة» instead); shared code, so Android too | Draft (#33). Reviewed on the PC 2026-12-24; its four gaps fixed there, not yet tried in the running app |
 | #25 | `claude/hifz-one-record` → `master` | One memorization record (HFZ-P1, his decision of 2026-12-19), schedule follows real progress with re-plan (P8), «كثّف» writes the target (P10), edit journey plan (P11), quiz weak spot (P12), engine tests (P24) | Merged 2026-12-23 (4651b81), reviewed on the PC with #14: 1096 tests, Windows and Android builds |
 | #14 | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Merged 2026-12-23. On Windows it stopped after the first sentence; fixed by the next row |
 | `claude/reader-handover-windows` | → `master` | Windows: the book reader keeps reading when the next sentence is already loaded (the player's file lock no longer stops it) | Merged with this update |
@@ -157,12 +158,27 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2026-12-24 · PC · Reviewed #33 and fixed four gaps: verses with no ﴿ ﴾ or
+  { } are found by comparing the words with the app's own Quran text
+  (`quran_verse_matcher.dart`; on 150 real heritage pages, pages still
+  reading a verse went from 48 to 0, and 4 keep an everyday phrase that is
+  also in the Quran); verses cut by the page edge; saved audio renewed once
+  (cache v4); adhkar keep the real counts, so a dhikr only swiped past is not
+  done · `claude/scripts-found-fixes` · 1116 tests pass and Windows builds;
+  not yet listened to in the running app.
 - 2026-12-23 · PC · Book reader on Windows stopped after the first sentence:
   the second player holds the next sentence's file open, and the cache failed
   when it touched that file. Fixed, 3 new tests (1099 pass), 11 parts read in
   a row in a real book. Seen, not changed: the reader also speaks footnote
   numbers and quoted Quran verses (#33 is about the verses) ·
   `claude/reader-handover-windows` · Ismail judges the sound, then #33.
+- 2026-12-23 · cloud · Fixed the 5 bugs the script writers found (days 43,
+  130, 143, 150, pillar menu) and the book reader's spoken text: a verse in
+  ﴿ ﴾ or { } is said as «آيةٌ كريمة», never recited by the computer voice.
+  Tests `test/scripts_found_fixes_test.dart`, `test/readable_text_source_test.dart`
+  · `claude/scripts-found-fixes` · the PC keeps the Windows reader file-lock
+  fix (audio_reader_cache.dart).
+
 - 2026-12-23 · PC · Reviewed and merged #29, nine small fixes (#15–#20, #23,
   #24, #26), then #14 and #25. Fixed on the way: a stopped ayah's late download
   played over the next one; a level change cut a long journey plan to 10
