@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:ui';
 
 import 'package:screen_retriever/screen_retriever.dart';
@@ -19,8 +18,6 @@ class DesktopWindow with WindowListener {
   static const _boundsKey = 'desktop_window_bounds'; // [left, top, width, height]
   static const _maximizedKey = 'desktop_window_maximized';
   static const minimumSize = Size(820, 560);
-
-  Timer? _saveTimer;
 
   /// Call once from `main()` before `runApp`. A few platform-channel calls,
   /// no file or network work.
@@ -72,11 +69,9 @@ class DesktopWindow with WindowListener {
     });
   }
 
-  void _scheduleSave() {
-    _saveTimer?.cancel();
-    _saveTimer = Timer(const Duration(milliseconds: 600), _save);
-  }
-
+  /// Saved at once, not after a delay: each event below comes once, when the
+  /// move or resize ends, and closing the window right after it would lose a
+  /// delayed save.
   Future<void> _save() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -89,11 +84,11 @@ class DesktopWindow with WindowListener {
   }
 
   @override
-  void onWindowResized() => _scheduleSave();
+  void onWindowResized() => _save();
   @override
-  void onWindowMoved() => _scheduleSave();
+  void onWindowMoved() => _save();
   @override
-  void onWindowMaximize() => _scheduleSave();
+  void onWindowMaximize() => _save();
   @override
-  void onWindowUnmaximize() => _scheduleSave();
+  void onWindowUnmaximize() => _save();
 }

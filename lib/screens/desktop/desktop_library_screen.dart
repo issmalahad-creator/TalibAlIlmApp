@@ -74,6 +74,11 @@ class DesktopTabScope extends InheritedWidget {
 
 class _DesktopLibraryScreenState extends State<DesktopLibraryScreen> {
   static const _minPane = 320.0;
+  static const _minNotebook = 260.0;
+  static const _dividerWidth = 7.0;
+
+  /// Two readers side by side only where each gets its minimum width.
+  static bool _splitFits(double width) => width >= 2 * _minPane + _dividerWidth;
 
   /// Highlight for a toolbar toggle that is on (split, notebook).
   static const _activeIcon = Color(0xFFE9C46A);
@@ -152,6 +157,8 @@ class _DesktopLibraryScreenState extends State<DesktopLibraryScreen> {
         return;
       }
       if (_tabs.length == 1) _tabs.add(DesktopTab(autofocusSearch: true));
+      // In a small window the notebook gives its place to the second reader.
+      if (!_splitFits(MediaQuery.sizeOf(context).width - _minNotebook - _dividerWidth)) _notebookOpen = false;
       final other = _primary == 0 ? 1 : 0;
       _secondary = other;
       _focused = other;
@@ -234,7 +241,7 @@ class _DesktopLibraryScreenState extends State<DesktopLibraryScreen> {
         behavior: HitTestBehavior.opaque,
         onHorizontalDragUpdate: (d) => onDrag(d.delta.dx),
         child: Container(
-          width: 7,
+          width: _dividerWidth,
           color: AppColors.background,
           alignment: Alignment.center,
           child: Container(width: 1, color: AppColors.textMuted.withValues(alpha: 0.35)),
@@ -246,12 +253,15 @@ class _DesktopLibraryScreenState extends State<DesktopLibraryScreen> {
   Widget _contentArea() {
     return LayoutBuilder(builder: (context, box) {
       final rtl = Directionality.of(context) == TextDirection.rtl;
-      final visible = {_primary, ?_secondary};
+      // Too narrow for two (a small window with the notebook open): the reader
+      // in use fills the space, and the other returns when there is room.
+      final split = _secondary != null && _splitFits(box.maxWidth);
+      final visible = split ? {_primary, _secondary!} : {_focused};
       Widget main;
-      if (_secondary == null) {
-        main = _tabView(_primary);
+      if (!split) {
+        main = _tabView(_focused);
       } else {
-        final available = box.maxWidth - 7;
+        final available = box.maxWidth - _dividerWidth;
         final first = (available * _splitRatio).clamp(_minPane, (available - _minPane).clamp(_minPane, double.infinity));
         main = Row(children: [
           SizedBox(width: first, child: _focusFrame(_primary, _tabView(_primary))),
@@ -385,12 +395,12 @@ class _DesktopLibraryScreenState extends State<DesktopLibraryScreen> {
                 Expanded(
                   child: LayoutBuilder(builder: (context, box) {
                     final rtl = Directionality.of(context) == TextDirection.rtl;
-                    final maxNotebook = (box.maxWidth - _minPane - 7).clamp(260.0, 560.0);
-                    final notebookWidth = _notebookWidth.clamp(260.0, maxNotebook);
+                    final maxNotebook = (box.maxWidth - _minPane - _dividerWidth).clamp(_minNotebook, 560.0);
+                    final notebookWidth = _notebookWidth.clamp(_minNotebook, maxNotebook);
                     return Row(children: [
                       Expanded(child: _contentArea()),
                       if (_notebookOpen) ...[
-                        _divider(onDrag: (dx) => setState(() => _notebookWidth = (notebookWidth + (rtl ? dx : -dx)).clamp(260.0, maxNotebook))),
+                        _divider(onDrag: (dx) => setState(() => _notebookWidth = (notebookWidth + (rtl ? dx : -dx)).clamp(_minNotebook, maxNotebook))),
                         SizedBox(
                           width: notebookWidth,
                           child: ClipRect(
