@@ -43,13 +43,21 @@ void main() {
     });
   });
 
-  test('adhkar: the ones before the resume point are already done (day 130)', () {
+  test('adhkar: reopening keeps what was counted, not what was swiped past (day 130)', () {
     final items = [
       for (var i = 1; i <= 4; i++) AdhkarItem(id: i, text: 'ذكر $i', repeatCount: i == 2 ? 3 : 1),
     ];
-    expect(adhkarRemainingOnOpen(items, resumeIndex: 2, doneToday: false), {1: 0, 2: 0, 3: 1, 4: 1});
-    expect(adhkarRemainingOnOpen(items, resumeIndex: 0, doneToday: false), {1: 1, 2: 3, 3: 1, 4: 1});
-    expect(adhkarRemainingOnOpen(items, resumeIndex: 0, doneToday: true).values, everyElement(0));
+    Map<int, int> open({String? saved, bool done = false}) =>
+        adhkarRemainingOnOpen(items, saved: saved, today: '2026-12-24', doneToday: done);
+
+    // 1 finished, 2 counted once, 3 and 4 swiped past.
+    final saved = encodeAdhkarCounts({1: 0, 2: 2, 3: 1, 4: 1}, '2026-12-24');
+    expect(open(saved: saved), {1: 0, 2: 2, 3: 1, 4: 1});
+    expect(open(), {1: 1, 2: 3, 3: 1, 4: 1});
+    expect(open(saved: encodeAdhkarCounts({1: 0, 2: 0, 3: 0, 4: 0}, '2026-12-23')), {1: 1, 2: 3, 3: 1, 4: 1},
+        reason: 'yesterday does not count today');
+    expect(open(saved: '2026-12-24|bad,9:4,2:99'), {1: 1, 2: 3, 3: 1, 4: 1}, reason: 'a damaged value is ignored');
+    expect(open(done: true).values, everyElement(0));
   });
 
   test('the medicine exact-alarm sheet has its own title (day 143)', () {

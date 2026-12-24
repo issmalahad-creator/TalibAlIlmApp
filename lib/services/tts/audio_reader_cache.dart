@@ -17,9 +17,11 @@ class AudioReaderCache {
   /// v3 (2026-12-17): chunks are cut and joined differently (printed lines
   /// rejoined, pauses by punctuation) — the cache key is the paragraph's
   /// position, not its text, so v2 audio would no longer match its paragraph.
+  /// v4 (2026-12-24): Quran verses are no longer read aloud. Audio made
+  /// before that still holds them, and its paragraphs stand elsewhere.
   static bool _legacyCleared = false;
 
-  static const _legacyDirs = ['audio_reader_cache', 'audio_reader_cache_v2'];
+  static const _legacyDirs = ['audio_reader_cache', 'audio_reader_cache_v2', 'audio_reader_cache_v3'];
 
   Future<Directory> _rootDir() async {
     final supportDir = await getApplicationSupportDirectory();
@@ -32,7 +34,7 @@ class AudioReaderCache {
         } catch (_) {}
       }
     }
-    return Directory(p.join(supportDir.path, 'audio_reader_cache_v3'));
+    return Directory(p.join(supportDir.path, 'audio_reader_cache_v4'));
   }
 
   Future<File> _fileFor({

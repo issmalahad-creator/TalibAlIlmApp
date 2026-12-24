@@ -22,6 +22,7 @@ import '../../../models/reading_record.dart';
 import '../../../repositories/book_repository.dart';
 import '../../../utils/month.dart';
 import '../../ocr/tesseract_ocr.dart';
+import 'quran_verse_matcher.dart';
 import 'readable_text_source.dart';
 
 /// صفحة مصوَّرة رُسِمت وأُرسِلت لـOCR لكنه لم يستخرج أي نص قابل للاستخدام
@@ -110,7 +111,7 @@ class PersonalLibraryTextSource implements ReadableTextSource {
       text = await _ocrPage(page, unitIndex);
     }
 
-    return splitIntoPlayableParagraphs(text);
+    return splitIntoPlayableParagraphs(text, quran: await QuranVerseMatcher.load());
   }
 
   /// كتاب مصوَّر ضوئيًا بلا طبقة نص — يُرسَم إلى صورة (≈300dpi، كافٍ لدقّة
