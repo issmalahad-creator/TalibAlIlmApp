@@ -53,7 +53,7 @@ To keep the PC sessions light:
 - Nothing from any other project goes into this repo, and nothing from this
   repo goes into another project's repo.
 
-## 4. Branches and pull requests (as of 2026-12-23)
+## 4. Branches and pull requests (as of 2026-12-25)
 
 On 2026-12-15/16 Ismail gave a standing yes to merge, release and fix
 TalibAlIlmApp without asking first, as long as checks pass. Still ask before
@@ -77,7 +77,7 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #25 | `claude/hifz-one-record` → `master` | One memorization record (HFZ-P1, his decision of 2026-12-19), schedule follows real progress with re-plan (P8), «كثّف» writes the target (P10), edit journey plan (P11), quiz weak spot (P12), engine tests (P24) | Merged 2026-12-23 (4651b81), reviewed on the PC with #14: 1096 tests, Windows and Android builds |
 | #14 | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Merged 2026-12-23. On Windows it stopped after the first sentence; fixed by the next row |
 | `claude/reader-handover-windows` | → `master` | Windows: the book reader keeps reading when the next sentence is already loaded (the player's file lock no longer stops it) | Merged with this update |
-| `claude/windows-one-window` | → `master` | Windows: opening the app twice shows the open window instead of a second copy on the same database; window place saved at once; split view never squeezes a reader | On this PC only, not pushed |
+| `claude/windows-one-window` | → `master` | Windows: opening the app twice shows the open window instead of a second copy on the same database; window place saved at once; split view never squeezes a reader. Windows and Android: the welcome slides have a Back button, and the language cards show real flags | Pushed 2026-12-25, no pull request, not merged |
 | #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
 
 **Cloud builds that need Turath:** turath.io is blocked from the cloud
@@ -158,6 +158,7 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- **2026-12-25 (PC):** Welcome slides fixed before filming the how-to videos: a Back button on every slide, the phone's back key goes one slide back, a mouse can drag the slides, and the 13 language flags are pictures (`assets/flags/`, 43 KB) because Windows has no flag emoji. Checked in the real Windows app and on the Android emulator; 1106 tests. Branch `claude/windows-one-window`. Pull request #32 edits the same language cards, so expect a small conflict.
 - 2026-12-24 · PC · Three Windows bugs found in a review with GPT: two copies
   of the app could write to one database, a move or resize just before closing
   was lost, and split view with the notebook squeezed one reader in a small

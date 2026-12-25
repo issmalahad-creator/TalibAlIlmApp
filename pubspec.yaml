@@ -119,6 +119,9 @@ flutter:
   # asset needed for that. See CLAUDE.md "Book content feed".
   assets:
     - assets/brand/quill_ink.webp
+    # Language-picker flags (43 KB): Windows has no flag emoji. Taken unchanged from
+    # Android's Noto Color Emoji flags (country flags are public domain).
+    - assets/flags/
     - assets/brand/daily_benefits.json
     # Content-packs manifest snapshot (22 KB) — sizes/titles offline (CONTENT_PACKS_ARCHITECTURE.md §3.2).
     - assets/packs/packs_manifest.json
