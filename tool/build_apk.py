@@ -85,18 +85,25 @@ def restore_lite_backup() -> None:
     for rel in LITE_STRIP:
         target = ROOT / rel
         for saved in (BACKUP / _backup_name(rel), BACKUP / rel.name):  # new, then pre-2026-09-29 name
-            if saved.is_dir() and not target.exists():
+            if not saved.is_dir():
+                continue
+            if target.is_dir() and not any(target.iterdir()):
+                target.rmdir()  # the empty stand-in strip_for_lite left
+            if not target.exists():
                 shutil.move(str(saved), str(target))
     if BACKUP.is_dir() and not any(BACKUP.iterdir()):
         BACKUP.rmdir()
 
 
 def strip_for_lite() -> None:
+    """Moves the heavy dirs out and leaves empty ones: pubspec.yaml lists them,
+    and a missing one stops the Windows build (Android only warns)."""
     BACKUP.mkdir(exist_ok=True)
     for rel in LITE_STRIP:
         src = ROOT / rel
         if src.is_dir():
             shutil.move(str(src), str(BACKUP / _backup_name(rel)))
+            src.mkdir()
 
 
 def sha256(path: Path) -> str:
