@@ -239,7 +239,7 @@ class _TalibAlIlmAppState extends State<TalibAlIlmApp> with WidgetsBindingObserv
   }
 
   /// Offers a newer version, but only over the first screen: never on top of
-  /// something the student has already opened (the next launch asks again).
+  /// something the student has already opened (the next daily check asks again).
   Future<void> _checkForAppUpdate() async {
     final update = await AppUpdateService().checkQuietly();
     final nav = navigatorKey.currentState;

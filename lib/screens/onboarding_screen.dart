@@ -84,10 +84,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _pickLanguage(String code) async {
     await LanguagePreferenceService.setLanguage(code);
-    if (mounted) _controller.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+    if (mounted) _next();
   }
 
-  void _back() => _controller.previousPage(duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+  static const _slideTime = Duration(milliseconds: 300);
+
+  void _back() => _controller.previousPage(duration: _slideTime, curve: Curves.easeOut);
+  void _next() => _controller.nextPage(duration: _slideTime, curve: Curves.easeOut);
 
   @override
   Widget build(BuildContext context) {
@@ -189,12 +192,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ],
                       Expanded(
                         child: FilledButton(
-                          onPressed: isLast
-                              ? _finish
-                              : () => _controller.nextPage(
-                                  duration: const Duration(milliseconds: 300),
-                                  curve: Curves.easeOut,
-                                ),
+                          onPressed: isLast ? _finish : _next,
                           child: Text(
                             isLast
                                 ? basicText(widget.reviewMode ? 'onboarding_close' : 'onboarding_start_now', lang)

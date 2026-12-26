@@ -63,11 +63,9 @@ class AppUpdateService {
     final latest = await _fetch();
     if (latest == null) return null; // offline: try again next launch
     await prefs.setInt(_lastCheckKey, now.millisecondsSinceEpoch);
-    if (isNewer(latest.version, kAppVersion)) {
-      final postponed = prefs.getString(_laterVersionKey) == latest.version && _within(prefs.getInt(_laterAtKey), now, remindAfter);
-      if (!postponed) return latest;
-    }
-    return null;
+    if (!isNewer(latest.version, kAppVersion)) return null;
+    final postponed = prefs.getString(_laterVersionKey) == latest.version;
+    return postponed && _within(prefs.getInt(_laterAtKey), now, remindAfter) ? null : latest;
   }
 
   Future<void> remindLater(AppUpdate update) async {
@@ -87,19 +85,23 @@ class AppUpdateService {
     try {
       final resp = await c.get(Uri.parse(manifestUrl)).timeout(const Duration(seconds: 10));
       if (resp.statusCode != 200 || resp.bodyBytes.length > _maxBytes) return null;
-      final json = jsonDecode(utf8.decode(resp.bodyBytes));
-      if (json is! Map || json['version'] is! String || _parts(json['version'] as String) == null) return null;
-      final notes = json['notes'];
-      return AppUpdate(json['version'] as String, {
-        if (notes is Map)
-          for (final e in notes.entries)
-            if (e.value is String) '${e.key}': e.value as String,
-      });
+      return _parse(jsonDecode(utf8.decode(resp.bodyBytes)));
     } catch (_) {
       return null;
     } finally {
       if (client == null) c.close();
     }
+  }
+
+  static AppUpdate? _parse(Object? json) {
+    if (json is! Map) return null;
+    final version = json['version'], notes = json['notes'];
+    if (version is! String || _parts(version) == null) return null;
+    return AppUpdate(version, {
+      if (notes is Map)
+        for (final MapEntry(:key, :value) in notes.entries)
+          if (value is String) '$key': value,
+    });
   }
 
   static List<int>? _parts(String v) {
