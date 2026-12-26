@@ -13,6 +13,7 @@ import '../services/language_preference_service.dart';
 import '../services/start_screen_preference_service.dart';
 import '../services/text_scale_preference_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_update_prompt.dart';
 import '../widgets/feedback/talib_action_button.dart';
 import '../widgets/nav_tile.dart';
 import '../widgets/restart_widget.dart';
@@ -304,6 +305,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ],
                   ),
                 ),
+                const SizedBox(height: 12),
+                const AppUpdateTile(),
                 const SizedBox(height: 16),
                 NavGrid(items: [
                   NavTileData(

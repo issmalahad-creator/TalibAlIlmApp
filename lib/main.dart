@@ -21,6 +21,7 @@ import 'screens/prayer_times_screen.dart';
 import 'screens/quran_browse_screen.dart';
 import 'screens/startup_gate.dart';
 import 'services/start_screen_preference_service.dart';
+import 'services/app_update_service.dart';
 import 'services/boot/boot_scheduler.dart';
 import 'services/book_content_service.dart';
 import 'services/calendar_preference_service.dart';
@@ -39,6 +40,7 @@ import 'services/quran_import_service.dart';
 import 'services/text_scale_preference_service.dart';
 import 'theme/app_theme.dart';
 import 'utils/hijri_date.dart';
+import 'widgets/app_update_prompt.dart';
 import 'widgets/brand_splash.dart';
 import 'widgets/corpus_download_prompt.dart';
 import 'widgets/restart_widget.dart';
@@ -177,6 +179,9 @@ class _TalibAlIlmAppState extends State<TalibAlIlmApp> with WidgetsBindingObserv
       ..register(BootTasks.legacyTafsir, _quranImportService.importLegacyTafsirIfNeeded, priority: 90)
       // Downloads left queued last time resume here, Wi-Fi only (CONTENT_PACKS_ARCHITECTURE.md §3.4).
       ..register(BootTasks.contentPacks, ContentPackEngine.instance.resumePending, priority: 95, afterHome: true)
+      // One small file from GitHub, once a day; silent when offline. Not awaited:
+      // a slow network must not hold up the tasks behind it.
+      ..register(BootTasks.appUpdate, () async => unawaited(_checkForAppUpdate()), priority: 75, afterHome: true)
       ..armSafetyTimer();
     // Light and needed now: routing a notification tap that launched the app.
     NotificationService.onNotificationTap = _routeForPayload;
@@ -231,6 +236,15 @@ class _TalibAlIlmAppState extends State<TalibAlIlmApp> with WidgetsBindingObserv
       for (final r in saved)
         if (titleFor[r.categoryId] != null) (categoryId: r.categoryId, categoryTitle: titleFor[r.categoryId]!, hour: r.hour),
     ]);
+  }
+
+  /// Offers a newer version, but only over the first screen: never on top of
+  /// something the student has already opened (the next launch asks again).
+  Future<void> _checkForAppUpdate() async {
+    final update = await AppUpdateService().checkQuietly();
+    final nav = navigatorKey.currentState;
+    if (update == null || nav == null || !nav.mounted || nav.canPop()) return;
+    await showAppUpdateDialog(nav.context, update);
   }
 
   Future<void> _checkBookContent() async {

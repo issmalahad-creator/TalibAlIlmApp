@@ -148,4 +148,5 @@ abstract final class BootTasks {
   static const notifications = 'notifications';
   static const bookContent = 'book_content';
   static const contentPacks = 'content_packs';
+  static const appUpdate = 'app_update';
 }
