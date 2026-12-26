@@ -55,6 +55,12 @@ void main() {
     expect(b.shamelaUrl(12004), 'https://shamela.ws/book/4445/12004');
   });
 
+  test('a downloaded book installs on a new device, where the books folder does not exist yet', () async {
+    final target = File('${tmp.path}/new/books/madarij.sqlite');
+    await OfflineBookStore.installFromGzip(File('assets/books/packs/madarij.sqlite.gz'), target);
+    expect(String.fromCharCodes((await target.readAsBytes()).take(15)), 'SQLite format 3');
+  });
+
   test('FTS5 search finds a phrase across books with a highlighted snippet', () async {
     final hits = await store.search('«التوبة النصوح»');
     expect(hits, isNotEmpty);

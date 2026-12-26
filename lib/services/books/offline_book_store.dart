@@ -281,6 +281,7 @@ class OfflineBookStore {
   /// Unpacks a downloaded or bundled `.sqlite.gz` to [target], streaming in a
   /// background isolate, and swaps it in atomically.
   static Future<void> installFromGzip(File gz, File target) async {
+    await target.parent.create(recursive: true); // missing on a new lite install
     final src = gz.path, out = '${target.path}.part';
     await Isolate.run(() async {
       await File(src).openRead().transform(gzip.decoder).pipe(File(out).openWrite());
