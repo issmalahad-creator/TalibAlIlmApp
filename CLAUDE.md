@@ -1,5 +1,7 @@
 # CLAUDE.md — TalibAlIlmApp (طالب العلم)
 
+New session (PC or cloud): read `HANDOFF.md` first (where things live, current state, first steps).
+
 Single reference for this project. Read this before touching any code — same discipline as the sibling `DawahReportApp` and `Ethiopian_HMIS` projects.
 
 ## Keep the project context current (every session, PC or cloud)
