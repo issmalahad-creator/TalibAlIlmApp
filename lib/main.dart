@@ -20,6 +20,7 @@ import 'screens/personal_library_screen.dart';
 import 'screens/prayer_times_screen.dart';
 import 'screens/quran_browse_screen.dart';
 import 'screens/startup_gate.dart';
+import 'search/search_index_sync.dart';
 import 'services/start_screen_preference_service.dart';
 import 'services/boot/boot_scheduler.dart';
 import 'services/book_content_service.dart';
@@ -171,6 +172,8 @@ class _TalibAlIlmAppState extends State<TalibAlIlmApp> with WidgetsBindingObserv
       ..register(BootTasks.legacyTafsir, _quranImportService.importLegacyTafsirIfNeeded, priority: 90)
       // Downloads left queued last time resume here, Wi-Fi only (CONTENT_PACKS_ARCHITECTURE.md §3.4).
       ..register(BootTasks.contentPacks, ContentPackEngine.instance.resumePending, priority: 95, afterHome: true)
+      // After every seed above, so the first index is built from complete tables.
+      ..register(BootTasks.searchIndex, SearchIndexSync.instance.run, priority: 97, afterHome: true)
       ..armSafetyTimer();
     // Light and needed now: routing a notification tap that launched the app.
     NotificationService.onNotificationTap = _routeForPayload;

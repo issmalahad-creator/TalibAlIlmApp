@@ -36,7 +36,7 @@ class DatabaseHelper {
 
   /// The schema version `openDatabase` opens at — also written into every
   /// backup so a file from a newer app is refused instead of half-restored.
-  static const schemaVersion = 75;
+  static const schemaVersion = 76;
 
   Future<Database> get database {
     return _dbFuture ??= _init();
@@ -180,6 +180,7 @@ class DatabaseHelper {
     await _createV73Tables(db);
     await _createV74Tables(db);
     await _createV75Tables(db);
+    await _createV76Tables(db);
   }
 
   /// Every migration step strictly greater than [oldVersion], in order (was
@@ -270,6 +271,7 @@ class DatabaseHelper {
     if (oldVersion < 73) await _createV73Tables(db);
     if (oldVersion < 74) await _createV74Tables(db);
     if (oldVersion < 75) await _createV75Tables(db);
+    if (oldVersion < 76) await _createV76Tables(db);
   }
 
   @visibleForTesting
@@ -2737,6 +2739,90 @@ class DatabaseHelper {
         PRIMARY KEY (day, page)
       )
     ''');
+  }
+
+  /// v76 — the Intelligent Search unified index (`docs/search/S1_BUILD_PLAN.md`
+  /// §1). Additive: new tables, nothing existing touched. They are a *derived*
+  /// index rebuilt from the source tables by `SearchIndexSync`, so they belong
+  /// in `kSeededOrCacheTables`, never in a user-data export.
+  ///
+  /// **FTS5 is optional.** `sqflite`'s SQLite lacks the `fts5` module on some
+  /// Android builds (confirmed on an API-35 emulator: `no such module: fts5`).
+  /// The `CREATE VIRTUAL TABLE` calls are therefore guarded — if fts5 is
+  /// missing the migration still succeeds with just the plain tables, and
+  /// `SearchRepository` degrades to `LIKE` matching (`docs/search/S1_BUILD_PLAN.md`
+  /// §8). The proper full-FTS5 fix (a bundled SQLite via `sqlite3_flutter_libs`)
+  /// is an app-wide DB-engine decision for Ismail.
+  ///
+  /// FTS notes: the index carries `title` + `body_norm` only — `unicode61
+  /// remove_diacritics 2` does NOT fold Arabic ḥarakāt, so diacritic-
+  /// insensitivity is entirely `body_norm = normalizeForSearch(body)`'s
+  /// job. `body` (display) stays in `search_documents`, fetched by rowid.
+  Future<void> _createV76Tables(Database db) async {
+    await db.execute('''
+      CREATE TABLE search_documents (
+        rowid       INTEGER PRIMARY KEY,
+        doc_key     TEXT NOT NULL UNIQUE,
+        kind        TEXT NOT NULL,
+        ref_json    TEXT NOT NULL,
+        lang        TEXT NOT NULL DEFAULT 'ar',
+        user_id     TEXT,
+        title       TEXT NOT NULL DEFAULT '',
+        body        TEXT NOT NULL,
+        body_norm   TEXT NOT NULL,
+        weight      REAL NOT NULL DEFAULT 1.0,
+        source_rev  TEXT,
+        updated_ms  INTEGER NOT NULL
+      )
+    ''');
+    await db.execute(
+        'CREATE INDEX idx_search_documents_kind ON search_documents(kind)');
+    await db.execute(
+        'CREATE INDEX idx_search_documents_user ON search_documents(user_id)');
+    // No index on body_norm: the LIKE fallback matches '%term%', which cannot use
+    // one, and it would store every body a third time.
+
+    try {
+      await db.execute('''
+        CREATE VIRTUAL TABLE search_fts USING fts5(
+          title, body_norm,
+          content='search_documents',
+          content_rowid='rowid',
+          tokenize = "unicode61 remove_diacritics 2"
+        )
+      ''');
+      // Index vocabulary (term → row frequency) — the fuzzy candidate set.
+      await db.execute(
+          "CREATE VIRTUAL TABLE search_vocab USING fts5vocab('search_fts', 'row')");
+    } catch (e) {
+      // no such module: fts5 — degrade to LIKE matching. Never fail DB open.
+      // ignore: avoid_print
+      print('v76: FTS5 unavailable ($e) — search will use LIKE fallback.');
+    }
+
+    // Per-source build state — lets SearchIndexSync resume and skip unchanged
+    // sources.
+    await db.execute('''
+      CREATE TABLE search_index_meta (
+        source     TEXT PRIMARY KEY,
+        last_rev   TEXT,
+        doc_count  INTEGER NOT NULL DEFAULT 0,
+        built_ms   INTEGER
+      )
+    ''');
+
+    // Local, private, clearable — recent queries for the empty-state and (S-2)
+    // suggestions. Not synced, not exported.
+    await db.execute('''
+      CREATE TABLE search_history (
+        query      TEXT PRIMARY KEY,
+        last_ms    INTEGER NOT NULL,
+        hits       INTEGER NOT NULL DEFAULT 0,
+        runs       INTEGER NOT NULL DEFAULT 1
+      )
+    ''');
+    await db.execute(
+        'CREATE INDEX idx_search_history_recent ON search_history(last_ms DESC)');
   }
 
   static Future<void> realignPageNumbers(DatabaseExecutor db) async {
