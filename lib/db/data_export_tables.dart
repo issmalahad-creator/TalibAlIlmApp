@@ -139,6 +139,11 @@ const Set<String> kSeededOrCacheTables = {
   'turath_book_cache', 'turath_page_cache',
   // mosque platform content (synced / demo)
   'mosques', 'mosque_content', 'mosque_media', 'mosque_sections',
+  // unified search index (SearchIndexSync) + recent queries; `search_fts_*`
+  // are FTS5's own shadow tables
+  'search_documents', 'search_index_meta', 'search_history', 'search_vocab',
+  'search_fts', 'search_fts_config', 'search_fts_data', 'search_fts_docsize',
+  'search_fts_idx',
 };
 
 /// Tables that only ever exist on the upgrade path (see

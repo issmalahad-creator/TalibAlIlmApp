@@ -55,6 +55,7 @@ import 'salah_tracker_screen.dart';
 import 'audio_library_screen.dart';
 import 'mushaf_semantic_reader_screen.dart';
 import 'review_screen.dart';
+import 'search_screen.dart';
 import 'time_awareness_screen.dart';
 import 'curriculum_map_screen.dart';
 import '../widgets/daily_benefit_card.dart';
@@ -224,6 +225,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     onHelpTap: () => Navigator.push(
                         context, MaterialPageRoute(builder: (_) => const OnboardingScreen(reviewMode: true))),
                   ),
+                  const SizedBox(height: 14),
+                  const SearchEntryBar(),
                   const SizedBox(height: 16),
                   TalibPressable(
                     onTap: null,
