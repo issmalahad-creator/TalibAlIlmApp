@@ -434,9 +434,11 @@ class OfflineBookStore {
   /// About [radius] characters of raw text either side of the first
   /// matched word, cut at spaces, with the match's range inside it.
   static (String, (int, int)?) makeSnippet(String text, List<String> needles, {bool prefix = false, int radius = 90}) {
-    (int, int)? at = needles.length > 1 ? findNormalized(text, needles.join(' ')) : null;
+    // One normalizing pass over the page serves the phrase and every word.
+    final norm = NormalizedText(text);
+    (int, int)? at = needles.length > 1 ? norm.find(needles.join(' ')) : null;
     for (final w in at == null ? needles : const <String>[]) {
-      at = findNormalized(text, w);
+      at = norm.find(w);
       if (at != null) break;
     }
     final flat = text.replaceAll('\n', ' ');

@@ -75,13 +75,17 @@ EXCERPTS = {
 TASHKEEL = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
 ALEF = re.compile("[إأآٱ]")
 NON_LETTER = re.compile(r"[^\u0621-\u064A0-9\s]")
+# Arabic-Indic and Extended Arabic-Indic digits are the same digits as 0-9.
+DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
 
 def search_normalize(s: str) -> str:
     """Tashkeel and tatweel out; أ إ آ ٱ -> ا, ى -> ي, ة -> ه, ؤ -> و, ئ -> ي;
-    anything that is not an Arabic letter, a digit or space -> space."""
+    Arabic-Indic digits -> 0-9; anything that is not an Arabic letter, a digit
+    or space -> space."""
     s = TASHKEEL.sub("", s)
     s = ALEF.sub("ا", s).replace("ى", "ي").replace("ة", "ه").replace("ؤ", "و").replace("ئ", "ي")
+    s = s.translate(DIGITS)
     s = NON_LETTER.sub(" ", s)
     return " ".join(s.split())
 
@@ -219,7 +223,8 @@ def _salla(s: str) -> str:
 def write_fixture():
     cases = ["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "مَدَارِجُ السَّالِكِينَ",
              "الصَّلَاةُ عَلَى النَّبِيِّ ﷺ", "قال: «لا إله إلا الله»!", "مُؤْمِنٌ وَمَسْئُولٌ وَهُدًى",
-             "ٱلرَّحْمَٰنِ", "الجزء 18، ص 523", "زاد المعاد — فصل في هديه ﷺ", "التـــوبة النصوح"]
+             "ٱلرَّحْمَٰنِ", "الجزء 18، ص 523", "زاد المعاد — فصل في هديه ﷺ", "التـــوبة النصوح",
+             "حديث ٤٠ والجزء ۱۸", "الصبر? والصبر؟"]
     FIXTURE.parent.mkdir(parents=True, exist_ok=True)
     FIXTURE.write_text(json.dumps([{"in": c, "out": search_normalize(c)} for c in cases], ensure_ascii=False, indent=1) + "\n",
                        encoding="utf-8")
