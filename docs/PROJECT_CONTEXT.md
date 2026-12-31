@@ -77,6 +77,7 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #25 | `claude/hifz-one-record` → `master` | One memorization record (HFZ-P1, his decision of 2026-12-19), schedule follows real progress with re-plan (P8), «كثّف» writes the target (P10), edit journey plan (P11), quiz weak spot (P12), engine tests (P24) | Merged 2026-12-23 (4651b81), reviewed on the PC with #14: 1096 tests, Windows and Android builds |
 | #14 | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Merged 2026-12-23. On Windows it stopped after the first sentence; fixed by the next row |
 | `claude/reader-handover-windows` | → `master` | Windows: the book reader keeps reading when the next sentence is already loaded (the player's file lock no longer stops it) | Merged with this update |
+| #36 | `claude/book-search-one-pass` → `master` | Offline book search: one normalizing pass per result (snippets about 2x faster, identical), Arabic-Indic digits search as 0-9 (Dart + `build_book_packs.py`, packs unchanged), «?» tests | Draft |
 | #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
 
 **Cloud builds that need Turath:** turath.io is blocked from the cloud
@@ -157,6 +158,11 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2026-12-31 · cloud · Offline book search: each result page is normalized
+  once instead of once per word (2.1x faster snippets, 0 differences on 2992
+  real hits); ٠-٩/۰-۹ search as 0-9; «?» and «؟» tested. The unified search
+  (`lib/search/`) measured on the Lenovo on 2026-12-30 is not on GitHub ·
+  `claude/book-search-one-pass`, draft #36 · Ismail reviews and merges.
 - 2026-12-23 · PC · Book reader on Windows stopped after the first sentence:
   the second player holds the next sentence's file open, and the cache failed
   when it touched that file. Fixed, 3 new tests (1099 pass), 11 parts read in
