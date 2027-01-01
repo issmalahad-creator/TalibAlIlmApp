@@ -155,6 +155,7 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 ## 8. Session log (newest first, one entry per session that changed something)
 
+- **2027-01-02 cloud:** Branch `claude/research-tools` (draft PR, report-only tools, nothing in the app): `tool/research/` with a CAMeL Tools check of book search and a hadith-api check of the 40 Nawawi hadiths. Results in `tool/research/README.md`.
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
 - 2026-12-23 · PC · Book reader on Windows stopped after the first sentence:
