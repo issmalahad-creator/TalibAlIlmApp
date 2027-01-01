@@ -77,6 +77,7 @@ GitHub `master` now holds everything that was on the PC and in the cloud:
 | #25 | `claude/hifz-one-record` → `master` | One memorization record (HFZ-P1, his decision of 2026-12-19), schedule follows real progress with re-plan (P8), «كثّف» writes the target (P10), edit journey plan (P11), quiz weak spot (P12), engine tests (P24) | Merged 2026-12-23 (4651b81), reviewed on the PC with #14: 1096 tests, Windows and Android builds |
 | #14 | `claude/hifz-and-smooth-reader` → `master` | Smoother book reader voice, a voice menu with adding Piper voices from files (Windows + Android), Hifz session: repeat, echo pause, weak ayat, hide levels | Merged 2026-12-23. On Windows it stopped after the first sentence; fixed by the next row |
 | `claude/reader-handover-windows` | → `master` | Windows: the book reader keeps reading when the next sentence is already loaded (the player's file lock no longer stops it) | Merged with this update |
+| (new) | `claude/hadith-isnad-skill` → `master` | Skill `hadith-isnad-research` + agent `hadith-verifier` (method from the isnad-network video Ismail sent 2027-01-01: gather and quote, never grade), record format, `tool/hadith/validate_isnad.py` + 13 Python tests. No app code | Draft |
 | #2 | `claude/epic-ptolemy-go9vb4` → `claude/new-session-k4uf6u` | October work (recitation rebuild, hifz schedule, tour fixes, reader R5b). Its base #1 was merged 2026-10-30 | Open since Oct. Its 30 commits are not in `master` by hash; similar work is in `master` under other hashes. Ask Ismail before merging or closing it |
 
 **Cloud builds that need Turath:** turath.io is blocked from the cloud
@@ -119,6 +120,7 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
   of ش7 (المعاملات onward) after it.
 - **Mushaf:** one word on page 92 («مَا», an-Nisa 91) waits on a look at the
   printed mushaf.
+- **Hadith isnad skill (2027-01-01, draft PR):** look it over; decide later whether the app gets an isnad graph / narrator pages, and whether a "check a saying" warning feature is wanted (weak items stay out of content either way).
 - **Blocked on him:** Supabase QC5b/QC6 (rotate the leaked database password
   first). All mosque («مساجدنا») work is paused by his decision of 2026-11-12.
 
@@ -157,6 +159,10 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2027-01-01 · cloud · Read Ismail's isnad-network video (transcript) and turned its method into the
+  `hadith-isnad-research` skill, the `hadith-verifier` agent, a record format and an offline
+  validator with tests (no app code, nothing to port) · `claude/hadith-isnad-skill` · Ismail looks it over;
+  first real records need turath.io (Actions or Lenovo); an-Nasa'i's Turath edition id still to find.
 - 2026-12-23 · PC · Book reader on Windows stopped after the first sentence:
   the second player holds the next sentence's file open, and the cache failed
   when it touched that file. Fixed, 3 new tests (1099 pass), 11 parts read in
