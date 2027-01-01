@@ -157,6 +157,7 @@ the old local branches. **Tonight's PC list (9 PM Addis, 2026-12-16):**
 
 Format: `date · where (PC session title / cloud) · what changed · branch or PR · what's next`.
 
+- 2027-01-02 · cloud · report-only research tools in `tool/research/` (CAMeL Tools check of book search, hadith-api check of the 40 Nawawi hadiths), nothing in the app · `claude/research-tools` · check hadiths 12 and 14 by hand; decide on the zero width joiner
 - 2026-12-23 · PC · Book reader on Windows stopped after the first sentence:
   the second player holds the next sentence's file open, and the cache failed
   when it touched that file. Fixed, 3 new tests (1099 pass), 11 parts read in
