@@ -1,5 +1,6 @@
 import 'package:adhan_dart/adhan_dart.dart';
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart' as ll;
 
 import '../l10n/basic_translations.dart';
 import '../repositories/prayer_times_repository.dart';
@@ -10,6 +11,7 @@ import '../widgets/loading_view.dart';
 import '../widgets/location_problem_view.dart';
 import '../utils/digits.dart';
 import '../widgets/prayer/sun_arc_3d.dart';
+import 'location_map_picker.dart';
 
 /// "أوقات الصلاة" — QURAN_COMPANION_ROADMAP.md Phase 9. Shows today's six
 /// prayers computed offline (once a location is available) via the
@@ -85,6 +87,22 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
             Text(basicText('enter_location_manually_title', lang), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
             Text(basicText('enter_location_manually_subtitle', lang), style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              key: const ValueKey('pick-on-map'),
+              onPressed: () async {
+                final here = _coordinates;
+                final picked = await Navigator.of(context).push<ll.LatLng>(MaterialPageRoute(
+                  builder: (_) => LocationMapPicker(initial: here == null ? null : ll.LatLng(here.latitude, here.longitude)),
+                ));
+                if (picked == null) return;
+                await _locationService.setManualLocation(picked.latitude, picked.longitude);
+                if (context.mounted) Navigator.pop(context);
+                _load();
+              },
+              icon: const Icon(Icons.map_outlined),
+              label: Text(basicText('pick_on_map_action', lang)),
+            ),
             const SizedBox(height: 16),
             TextField(
               controller: latController,
