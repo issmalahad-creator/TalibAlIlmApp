@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart' as ll;
 
 import '../data/major_cities.dart';
 import '../l10n/basic_translations.dart';
+import '../screens/location_map_picker.dart';
 import '../services/language_preference_service.dart';
 import '../services/location_service.dart';
 import '../theme/app_theme.dart';
@@ -86,9 +88,23 @@ class LocationProblemView extends StatelessWidget {
             icon: const Icon(Icons.location_city_rounded, size: 18),
             label: Text(_t('loc_choose_city')),
           ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const ValueKey('problem-pick-on-map'),
+            onPressed: () => _pickOnMap(context),
+            icon: const Icon(Icons.map_outlined, size: 18),
+            label: Text(_t('pick_on_map_action')),
+          ),
         ]),
       ),
     );
+  }
+
+  Future<void> _pickOnMap(BuildContext context) async {
+    final picked = await Navigator.of(context).push<ll.LatLng>(MaterialPageRoute(builder: (_) => const LocationMapPicker()));
+    if (picked == null) return;
+    await service.setManualLocation(picked.latitude, picked.longitude);
+    onRetry();
   }
 
   Future<void> _pickCity(BuildContext context) async {
